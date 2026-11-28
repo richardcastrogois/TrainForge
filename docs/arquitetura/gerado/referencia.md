@@ -1,6 +1,6 @@
 # Referência técnica extraída do código
 
-> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `904350c33ef88c02`.
+> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `8bb97f2daeec45f1`.
 
 [Arquitetura explicada](../README.md) · [APIs](../diagramas/apis.md) · [Banco e colunas](../diagramas/banco.md) · [Backlog](../../execucao/v1/backlog.md)
 
@@ -8,8 +8,8 @@ Este inventário lê padrões estáticos de Dart, Go, SQL e Swagger. Não execut
 
 | Entrada | Quantidade detectada |
 | --- | --- |
-| Arquivos Dart | 145 |
-| Telas/widgets | 43 |
+| Arquivos Dart | 150 |
+| Telas/widgets | 44 |
 | Literais HTTP Flutter | 35 |
 | Arquivos Go de produção | 101 |
 | Registros HTTP Go | 55 |
@@ -27,13 +27,14 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | ActivityPage | [lib/features/activity/presentation/activity_page.dart:12](../../../lib/features/activity/presentation/activity_page.dart) |
 | AuthPage | [lib/features/auth/presentation/pages/auth_page.dart:21](../../../lib/features/auth/presentation/pages/auth_page.dart) |
 | GuestPage | [lib/features/auth/presentation/pages/guest_page.dart:11](../../../lib/features/auth/presentation/pages/guest_page.dart) |
-| BodyPage | [lib/features/body/presentation/body_views.dart:407](../../../lib/features/body/presentation/body_views.dart) |
+| BodyPage | [lib/features/body/presentation/body_views.dart:433](../../../lib/features/body/presentation/body_views.dart) |
 | CatalogDetailPage | [lib/features/catalog/presentation/catalog_detail_page.dart:65](../../../lib/features/catalog/presentation/catalog_detail_page.dart) |
 | CatalogPage | [lib/features/catalog/presentation/catalog_page.dart:15](../../../lib/features/catalog/presentation/catalog_page.dart) |
 | BarcodeScannerPage | [lib/features/food_reference/presentation/barcode_scanner_page.dart:7](../../../lib/features/food_reference/presentation/barcode_scanner_page.dart) |
 | CatalogToolsPage | [lib/features/food_reference/presentation/catalog_tools_page.dart:35](../../../lib/features/food_reference/presentation/catalog_tools_page.dart) |
 | FoodDetailPage | [lib/features/food_reference/presentation/food_detail_page.dart:10](../../../lib/features/food_reference/presentation/food_detail_page.dart) |
 | FoodPage | [lib/features/food_reference/presentation/food_page.dart:17](../../../lib/features/food_reference/presentation/food_page.dart) |
+| HistoryPage | [lib/features/history/presentation/history_page.dart:55](../../../lib/features/history/presentation/history_page.dart) |
 | TodayPage | [lib/features/home/presentation/pages/today_page.dart:15](../../../lib/features/home/presentation/pages/today_page.dart) |
 | LegalConsentPage | [lib/features/legal/presentation/legal_pages.dart:10](../../../lib/features/legal/presentation/legal_pages.dart) |
 | HealthConsentPage | [lib/features/legal/presentation/legal_pages.dart:124](../../../lib/features/legal/presentation/legal_pages.dart) |
@@ -44,7 +45,7 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | FoodContributionsPage | [lib/features/nutrition/presentation/food_contribution_page.dart:179](../../../lib/features/nutrition/presentation/food_contribution_page.dart) |
 | MealDetailPage | [lib/features/nutrition/presentation/meal_detail_page.dart:16](../../../lib/features/nutrition/presentation/meal_detail_page.dart) |
 | MealDiaryPage | [lib/features/nutrition/presentation/meal_diary_page.dart:16](../../../lib/features/nutrition/presentation/meal_diary_page.dart) |
-| MealDraftPage | [lib/features/nutrition/presentation/meal_draft_page.dart:15](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
+| MealDraftPage | [lib/features/nutrition/presentation/meal_draft_page.dart:26](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
 | MealMetadataPage | [lib/features/nutrition/presentation/meal_metadata_page.dart:10](../../../lib/features/nutrition/presentation/meal_metadata_page.dart) |
 | EntryFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:44](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:549](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
@@ -62,8 +63,8 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | EvaluationGuidePage | [lib/shared/widgets/evaluation_guide_page.dart:11](../../../lib/shared/widgets/evaluation_guide_page.dart) |
 | FoodCatalogCreditsPage | [lib/shared/widgets/food_catalog_credits_page.dart:10](../../../lib/shared/widgets/food_catalog_credits_page.dart) |
 | FoodGoalSourcesPage | [lib/shared/widgets/food_goal_sources_page.dart:11](../../../lib/shared/widgets/food_goal_sources_page.dart) |
-| EvolutionPage | [lib/shared/widgets/product_overviews.dart:94](../../../lib/shared/widgets/product_overviews.dart) |
-| ProductShell | [lib/shared/widgets/product_shell.dart:30](../../../lib/shared/widgets/product_shell.dart) |
+| EvolutionPage | [lib/shared/widgets/product_overviews.dart:103](../../../lib/shared/widgets/product_overviews.dart) |
+| ProductShell | [lib/shared/widgets/product_shell.dart:35](../../../lib/shared/widgets/product_shell.dart) |
 | StartupPage | [lib/shared/widgets/startup_page.dart:6](../../../lib/shared/widgets/startup_page.dart) |
 
 | Origem | Widget referenciado | Fonte |
@@ -75,7 +76,7 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | AuthPage | AuthGate | [lib/features/auth/presentation/pages/auth_page.dart:107](../../../lib/features/auth/presentation/pages/auth_page.dart) |
 | GuestPage | CatalogPage | [lib/features/auth/presentation/pages/guest_page.dart:31](../../../lib/features/auth/presentation/pages/guest_page.dart) |
 | GuestPage | FoodPage | [lib/features/auth/presentation/pages/guest_page.dart:42](../../../lib/features/auth/presentation/pages/guest_page.dart) |
-| CatalogPage | CatalogDetailPage | [lib/features/catalog/presentation/catalog_page.dart:353](../../../lib/features/catalog/presentation/catalog_page.dart) |
+| CatalogPage | CatalogDetailPage | [lib/features/catalog/presentation/catalog_page.dart:355](../../../lib/features/catalog/presentation/catalog_page.dart) |
 | FoodPage | CatalogToolsPage | [lib/features/food_reference/presentation/food_page.dart:145](../../../lib/features/food_reference/presentation/food_page.dart) |
 | FoodPage | FoodDetailPage | [lib/features/food_reference/presentation/food_page.dart:79](../../../lib/features/food_reference/presentation/food_page.dart) |
 | TodayPage | OnboardingPage | [lib/features/home/presentation/pages/today_page.dart:77](../../../lib/features/home/presentation/pages/today_page.dart) |
@@ -99,9 +100,9 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | MealDiaryPage | EntryDetailPage | [lib/features/nutrition/presentation/meal_diary_page.dart:148](../../../lib/features/nutrition/presentation/meal_diary_page.dart) |
 | MealDiaryPage | MealDetailPage | [lib/features/nutrition/presentation/meal_diary_page.dart:162](../../../lib/features/nutrition/presentation/meal_diary_page.dart) |
 | MealDiaryPage | MealDraftPage | [lib/features/nutrition/presentation/meal_diary_page.dart:110](../../../lib/features/nutrition/presentation/meal_diary_page.dart) |
-| MealDraftPage | FoodPage | [lib/features/nutrition/presentation/meal_draft_page.dart:122](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
-| MealDraftPage | EntryFormPage | [lib/features/nutrition/presentation/meal_draft_page.dart:132](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
-| MealDraftPage | OwnFoodPickerPage | [lib/features/nutrition/presentation/meal_draft_page.dart:116](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
+| MealDraftPage | FoodPage | [lib/features/nutrition/presentation/meal_draft_page.dart:170](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
+| MealDraftPage | EntryFormPage | [lib/features/nutrition/presentation/meal_draft_page.dart:179](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
+| MealDraftPage | OwnFoodPickerPage | [lib/features/nutrition/presentation/meal_draft_page.dart:164](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
 | EntryFormPage | OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:552](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | OwnFoodFormPage | EntryFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:50](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | NutritionPage | BarcodeScannerPage | [lib/features/nutrition/presentation/nutrition_page.dart:229](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
@@ -134,12 +135,13 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | ContentSourcesPage | FoodGoalSourcesPage | [lib/shared/widgets/content_sources_page.dart:51](../../../lib/shared/widgets/content_sources_page.dart) |
 | EvaluationGuidePage | CatalogPage | [lib/shared/widgets/evaluation_guide_page.dart:113](../../../lib/shared/widgets/evaluation_guide_page.dart) |
 | EvaluationGuidePage | FoodPage | [lib/shared/widgets/evaluation_guide_page.dart:121](../../../lib/shared/widgets/evaluation_guide_page.dart) |
-| EvolutionPage | ActivityPage | [lib/shared/widgets/product_overviews.dart:131](../../../lib/shared/widgets/product_overviews.dart) |
-| EvolutionPage | TodayPage | [lib/shared/widgets/product_overviews.dart:48](../../../lib/shared/widgets/product_overviews.dart) |
-| ProductShell | CatalogPage | [lib/shared/widgets/product_shell.dart:164](../../../lib/shared/widgets/product_shell.dart) |
-| ProductShell | NutritionPage | [lib/shared/widgets/product_shell.dart:137](../../../lib/shared/widgets/product_shell.dart) |
-| ProductShell | AccountPage | [lib/shared/widgets/product_shell.dart:242](../../../lib/shared/widgets/product_shell.dart) |
-| ProductShell | EvolutionPage | [lib/shared/widgets/product_shell.dart:339](../../../lib/shared/widgets/product_shell.dart) |
+| EvolutionPage | ActivityPage | [lib/shared/widgets/product_overviews.dart:145](../../../lib/shared/widgets/product_overviews.dart) |
+| EvolutionPage | TodayPage | [lib/shared/widgets/product_overviews.dart:52](../../../lib/shared/widgets/product_overviews.dart) |
+| ProductShell | CatalogPage | [lib/shared/widgets/product_shell.dart:193](../../../lib/shared/widgets/product_shell.dart) |
+| ProductShell | MealDraftPage | [lib/shared/widgets/product_shell.dart:167](../../../lib/shared/widgets/product_shell.dart) |
+| ProductShell | NutritionPage | [lib/shared/widgets/product_shell.dart:145](../../../lib/shared/widgets/product_shell.dart) |
+| ProductShell | AccountPage | [lib/shared/widgets/product_shell.dart:272](../../../lib/shared/widgets/product_shell.dart) |
+| ProductShell | EvolutionPage | [lib/shared/widgets/product_shell.dart:370](../../../lib/shared/widgets/product_shell.dart) |
 
 ## Flutter: chamadas e registros Go
 

@@ -235,3 +235,15 @@ Aprovado pelo autor a partir de esboço animado.
 - **Dados:** só com consentimento de dados de saúde; ficam no aparelho com as primeiras respostas (`weighIns`, `weighReminder`). O último peso substitui o das primeiras perguntas e atualiza a meta de proteína.
 - **Fontes:** IMC e faixas pela OMS (TRS 894, 2000) em Fontes e transparência; média semanal, lembrete de 7 dias e dica de horário listados como regras do próprio app.
 - **Lembrete:** dentro do app (card e "Hora de se pesar"); o app não tem notificações do sistema.
+
+#### Histórico mensal, prato e correções do teste no A34 (28/11/2026)
+
+Aprovado pelo autor a partir do esboço "Histórico mensal e registro de alimentos" (parte A inteira e opção 4 do registro).
+
+- **Correções:** "Salvar" das janelas de peso, garrafa e filtros ficava atrás da barra do Android (agora soma a área segura); o aviso "Água registrada · Desfazer" não sumia (no Flutter 3.41 um aviso com ação persiste) e saiu: a garrafa e uma vibração leve confirmam; tocar no copo piscava a tela porque a barra de carregamento aparecia a cada recarga (agora só na primeira leitura).
+- **Histórico mensal** (`lib/features/history`): abas Peso, Água, Energia e Treinos; "‹ mês ›" volta aos meses anteriores; dois números do mês com a diferença para o mês anterior; gráfico com todos os dias (barras por dia; na água, linha laranja da meta IOM e azul forte no dia que chegou nela; energia só em dias com kcal em todos os itens); lista do dia com editar e apagar (deslizar também apaga; "Desfazer" some em 3 s). Abre por "Histórico ›" e pelos cards da Evolução e pela garrafa da Alimentação.
+- **Corpo por mês:** a página Corpo passou a ser por mês: média e IMC médio contra o mês anterior, linha diária em curva que para nos dias sem pesagem, lista do mês com editar/apagar.
+- **Ícone do peso:** corpo com "kg" ao lado, desenhado no app (`WeighIcon`), sem caixa, porque os botões do "+" não têm nome.
+- **Monte o prato:** "Registrar refeição" abre o prato (`MealDraftPage`): nome pelo horário, kcal e macros somados dos valores da fonte de cada alimento (mesmo cálculo do diário, `NutritionPreview`), − e + de meia medida caseira da fonte (ou 10 g/ml), "Trocar", remover e adicionar; valor ausente na fonte deixa o total em branco. Salvar como modelo ficou para depois.
+- **Regras do app** listadas em Fontes e transparência: médias só com dias registrados e comparação com o mês anterior inteiro; passo do − e + e nome da refeição pelo horário.
+- **Topo flutuante:** logo, nome e foto flutuam sobre as páginas das abas, sem faixa de cor atrás; só um desfoque leve (25% escolhido pelo autor = 4 px, mais fraco na borda de baixo). As páginas começam abaixo do topo (`FloatingHeaderInset`) e o puxar-para-atualizar aparece abaixo dele.
