@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
@@ -20,24 +21,18 @@ const _labels = {
     'title': 'Água',
     'glass': '+ 1 copo',
     'bottle': '+ 1 garrafa',
-    'added': 'Água registrada',
-    'undo': 'Desfazer',
     'failed': 'Não foi possível registrar agora. Tente de novo.',
   },
   'en': {
     'title': 'Water',
     'glass': '+ 1 glass',
     'bottle': '+ 1 bottle',
-    'added': 'Water recorded',
-    'undo': 'Undo',
     'failed': 'Could not record now. Try again.',
   },
   'es': {
     'title': 'Agua',
     'glass': '+ 1 vaso',
     'bottle': '+ 1 botella',
-    'added': 'Agua registrada',
-    'undo': 'Deshacer',
     'failed': 'No se pudo registrar ahora. Inténtalo de nuevo.',
   },
 };
@@ -117,7 +112,7 @@ class _HydrationCardState extends State<HydrationCard> {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final when = widget.now();
     try {
-      final saved = await widget.repository.saveEntry({
+      await widget.repository.saveEntry({
         'foodId': waterFoodId,
         'foodVersion': waterFoodVersion,
         'quantity': '$ml',
@@ -128,36 +123,21 @@ class _HydrationCardState extends State<HydrationCard> {
         'quantityEvidence': 'estimated',
         'revision': 0,
       }, mutationKey());
+      // The bottle filling up is the confirmation: no notice on success
+      // (a notice with an action would stay until dismissed). Each glass
+      // is an ordinary diary entry, edited or deleted from the history.
+      HapticFeedback.lightImpact();
       await load();
       widget.changed?.call();
-      if (!mounted) return;
-      final id = saved['id'] as String?;
-      final revision = (saved['calculation'] as Map?)?['revision'] as int?;
-      // "Desfazer" always refers to the last tap.
-      messenger?.hideCurrentSnackBar();
-      messenger?.showSnackBar(
-        SnackBar(
-          content: Text('${_label(context, 'added')}: $ml ml'),
-          action: id == null || revision == null
-              ? null
-              : SnackBarAction(
-                  label: _label(context, 'undo'),
-                  onPressed: () async {
-                    await widget.repository.deleteEntry(
-                      id,
-                      revision,
-                      mutationKey(),
-                    );
-                    await load();
-                    widget.changed?.call();
-                  },
-                ),
-        ),
-      );
     } catch (_) {
       if (mounted) {
+        messenger?.hideCurrentSnackBar();
         messenger?.showSnackBar(
-          SnackBar(content: Text(_label(context, 'failed'))),
+          SnackBar(
+            content: Text(_label(context, 'failed')),
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 3),
+          ),
         );
       }
     } finally {

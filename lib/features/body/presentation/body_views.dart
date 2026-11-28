@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/body.dart';
+import 'package:trainforge/features/body/presentation/weigh_icon.dart';
+import 'package:trainforge/features/history/domain/month_history.dart';
+import 'package:trainforge/features/history/presentation/month_widgets.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
@@ -23,6 +26,9 @@ String _kg(BuildContext context, double kg) => NumberFormat(
   Localizations.localeOf(context).toLanguageTag(),
 ).format(kg);
 
+bool _sameDay(DateTime a, DateTime b) =>
+    a.year == b.year && a.month == b.month && a.day == b.day;
+
 String _signed(BuildContext context, double kg) {
   final r = (kg * 10).round() / 10;
   final sign = r > 0
@@ -35,32 +41,49 @@ String _signed(BuildContext context, double kg) {
 
 /// "Quanto você pesa hoje?": starts at the last weight, ±0,1 kg buttons, a
 /// ruler to drag and the day (today or another).
-Future<void> showWeighIn(BuildContext context) {
+/// With [edit], changes that weigh-in (same day by default).
+Future<void> showWeighIn(BuildContext context, {WeighIn? edit}) {
   final scope = OnboardingScope.maybeOf(context);
   if (scope == null) return Future.value();
   final profile = scope.profile;
-  final start = profile?.weighIns.isNotEmpty == true
-      ? profile!.weighIns.last.kg
-      : (profile?.weightKg ?? 70).toDouble();
+  final start =
+      edit?.kg ??
+      (profile?.weighIns.isNotEmpty == true
+          ? profile!.weighIns.last.kg
+          : (profile?.weightKg ?? 70).toDouble());
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => _WeighInSheet(start: start, save: scope.saveWeighIn),
+    builder: (_) => _WeighInSheet(
+      start: start,
+      day: edit?.day,
+      save: (entry) async {
+        // Moving a weigh-in to another day leaves no copy behind.
+        if (edit != null && !_sameDay(edit.day, entry.day)) {
+          await scope.deleteWeighIn(edit.day);
+        }
+        await scope.saveWeighIn(entry);
+      },
+    ),
   );
 }
 
 class _WeighInSheet extends StatefulWidget {
   final double start;
+  final DateTime? day;
   final Future<void> Function(WeighIn entry) save;
-  const _WeighInSheet({required this.start, required this.save});
+  const _WeighInSheet({required this.start, this.day, required this.save});
   @override
   State<_WeighInSheet> createState() => _WeighInSheetState();
 }
 
 class _WeighInSheetState extends State<_WeighInSheet> {
   late double kg = widget.start;
-  DateTime? day;
+  late DateTime? day =
+      widget.day != null && !_sameDay(widget.day!, DateTime.now())
+      ? widget.day
+      : null;
   double drag = 0;
 
   void nudge(double by) => setState(
@@ -96,7 +119,9 @@ class _WeighInSheetState extends State<_WeighInSheet> {
         20,
         0,
         20,
-        20 + MediaQuery.viewInsetsOf(context).bottom,
+        20 +
+            MediaQuery.viewInsetsOf(context).bottom +
+            MediaQuery.paddingOf(context).bottom,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -285,7 +310,7 @@ class BodyCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.monitor_weight_outlined, color: context.tf.primary),
+              WeighIcon(color: context.tf.primary),
               const SizedBox(width: 8),
               Text(
                 l('bodyTitle'),
@@ -401,85 +426,56 @@ void openBody(BuildContext context) {
   );
 }
 
-/// "Corpo": weekly average and its change, the 8-week line (each weigh-in a
-/// faint dot, the week's average on the line), the BMI band, "Registrar
-/// peso", the weekly reminder and the list of weeks.
-class BodyPage extends StatelessWidget {
-  const BodyPage({super.key});
+/// "Corpo": a month at a time. The month's average against the month
+/// before, every weigh-in of the month on a line that stops on days without
+/// one, the BMI band, "Registrar peso", the weekly reminder and the list of
+/// the month's weigh-ins (edit or delete).
+class BodyPage extends StatefulWidget {
+  final DateTime Function() now;
+  const BodyPage({super.key, this.now = DateTime.now});
+  @override
+  State<BodyPage> createState() => _BodyPageState();
+}
+
+class _BodyPageState extends State<BodyPage> {
+  late final Month current = Month.of(widget.now());
+  late Month month = current;
+
   @override
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
     final scope = OnboardingScope.maybeOf(context);
     final profile = scope?.profile;
     final all = profile?.weighIns ?? const <WeighIn>[];
-    final weeks = weeklyAverages(all);
-    final recent = weeks.length > 8 ? weeks.sublist(weeks.length - 8) : weeks;
     final last = all.isEmpty ? null : all.last;
     final index = last == null ? null : bmi(last.kg, profile?.heightCm);
     final muted = TextStyle(fontSize: 12, color: context.tf.muted);
     return FigmaRouteFrame(
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          0,
+          20,
+          28 + MediaQuery.paddingOf(context).bottom,
+        ),
         children: [
           Text(
             l('bodyTitle'),
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 12),
-          _Panel(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (weeks.isEmpty)
-                  Text(l('bodyEmpty'), style: muted)
-                else ...[
-                  Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.end,
-                    spacing: 12,
-                    runSpacing: 6,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(l('bodyWeekAverage'), style: muted),
-                          _KgCount(weeks.last.kg, size: 32),
-                        ],
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          if (weeks.length >= 2)
-                            _Chip(
-                              '${_signed(context, weeks.last.kg - weeks[weeks.length - 2].kg)} kg',
-                              orange:
-                                  weeks.last.kg > weeks[weeks.length - 2].kg,
-                            ),
-                          if (recent.length >= 2)
-                            Text(
-                              '${_signed(context, recent.last.kg - recent.first.kg)} kg '
-                              '${l('bodyInWeeks').replaceAll('{n}', '${recent.length}')}',
-                              style: muted,
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  if (recent.length >= 2) ...[
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      height: 150,
-                      child: _WeekLine(
-                        weeks: recent,
-                        points: [
-                          for (final w in all)
-                            if (!w.day.isBefore(recent.first.monday)) w,
-                        ],
-                      ),
-                    ),
-                  ],
-                ],
-              ],
+          MonthNav(
+            month: month,
+            current: current,
+            onChange: (m) => setState(() => month = m),
+          ),
+          const SizedBox(height: 12),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 280),
+            child: WeightMonthView(
+              key: ValueKey(month),
+              month: month,
+              now: widget.now(),
             ),
           ),
           if (index != null) ...[
@@ -523,64 +519,174 @@ class BodyPage extends StatelessWidget {
               ],
             ),
           ),
-          if (weeks.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _Panel(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    l('bodyWeeks'),
-                    style: const TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                  for (final (i, w) in weeks.reversed.take(12).indexed) ...[
-                    if (i > 0) Divider(height: 1, color: context.tf.soft),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  l('bodyWeekOf').replaceAll(
-                                    '{d}',
-                                    MaterialLocalizations.of(
-                                      context,
-                                    ).formatShortMonthDay(w.monday),
-                                  ),
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  '${_kg(context, w.kg)} kg · ${l(w.count == 1 ? 'bodyCountOne' : 'bodyCount').replaceAll('{n}', '${w.count}')}',
-                                  style: muted,
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (weeks.length - 1 - i > 0)
-                            Builder(
-                              builder: (context) {
-                                final before = weeks[weeks.length - 2 - i].kg;
-                                return _Chip(
-                                  _signed(context, w.kg - before),
-                                  orange: w.kg > before,
-                                );
-                              },
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ],
           const SizedBox(height: 12),
           Text(l('bodySourceNote'), style: muted),
+        ],
+      ),
+    );
+  }
+}
+
+/// The weight of one month: its average and BMI against the month before,
+/// the daily line and the month's weigh-ins with edit and delete. Used by
+/// Corpo and by the history.
+class WeightMonthView extends StatelessWidget {
+  final Month month;
+  final DateTime now;
+  const WeightMonthView({super.key, required this.month, required this.now});
+
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    final scope = OnboardingScope.maybeOf(context);
+    final profile = scope?.profile;
+    final all = profile?.weighIns ?? const <WeighIn>[];
+    final values = weightDays(all, month);
+    final before = weightDays(all, month.previous);
+    final avg = average(values.values), prev = average(before.values);
+    final height = profile?.heightCm;
+    final index = avg == null ? null : bmi(avg, height);
+    final prevIndex = prev == null ? null : bmi(prev, height);
+    final beforeName = DateFormat.MMMM(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(month.previous.first);
+    String? note(double? a, double? b, String unit) => a == null
+        ? null
+        : b == null
+        ? l('historyNoBefore').replaceAll('{m}', beforeName)
+        : l('historyVs')
+              .replaceAll('{d}', '${_signed(context, a - b)}$unit')
+              .replaceAll('{m}', beforeName);
+    final list = [
+      for (final w in all)
+        if (month.contains(w.day)) w,
+    ].reversed.toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [
+        CompareRow(
+          children: [
+            CompareTile(
+              label: l('historyWeightAverage'),
+              value: avg == null ? '—' : _kg(context, avg),
+              unit: 'kg',
+              note: note(avg, prev, ' kg'),
+            ),
+            CompareTile(
+              label: l('historyBmiAverage'),
+              value: index == null ? '—' : _kg(context, index),
+              note: index == null ? null : note(index, prevIndex, ''),
+            ),
+          ],
+        ),
+        MonthPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (values.isEmpty)
+                Text(
+                  l('historyEmpty'),
+                  style: TextStyle(color: context.tf.muted),
+                )
+              else
+                MonthLineChart(
+                  values: values,
+                  days: month.days,
+                  today: month.contains(now) ? now.day : null,
+                  format: (v) => _kg(context, v),
+                ),
+              const SizedBox(height: 6),
+              Text(
+                l('historyWeightLegend'),
+                style: TextStyle(fontSize: 11.5, color: context.tf.muted),
+              ),
+            ],
+          ),
+        ),
+        if (list.isNotEmpty)
+          MonthPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final w in list) _WeighRow(entry: w, scope: scope),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _WeighRow extends StatelessWidget {
+  final WeighIn entry;
+  final OnboardingScope? scope;
+  const _WeighRow({required this.entry, required this.scope});
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    final w = entry, scope = this.scope;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: context.tf.soft,
+              shape: BoxShape.circle,
+            ),
+            child: WeighIcon(size: 20, color: context.tf.primary),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${_kg(context, w.kg)} kg',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                Text(
+                  MaterialLocalizations.of(context).formatMediumDate(w.day),
+                  style: TextStyle(fontSize: 12, color: context.tf.muted),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: l('historyEdit'),
+            onPressed: () => showWeighIn(context, edit: w),
+            icon: const Icon(Icons.edit_outlined),
+          ),
+          IconButton(
+            tooltip: l('historyDelete'),
+            onPressed: scope == null
+                ? null
+                : () async {
+                    final messenger = ScaffoldMessenger.maybeOf(context);
+                    final text = l('historyWeightDeleted');
+                    final undo = l('historyUndo');
+                    await scope.deleteWeighIn(w.day);
+                    messenger?.hideCurrentSnackBar();
+                    messenger?.showSnackBar(
+                      SnackBar(
+                        content: Text(text),
+                        behavior: SnackBarBehavior.floating,
+                        duration: const Duration(seconds: 3),
+                        // Disappears by itself even with the action.
+                        persist: false,
+                        action: SnackBarAction(
+                          label: undo,
+                          onPressed: () => scope.saveWeighIn(w),
+                        ),
+                      ),
+                    );
+                  },
+            icon: const Icon(Icons.delete_outline),
+          ),
         ],
       ),
     );
@@ -737,17 +843,12 @@ class _KgCount extends StatelessWidget {
 }
 
 /// Weekly averages as a line drawn from left to right, the last week in
-/// orange; [points] adds each weigh-in as a faint dot. [spark] is the
+/// orange. [spark] is the
 /// small version without labels.
 class _WeekLine extends StatelessWidget {
   final List<WeekAverage> weeks;
-  final List<WeighIn> points;
   final bool spark;
-  const _WeekLine({
-    required this.weeks,
-    this.points = const [],
-    this.spark = false,
-  });
+  const _WeekLine({required this.weeks, this.spark = false});
   @override
   Widget build(BuildContext context) {
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -759,7 +860,7 @@ class _WeekLine extends StatelessWidget {
         size: Size.infinite,
         painter: _LinePainter(
           weeks: weeks,
-          points: points,
+          points: const [],
           spark: spark,
           t: t,
           green: context.tf.primary,

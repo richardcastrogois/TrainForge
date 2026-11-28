@@ -471,6 +471,8 @@ class _ActivityPageState extends State<ActivityPage>
       rows.insert(0, AppProgress(label: context.l10n.loadingDetail));
     }
     return RefreshIndicator(
+      // The spinner appears below the floating header.
+      edgeOffset: FloatingHeaderInset.of(context),
       onRefresh: () async {
         if (controller.locked) return;
         if (controller.selected == null) {
@@ -484,7 +486,7 @@ class _ActivityPageState extends State<ActivityPage>
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
           24,
-          0,
+          FloatingHeaderInset.of(context),
           24,
           24 + MediaQuery.paddingOf(context).bottom,
         ),

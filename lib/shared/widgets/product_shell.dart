@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:trainforge/features/auth/data/auth_repository.dart';
 import 'package:trainforge/features/auth/data/profile_photos.dart';
 import 'package:trainforge/features/training_configuration/domain/training_configuration.dart';
@@ -8,6 +10,9 @@ import 'package:trainforge/shared/widgets/app_loading.dart';
 import 'package:trainforge/features/catalog/presentation/catalog_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
+import 'package:trainforge/features/body/presentation/weigh_icon.dart';
+import 'package:trainforge/features/nutrition/domain/meals.dart';
+import 'package:trainforge/features/nutrition/presentation/meal_draft_page.dart';
 import 'figma_components.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/auth/presentation/auth_controller.dart';
@@ -49,6 +54,9 @@ class _ProductShellState extends State<ProductShell>
     with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   /// Floating bar height plus its margins.
   static const _navSpace = FigmaBottomNav.height + 16;
+
+  /// Height of [FigmaHeader]: 22 + 48 (photo) + 10.
+  static const _headerHeight = 80.0;
 
   TrainForgeDestination selected = TrainForgeDestination.today;
   final visited = {TrainForgeDestination.today};
@@ -149,6 +157,27 @@ class _ProductShellState extends State<ProductShell>
     }
   }
 
+  /// "Monte o prato": records one meal with several foods.
+  Future<void> openPlate() async {
+    final meals = nutrition;
+    if (meals is! MealRepository) return;
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => MealDraftPage(
+          repository: meals as MealRepository,
+          nutrition: nutrition,
+          accountId: accountId,
+          currentAccountId: () => widget.controller.profile?.id,
+          sessionChanges: widget.controller,
+        ),
+      ),
+    );
+    if (mounted && widget.controller.profile?.id == accountId) {
+      await daily.load();
+    }
+  }
+
   /// The gate shows the questions again once the answers are forgotten.
   VoidCallback? redoFirstQuestions(BuildContext context) {
     final scope = OnboardingScope.maybeOf(context);
@@ -228,7 +257,8 @@ class _ProductShellState extends State<ProductShell>
         ),
       if (bodyAllowed(context))
         NavAction(
-          icon: Icons.monitor_weight_outlined,
+          icon: Icons.monitor_weight_rounded,
+          glyph: const WeighIcon(size: 30, color: TrainForgeTheme.ink),
           label: l('addWeight'),
           color: context.tf.yellow,
           onTap: () {
@@ -332,6 +362,7 @@ class _ProductShellState extends State<ProductShell>
             ? () => openNutrition(start: NutritionStart.photo)
             : null,
         diary: nutrition is OfflineNutritionRepository ? nutrition : null,
+        openPlate: nutrition is MealRepository ? openPlate : null,
         openNutrition: openNutrition,
         openCatalog: openCatalog,
         openActivity: () => select(TrainForgeDestination.evolution),
@@ -343,6 +374,7 @@ class _ProductShellState extends State<ProductShell>
         currentAccountId: () => widget.controller.profile?.id,
         sessionChanges: widget.controller,
         openNutrition: openNutrition,
+        openDay: (day) => openNutrition(day: day),
         openWorkouts: () => select(TrainForgeDestination.workouts),
       ),
     };
@@ -372,12 +404,6 @@ class _ProductShellState extends State<ProductShell>
               constraints: const BoxConstraints(maxWidth: 480),
               child: Column(
                 children: [
-                  FigmaHeader(
-                    name: profile.name,
-                    image: profile.image,
-                    accountId: profile.id,
-                    onProfile: openProfile,
-                  ),
                   if (widget.controller.busy)
                     AppProgress(label: context.l10n.confirmingSession),
                   if (widget.controller.message != null)
@@ -396,32 +422,55 @@ class _ProductShellState extends State<ProductShell>
                     child: Stack(
                       children: [
                         Positioned.fill(
-                          // Pages leave room at the end for the floating bar.
-                          child: MediaQuery(
-                            data: MediaQuery.of(context).copyWith(
-                              padding: MediaQuery.paddingOf(
-                                context,
-                              ).copyWith(bottom: _navSpace),
-                            ),
-                            child: FadeTransition(
-                              opacity: tabMotion.drive(
-                                CurveTween(curve: Curves.easeOutCubic),
+                          // Pages leave room at the end for the floating bar
+                          // and at the top for the floating header.
+                          child: FloatingHeaderInset(
+                            top: _headerHeight,
+                            child: MediaQuery(
+                              data: MediaQuery.of(context).copyWith(
+                                padding: MediaQuery.paddingOf(
+                                  context,
+                                ).copyWith(bottom: _navSpace),
                               ),
-                              child: IndexedStack(
-                                index: selected.index,
-                                children: [
-                                  for (final value
-                                      in TrainForgeDestination.values)
-                                    TickerMode(
-                                      enabled: value == selected,
-                                      child: ExcludeFocus(
-                                        excluding: value != selected,
-                                        child: page(value),
+                              child: FadeTransition(
+                                opacity: tabMotion.drive(
+                                  CurveTween(curve: Curves.easeOutCubic),
+                                ),
+                                child: IndexedStack(
+                                  index: selected.index,
+                                  children: [
+                                    for (final value
+                                        in TrainForgeDestination.values)
+                                      TickerMode(
+                                        enabled: value == selected,
+                                        child: ExcludeFocus(
+                                          excluding: value != selected,
+                                          child: page(value),
+                                        ),
                                       ),
-                                    ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
+                          ),
+                        ),
+                        // Logo, name and photo float over the page: no band
+                        // behind them, only a light blur (25%: 4 px) of what
+                        // scrolls under, fading out at the bottom edge.
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          child: Stack(
+                            children: [
+                              const Positioned.fill(child: _HeaderBlur()),
+                              FigmaHeader(
+                                name: profile.name,
+                                image: profile.image,
+                                accountId: profile.id,
+                                onProfile: openProfile,
+                              ),
+                            ],
                           ),
                         ),
                         Positioned(
@@ -458,4 +507,42 @@ class _ProductShellState extends State<ProductShell>
       ),
     );
   }
+}
+
+/// Light blur behind the floating header (no colour). The lower part blurs
+/// less so the edge does not draw a line.
+class _HeaderBlur extends StatelessWidget {
+  const _HeaderBlur();
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Expanded(
+        flex: 7,
+        child: ClipRect(
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+            child: const SizedBox.expand(),
+          ),
+        ),
+      ),
+      Expanded(
+        flex: 2,
+        child: ClipRect(
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+            child: const SizedBox.expand(),
+          ),
+        ),
+      ),
+      Expanded(
+        flex: 1,
+        child: ClipRect(
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: .8, sigmaY: .8),
+            child: const SizedBox.expand(),
+          ),
+        ),
+      ),
+    ],
+  );
 }

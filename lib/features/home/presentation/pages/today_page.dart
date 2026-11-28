@@ -121,6 +121,8 @@ class _TodayPageState extends State<TodayPage> with WidgetsBindingObserver {
           .split(RegExp(r'\s+'))
           .where((s) => s.isNotEmpty);
       return RefreshIndicator(
+        // The spinner appears below the floating header.
+        edgeOffset: FloatingHeaderInset.of(context),
         onRefresh: controller.load,
         child: FigmaContent(
           title: name.isEmpty

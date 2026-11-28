@@ -47,6 +47,17 @@ abstract interface class NutritionRepository {
   Future<void> deleteEntry(String id, int revision, String key);
 }
 
+/// Nutrients of a quantity of a food, computed exactly as a saved entry
+/// would be (same source values, same scaling), without saving anything.
+abstract interface class NutritionPreview {
+  Future<List<Json>> previewNutrients(
+    String foodId,
+    String foodVersion,
+    String quantity,
+    String unit,
+  );
+}
+
 abstract interface class LocalizedNutritionRepository {
   Future<NutritionPageData> localizedEntries(
     String day,

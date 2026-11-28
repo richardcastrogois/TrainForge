@@ -72,7 +72,9 @@ class _CatalogPageState extends State<CatalogPage> with WidgetsBindingObserver {
             24,
             24,
             24,
-            24 + MediaQuery.viewInsetsOf(context).bottom,
+            24 +
+                MediaQuery.viewInsetsOf(context).bottom +
+                MediaQuery.paddingOf(context).bottom,
           ),
           child: StatefulBuilder(
             builder: (context, update) {

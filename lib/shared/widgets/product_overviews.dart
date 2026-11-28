@@ -25,6 +25,9 @@ class DailyOverview extends StatelessWidget {
   /// Voice and photo entry, only when this build can do them.
   final VoidCallback? openVoice, openPhoto;
 
+  /// "Monte o prato", when the diary can record meals.
+  final VoidCallback? openPlate;
+
   /// The offline diary (water and today's meals), when available.
   final NutritionRepository? diary;
   const DailyOverview({
@@ -38,6 +41,7 @@ class DailyOverview extends StatelessWidget {
     required this.openActivity,
     this.openVoice,
     this.openPhoto,
+    this.openPlate,
     this.diary,
   });
   @override
@@ -60,13 +64,17 @@ class DailyOverview extends StatelessWidget {
           ? context.l10n.queryUnavailable
           : context.l10n.sourceSubtotals;
       return RefreshIndicator(
+        // The spinner appears below the floating header.
+        edgeOffset: FloatingHeaderInset.of(context),
         onRefresh: controller.load,
         child: FigmaContent(
           // Short title, like Evolução, so the page fits one screen.
           title: TrainForgeDestination.food.localizedLabel(context),
           subtitle: context.displayLongDate(controller.now()),
           children: [
-            if (controller.loading)
+            // Only the first read shows progress: a reload after a tap
+            // keeps the board in place (no jump or flash).
+            if (controller.loading && controller.summary == null)
               AppProgress(label: context.l10n.loadingDayRecords),
             if (controller.failed) ...[
               Text(state),
@@ -81,6 +89,7 @@ class DailyOverview extends StatelessWidget {
               openNutrition: openNutrition,
               openVoice: openVoice,
               openPhoto: openPhoto,
+              openPlate: openPlate,
             ),
           ],
         ),
@@ -98,6 +107,9 @@ class EvolutionPage extends StatelessWidget {
   final String? Function() currentAccountId;
   final Listenable sessionChanges;
   final VoidCallback openNutrition, openWorkouts;
+
+  /// Opens a day of the food diary (from the history).
+  final void Function(DateTime day)? openDay;
   const EvolutionPage({
     super.key,
     required this.activity,
@@ -107,6 +119,7 @@ class EvolutionPage extends StatelessWidget {
     required this.openNutrition,
     required this.openWorkouts,
     this.nutrition,
+    this.openDay,
   });
 
   @override
@@ -118,6 +131,7 @@ class EvolutionPage extends StatelessWidget {
       sessions: sessions,
       nutrition: nutrition,
       onStart: openWorkouts,
+      openDay: openDay,
       body: const BodyCard(),
     );
     final repository = activity;

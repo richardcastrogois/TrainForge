@@ -171,11 +171,33 @@ class MealDraftController extends ChangeNotifier {
 
   void add(FoodReference food, Json input) {
     if (!active || locked) return;
+    if (_items.length >= 32 || !_validItem(food, input)) {
+      throw const FormatException('Invalid prepared meal item');
+    }
+    _items.add(MealDraftItem(food, input));
+    reviewed = false;
+    error = null;
+    _changed();
+  }
+
+  /// Puts another food or quantity in place of item [index] ("Trocar" and
+  /// the plate's - and +), checked like a new item.
+  void replace(int index, FoodReference food, Json input) {
+    if (!active || locked || index < 0 || index >= _items.length) return;
+    if (!_validItem(food, input)) {
+      throw const FormatException('Invalid prepared meal item');
+    }
+    _items[index] = MealDraftItem(food, input);
+    reviewed = false;
+    error = null;
+    _changed();
+  }
+
+  bool _validItem(FoodReference food, Json input) {
     final when = DateTime.tryParse(
       input['occurredAt'] is String ? input['occurredAt'] as String : '',
     );
-    if (_items.length >= 32 ||
-        input['foodId'] != food.id ||
+    return !(input['foodId'] != food.id ||
         input['foodVersion'] != food.versionId ||
         input['revision'] != 0 ||
         input['quantity'] is! String ||
@@ -184,13 +206,7 @@ class MealDraftController extends ChangeNotifier {
         !{'measured', 'estimated'}.contains(input['quantityEvidence']) ||
         input['preparation'] is! String ||
         when == null ||
-        input['timezone'] is! String) {
-      throw const FormatException('Invalid prepared meal item');
-    }
-    _items.add(MealDraftItem(food, input));
-    reviewed = false;
-    error = null;
-    _changed();
+        input['timezone'] is! String);
   }
 
   void remove(int index) {

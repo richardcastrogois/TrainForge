@@ -22,15 +22,18 @@ class DayMeal {
   }
 
   /// Name by the time of day (the diary does not store one).
-  String get slot {
-    final h = start.toLocal().hour;
-    if (h >= 5 && h < 10) return 'breakfast';
-    if (h >= 10 && h < 12) return 'morningSnack';
-    if (h >= 12 && h < 15) return 'lunch';
-    if (h >= 15 && h < 18) return 'afternoonSnack';
-    if (h >= 18 && h < 22) return 'dinner';
-    return 'supper';
-  }
+  String get slot => mealSlotAt(start);
+}
+
+/// Meal name by the time of day (an app rule, listed in the sources page).
+String mealSlotAt(DateTime at) {
+  final h = at.toLocal().hour;
+  if (h >= 5 && h < 10) return 'breakfast';
+  if (h >= 10 && h < 12) return 'morningSnack';
+  if (h >= 12 && h < 15) return 'lunch';
+  if (h >= 15 && h < 18) return 'afternoonSnack';
+  if (h >= 18 && h < 22) return 'dinner';
+  return 'supper';
 }
 
 /// Today's meals, oldest first, from the diary entries (water left out).

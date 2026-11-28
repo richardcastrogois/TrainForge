@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trainforge/features/history/presentation/history_page.dart';
 import 'package:trainforge/features/activity/domain/activity_repository.dart';
 import 'package:trainforge/features/activity/domain/activity_session.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
@@ -132,6 +133,9 @@ class EvolutionBoard extends StatefulWidget {
 
   /// Shown under the month (the body card).
   final Widget? body;
+
+  /// Opens a day of the food diary (from the history).
+  final void Function(DateTime day)? openDay;
   const EvolutionBoard({
     super.key,
     required this.sessions,
@@ -139,6 +143,7 @@ class EvolutionBoard extends StatefulWidget {
     required this.onStart,
     this.now = DateTime.now,
     this.body,
+    this.openDay,
   });
 
   @override
@@ -172,6 +177,13 @@ class _EvolutionBoardState extends State<EvolutionBoard> {
   Widget build(BuildContext context) => EvolutionPreview(
     now: widget.now,
     body: widget.body,
+    onHistory: (tab) => openHistory(
+      context,
+      tab: tab,
+      nutrition: widget.nutrition,
+      sessions: widget.sessions,
+      openDay: widget.openDay,
+    ),
     // The first-workout button only until there is a workout.
     onStart: widget.sessions.isEmpty ? widget.onStart : null,
     data: buildEvolution(

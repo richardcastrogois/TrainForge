@@ -158,6 +158,8 @@ class FoodGoalSourcesPage extends StatelessWidget {
                   'sourcesRuleWeek',
                   'sourcesRuleDue',
                   'sourcesRuleProtein',
+                  'sourcesRuleMonth',
+                  'sourcesRulePlate',
                 ])
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 3),

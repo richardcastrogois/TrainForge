@@ -6,6 +6,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 
+/// Room the shell's floating header takes over the top of its pages, so a
+/// page starts below it and scrolls under it. Zero outside the shell.
+class FloatingHeaderInset extends InheritedWidget {
+  final double top;
+  const FloatingHeaderInset({
+    super.key,
+    required this.top,
+    required super.child,
+  });
+  static double of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<FloatingHeaderInset>()?.top ??
+      0;
+  @override
+  bool updateShouldNotify(FloatingHeaderInset old) => old.top != top;
+}
+
 class FigmaContent extends StatelessWidget {
   final String title, subtitle;
   final List<Widget> children;
@@ -21,7 +37,7 @@ class FigmaContent extends StatelessWidget {
     // Room for the floating bottom bar when the shell provides it.
     padding: EdgeInsets.fromLTRB(
       24,
-      0,
+      FloatingHeaderInset.of(context),
       24,
       16 + MediaQuery.paddingOf(context).bottom,
     ),

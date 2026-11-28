@@ -8,7 +8,6 @@ import 'nutrition_test.dart' show FakeNutrition;
 /// Keeps what was saved and returns it as the day's entries.
 class WaterDiary extends FakeNutrition {
   final saved = <Json>[];
-  final deleted = <String>[];
   @override
   Future<Json> saveEntry(Json b, String k, {String? id}) async {
     await super.saveEntry(b, k, id: id);
@@ -30,8 +29,7 @@ class WaterDiary extends FakeNutrition {
     String? cursor,
   }) async => NutritionPageData.fromJson({
     'items': [
-      for (final e in saved)
-        if (!deleted.contains(e['id'])) e,
+      ...saved,
       // Other foods never count as water.
       {
         'id': 'rice',
@@ -42,46 +40,43 @@ class WaterDiary extends FakeNutrition {
     ],
     'nextCursor': null,
   });
-
-  @override
-  Future<void> deleteEntry(String id, int revision, String key) async =>
-      deleted.add(id);
 }
 
 void main() {
-  testWidgets('one tap records water in grams, shows ml and can be undone', (
-    t,
-  ) async {
-    final diary = WaterDiary();
-    var changes = 0;
-    await t.pumpWidget(
-      MaterialApp(
-        theme: TrainForgeTheme.light,
-        home: Scaffold(
-          body: HydrationCard(
-            repository: diary,
-            now: () => DateTime(2026, 11, 27, 10),
-            changed: () => changes++,
+  testWidgets(
+    'one tap records water in grams, shows ml, without a lingering notice',
+    (t) async {
+      final diary = WaterDiary();
+      var changes = 0;
+      await t.pumpWidget(
+        MaterialApp(
+          theme: TrainForgeTheme.light,
+          home: Scaffold(
+            body: HydrationCard(
+              repository: diary,
+              now: () => DateTime(2026, 11, 27, 10),
+              changed: () => changes++,
+            ),
           ),
         ),
-      ),
-    );
-    await t.pumpAndSettle();
-    expect(find.text('0 ml'), findsOneWidget);
-    await t.tap(find.text('+ 1 copo'));
-    await t.pumpAndSettle();
-    expect(diary.body?['foodId'], waterFoodId);
-    expect(diary.body?['quantity'], '200');
-    expect(diary.body?['unit'], 'g');
-    expect(diary.body?['quantityEvidence'], 'estimated');
-    expect(find.text('200 ml'), findsNWidgets(2)); // total and button
-    expect(changes, 1);
-    await t.tap(find.text('+ 1 garrafa'));
-    await t.pumpAndSettle();
-    expect(find.text('700 ml'), findsOneWidget);
-    await t.tap(find.text('Desfazer').last);
-    await t.pumpAndSettle();
-    expect(diary.deleted, ['water-1']);
-    expect(find.text('200 ml'), findsNWidgets(2)); // total and button
-  });
+      );
+      await t.pumpAndSettle();
+      expect(find.text('0 ml'), findsOneWidget);
+      await t.tap(find.text('+ 1 copo'));
+      await t.pumpAndSettle();
+      expect(diary.body?['foodId'], waterFoodId);
+      expect(diary.body?['quantity'], '200');
+      expect(diary.body?['unit'], 'g');
+      expect(diary.body?['quantityEvidence'], 'estimated');
+      expect(find.text('200 ml'), findsNWidgets(2)); // total and button
+      expect(changes, 1);
+      await t.tap(find.text('+ 1 garrafa'));
+      await t.pumpAndSettle();
+      expect(find.text('700 ml'), findsOneWidget);
+      // No notice on success: the total itself is the confirmation, and a
+      // notice with an action would stay on screen until dismissed.
+      expect(find.byType(SnackBar), findsNothing);
+      expect(changes, 2);
+    },
+  );
 }

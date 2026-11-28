@@ -26,11 +26,15 @@ class NavAction {
   final String label;
   final Color color;
   final VoidCallback onTap;
+
+  /// Drawn instead of [icon] when the glyph is not in the icon font.
+  final Widget? glyph;
   const NavAction({
     required this.icon,
     required this.label,
     required this.color,
     required this.onTap,
+    this.glyph,
   });
 }
 
@@ -415,7 +419,9 @@ class _FanButton extends StatelessWidget {
             quality: GlassQuality.premium,
             settings: colouredGlass,
             child: Center(
-              child: Icon(action.icon, size: 26, color: TrainForgeTheme.ink),
+              child:
+                  action.glyph ??
+                  Icon(action.icon, size: 26, color: TrainForgeTheme.ink),
             ),
           ),
         ),

@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/food_reference/presentation/food_labels.dart';
+import 'package:trainforge/features/history/domain/month_history.dart';
+import 'package:trainforge/features/history/presentation/history_page.dart';
 import 'package:trainforge/features/nutrition/domain/day_meals.dart';
 import 'package:trainforge/features/nutrition/domain/food_goals.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
@@ -28,12 +30,16 @@ class FoodBoard extends StatefulWidget {
   final NutritionRepository? diary;
   final VoidCallback openNutrition;
   final VoidCallback? openVoice, openPhoto;
+
+  /// "Registrar refeição": the plate; without it, the diary page.
+  final VoidCallback? openPlate;
   const FoodBoard({
     super.key,
     required this.controller,
     required this.diary,
     required this.openNutrition,
     this.openVoice,
+    this.openPlate,
     this.openPhoto,
   });
 
@@ -54,6 +60,9 @@ class _FoodBoardState extends State<FoodBoard>
     duration: const Duration(milliseconds: 4600),
   );
   bool _started = false, choosing = false;
+
+  /// Bumped after the water history closes so the water card reads again.
+  int waterVersion = 0;
   List<DayMeal> dayMeals = const [];
   Json? _seenSummary;
 
@@ -168,6 +177,19 @@ class _FoodBoardState extends State<FoodBoard>
       onBottle: scope == null
           ? null
           : () => _editBottle(context, bottle, scope.saveBottleMl),
+      onWaterHistory: widget.diary == null
+          ? null
+          : () async {
+              await openHistory(
+                context,
+                tab: HistoryTab.water,
+                nutrition: widget.diary,
+              );
+              if (!mounted) return;
+              // Changes made there show here: the water card reads again.
+              setState(() => waterVersion++);
+              await widget.controller.load();
+            },
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -176,6 +198,7 @@ class _FoodBoardState extends State<FoodBoard>
           child: widget.diary == null
               ? card(null, null)
               : HydrationCard(
+                  key: ValueKey(waterVersion),
                   repository: widget.diary!,
                   changed: widget.controller.load,
                   builder: (context, total, add) => card(total, add),
@@ -188,7 +211,7 @@ class _FoodBoardState extends State<FoodBoard>
             label: l('foodRecord'),
             icon: Icons.add,
             height: compact ? 50 : 56,
-            onPressed: widget.openNutrition,
+            onPressed: widget.openPlate ?? widget.openNutrition,
           ),
         ),
         SizedBox(height: space),
@@ -295,7 +318,9 @@ class _BottleSheetState extends State<_BottleSheet> {
         20,
         0,
         20,
-        20 + MediaQuery.viewInsetsOf(context).bottom,
+        20 +
+            MediaQuery.viewInsetsOf(context).bottom +
+            MediaQuery.paddingOf(context).bottom,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -413,8 +438,9 @@ class _DayCard extends StatelessWidget {
   final double? kcal;
   final ValueChanged<int>? add;
   final VoidCallback openMeals, onAdjust;
-  final VoidCallback? onBottle;
+  final VoidCallback? onBottle, onWaterHistory;
   const _DayCard({
+    this.onWaterHistory,
     required this.loop,
     required this.goal,
     required this.meals,
@@ -498,40 +524,57 @@ class _DayCard extends StatelessWidget {
                 child: Semantics(
                   label:
                       '${l('foodWaterTitle')}: ${water ?? 0} / $waterGoal ml',
+                  button: onWaterHistory != null,
                   excludeSemantics: true,
-                  child: Column(
-                    children: [
-                      SizedBox(
-                        width: ringSize * .52,
-                        height: ringSize * .86,
-                        child: _Bottle(
-                          loop: loop,
-                          share: (water ?? 0) / waterGoal,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    // The bottle opens the water history.
+                    onTap: onWaterHistory,
+                    child: Column(
+                      children: [
+                        SizedBox(
+                          width: ringSize * .52,
+                          height: ringSize * .86,
+                          child: _Bottle(
+                            loop: loop,
+                            share: (water ?? 0) / waterGoal,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 6),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            _Count(
-                              water ?? 0,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w800,
+                        const SizedBox(height: 6),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              _Count(
+                                water ?? 0,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
-                            ),
-                            Text(
-                              ' / ${NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag()).format(waterGoal)} ml',
-                              style: muted,
-                            ),
+                              Text(
+                                ' / ${NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag()).format(waterGoal)} ml',
+                                style: muted,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(l('foodWaterTitle'), style: muted),
+                            if (onWaterHistory != null)
+                              Icon(
+                                Icons.chevron_right,
+                                size: 16,
+                                color: context.tf.muted,
+                              ),
                           ],
                         ),
-                      ),
-                      Text(l('foodWaterTitle'), style: muted),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

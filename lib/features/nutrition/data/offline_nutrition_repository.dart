@@ -20,7 +20,8 @@ class OfflineNutritionRepository extends ChangeNotifier
     implements
         NutritionRepository,
         LocalizedNutritionRepository,
-        MealRepository {
+        MealRepository,
+        NutritionPreview {
   final NutritionLocalStore store;
   final LocalFoodRepository catalog;
   final bool autoSync;
@@ -114,6 +115,14 @@ class OfflineNutritionRepository extends ChangeNotifier
     notifyListeners();
     if (autoSync) unawaited(synchronize());
   }
+
+  @override
+  Future<List<Json>> previewNutrients(
+    String foodId,
+    String foodVersion,
+    String quantity,
+    String unit,
+  ) async => scaleCanonical(await _food(foodId, foodVersion), quantity, unit);
 
   Future<Json> _food(String id, String version) async {
     if (id.startsWith('own:')) {

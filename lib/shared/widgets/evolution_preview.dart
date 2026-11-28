@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/shared/widgets/main_action.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
@@ -24,12 +25,16 @@ class EvolutionPreview extends StatefulWidget {
 
   /// Shown under the month (Evolução's "Corpo").
   final Widget? body;
+
+  /// Opens the month by month history on a tab; null hides the way in.
+  final ValueChanged<HistoryTab>? onHistory;
   const EvolutionPreview({
     super.key,
     required this.onStart,
     required this.now,
     this.data = EvolutionData.empty,
     this.body,
+    this.onHistory,
   });
 
   @override
@@ -125,6 +130,9 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
 
   EvolutionData get data => widget.data;
 
+  VoidCallback? history(HistoryTab tab) =>
+      widget.onHistory == null ? null : () => widget.onHistory!(tab);
+
   /// Height of the water in its card: the real share of the day's goal with
   /// a gentle surface wave; without a goal, a preview that fills and empties.
   double water() {
@@ -150,7 +158,13 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        rise(0, _Card(child: _month(context, cell))),
+        rise(
+          0,
+          _Card(
+            onTap: history(HistoryTab.workouts),
+            child: _month(context, cell),
+          ),
+        ),
         if (widget.body != null) ...[
           SizedBox(height: space),
           rise(0, widget.body!),
@@ -162,6 +176,7 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
             children: [
               Expanded(
                 child: _Card(
+                  onTap: history(HistoryTab.workouts),
                   child: _Stat(
                     leading: AnimatedBuilder(
                       animation: loop,
@@ -176,6 +191,7 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
               const SizedBox(width: 10),
               Expanded(
                 child: _Card(
+                  onTap: history(HistoryTab.workouts),
                   child: _Stat(
                     leading: SizedBox.square(
                       dimension: 30,
@@ -217,6 +233,7 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
                 const SizedBox(width: 10),
                 Expanded(
                   child: _Card(
+                    onTap: history(HistoryTab.energy),
                     child: AnimatedBuilder(
                       animation: loop,
                       builder: (context, _) => _Small(
@@ -231,6 +248,7 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
                 const SizedBox(width: 10),
                 Expanded(
                   child: _Card(
+                    onTap: history(HistoryTab.water),
                     // The glass fills and empties like a cup of water.
                     background: AnimatedBuilder(
                       animation: loop,
@@ -299,15 +317,35 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
             ),
             const SizedBox(width: 8),
             // Long month names and large text shrink instead of overflowing.
+            // With the history available, the month gives way to its link.
             Flexible(
               fit: FlexFit.tight,
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerRight,
-                child: Text(
-                  MaterialLocalizations.of(context).formatMonthYear(now),
-                  style: TextStyle(fontSize: 13, color: context.tf.muted),
-                ),
+                child: widget.onHistory == null
+                    ? Text(
+                        MaterialLocalizations.of(context).formatMonthYear(now),
+                        style: TextStyle(fontSize: 13, color: context.tf.muted),
+                      )
+                    : Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            shellLabel(context, 'historyOpen'),
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: context.tf.primary,
+                            ),
+                          ),
+                          Icon(
+                            Icons.chevron_right,
+                            size: 18,
+                            color: context.tf.primary,
+                          ),
+                        ],
+                      ),
               ),
             ),
           ],
@@ -402,20 +440,24 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
 class _Card extends StatelessWidget {
   final Widget child;
   final Widget? background;
-  const _Card({required this.child, this.background});
+  final VoidCallback? onTap;
+  const _Card({required this.child, this.background, this.onTap});
   @override
   Widget build(BuildContext context) => ClipRSuperellipse(
     borderRadius: BorderRadius.circular(22),
-    child: ColoredBox(
+    child: Material(
       color: context.tf.surface,
-      child: Stack(
-        children: [
-          if (background != null) Positioned.fill(child: background!),
-          Padding(
-            padding: EdgeInsets.all(_compact(context) ? 10 : 14),
-            child: child,
-          ),
-        ],
+      child: InkWell(
+        onTap: onTap,
+        child: Stack(
+          children: [
+            if (background != null) Positioned.fill(child: background!),
+            Padding(
+              padding: EdgeInsets.all(_compact(context) ? 10 : 14),
+              child: child,
+            ),
+          ],
+        ),
       ),
     ),
   );

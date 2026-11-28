@@ -283,6 +283,29 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
     );
   }
 
+  /// Removes the weigh-in of that day. The latest one left stays the
+  /// current weight; with none left, the weight of the first questions
+  /// is kept.
+  Future<void> deleteWeighIn(DateTime day) {
+    final current = profile ?? const OnboardingProfile();
+    final all = [
+      for (final w in current.weighIns)
+        if (!(w.day.year == day.year &&
+            w.day.month == day.month &&
+            w.day.day == day.day))
+          w,
+    ];
+    return notifier!.save(
+      accountId,
+      current.copyWith(
+        weighIns: all,
+        weightKg: all.isEmpty
+            ? current.weightKg
+            : all.last.kg.round().clamp(25, 250),
+      ),
+    );
+  }
+
   Future<void> saveWeighReminder(bool on) => notifier!.save(
     accountId,
     (profile ?? const OnboardingProfile()).copyWith(weighReminder: on),
