@@ -22,7 +22,8 @@ class OfflineNutritionRepository extends ChangeNotifier
         LocalizedNutritionRepository,
         MealRepository,
         NutritionPreview,
-        DiaryDays {
+        DiaryDays,
+        DiaryChanges {
   final NutritionLocalStore store;
   final LocalFoodRepository catalog;
   final bool autoSync;
@@ -111,8 +112,13 @@ class OfflineNutritionRepository extends ChangeNotifier
     }
   }
 
+  final _diaryChanged = ValueNotifier(0);
+  @override
+  Listenable get diaryChanged => _diaryChanged;
+
   void _saved() {
     pendingCount++;
+    _diaryChanged.value++;
     notifyListeners();
     if (autoSync) unawaited(synchronize());
   }

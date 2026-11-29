@@ -281,6 +281,19 @@ void main() {
     expect(days['2026-11-17']!.entries.length, 2);
     expect(days['2026-11-19']!.entries, isEmpty);
   });
+  test('saving or deleting tells every screen the diary changed', () async {
+    var changes = 0;
+    repository.diaryChanged.addListener(() => changes++);
+    final entry = await intake();
+    expect(changes, greaterThanOrEqualTo(1));
+    final before = changes;
+    await repository.deleteEntry(
+      entry['id'] as String,
+      object(entry['calculation'])['revision'] as int,
+      'delete-op',
+    );
+    expect(changes, before + 1);
+  });
   test('delete before first transmission cancels a pending create', () async {
     await intake();
     await repository.deleteEntry(

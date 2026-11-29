@@ -70,8 +70,17 @@ class _FoodBoardState extends State<FoodBoard>
   void initState() {
     super.initState();
     widget.controller.addListener(_summaryChanged);
+    _diary?.addListener(_diaryChanged);
     loadMeals();
   }
+
+  /// The diary changed somewhere else (the history): the day reads again.
+  Listenable? get _diary {
+    final diary = widget.diary;
+    return diary is DiaryChanges ? (diary as DiaryChanges).diaryChanged : null;
+  }
+
+  void _diaryChanged() => widget.controller.load();
 
   @override
   void didChangeDependencies() {
@@ -86,6 +95,7 @@ class _FoodBoardState extends State<FoodBoard>
   @override
   void dispose() {
     widget.controller.removeListener(_summaryChanged);
+    _diary?.removeListener(_diaryChanged);
     loop.dispose();
     super.dispose();
   }

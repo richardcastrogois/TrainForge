@@ -185,7 +185,22 @@ class _EvolutionBoardState extends State<EvolutionBoard> {
   @override
   void initState() {
     super.initState();
+    _diary?.addListener(load);
     load();
+  }
+
+  /// A record saved or deleted anywhere shows here too.
+  Listenable? get _diary {
+    final nutrition = widget.nutrition;
+    return nutrition is DiaryChanges
+        ? (nutrition as DiaryChanges).diaryChanged
+        : null;
+  }
+
+  @override
+  void dispose() {
+    _diary?.removeListener(load);
+    super.dispose();
   }
 
   Future<void> load() async {

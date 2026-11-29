@@ -77,7 +77,22 @@ class _HydrationCardState extends State<HydrationCard> {
   @override
   void initState() {
     super.initState();
+    _diary?.addListener(load);
     load();
+  }
+
+  /// Changes made elsewhere (the history) read the day again.
+  Listenable? get _diary {
+    final repository = widget.repository;
+    return repository is DiaryChanges
+        ? (repository as DiaryChanges).diaryChanged
+        : null;
+  }
+
+  @override
+  void dispose() {
+    _diary?.removeListener(load);
+    super.dispose();
   }
 
   Future<void> load() async {

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import '../../food_reference/domain/food_display_names.dart';
 import 'dart:math';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
@@ -56,6 +57,13 @@ abstract interface class NutritionPreview {
     String quantity,
     String unit,
   );
+}
+
+/// Tells when the diary itself changed (an entry saved or deleted anywhere),
+/// so every screen that shows it reads again: water deleted in the history
+/// also empties the bottle on Alimentação.
+abstract interface class DiaryChanges {
+  Listenable get diaryChanged;
 }
 
 /// One day of the diary: its entries (newest first) and its totals, shaped
