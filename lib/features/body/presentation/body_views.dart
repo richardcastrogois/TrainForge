@@ -482,6 +482,7 @@ class _BodyPageState extends State<BodyPage> {
               month: month,
               now: widget.now(),
               tiles: false,
+              list: false,
             ),
           ),
           if (index != null) ...[
@@ -503,6 +504,7 @@ class _BodyPageState extends State<BodyPage> {
             icon: Icons.add,
             onPressed: () => showWeighIn(context),
           ),
+          _MonthWeighIns(month: month, top: 12),
           const SizedBox(height: 12),
           _Panel(
             child: Row(
@@ -549,11 +551,15 @@ class WeightMonthView extends StatelessWidget {
   /// The average and BMI tiles on top (the history); Corpo shows the
   /// average inside the chart and the BMI average in its BMI card.
   final bool tiles;
+
+  /// The month's weigh-ins under the chart (Corpo shows them lower down).
+  final bool list;
   const WeightMonthView({
     super.key,
     required this.month,
     required this.now,
     this.tiles = true,
+    this.list = true,
   });
 
   @override
@@ -578,10 +584,6 @@ class WeightMonthView extends StatelessWidget {
         : l('historyVs')
               .replaceAll('{d}', '${_signed(context, a - b)}$unit')
               .replaceAll('{m}', beforeName);
-    final list = [
-      for (final w in all)
-        if (month.contains(w.day)) w,
-    ].reversed.toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
@@ -640,16 +642,35 @@ class WeightMonthView extends StatelessWidget {
             ],
           ),
         ),
-        if (list.isNotEmpty)
-          MonthPanel(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final w in list) _WeighRow(entry: w, scope: scope),
-              ],
-            ),
-          ),
+        if (list) _MonthWeighIns(month: month),
       ],
+    );
+  }
+}
+
+/// The weigh-ins of one month, newest first, each with edit and delete.
+/// Nothing when the month has none.
+class _MonthWeighIns extends StatelessWidget {
+  final Month month;
+  final double top;
+  const _MonthWeighIns({required this.month, this.top = 0});
+  @override
+  Widget build(BuildContext context) {
+    final scope = OnboardingScope.maybeOf(context);
+    final all = scope?.profile?.weighIns ?? const <WeighIn>[];
+    final list = [
+      for (final w in all)
+        if (month.contains(w.day)) w,
+    ].reversed.toList();
+    if (list.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: EdgeInsets.only(top: top),
+      child: MonthPanel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [for (final w in list) _WeighRow(entry: w, scope: scope)],
+        ),
+      ),
     );
   }
 }

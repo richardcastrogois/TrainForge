@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "inputRevision": "21b22f616d63a72de76dd48e3d4dbb55426884a8e87a303370498ded193c408c",
+  "inputRevision": "584fc94bb62493cbb6f0ca00d574af69944f8fd81dca57d96b04bed270741aad",
   "inputs": {
     "contracts/generated/catalog-m1.swagger.json": "7f59b699f1c4c032e0652c31f44fac9a8d3a77115639a24408725427e97b0339",
     "contracts/generated/swagger-v1.json": "437504d14c4210b1a385fc87132aaea0f0970e67545e077b6bca6866cda530fa",
@@ -46,7 +46,7 @@
     "lib/features/auth/presentation/widgets/entry_scene.dart": "5c37acfc3b28028c9eb5a0cb1a61158cabf393330734ae1bdc7e5db492085404",
     "lib/features/auth/presentation/widgets/google_sign_in_button.dart": "401f8adbaad1621ebe32409286f301f364577ad4085e4e630cf108bb22eaf268",
     "lib/features/body/domain/body.dart": "737e3d182235c9c5c76a4a3d66a2edae49ab8330b89f6d56361a7d7416058111",
-    "lib/features/body/presentation/body_views.dart": "bbccde4d66a732302ce08206c4783ff6f46083db4c73b8b2c0d3fd2017ed3c26",
+    "lib/features/body/presentation/body_views.dart": "70d949a9519e730797d4ee5fe75cfba3c8a34b9126d0e49f51fcb52f80d6a854",
     "lib/features/body/presentation/weigh_icon.dart": "81cc3c04cf36a4e630a3df953afa98bcb6e69bc0d08a349fcc0c4bfa25e74fec",
     "lib/features/catalog/data/catalog_repository.dart": "9ca2802cb1f86c2bd24c158b5bbad3f1ac8bdf6ed9a47c1948ab52a25f10ee65",
     "lib/features/catalog/domain/catalog_entry.dart": "723a01b5b8717722fec7e53d01d246d576ee2038ff3b0156e3923604e876956f",

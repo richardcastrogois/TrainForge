@@ -44902,238 +44902,6 @@
       "_origin": "ast"
     },
     {
-      "id": "features_body_presentation_body_views",
-      "label": "body_views.dart",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_weighinsheet",
-      "label": "_WeighInSheet",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_weighinsheetstate",
-      "label": "_WeighInSheetState",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_ruler",
-      "label": "_Ruler",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_bodycard",
-      "label": "BodyCard",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_bodypage",
-      "label": "BodyPage",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_bodypagestate",
-      "label": "_BodyPageState",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_weightmonthview",
-      "label": "WeightMonthView",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_weighrow",
-      "label": "_WeighRow",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_bmiblock",
-      "label": "_BmiBlock",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_kgcount",
-      "label": "_KgCount",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_weekline",
-      "label": "_WeekLine",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_linepainter",
-      "label": "_LinePainter",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_panel",
-      "label": "_Panel",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_chip",
-      "label": "_Chip",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_dashmark",
-      "label": "_DashMark",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_dash",
-      "label": "_Dash",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_scope",
-      "label": "scope",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_r",
-      "label": "r",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_sign",
-      "label": "sign",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_profile",
-      "label": "profile",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_start",
-      "label": "start",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_day",
-      "label": "day",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_kg",
-      "label": "kg",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_drag",
-      "label": "drag",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_offset",
-      "label": "offset",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_fill",
-      "label": "fill",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_legal",
-      "label": "legal",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_current",
-      "label": "current",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "month",
       "label": "Month",
       "file_type": "code",
@@ -45142,338 +44910,10 @@
       "_origin": "ast"
     },
     {
-      "id": "features_body_presentation_body_views_month",
-      "label": "month",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_now",
-      "label": "now",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_tiles",
-      "label": "tiles",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_entry",
-      "label": "entry",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "onboardingscope",
       "label": "OnboardingScope?",
       "file_type": "code",
       "source_file": null,
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_avg",
-      "label": "avg",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_prev",
-      "label": "prev",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_index",
-      "label": "index",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_before",
-      "label": "before",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_name",
-      "label": "name",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_value",
-      "label": "value",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_average",
-      "label": "average",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_averagenote",
-      "label": "averageNote",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_lo",
-      "label": "lo",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_size",
-      "label": "size",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_weeks",
-      "label": "weeks",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_spark",
-      "label": "spark",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_points",
-      "label": "points",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_t",
-      "label": "t",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_surface",
-      "label": "surface",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_locale",
-      "label": "locale",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_font",
-      "label": "font",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_child",
-      "label": "child",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_ontap",
-      "label": "onTap",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_padding",
-      "label": "padding",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_text",
-      "label": "text",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_orange",
-      "label": "orange",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_vertical",
-      "label": "vertical",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_color",
-      "label": "color",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_bodyallowed",
-      "label": "bodyAllowed",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_maybeof",
-      "label": "maybeOf",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_sameday",
-      "label": "_sameDay",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_signed",
-      "label": "_signed",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_showweighin",
-      "label": "showWeighIn",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_createstate",
-      "label": "createState",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_nudge",
-      "label": "nudge",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_build",
-      "label": "build",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_paint",
-      "label": "paint",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_shouldrepaint",
-      "label": "shouldRepaint",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_openbody",
-      "label": "openBody",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_monthbmi",
-      "label": "_monthBmi",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_body_presentation_body_views_l",
-      "label": "l",
-      "file_type": "code",
-      "source_file": "features/body/presentation/body_views.dart",
       "source_location": null,
       "_origin": "ast"
     },
@@ -49588,6 +49028,590 @@
       "source_file": "shared/widgets/shell_labels.dart",
       "source_location": null,
       "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views",
+      "label": "body_views.dart",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_weighinsheet",
+      "label": "_WeighInSheet",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_weighinsheetstate",
+      "label": "_WeighInSheetState",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_ruler",
+      "label": "_Ruler",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_bodycard",
+      "label": "BodyCard",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_bodypage",
+      "label": "BodyPage",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_bodypagestate",
+      "label": "_BodyPageState",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_weightmonthview",
+      "label": "WeightMonthView",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_monthweighins",
+      "label": "_MonthWeighIns",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_weighrow",
+      "label": "_WeighRow",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_bmiblock",
+      "label": "_BmiBlock",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_kgcount",
+      "label": "_KgCount",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_weekline",
+      "label": "_WeekLine",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_linepainter",
+      "label": "_LinePainter",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_panel",
+      "label": "_Panel",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_chip",
+      "label": "_Chip",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_dashmark",
+      "label": "_DashMark",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_dash",
+      "label": "_Dash",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_scope",
+      "label": "scope",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_r",
+      "label": "r",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_sign",
+      "label": "sign",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_profile",
+      "label": "profile",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_start",
+      "label": "start",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_day",
+      "label": "day",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_kg",
+      "label": "kg",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_drag",
+      "label": "drag",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_offset",
+      "label": "offset",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_fill",
+      "label": "fill",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_legal",
+      "label": "legal",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_current",
+      "label": "current",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_month",
+      "label": "month",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_now",
+      "label": "now",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_tiles",
+      "label": "tiles",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_list",
+      "label": "list",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_top",
+      "label": "top",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_entry",
+      "label": "entry",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_avg",
+      "label": "avg",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_prev",
+      "label": "prev",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_index",
+      "label": "index",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_before",
+      "label": "before",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_value",
+      "label": "value",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_average",
+      "label": "average",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_averagenote",
+      "label": "averageNote",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_lo",
+      "label": "lo",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_size",
+      "label": "size",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_weeks",
+      "label": "weeks",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_spark",
+      "label": "spark",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_points",
+      "label": "points",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_t",
+      "label": "t",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_surface",
+      "label": "surface",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_locale",
+      "label": "locale",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_font",
+      "label": "font",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_child",
+      "label": "child",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_ontap",
+      "label": "onTap",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_padding",
+      "label": "padding",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_text",
+      "label": "text",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_orange",
+      "label": "orange",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_vertical",
+      "label": "vertical",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_color",
+      "label": "color",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_bodyallowed",
+      "label": "bodyAllowed",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_maybeof",
+      "label": "maybeOf",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_sameday",
+      "label": "_sameDay",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_signed",
+      "label": "_signed",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_showweighin",
+      "label": "showWeighIn",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_createstate",
+      "label": "createState",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_nudge",
+      "label": "nudge",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_paint",
+      "label": "paint",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_shouldrepaint",
+      "label": "shouldRepaint",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_openbody",
+      "label": "openBody",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_monthbmi",
+      "label": "_monthBmi",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_body_presentation_body_views_l",
+      "label": "l",
+      "file_type": "code",
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "_origin": "ast"
     }
   ],
   "edges": [
@@ -53302,6 +53326,17 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "features_body_presentation_body_views_kgcount",
+      "target": "statelesswidget"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views_monthweighins",
       "target": "statelesswidget"
     },
     {
@@ -125269,765 +125304,6 @@
       "target": "features_auth_presentation_pages_guest_page_guestpage"
     },
     {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_average"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_averagenote"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_avg"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_before"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_bmiblock"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_bodyallowed"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_bodycard"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_bodypage"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_bodypagestate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_build"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_child"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_chip"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_color"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_createstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_current"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_dash"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_dashmark"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_day"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_drag"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_entry"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_fill"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_font"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_index"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_kg"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_kgcount"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_l"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_legal"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_linepainter"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_lo"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_locale"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_maybeof"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_month"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_monthbmi"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_name"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_now"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_nudge"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_offset"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_ontap"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_openbody"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_orange"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_padding"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_paint"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_panel"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_points"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_prev"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_profile"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_r"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_ruler"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_sameday"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_scope"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_shouldrepaint"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_showweighin"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_sign"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_signed"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_size"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_spark"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_start"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_surface"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_t"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_text"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_tiles"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_value"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_vertical"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_weekline"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_weeks"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_weighinsheet"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_weighinsheetstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_weighrow"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "features_body_presentation_body_views_weightmonthview"
-    },
-    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -126038,40 +125314,6 @@
       "_origin": "ast",
       "source": "features_body_presentation_body_views",
       "target": "month"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "context": "variable_type",
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views",
-      "target": "onboardingscope"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views_weighinsheetstate",
-      "target": "features_body_presentation_body_views_weighinsheet"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_body_views_bodypagestate",
-      "target": "features_body_presentation_body_views_bodypage"
     },
     {
       "relation": "references",
@@ -126096,6 +125338,18 @@
       "_origin": "ast",
       "source": "features_history_presentation_month_widgets",
       "target": "month"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "onboardingscope"
     },
     {
       "relation": "defines",
@@ -131741,6 +130995,820 @@
       "_origin": "ast",
       "source": "shared_widgets_shell_labels",
       "target": "shared_widgets_shell_labels_shelllabel"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_average"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_averagenote"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_avg"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_before"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_bmiblock"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_bodyallowed"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_bodycard"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_bodypage"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_bodypagestate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_build"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_child"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_chip"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_color"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_createstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_current"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_dash"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_dashmark"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_day"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_drag"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_entry"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_fill"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_font"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_index"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_kg"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_kgcount"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_l"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_legal"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_linepainter"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_list"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_lo"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_locale"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_maybeof"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_month"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_monthbmi"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_monthweighins"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_name"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_now"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_nudge"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_offset"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_ontap"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_openbody"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_orange"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_padding"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_paint"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_panel"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_points"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_prev"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_profile"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_r"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_ruler"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_sameday"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_scope"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_shouldrepaint"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_showweighin"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_sign"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_signed"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_size"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_spark"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_start"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_surface"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_t"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_text"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_tiles"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_top"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_value"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_vertical"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_weekline"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_weeks"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_weighinsheet"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_weighinsheetstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_weighrow"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views",
+      "target": "features_body_presentation_body_views_weightmonthview"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views_weighinsheetstate",
+      "target": "features_body_presentation_body_views_weighinsheet"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_views_bodypagestate",
+      "target": "features_body_presentation_body_views_bodypage"
     }
   ],
   "hyperedges": [],

@@ -161,6 +161,25 @@ void main() {
     expect(find.text('IMC médio'), findsNothing);
     expect(find.bySemanticsLabel(RegExp('média 59,3 kg')), findsOneWidget);
     expect(find.textContaining('média 20,5'), findsOneWidget);
+    // Order: chart, BMI, "Registrar peso", the weigh-ins, the reminder.
+    // A tall screen shows the whole page, so the order reads top to bottom.
+    await overflow(
+      t,
+      (const Size(411, 1400), 30.0, 48.0),
+      BodyPage(now: () => now),
+      profile: weighed,
+    );
+    final tops = [
+      for (final f in [
+        find.bySemanticsLabel(RegExp('média 59,3')),
+        find.textContaining('média 20,5'),
+        find.text('Registrar peso'),
+        find.text('59,6 kg'),
+        find.text('Lembrete semanal'),
+      ])
+        t.getTopLeft(f.first).dy,
+    ];
+    expect(tops, [...tops]..sort());
     expect(t.takeException(), isNull);
   });
 
