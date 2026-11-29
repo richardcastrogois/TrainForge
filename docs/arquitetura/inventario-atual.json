@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "inputRevision": "1e9c88c1c2be49ecf3f9b2b0324e77142313d5f4cbd0505a5accc5822da69f69",
+  "inputRevision": "21b22f616d63a72de76dd48e3d4dbb55426884a8e87a303370498ded193c408c",
   "inputs": {
     "contracts/generated/catalog-m1.swagger.json": "7f59b699f1c4c032e0652c31f44fac9a8d3a77115639a24408725427e97b0339",
     "contracts/generated/swagger-v1.json": "437504d14c4210b1a385fc87132aaea0f0970e67545e077b6bca6866cda530fa",
@@ -31,8 +31,8 @@
     "lib/features/activity/domain/activity_repository.dart": "d252cb46251d4aec1686e611c160e7b02cf03d5ec8712f7692ab4d4060973d3a",
     "lib/features/activity/domain/activity_session.dart": "4f0bc2aaa7d0dce6b58e55ce8a517ed3d8dbbf53f8eb7efb8c1e0961051f7472",
     "lib/features/activity/presentation/activity_controller.dart": "1aa5ad6d649acef1886d7054e4a9b36d2f24bb2d104e719d112b3cfdb4e88a62",
-    "lib/features/activity/presentation/activity_page.dart": "b9ed43f630ed7bbcea9522c0b73fb51652ebf47baf804f2d1edb4cb85f04c748",
-    "lib/features/activity/presentation/evolution_source.dart": "28a84f1021b406ffd0440f102ac4d7b444fcb05d350ecc94b33401b089218b3b",
+    "lib/features/activity/presentation/activity_page.dart": "350557f67b1df871b0fd6930c2ee980123b416055d88169bd63ae485937d4d1e",
+    "lib/features/activity/presentation/evolution_source.dart": "ab7c775f2879361b5b1d3abbe137ad2640da9b0ed216ed233d850a028b591c18",
     "lib/features/auth/data/auth_api.dart": "4e3775e3adfa57804907e943cceb0b4992df04fdaaf65465cdcf66824e40fad0",
     "lib/features/auth/data/auth_repository.dart": "c0d1c0a735d099db44adcaf04c961d22413e7a7df430c5e84a155983b5c2b446",
     "lib/features/auth/data/auth_storage.dart": "e7ad445f68fd2cf55c947cf9929ca9319b6aa132c946ababb4857d6fc98b62a8",
@@ -42,11 +42,11 @@
     "lib/features/auth/domain/auth_user.dart": "23fc72f3d3053841f054f8c8c2147301c81204d4131e30185827906301e88c76",
     "lib/features/auth/presentation/auth_controller.dart": "3bf03fde57c35f487a287b3e823e7f3ced80e72fd448f1636c406b97102a6dcc",
     "lib/features/auth/presentation/pages/auth_page.dart": "06f8741bd2a18681d523983e2d700b19f2cc60d72d9e5fa0e221ff6a6f5606e4",
-    "lib/features/auth/presentation/pages/guest_page.dart": "782efcacc60cd15350b4882c38646683f40f9fbf70e070e9ae7d39534eb8a9f9",
+    "lib/features/auth/presentation/pages/guest_page.dart": "62fe9899497e9afe9230e5b7e5cddae8a02bcc10dd1f24f58fa395dfe25060b1",
     "lib/features/auth/presentation/widgets/entry_scene.dart": "5c37acfc3b28028c9eb5a0cb1a61158cabf393330734ae1bdc7e5db492085404",
     "lib/features/auth/presentation/widgets/google_sign_in_button.dart": "401f8adbaad1621ebe32409286f301f364577ad4085e4e630cf108bb22eaf268",
     "lib/features/body/domain/body.dart": "737e3d182235c9c5c76a4a3d66a2edae49ab8330b89f6d56361a7d7416058111",
-    "lib/features/body/presentation/body_views.dart": "4b797f595312fb661dbfaee22b69949e7a0f91f07596fc31c38e2f248742365a",
+    "lib/features/body/presentation/body_views.dart": "bbccde4d66a732302ce08206c4783ff6f46083db4c73b8b2c0d3fd2017ed3c26",
     "lib/features/body/presentation/weigh_icon.dart": "81cc3c04cf36a4e630a3df953afa98bcb6e69bc0d08a349fcc0c4bfa25e74fec",
     "lib/features/catalog/data/catalog_repository.dart": "9ca2802cb1f86c2bd24c158b5bbad3f1ac8bdf6ed9a47c1948ab52a25f10ee65",
     "lib/features/catalog/domain/catalog_entry.dart": "723a01b5b8717722fec7e53d01d246d576ee2038ff3b0156e3923604e876956f",
@@ -70,8 +70,8 @@
     "lib/features/food_reference/presentation/food_page.dart": "5763653ce3c6ef373d82dd489711a8e8b0a69cfa428d2cafdf0b3b19b727c3dd",
     "lib/features/history/data/food_month.dart": "cbe6013814a35a2fa73e5e3f1e03fc548c80d53e72c9dc221dd296f2bd8edae0",
     "lib/features/history/domain/month_history.dart": "24316b8090682c09593b4faa669abd4d5ac773b193ffdb055b3aae56e5d6c4aa",
-    "lib/features/history/presentation/history_page.dart": "8e0b4835f39cd23f7a6be92308b2a1196e9d97dc54af578724207e6600299c4a",
-    "lib/features/history/presentation/month_widgets.dart": "a8e33ef757151afeb74d371f5145566fdbe8ec091202a6fffc71fda32539fd22",
+    "lib/features/history/presentation/history_page.dart": "8f850b7a5fecf7c8537e699fbb1913162b233e773fbb934fbd9bacb64d869976",
+    "lib/features/history/presentation/month_widgets.dart": "ce94ab02d3e5606298f63b94fe34b8e098cfae8428d9ba865ea3f552a85696f9",
     "lib/features/home/presentation/pages/today_page.dart": "eed02c5ce31ad1253f83eb28d45acae0bcc6062a80cfa550748566b0197a8c32",
     "lib/features/home/presentation/widgets/home_cards.dart": "9fac684a1967ed1412a744102a8000910f12323e0956d7dacf23a4b50edf7faf",
     "lib/features/legal/legal_consent_store.dart": "33ea7c1eca83e0994cb3536f1d863c26ef38445b38b74ee7c3e4ee25aebcf361",
@@ -92,15 +92,15 @@
     "lib/features/nutrition/domain/nutrition.dart": "855d6a3f64e87fb912137f6b6a70d386c8c8dea11c64fefe8a1a14a5cc5e6925",
     "lib/features/nutrition/domain/portion_quantity.dart": "a1d5912fea81d57925e49d0cd3f7b3e84a8418a0326d6caa7b7e65e0879d5352",
     "lib/features/nutrition/presentation/daily_summary_controller.dart": "eb523d37e822f49d19d07ba2fdcf97f482ed7bb3c1356f8a5a163cc01dc2a2fd",
-    "lib/features/nutrition/presentation/entry_detail_page.dart": "cf8a064952b4d2b940529b62569b999ede7c2d3c82ca1da15042eb198c0b33aa",
+    "lib/features/nutrition/presentation/entry_detail_page.dart": "b179b99c2ba9215b09db399daf56a3e83f6dc74007dfeb9c7a1b7046fc0fb54e",
     "lib/features/nutrition/presentation/entry_read_controller.dart": "cf3a0d40c1eebf83826cb41da855fb6f085d6f5d7d78797f82cc2cef6fe63e7a",
-    "lib/features/nutrition/presentation/food_board.dart": "5ba3ed10b46022e1a2acab1d31630b5d7104845b9d6435eddb86b9f5d0578260",
+    "lib/features/nutrition/presentation/food_board.dart": "96dc11ba5520fffbe8b25a56c3e6b80f314386e188011ed46db36fa7011180c1",
     "lib/features/nutrition/presentation/food_contribution_page.dart": "0173381f2dc6e1112ee1d548e98b5c827b1446ac561057543132256eb0b27ba1",
     "lib/features/nutrition/presentation/food_offline_labels.dart": "c41a94522d200232bf1225672af656c37c502d8509f7094f0a8bb3aaec66c475",
     "lib/features/nutrition/presentation/hydration_card.dart": "287a8c66f2cd34520459fc10eed893a4725e411f9d6c513de1b773afb9970c65",
     "lib/features/nutrition/presentation/meal_controllers.dart": "4e7d79fdedb5d9efa98e8e855263d25028208a337a7405fa522eb4c8ba0df566",
-    "lib/features/nutrition/presentation/meal_detail_page.dart": "054c7343cf01be42a8abf4a6648f7f679389bbed8dcb533dd2d9b9e94d928cc4",
-    "lib/features/nutrition/presentation/meal_diary_page.dart": "7781ec3a00443081736a99423924e5cf6520ed727dca87236f4060f8b80bf55d",
+    "lib/features/nutrition/presentation/meal_detail_page.dart": "375df2ce9685984bcdf40bd88105a379c04d22ad04ef8569bdf16c2e0574c4f5",
+    "lib/features/nutrition/presentation/meal_diary_page.dart": "ce81b4bd5896c705f7ab3213931f18f4af3881d844f5a942806571d9c2fcdeb5",
     "lib/features/nutrition/presentation/meal_draft_page.dart": "1330fd531a2337c46702d76dffa185ef1c28999959fd6b96a7bd9b71a2dd03d7",
     "lib/features/nutrition/presentation/meal_metadata_controller.dart": "1b729b184f106629904467a3206ba0a03a74c84e7b89b9ab8782c69c4c3d4242",
     "lib/features/nutrition/presentation/meal_metadata_page.dart": "0c3f1791450c1a5f70725b258b350b3b5c04517628cd0330344a4a03bfd5c0c6",
@@ -112,7 +112,7 @@
     "lib/features/nutrition/presentation/nutrition_page.dart": "ade2eb5148ff2927c34bad70a6e7f3f49b20ddaa4c2d63e6e515d9760071cb4d",
     "lib/features/nutrition/presentation/nutrition_totals_card.dart": "c3cb308dd4aa53bf75332e2b0549ed1c7b285ed9d85132e3953fc87f88d13cdd",
     "lib/features/nutrition/presentation/offline_sync_panel.dart": "93f5ddd2d2e16d03749b0f43411c716af09fbe6ac4531de194fb4436ad13a23e",
-    "lib/features/nutrition/presentation/own_food_picker_page.dart": "b64414ac7814e754c4084175736832d21223e7c24262c50001d18fe167c75193",
+    "lib/features/nutrition/presentation/own_food_picker_page.dart": "b6763d33a43b2a3605985c185aae1e9a955a02fd65dff24ebe12360686f88ae3",
     "lib/features/nutrition/presentation/own_food_portions_editor.dart": "3068e8780c84c165f68f623f6ee29726d4ece26c8d9cc3621d7dfe52c5976272",
     "lib/features/nutrition/presentation/voice_meal_page.dart": "5c5fd8ebe6e48a0751ab2c46b2e5861ca6a46a1e3e661905bc15b3e05fea1a66",
     "lib/features/onboarding/onboarding_page.dart": "c06fbbd197d36bb3ea49e6a444f56ef83f5259f030197c8fcb91aba67c604d3c",
@@ -123,7 +123,7 @@
     "lib/features/privacy/domain/privacy.dart": "8fb56c4b25c4fb579279371d52b9cc453007efd013c9aaeccb5198800a8ed8d3",
     "lib/features/privacy/presentation/privacy_controller.dart": "41d52642d7c1e34368fca5cba23221950d736b05f8d6bd2906663fce31965313",
     "lib/features/privacy/presentation/privacy_feedback.dart": "a98140cbc5677d6e0cb68e6892707f93df908159207d8a2c1bb0fef3a8e07dd1",
-    "lib/features/privacy/presentation/privacy_page.dart": "36646536475ce869dc2a3411b6fea8b6cb98e91b620cbbf9307790bfe03f52a2",
+    "lib/features/privacy/presentation/privacy_page.dart": "fdda3506b07f9ca7b26c54399f031686d7ae96528c9e354abe9c6eb20c3eb6e0",
     "lib/features/training_configuration/data/training_configuration_repository.dart": "997807df68f44f4105a28b58dd7c9a17c991367fa26117019631854b92f499d0",
     "lib/features/training_configuration/domain/training_configuration.dart": "5ee46484acb69e3e9e64ea7213cf9c1c0330df1435a11578d920d17a32eda0d5",
     "lib/features/training_configuration/presentation/training_configuration_controller.dart": "6ae07af7717b0c27e45e628a33402ebfac1a6306a178850335b9790087ec536a",
@@ -139,22 +139,22 @@
     "lib/shared/widgets/account_page.dart": "409cb9eac09b5643401f6641c571fdb997abf8dbf73e4ac0685c0bbcd39b7ca6",
     "lib/shared/widgets/app_loading.dart": "b041a11b964f4943b9902ee7dd380171a2cdca8f9440fa06658b329ee8bb66e3",
     "lib/shared/widgets/auth_gate.dart": "752b26516f9e635329024ce1fba328ee3f14c067a5b6e8547267da6ce9682c92",
-    "lib/shared/widgets/content_sources_page.dart": "96cd8f276c96c7b4255e31cb5af8b4f0a80784b612cec3e1a81f3c6c89081f7e",
+    "lib/shared/widgets/content_sources_page.dart": "7000e230544d7981a16e49284acf8dd14b11d2b741b7b6b7a55438c32f13eb42",
     "lib/shared/widgets/draft_guard.dart": "e07551083f2f42de6b6787ab3c354a9f9d8c75b65f71e25a076f8bcbd596f28b",
-    "lib/shared/widgets/evaluation_guide_page.dart": "302e04793b0e634b756d7a8785f9f64d74a03653a27f85f7ec7285249fd24900",
-    "lib/shared/widgets/evolution_preview.dart": "6a2b1c2bbacf24bd5fed3fe7f34e07e23d4de4203e2fdf799b2426c269dcda74",
+    "lib/shared/widgets/evaluation_guide_page.dart": "c3866d7fae3f51165e60407bf3cf9d7c244e515290d14759c02db0d0d0ceb5cc",
+    "lib/shared/widgets/evolution_preview.dart": "fcad5c2e674550aa20e8aeb77a6a110777e6b04569eefe6e13ec3c6294ab00ad",
     "lib/shared/widgets/figma_bottom_nav.dart": "a8a561101b160b34885508dfe6f101b764564548eba07b9f311b170efc4522c7",
-    "lib/shared/widgets/figma_components.dart": "50afb49e7d6d72f5ee33a872570a3e6dc7d6fa571b8536882ee148a54edb90e0",
+    "lib/shared/widgets/figma_components.dart": "e7823bc0a3f73e1dbc15ee06b0802425e5a34c0ec7ae59edad0664955365e6d9",
     "lib/shared/widgets/flow_components.dart": "1d3cf303b115d8136388cd5ea8fb3508a4f95cc721d7b5a11e9f97cba10e3238",
     "lib/shared/widgets/food_catalog_credits_page.dart": "1b87cf02d5497aab1050670750782609dc90c4cecc39cdd0ed1feabe1194e27c",
-    "lib/shared/widgets/food_goal_sources_page.dart": "4526329cfbd252dbe083e5a2c5f891323133b92b6fc9ffd1775ee66d18a19a95",
+    "lib/shared/widgets/food_goal_sources_page.dart": "1e7beb70e5aed414edf839b5ce98694aa9c8f6b7eed95d04dd7604adaf082fc7",
     "lib/shared/widgets/glass_sheet.dart": "5d9076f7a90d8639ba8e9d4e4c22a57edac5d9abccdc76262a284c9b9c4acf1c",
     "lib/shared/widgets/glass_surface.dart": "8eb5d283890f6577e5a70c523efe1801e87e75416cbcf896a680f9960327bd53",
     "lib/shared/widgets/main_action.dart": "a196d935d7ae23360662ec797a0ee49082c48d70197dc499acedd164ee2bfe95",
-    "lib/shared/widgets/product_overviews.dart": "1d724dd06ca57f432d02e146caeac011363d7fbeaddc62f07b872e8c37d6279b",
-    "lib/shared/widgets/product_shell.dart": "1f1b17fbd9a3d28c889f862ac577ffd58e292c23a5431d2cab1b91184d511dbc",
+    "lib/shared/widgets/product_overviews.dart": "251d6542d87d73b81297daddd9e11d451be01d61fc78627fde25fee012ddff28",
+    "lib/shared/widgets/product_shell.dart": "1b9b46f9369b39048def00599fe4511998f38d1a98a0946bd799faa4bcb3fb0d",
     "lib/shared/widgets/profile_photo_sheet.dart": "87e86e856e1a99e11642691dc1d377c26dd75dd487576733da3435e432733ebd",
-    "lib/shared/widgets/shell_labels.dart": "3bc11409070fae4340ff0b5c4e8eb2250556c9e5c8843ad87e0a459b67ff7e57",
+    "lib/shared/widgets/shell_labels.dart": "41657c7555f1c518d165ad66a7748518d4118ec164e39ae7908009a847b12d94",
     "lib/shared/widgets/startup_page.dart": "2ddd61e2ef4b9fe3bd6d84d31a3550dc1ed273891c3e5d88a2e04d4e9f83e168",
     "lib/shared/widgets/workouts_overview.dart": "907b107dd22d94a56f493e021a60382fa8ff38ad6af1be606edee240e2304e53",
     "services/api/api/index.go": "bff6d65701fca9a0c3e16c3b41ff8bf9d44be886abe42d37842a5a90b875b878",
@@ -1499,22 +1499,22 @@
         {
           "repository": "trainforge",
           "path": "lib/shared/widgets/product_shell.dart",
-          "line": 5
+          "line": 3
         },
         {
           "repository": "trainforge",
           "path": "lib/shared/widgets/product_shell.dart",
-          "line": 15
+          "line": 12
         },
         {
           "repository": "trainforge",
           "path": "lib/shared/widgets/product_shell.dart",
-          "line": 21
+          "line": 18
         },
         {
           "repository": "trainforge",
           "path": "lib/shared/widgets/product_shell.dart",
-          "line": 34
+          "line": 31
         }
       ]
     },
@@ -1565,12 +1565,12 @@
         {
           "repository": "trainforge",
           "path": "lib/shared/widgets/product_shell.dart",
-          "line": 3
+          "line": 1
         },
         {
           "repository": "trainforge",
           "path": "lib/shared/widgets/product_shell.dart",
-          "line": 33
+          "line": 30
         },
         {
           "repository": "trainforge",
@@ -1626,7 +1626,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/features/body/presentation/body_views.dart",
-        "line": 433
+        "line": 436
       }
     },
     {
@@ -1922,7 +1922,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/product_shell.dart",
-        "line": 36
+        "line": 33
       }
     },
     {
@@ -1986,7 +1986,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/features/auth/presentation/pages/guest_page.dart",
-        "line": 31
+        "line": 37
       }
     },
     {
@@ -1995,7 +1995,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/features/auth/presentation/pages/guest_page.dart",
-        "line": 42
+        "line": 48
       }
     },
     {
@@ -2346,7 +2346,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/features/privacy/presentation/privacy_page.dart",
-        "line": 75
+        "line": 81
       }
     },
     {
@@ -2472,7 +2472,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/content_sources_page.dart",
-        "line": 30
+        "line": 36
       }
     },
     {
@@ -2481,7 +2481,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/content_sources_page.dart",
-        "line": 37
+        "line": 43
       }
     },
     {
@@ -2490,7 +2490,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/content_sources_page.dart",
-        "line": 61
+        "line": 67
       }
     },
     {
@@ -2499,7 +2499,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/content_sources_page.dart",
-        "line": 44
+        "line": 50
       }
     },
     {
@@ -2508,7 +2508,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/content_sources_page.dart",
-        "line": 51
+        "line": 57
       }
     },
     {
@@ -2517,7 +2517,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/evaluation_guide_page.dart",
-        "line": 113
+        "line": 119
       }
     },
     {
@@ -2526,7 +2526,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/evaluation_guide_page.dart",
-        "line": 121
+        "line": 127
       }
     },
     {
@@ -2535,7 +2535,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/product_overviews.dart",
-        "line": 145
+        "line": 148
       }
     },
     {
@@ -2553,7 +2553,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/product_shell.dart",
-        "line": 211
+        "line": 208
       }
     },
     {
@@ -2562,7 +2562,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/product_shell.dart",
-        "line": 185
+        "line": 182
       }
     },
     {
@@ -2571,7 +2571,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/product_shell.dart",
-        "line": 163
+        "line": 160
       }
     },
     {
@@ -2580,7 +2580,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/product_shell.dart",
-        "line": 291
+        "line": 288
       }
     },
     {
@@ -2589,7 +2589,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/product_shell.dart",
-        "line": 389
+        "line": 386
       }
     }
   ],

@@ -125,12 +125,15 @@ class EvolutionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
+    // Short phones skip the intro line so the board fits one screen.
+    final intro = MediaQuery.sizeOf(context).height < 800
+        ? ''
+        : l('evolutionIntro');
     // The dashboard on top, fed by real records; while there are none, its
     // cards preview how they fill and one button starts the first workout.
     Widget board(List<ActivityDetail> sessions) => EvolutionBoard(
       sessions: sessions,
       nutrition: nutrition,
-      onStart: openWorkouts,
       openDay: openDay,
       body: const BodyCard(),
     );
@@ -138,7 +141,7 @@ class EvolutionPage extends StatelessWidget {
     if (repository == null) {
       return FigmaContent(
         title: l('evolutionTitle'),
-        subtitle: l('evolutionIntro'),
+        subtitle: intro,
         children: [board(const [])],
       );
     }
@@ -148,7 +151,7 @@ class EvolutionPage extends StatelessWidget {
       currentAccountId: currentAccountId,
       sessionChanges: sessionChanges,
       title: l('evolutionTitle'),
-      intro: l('evolutionIntro'),
+      intro: intro,
       header: (feed) => board(feed.sessions),
       // Nothing else while the history is empty: the board says it all.
       empty: const SizedBox.shrink(),

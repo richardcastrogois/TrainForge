@@ -14,8 +14,14 @@ class GuestPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FigmaRouteFrame(
+    floating: true,
     body: ListView(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+      padding: const EdgeInsets.fromLTRB(
+        24,
+        FigmaRouteFrame.floatingTop,
+        24,
+        24,
+      ),
       children: [
         FigmaPageHeading(
           title: context.l10n.guestTitle,

@@ -303,7 +303,10 @@ class BodyCard extends StatelessWidget {
     final change = weeks.length < 2
         ? null
         : weeks.last.kg - weeks[weeks.length - 2].kg;
+    // Short phones: a tighter card so Evolução still fits one screen.
+    final short = MediaQuery.sizeOf(context).height < 800;
     return _Panel(
+      padding: short ? 10 : 14,
       onTap: () => openBody(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -332,7 +335,7 @@ class BodyCard extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: short ? 4 : 8),
           if (last == null) ...[
             Text(
               l('bodyEmpty'),
@@ -355,7 +358,7 @@ class BodyCard extends StatelessWidget {
                     children: [
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: _KgCount(last.kg, size: 30),
+                        child: _KgCount(last.kg, size: short ? 24 : 30),
                       ),
                       if (change != null)
                         _Chip(
@@ -363,7 +366,7 @@ class BodyCard extends StatelessWidget {
                           orange: change > 0,
                         ),
                       if (index != null) ...[
-                        const SizedBox(height: 8),
+                        SizedBox(height: short ? 4 : 8),
                         Wrap(
                           spacing: 6,
                           crossAxisAlignment: WrapCrossAlignment.center,
@@ -450,11 +453,13 @@ class _BodyPageState extends State<BodyPage> {
     final last = all.isEmpty ? null : all.last;
     final index = last == null ? null : bmi(last.kg, profile?.heightCm);
     final muted = TextStyle(fontSize: 12, color: context.tf.muted);
+    final monthBmi = _monthBmi(context, all, month, profile?.heightCm);
     return FigmaRouteFrame(
+      floating: true,
       body: ListView(
         padding: EdgeInsets.fromLTRB(
           20,
-          0,
+          FigmaRouteFrame.floatingTop,
           20,
           28 + MediaQuery.paddingOf(context).bottom,
         ),
@@ -476,11 +481,18 @@ class _BodyPageState extends State<BodyPage> {
               key: ValueKey(month),
               month: month,
               now: widget.now(),
+              tiles: false,
             ),
           ),
           if (index != null) ...[
             const SizedBox(height: 12),
-            _Panel(child: _BmiBlock(value: index)),
+            _Panel(
+              child: _BmiBlock(
+                value: index,
+                average: monthBmi.$1,
+                averageNote: monthBmi.$2,
+              ),
+            ),
           ] else if (last != null) ...[
             const SizedBox(height: 12),
             _Panel(child: Text(l('bmiNeedHeight'), style: muted)),
@@ -533,7 +545,16 @@ class _BodyPageState extends State<BodyPage> {
 class WeightMonthView extends StatelessWidget {
   final Month month;
   final DateTime now;
-  const WeightMonthView({super.key, required this.month, required this.now});
+
+  /// The average and BMI tiles on top (the history); Corpo shows the
+  /// average inside the chart and the BMI average in its BMI card.
+  final bool tiles;
+  const WeightMonthView({
+    super.key,
+    required this.month,
+    required this.now,
+    this.tiles = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -565,21 +586,22 @@ class WeightMonthView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
-        CompareRow(
-          children: [
-            CompareTile(
-              label: l('historyWeightAverage'),
-              value: avg == null ? '—' : _kg(context, avg),
-              unit: 'kg',
-              note: note(avg, prev, ' kg'),
-            ),
-            CompareTile(
-              label: l('historyBmiAverage'),
-              value: index == null ? '—' : _kg(context, index),
-              note: index == null ? null : note(index, prevIndex, ''),
-            ),
-          ],
-        ),
+        if (tiles)
+          CompareRow(
+            children: [
+              CompareTile(
+                label: l('historyWeightAverage'),
+                value: avg == null ? '—' : _kg(context, avg),
+                unit: 'kg',
+                note: note(avg, prev, ' kg'),
+              ),
+              CompareTile(
+                label: l('historyBmiAverage'),
+                value: index == null ? '—' : _kg(context, index),
+                note: index == null ? null : note(index, prevIndex, ''),
+              ),
+            ],
+          ),
         MonthPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -595,10 +617,24 @@ class WeightMonthView extends StatelessWidget {
                   days: month.days,
                   today: month.contains(now) ? now.day : null,
                   format: (v) => _kg(context, v),
+                  height: tiles ? 170 : 112,
+                  average: avg,
+                  averageLabel: avg == null
+                      ? null
+                      : '${l('historyAverageShort')} ${_kg(context, avg)} kg',
                 ),
               const SizedBox(height: 6),
+              if (!tiles && note(avg, prev, ' kg') != null)
+                Text(
+                  note(avg, prev, ' kg')!,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: context.tf.primary,
+                  ),
+                ),
               Text(
-                l('historyWeightLegend'),
+                '${l('historyWeightLegend')} ${l('historyAverageLegend')}',
                 style: TextStyle(fontSize: 11.5, color: context.tf.muted),
               ),
             ],
@@ -693,9 +729,40 @@ class _WeighRow extends StatelessWidget {
   }
 }
 
+/// The BMI of the month's average weight and how it compares with the
+/// month before (or that the month before has no weigh-in).
+(double?, String?) _monthBmi(
+  BuildContext context,
+  List<WeighIn> all,
+  Month month,
+  int? heightCm,
+) {
+  String l(String k) => shellLabel(context, k);
+  final avg = average(weightDays(all, month).values);
+  final prev = average(weightDays(all, month.previous).values);
+  final index = avg == null ? null : bmi(avg, heightCm);
+  if (index == null) return (null, null);
+  final before = prev == null ? null : bmi(prev, heightCm);
+  final name = DateFormat.MMMM(
+    Localizations.localeOf(context).toLanguageTag(),
+  ).format(month.previous.first);
+  return (
+    index,
+    before == null
+        ? l('historyNoBefore').replaceAll('{m}', name)
+        : l('historyVs')
+              .replaceAll('{d}', _signed(context, index - before))
+              .replaceAll('{m}', name),
+  );
+}
+
 class _BmiBlock extends StatelessWidget {
   final double value;
-  const _BmiBlock({required this.value});
+
+  /// The BMI of the month's average weight, drawn as a dashed mark.
+  final double? average;
+  final String? averageNote;
+  const _BmiBlock({required this.value, this.average, this.averageNote});
   static const lo = 15.0, hi = 35.0;
   @override
   Widget build(BuildContext context) {
@@ -703,6 +770,15 @@ class _BmiBlock extends StatelessWidget {
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final band = BmiBand.of(value);
     final at = ((value - lo) / (hi - lo)).clamp(0.0, 1.0);
+    final avgAt = average == null
+        ? null
+        : ((average! - lo) / (hi - lo)).clamp(0.0, 1.0);
+    final avgText = average == null
+        ? null
+        : [
+            '${l('historyAverageShort')} ${_kg(context, average!)}',
+            ?averageNote,
+          ].join(' · ');
     const colors = [
       Color(0xffcfe0f3),
       Color(0xff9fc9a8),
@@ -730,6 +806,26 @@ class _BmiBlock extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
+        if (avgText != null) ...[
+          // What the dashed mark on the bar is.
+          Row(
+            children: [
+              const _DashMark(),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  avgText,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: context.tf.primary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+        ],
         LayoutBuilder(
           builder: (context, box) {
             final w = box.maxWidth;
@@ -757,6 +853,13 @@ class _BmiBlock extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (avgAt != null)
+                    Positioned(
+                      left: avgAt * w - 1,
+                      top: -4,
+                      height: 26,
+                      child: const _DashMark(vertical: true),
+                    ),
                   TweenAnimationBuilder<double>(
                     tween: Tween(begin: still ? at : 0, end: at),
                     duration: still
@@ -1027,7 +1130,8 @@ class _LinePainter extends CustomPainter {
 class _Panel extends StatelessWidget {
   final Widget child;
   final VoidCallback? onTap;
-  const _Panel({required this.child, this.onTap});
+  final double padding;
+  const _Panel({required this.child, this.onTap, this.padding = 14});
   @override
   Widget build(BuildContext context) => Material(
     color: context.tf.surface,
@@ -1035,7 +1139,7 @@ class _Panel extends StatelessWidget {
     clipBehavior: Clip.antiAlias,
     child: InkWell(
       onTap: onTap,
-      child: Padding(padding: const EdgeInsets.all(14), child: child),
+      child: Padding(padding: EdgeInsets.all(padding), child: child),
     ),
   );
 }
@@ -1064,4 +1168,40 @@ class _Chip extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// A short dashed stroke: the mark of a month's average.
+class _DashMark extends StatelessWidget {
+  final bool vertical;
+  const _DashMark({this.vertical = false});
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: vertical ? const Size(2, 26) : const Size(16, 2),
+    painter: _Dash(context.tf.primary, vertical),
+  );
+}
+
+class _Dash extends CustomPainter {
+  final Color color;
+  final bool vertical;
+  const _Dash(this.color, this.vertical);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 2;
+    final length = vertical ? size.height : size.width;
+    for (var d = 0.0; d < length; d += 6) {
+      final e = math.min(d + 3.5, length);
+      canvas.drawLine(
+        vertical ? Offset(1, d) : Offset(d, 1),
+        vertical ? Offset(1, e) : Offset(e, 1),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Dash old) =>
+      old.color != color || old.vertical != vertical;
 }

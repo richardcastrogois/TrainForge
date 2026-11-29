@@ -23,6 +23,36 @@ Future<Map<int, DiaryDay>> loadDiaryMonth(
   DateTime now,
 ) async {
   final days = <int, DiaryDay>{};
+  if (repository is DiaryDays) {
+    // The whole month in one read of the diary (one read per day and page
+    // made opening Evolução slow).
+    try {
+      final read = await (repository as DiaryDays).diaryDays([
+        for (var n = 1; n <= now.day; n++)
+          (
+            localDay(DateTime(now.year, now.month, n, 12)),
+            offsetZone(DateTime(now.year, now.month, n, 12)),
+          ),
+      ]);
+      for (var n = 1; n <= now.day; n++) {
+        final day = read[localDay(DateTime(now.year, now.month, n, 12))];
+        if (day == null) continue;
+        var ate = false, water = 0.0;
+        for (final item in day.entries) {
+          if (item['deletedAt'] != null) continue;
+          if (item['foodId'] == waterFoodId) {
+            water += double.tryParse('${item['quantity']}') ?? 0;
+          } else {
+            ate = true;
+          }
+        }
+        days[n] = DiaryDay(ate: ate, waterMl: water.round());
+      }
+    } catch (_) {
+      // Unreadable: every day stays unknown.
+    }
+    return days;
+  }
   for (var n = 1; n <= now.day; n++) {
     final date = DateTime(now.year, now.month, n, 12);
     var ate = false, water = 0.0;
@@ -128,7 +158,6 @@ EvolutionData buildEvolution({
 class EvolutionBoard extends StatefulWidget {
   final List<ActivityDetail> sessions;
   final NutritionRepository? nutrition;
-  final VoidCallback onStart;
   final DateTime Function() now;
 
   /// Shown under the month (the body card).
@@ -140,7 +169,6 @@ class EvolutionBoard extends StatefulWidget {
     super.key,
     required this.sessions,
     required this.nutrition,
-    required this.onStart,
     this.now = DateTime.now,
     this.body,
     this.openDay,
@@ -184,8 +212,6 @@ class _EvolutionBoardState extends State<EvolutionBoard> {
       sessions: widget.sessions,
       openDay: widget.openDay,
     ),
-    // The first-workout button only until there is a workout.
-    onStart: widget.sessions.isEmpty ? widget.onStart : null,
     data: buildEvolution(
       sessions: widget.sessions,
       now: widget.now(),

@@ -22,8 +22,14 @@ class FoodGoalSourcesPage extends StatelessWidget {
         );
     const bold = TextStyle(fontWeight: FontWeight.w700);
     return FigmaRouteFrame(
+      floating: true,
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+        padding: const EdgeInsets.fromLTRB(
+          24,
+          FigmaRouteFrame.floatingTop,
+          24,
+          24,
+        ),
         children: [
           FigmaPageHeading(
             title: l('sourcesFoodTitle'),

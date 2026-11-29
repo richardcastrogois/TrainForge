@@ -214,8 +214,14 @@ class _MealDetailPageState extends State<MealDetailPage> {
     uncertain: pendingRevision != null,
     uncertainMessage: conflict ? context.l10n.mealConflictNotice : null,
     child: FigmaRouteFrame(
+      floating: true,
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+        padding: const EdgeInsets.fromLTRB(
+          24,
+          FigmaRouteFrame.floatingTop,
+          24,
+          24,
+        ),
         children: [
           FigmaPageHeading(
             title: value?.meal.title.isNotEmpty == true

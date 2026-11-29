@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:trainforge/features/auth/data/auth_repository.dart';
 import 'package:trainforge/features/auth/data/profile_photos.dart';
 import 'package:trainforge/features/training_configuration/domain/training_configuration.dart';
@@ -8,7 +6,6 @@ import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
 import 'package:trainforge/shared/widgets/app_loading.dart';
 import 'package:trainforge/features/catalog/presentation/catalog_controller.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/features/body/presentation/weigh_icon.dart';
@@ -57,7 +54,7 @@ class _ProductShellState extends State<ProductShell>
   static const _navSpace = FigmaBottomNav.height + 16;
 
   /// Height of [FigmaHeader]: 22 + 48 (photo) + 10.
-  static const _headerHeight = 80.0;
+  static const _headerHeight = FigmaHeader.height;
 
   TrainForgeDestination selected = TrainForgeDestination.today;
 
@@ -68,8 +65,8 @@ class _ProductShellState extends State<ProductShell>
   final _underHeader = ValueNotifier(false);
 
   bool _onScroll(ScrollNotification n) {
-    if (n.depth == 0 && n.metrics.axis == Axis.vertical) {
-      final under = n.metrics.pixels > n.metrics.minScrollExtent + .5;
+    final under = contentUnderHeader(n);
+    if (under != null) {
       _scrolled[selected] = under;
       _underHeader.value = under;
     }
@@ -485,7 +482,7 @@ class _ProductShellState extends State<ProductShell>
                           right: 0,
                           child: Stack(
                             children: [
-                              Positioned.fill(child: _HeaderBlur(_underHeader)),
+                              Positioned.fill(child: HeaderBlur(_underHeader)),
                               FigmaHeader(
                                 name: profile.name,
                                 image: profile.image,
@@ -529,23 +526,4 @@ class _ProductShellState extends State<ProductShell>
       ),
     );
   }
-}
-
-/// Light blur behind the floating header (no colour), one pass, and none
-/// at all while nothing is under the header.
-class _HeaderBlur extends StatelessWidget {
-  final ValueListenable<bool> on;
-  const _HeaderBlur(this.on);
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
-    valueListenable: on,
-    builder: (context, on, _) => on
-        ? ClipRect(
-            child: BackdropFilter(
-              filter: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-              child: const SizedBox.expand(),
-            ),
-          )
-        : const SizedBox.expand(),
-  );
 }

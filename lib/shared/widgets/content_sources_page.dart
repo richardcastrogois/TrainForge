@@ -16,8 +16,14 @@ class ContentSourcesPage extends StatelessWidget {
       Navigator.push<void>(context, MaterialPageRoute(builder: (_) => page));
   @override
   Widget build(BuildContext context) => FigmaRouteFrame(
+    floating: true,
     body: ListView(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+      padding: const EdgeInsets.fromLTRB(
+        24,
+        FigmaRouteFrame.floatingTop,
+        24,
+        24,
+      ),
       children: [
         FigmaPageHeading(
           title: context.l10n.sourcesSettings,

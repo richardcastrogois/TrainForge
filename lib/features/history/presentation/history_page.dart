@@ -152,10 +152,11 @@ class _HistoryPageState extends State<HistoryPage> {
     ];
     final shown = tabs.contains(tab) ? tab : tabs.first;
     return FigmaRouteFrame(
+      floating: true,
       body: ListView(
         padding: EdgeInsets.fromLTRB(
           20,
-          0,
+          FigmaRouteFrame.floatingTop,
           20,
           28 + MediaQuery.paddingOf(context).bottom,
         ),

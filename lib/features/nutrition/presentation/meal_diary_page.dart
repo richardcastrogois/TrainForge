@@ -204,11 +204,18 @@ class _MealDiaryPageState extends State<MealDiaryPage>
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: controller,
     builder: (context, _) => FigmaRouteFrame(
+      floating: true,
       body: RefreshIndicator(
+        edgeOffset: FigmaRouteFrame.floatingTop,
         onRefresh: controller.load,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+          padding: const EdgeInsets.fromLTRB(
+            24,
+            FigmaRouteFrame.floatingTop,
+            24,
+            24,
+          ),
           children: [
             FigmaPageHeading(
               title: context.l10n.mealDiary,

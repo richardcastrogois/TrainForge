@@ -219,7 +219,8 @@ class _ActivityPageState extends State<ActivityPage>
         widget.title ?? context.l10n.activity,
         style: Theme.of(context).textTheme.headlineLarge,
       ),
-      Text(widget.intro ?? context.l10n.activitySessionIntro),
+      if (widget.intro != '')
+        Text(widget.intro ?? context.l10n.activitySessionIntro),
       if (controller.loading) AppProgress(label: context.l10n.loadingRecords),
       if (controller.feedback != null) feedback(),
       if (value != null && widget.header != null) widget.header!(value),

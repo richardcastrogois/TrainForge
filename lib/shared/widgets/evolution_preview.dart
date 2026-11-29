@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
-import 'package:trainforge/shared/widgets/main_action.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 
@@ -16,8 +15,6 @@ import 'shell_labels.dart';
 /// Energy and water are not zero for sure (meals can exist without a
 /// workout), so those two show only what they will measure, never a number.
 class EvolutionPreview extends StatefulWidget {
-  /// The first-workout button; null once there are workouts.
-  final VoidCallback? onStart;
   final DateTime Function() now;
 
   /// What is already known; [EvolutionData.empty] before the first record.
@@ -30,7 +27,6 @@ class EvolutionPreview extends StatefulWidget {
   final ValueChanged<HistoryTab>? onHistory;
   const EvolutionPreview({
     super.key,
-    required this.onStart,
     required this.now,
     this.data = EvolutionData.empty,
     this.body,
@@ -149,12 +145,14 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
     String l(String k) => shellLabel(context, k);
     String count(String key, int n) =>
         shellLabel(context, n == 1 ? '${key}One' : key).replaceAll('{n}', '$n');
-    // Calendar squares sized by the screen so the page never scrolls.
-    final cell = _compact(context)
-        ? (MediaQuery.sizeOf(context).height * .018).clamp(12.0, 26.0)
-        : (MediaQuery.sizeOf(context).height * .021).clamp(14.0, 26.0);
+    // Low calendar squares, sized by the screen, so the whole page fits
+    // one screen on small and large phones alike.
+    final cell =
+        (MediaQuery.sizeOf(context).height *
+                (_compact(context) ? .0125 : .0135))
+            .clamp(8.0, 16.0);
     // Short screens get tighter gaps so the page still fits without scrolling.
-    final space = _compact(context) ? 6.0 : 10.0;
+    final space = _compact(context) ? 6.0 : 8.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -272,19 +270,6 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
             ),
           ),
         ),
-        if (widget.onStart != null) ...[
-          SizedBox(height: space + 4),
-          rise(
-            3,
-            // Green like every main button; orange only on its icon disc.
-            MainAction(
-              label: l('evolutionStart'),
-              icon: Icons.play_arrow_rounded,
-              height: _compact(context) ? 46 : 56,
-              onPressed: widget.onStart,
-            ),
-          ),
-        ],
       ],
     );
   }
@@ -299,7 +284,7 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
     final rows = ((lead + days) / 7).ceil();
     final monday = DateTime(now.year, now.month, now.day - now.weekday + 1);
     final green = context.tf.primary;
-    final gap = _compact(context) ? 4.0 : 6.0;
+    final gap = _compact(context) ? 3.0 : 4.0;
     final scores = data.dayScores;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

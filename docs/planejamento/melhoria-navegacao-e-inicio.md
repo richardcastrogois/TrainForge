@@ -256,3 +256,13 @@ O autor relatou travamentos ao carregar e ao registrar durante animações. Caus
 - **Histórico:** cada dia (e cada página de 10 itens) lia e decodificava o diário inteiro; dois meses davam ~180 leituras na thread da tela. Agora `DiaryDays.diaryDays` lê o diário uma vez e separa por dia (mesmos itens e totais do `entries`/`summary`, coberto por teste).
 - **Prato:** cada − / + relia do catálogo todos os itens. A prévia guarda as versões já lidas (versão de alimento não muda); salvar continua lendo o alimento.
 - **Pendente (anterior à 0.5.16):** cada registro de água ainda relê o diário algumas vezes; cresce com o número de registros.
+
+## Evolução, Corpo e objetivo sem rolagem (29/11)
+
+Pedido do autor após o teste da 0.5.16 no A34, com esboço aprovado (artefato "Ajustes: Evolução, Corpo e objetivo").
+
+- **Evolução:** sai o botão "Começar primeiro treino"; Consistência mais baixa (quadrado = 1,35% da altura da tela, 1,25% em telas abaixo de 800); espaço entre cards 8 (6 em telas baixas). Abaixo de 800 de altura, o subtítulo some e o card Corpo fica mais justo. O mês do diário é lido de uma vez (`DiaryDays`).
+- **Corpo:** saem os cards "Média do mês" e "IMC médio" (continuam no Histórico). A média em kg é uma linha tracejada com valor dentro do gráfico (altura 112); a comparação com o mês anterior fica logo abaixo. A média do IMC é um traço na barra do IMC, com valor e comparação.
+- **Objetivo da Alimentação:** sai o botão grande; o card da frente tem um "Escolher" pequeno (lido como "Escolher <objetivo>"). O card "Como fica o seu dia" não mudou.
+- **Topo flutuante nas telas internas:** `FigmaRouteFrame(floating: true)` em Corpo, Histórico e telas de consulta. Formulários (configuração de treino, alimento, refeição, prato) mantêm o topo fixo: o campo focado pelo teclado ou leitor de tela rolaria para baixo do topo. O logo não cresce com a fonte (topo sempre 80) e não intercepta toques.
+- **Medição:** `test/no_scroll_test.dart` mede com a fonte Inter real. Cabem sem rolar: Evolução (nova e em uso) no A34 (411×891) e em 360×780; objetivo no A34. Ainda rolam: Evolução em 360×640 (~115) e objetivo em 360×780 (~70). Fonte grande de acessibilidade pode rolar por escolha.

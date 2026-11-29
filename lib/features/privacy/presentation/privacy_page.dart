@@ -60,9 +60,15 @@ class _PrivacyPageState extends State<PrivacyPage> {
       return PopScope(
         canPop: !controller.busy,
         child: FigmaRouteFrame(
+          floating: true,
           body: SafeArea(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+              padding: const EdgeInsets.fromLTRB(
+                24,
+                FigmaRouteFrame.floatingTop,
+                24,
+                24,
+              ),
               children: [
                 FigmaPageHeading(
                   title: context.l10n.privacy,

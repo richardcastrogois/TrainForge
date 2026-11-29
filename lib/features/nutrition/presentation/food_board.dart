@@ -1159,8 +1159,9 @@ class _BottlePainter extends CustomPainter {
 }
 
 /// "Qual é o seu objetivo?": a carousel of cards that explain each goal
-/// (for whom, meals, protein, water and a sourced tip), the day it gives
-/// right below, and "Escolher". It turns by itself until touched.
+/// (for whom, meals, protein, water and a sourced tip) and the day it gives
+/// right below. The card in front has a small "Escolher". It turns by
+/// itself until touched.
 class _GoalPicker extends StatefulWidget {
   final FoodGoal initial;
   final int? weightKg;
@@ -1286,6 +1287,9 @@ class _GoalPickerState extends State<_GoalPicker> {
                   liters: liters,
                   waterShare: waterMl / 2500,
                   loop: widget.loop,
+                  onChoose: widget.onChoose == null
+                      ? null
+                      : () => widget.onChoose!(FoodGoal.values[i]),
                   onTap: () {
                     stop();
                     pages.animateToPage(
@@ -1374,14 +1378,6 @@ class _GoalPickerState extends State<_GoalPicker> {
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        MainAction(
-          label: '${l('foodChoose')} ${l('goal_${goal.id}')}',
-          icon: Icons.check,
-          onPressed: widget.onChoose == null
-              ? null
-              : () => widget.onChoose!(goal),
-        ),
         const SizedBox(height: 8),
         Text(
           l('foodGoalNote'),
@@ -1419,6 +1415,9 @@ class _GoalCard extends StatelessWidget {
   final double waterShare;
   final AnimationController loop;
   final VoidCallback onTap;
+
+  /// "Escolher" on the card in front.
+  final VoidCallback? onChoose;
   const _GoalCard({
     required this.goal,
     required this.active,
@@ -1426,6 +1425,7 @@ class _GoalCard extends StatelessWidget {
     required this.waterShare,
     required this.loop,
     required this.onTap,
+    this.onChoose,
   });
 
   @override
@@ -1516,13 +1516,14 @@ class _GoalCard extends StatelessWidget {
         ),
       ),
     );
+    final choose = active && onChoose != null;
     return Semantics(
       button: true,
       selected: active,
       label:
           '${l('goal_${goal.id}')}. ${l('goalFor_${goal.id}')} '
           '${goal.meals} ${l('foodMeals')}, $perKg g/kg. ${l('goalTip_${goal.id}')}',
-      excludeSemantics: true,
+      container: true,
       child: GestureDetector(
         onTap: onTap,
         child: Padding(
@@ -1549,145 +1550,188 @@ class _GoalCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Row(
-                            children: [
-                              AnimatedBuilder(
-                                animation: loop,
-                                builder: (context, child) =>
-                                    Transform.translate(
-                                      offset: Offset(
-                                        0,
-                                        active ? -3 * _wave(loop) : 0,
-                                      ),
-                                      child: child,
-                                    ),
-                                child: Container(
-                                  width: 46,
-                                  height: 46,
-                                  decoration: ShapeDecoration(
-                                    color: _goalTints[goal],
-                                    shape: RoundedSuperellipseBorder(
-                                      borderRadius: BorderRadius.circular(15),
-                                    ),
-                                  ),
-                                  child: Icon(
-                                    _goalIcons[goal],
-                                    size: 25,
-                                    color: TrainForgeTheme.primary,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                          ExcludeSemantics(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Row(
                                   children: [
-                                    Text(
-                                      l('goal_${goal.id}'),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontSize: 15.5,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
-                                    Text(
-                                      l('goalFor_${goal.id}'),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: muted,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          fact(
-                            l('foodMealsTitle'),
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
-                              child: Row(
-                                children: [
-                                  for (var i = 0; i < goal.meals; i++)
-                                    TweenAnimationBuilder<double>(
-                                      key: ValueKey('$active$i'),
-                                      tween: Tween(
-                                        begin: active && !still ? 0 : 1,
-                                        end: 1,
-                                      ),
-                                      duration: Duration(
-                                        milliseconds: 300 + i * 90,
-                                      ),
-                                      curve: Curves.easeOutBack,
-                                      builder: (context, v, child) =>
-                                          Transform.scale(
-                                            scale: v,
+                                    AnimatedBuilder(
+                                      animation: loop,
+                                      builder: (context, child) =>
+                                          Transform.translate(
+                                            offset: Offset(
+                                              0,
+                                              active ? -3 * _wave(loop) : 0,
+                                            ),
                                             child: child,
                                           ),
                                       child: Container(
-                                        width: 13,
-                                        height: 13,
-                                        margin: const EdgeInsets.only(right: 4),
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                            color: context.tf.primary,
-                                            width: 2.5,
+                                        width: 46,
+                                        height: 46,
+                                        decoration: ShapeDecoration(
+                                          color: _goalTints[goal],
+                                          shape: RoundedSuperellipseBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              15,
+                                            ),
                                           ),
+                                        ),
+                                        child: Icon(
+                                          _goalIcons[goal],
+                                          size: 25,
+                                          color: TrainForgeTheme.primary,
                                         ),
                                       ),
                                     ),
-                                ],
-                              ),
-                            ),
-                            '${goal.meals}',
-                          ),
-                          fact(
-                            l('foodProtein'),
-                            bar(goal.proteinPerKg / 2.0, [
-                              context.tf.primary,
-                              TrainForgeTheme.highlight,
-                            ]),
-                            '$perKg g/kg',
-                          ),
-                          fact(
-                            l('foodWaterTitle'),
-                            bar(waterShare, const [
-                              Color(0xff9cc3ea),
-                              _waterBlue,
-                            ]),
-                            '$liters L',
-                          ),
-                          const Spacer(),
-                          Container(
-                            padding: const EdgeInsets.all(9),
-                            decoration: BoxDecoration(
-                              color: context.tf.soft,
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Icon(
-                                  Icons.lightbulb_outline,
-                                  size: 17,
-                                  color: TrainForgeTheme.highlight,
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            l('goal_${goal.id}'),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontSize: 15.5,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                          ),
+                                          Text(
+                                            l('goalFor_${goal.id}'),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: muted,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(width: 7),
-                                Expanded(
-                                  child: Text(
-                                    l('goalTip_${goal.id}'),
-                                    maxLines: 3,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontSize: 11.5,
-                                      height: 1.3,
+                                const SizedBox(height: 8),
+                                fact(
+                                  l('foodMealsTitle'),
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerLeft,
+                                    child: Row(
+                                      children: [
+                                        for (var i = 0; i < goal.meals; i++)
+                                          TweenAnimationBuilder<double>(
+                                            key: ValueKey('$active$i'),
+                                            tween: Tween(
+                                              begin: active && !still ? 0 : 1,
+                                              end: 1,
+                                            ),
+                                            duration: Duration(
+                                              milliseconds: 300 + i * 90,
+                                            ),
+                                            curve: Curves.easeOutBack,
+                                            builder: (context, v, child) =>
+                                                Transform.scale(
+                                                  scale: v,
+                                                  child: child,
+                                                ),
+                                            child: Container(
+                                              width: 13,
+                                              height: 13,
+                                              margin: const EdgeInsets.only(
+                                                right: 4,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                border: Border.all(
+                                                  color: context.tf.primary,
+                                                  width: 2.5,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
                                     ),
                                   ),
+                                  '${goal.meals}',
+                                ),
+                                fact(
+                                  l('foodProtein'),
+                                  bar(goal.proteinPerKg / 2.0, [
+                                    context.tf.primary,
+                                    TrainForgeTheme.highlight,
+                                  ]),
+                                  '$perKg g/kg',
+                                ),
+                                fact(
+                                  l('foodWaterTitle'),
+                                  bar(waterShare, const [
+                                    Color(0xff9cc3ea),
+                                    _waterBlue,
+                                  ]),
+                                  '$liters L',
                                 ),
                               ],
+                            ),
+                          ),
+                          const Spacer(),
+                          // "Escolher" on the card in front, in the room
+                          // above the tip: no big button under the carousel.
+                          if (choose)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Align(
+                                alignment: Alignment.centerRight,
+                                child: FilledButton.icon(
+                                  onPressed: onChoose,
+                                  icon: const Icon(Icons.check, size: 18),
+                                  style: FilledButton.styleFrom(
+                                    minimumSize: const Size(0, 40),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                    ),
+                                    textStyle: const TextStyle(
+                                      fontFamily: 'Inter',
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  label: Text(
+                                    l('foodChoose'),
+                                    semanticsLabel:
+                                        '${l('foodChoose')} ${l('goal_${goal.id}')}',
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ExcludeSemantics(
+                            child: Container(
+                              padding: const EdgeInsets.all(9),
+                              decoration: BoxDecoration(
+                                color: context.tf.soft,
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Icon(
+                                    Icons.lightbulb_outline,
+                                    size: 17,
+                                    color: TrainForgeTheme.highlight,
+                                  ),
+                                  const SizedBox(width: 7),
+                                  Expanded(
+                                    child: Text(
+                                      l('goalTip_${goal.id}'),
+                                      maxLines: 3,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 11.5,
+                                        height: 1.3,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],

@@ -132,8 +132,14 @@ class _EntryDetailPageState extends State<EntryDetailPage>
       return PopScope(
         canPop: !busy,
         child: FigmaRouteFrame(
+          floating: true,
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+            padding: const EdgeInsets.fromLTRB(
+              24,
+              FigmaRouteFrame.floatingTop,
+              24,
+              24,
+            ),
             children: [
               FigmaPageHeading(
                 title: reader.name(foodContentLocale(context)),
@@ -225,8 +231,14 @@ class _EntryDetailPageState extends State<EntryDetailPage>
     return PopScope(
       canPop: !busy,
       child: FigmaRouteFrame(
+        floating: true,
         body: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+          padding: const EdgeInsets.fromLTRB(
+            24,
+            FigmaRouteFrame.floatingTop,
+            24,
+            24,
+          ),
           children: [
             FigmaPageHeading(
               title: context.l10n.intakeConfirmed,

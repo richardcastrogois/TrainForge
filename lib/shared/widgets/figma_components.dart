@@ -1,4 +1,7 @@
 import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
 import 'package:trainforge/features/auth/data/profile_photos.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
@@ -47,11 +50,13 @@ class FigmaContent extends StatelessWidget {
         child: Text(title, style: Theme.of(context).textTheme.headlineLarge),
       ),
       SizedBox(height: 12),
-      Text(
-        subtitle,
-        style: TextStyle(fontSize: 12, height: 1.35, color: context.tf.muted),
-      ),
-      SizedBox(height: 12),
+      if (subtitle.isNotEmpty) ...[
+        Text(
+          subtitle,
+          style: TextStyle(fontSize: 12, height: 1.35, color: context.tf.muted),
+        ),
+        SizedBox(height: 12),
+      ],
       for (final child in children) ...[child, SizedBox(height: 12)],
     ],
   );
@@ -213,36 +218,46 @@ class FigmaHeader extends StatelessWidget {
     this.accountId,
     this.onProfile,
   });
+
+  /// Always 22 + 48 + 10: the logo text is part of the brand mark and does
+  /// not grow with the font size, so pages can start right below it.
+  static const height = 80.0;
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(24, 22, 24, 10),
-    child: Row(
-      children: [
-        Expanded(child: TrainForgeBrand()),
-        SizedBox(width: 10),
-        if (name != null)
-          Semantics(
-            label: context.l10n.openProfile,
-            button: true,
-            onTap: onProfile,
-            excludeSemantics: true,
-            child: Tooltip(
-              message: context.l10n.openProfile,
-              child: GestureDetector(
-                key: const ValueKey('profile-avatar'),
+  Widget build(BuildContext context) => MediaQuery.withNoTextScaling(
+    child: SizedBox(
+      height: height,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 22, 24, 10),
+        child: Row(
+          children: [
+            // The logo is not a control: touches pass to what scrolls under it.
+            Expanded(child: IgnorePointer(child: TrainForgeBrand())),
+            SizedBox(width: 10),
+            if (name != null)
+              Semantics(
+                label: context.l10n.openProfile,
+                button: true,
                 onTap: onProfile,
-                child: ProfileAvatar(
-                  name: name!,
-                  image: image,
-                  accountId: accountId,
-                  size: 48,
+                excludeSemantics: true,
+                child: Tooltip(
+                  message: context.l10n.openProfile,
+                  child: GestureDetector(
+                    key: const ValueKey('profile-avatar'),
+                    onTap: onProfile,
+                    child: ProfileAvatar(
+                      name: name!,
+                      image: image,
+                      accountId: accountId,
+                      size: 48,
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          )
-        else
-          SizedBox(height: 48),
-      ],
+              )
+            else
+              SizedBox(height: 48),
+          ],
+        ),
+      ),
     ),
   );
 }
@@ -358,9 +373,58 @@ class FigmaBack extends StatelessWidget {
   );
 }
 
-class FigmaRouteFrame extends StatelessWidget {
+/// Whether a vertical page scroll left content under a floating header.
+/// Null for scrolls that do not decide it (nested or sideways).
+bool? contentUnderHeader(ScrollNotification n) =>
+    n.depth == 0 && n.metrics.axis == Axis.vertical
+    ? n.metrics.pixels > n.metrics.minScrollExtent + .5
+    : null;
+
+/// Light blur behind a floating header (no colour), one pass, and none at
+/// all while nothing is under the header: a blur over looping animations
+/// costs a full pass every frame.
+class HeaderBlur extends StatelessWidget {
+  final ValueListenable<bool> on;
+  const HeaderBlur(this.on, {super.key});
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: on,
+    builder: (context, on, _) => on
+        ? ClipRect(
+            child: BackdropFilter(
+              filter: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+              child: const SizedBox.expand(),
+            ),
+          )
+        : const SizedBox.expand(),
+  );
+}
+
+class FigmaRouteFrame extends StatefulWidget {
   final Widget body;
-  const FigmaRouteFrame({super.key, required this.body});
+
+  /// The header floats over the body, like on the tabs: the body starts
+  /// [floatingTop] lower by itself (its own top padding) and scrolls under
+  /// the header, which blurs what passes beneath it.
+  final bool floating;
+
+  /// Height of [FigmaHeader]: 22 + 48 + 10.
+  static const floatingTop = FigmaHeader.height;
+  const FigmaRouteFrame({super.key, required this.body, this.floating = false});
+
+  @override
+  State<FigmaRouteFrame> createState() => _FigmaRouteFrameState();
+}
+
+class _FigmaRouteFrameState extends State<FigmaRouteFrame> {
+  final _under = ValueNotifier(false);
+
+  @override
+  void dispose() {
+    _under.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -368,12 +432,41 @@ class FigmaRouteFrame extends StatelessWidget {
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: 480),
-          child: Column(
-            children: [
-              FigmaHeader(),
-              Expanded(child: body),
-            ],
-          ),
+          child: widget.floating
+              ? Stack(
+                  children: [
+                    Positioned.fill(
+                      child: NotificationListener<ScrollNotification>(
+                        onNotification: (n) {
+                          final under = contentUnderHeader(n);
+                          if (under != null) _under.value = under;
+                          return false;
+                        },
+                        child: FloatingHeaderInset(
+                          top: FigmaRouteFrame.floatingTop,
+                          child: widget.body,
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: Stack(
+                        children: [
+                          Positioned.fill(child: HeaderBlur(_under)),
+                          const FigmaHeader(),
+                        ],
+                      ),
+                    ),
+                  ],
+                )
+              : Column(
+                  children: [
+                    FigmaHeader(),
+                    Expanded(child: widget.body),
+                  ],
+                ),
         ),
       ),
     ),

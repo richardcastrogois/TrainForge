@@ -174,10 +174,15 @@ int _dayAt(double x, double width, int days, double left, double right) {
   return ((x - left) / usable * (days - 1)).round().clamp(0, days - 1) + 1;
 }
 
-TextPainter _text(String s, Color color) => TextPainter(
+TextPainter _text(String s, Color color, {bool bold = false}) => TextPainter(
   text: TextSpan(
     text: s,
-    style: TextStyle(fontSize: 10, color: color, fontFamily: 'Inter'),
+    style: TextStyle(
+      fontSize: 10,
+      color: color,
+      fontFamily: 'Inter',
+      fontWeight: bold ? FontWeight.w700 : null,
+    ),
   ),
   textDirection: TextDirection.ltr,
 )..layout();
@@ -192,6 +197,11 @@ class MonthLineChart extends StatelessWidget {
   final int? today, selected;
   final ValueChanged<int>? onDay;
   final String Function(double)? format;
+
+  /// The month's average, drawn as a dashed line labelled [averageLabel].
+  final double? average;
+  final String? averageLabel;
+  final double height;
   const MonthLineChart({
     super.key,
     required this.values,
@@ -200,13 +210,16 @@ class MonthLineChart extends StatelessWidget {
     this.selected,
     this.onDay,
     this.format,
+    this.average,
+    this.averageLabel,
+    this.height = 170,
   });
   static const left = 30.0, right = 8.0;
 
   @override
   Widget build(BuildContext context) {
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    return LayoutBuilder(
+    final chart = LayoutBuilder(
       builder: (context, box) => GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: onDay == null
@@ -221,8 +234,10 @@ class MonthLineChart extends StatelessWidget {
           duration: const Duration(milliseconds: 1100),
           curve: Curves.easeOutCubic,
           builder: (context, t, _) => CustomPaint(
-            size: Size(box.maxWidth, 170),
+            size: Size(box.maxWidth, height),
             painter: _LinePainter(
+              average: average,
+              averageLabel: averageLabel,
               values: values,
               days: days,
               today: today,
@@ -238,10 +253,16 @@ class MonthLineChart extends StatelessWidget {
         ),
       ),
     );
+    // The drawn average is also read out.
+    return averageLabel == null
+        ? chart
+        : Semantics(label: averageLabel, child: chart);
   }
 }
 
 class _LinePainter extends CustomPainter {
+  final double? average;
+  final String? averageLabel;
   final Map<int, double> values;
   final int days;
   final int? today, selected;
@@ -249,6 +270,8 @@ class _LinePainter extends CustomPainter {
   final Color line, soft, muted, surface;
   final String Function(double) format;
   _LinePainter({
+    this.average,
+    this.averageLabel,
     required this.values,
     required this.days,
     required this.today,
@@ -268,8 +291,9 @@ class _LinePainter extends CustomPainter {
     final plotH = size.height - top - bottom;
     double x(int d) =>
         l + (d - 1) * (size.width - l - r) / math.max(1, days - 1);
-    var lo = values.values.fold<double>(double.infinity, math.min);
-    var hi = values.values.fold<double>(-double.infinity, math.max);
+    final all = [...values.values, ?average];
+    var lo = all.fold<double>(double.infinity, math.min);
+    var hi = all.fold<double>(-double.infinity, math.max);
     if (values.isEmpty) {
       lo = 0;
       hi = 1;
@@ -299,6 +323,32 @@ class _LinePainter extends CustomPainter {
           size.height - tp.height,
         ),
       );
+    }
+    if (average != null) {
+      // Dashed line of the month's average, with its value on the left.
+      final ay = y(average!);
+      final dash = Paint()
+        ..color = line.withValues(alpha: .7)
+        ..strokeWidth = 1.4;
+      for (var dx = l; dx < size.width - r; dx += 7) {
+        canvas.drawLine(
+          Offset(dx, ay),
+          Offset(math.min(dx + 4, size.width - r), ay),
+          dash,
+        );
+      }
+      if (averageLabel != null) {
+        final tp = _text(averageLabel!, line, bold: true);
+        final at = Offset(l + 4, ay - tp.height - 3);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(at.dx - 4, at.dy - 1, tp.width + 8, tp.height + 2),
+            const Radius.circular(6),
+          ),
+          Paint()..color = surface,
+        );
+        tp.paint(canvas, at);
+      }
     }
     if (selected != null) {
       canvas.drawLine(
@@ -379,6 +429,8 @@ class _LinePainter extends CustomPainter {
       old.progress != progress ||
       old.values != values ||
       old.selected != selected ||
+      old.average != average ||
+      old.averageLabel != averageLabel ||
       old.line != line;
 }
 
