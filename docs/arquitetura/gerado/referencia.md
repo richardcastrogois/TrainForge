@@ -1,6 +1,6 @@
 # Referência técnica extraída do código
 
-> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `8bb97f2daeec45f1`.
+> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `1e9c88c1c2be49ec`.
 
 [Arquitetura explicada](../README.md) · [APIs](../diagramas/apis.md) · [Banco e colunas](../diagramas/banco.md) · [Backlog](../../execucao/v1/backlog.md)
 
@@ -64,7 +64,7 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | FoodCatalogCreditsPage | [lib/shared/widgets/food_catalog_credits_page.dart:10](../../../lib/shared/widgets/food_catalog_credits_page.dart) |
 | FoodGoalSourcesPage | [lib/shared/widgets/food_goal_sources_page.dart:11](../../../lib/shared/widgets/food_goal_sources_page.dart) |
 | EvolutionPage | [lib/shared/widgets/product_overviews.dart:103](../../../lib/shared/widgets/product_overviews.dart) |
-| ProductShell | [lib/shared/widgets/product_shell.dart:35](../../../lib/shared/widgets/product_shell.dart) |
+| ProductShell | [lib/shared/widgets/product_shell.dart:36](../../../lib/shared/widgets/product_shell.dart) |
 | StartupPage | [lib/shared/widgets/startup_page.dart:6](../../../lib/shared/widgets/startup_page.dart) |
 
 | Origem | Widget referenciado | Fonte |
@@ -137,11 +137,11 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | EvaluationGuidePage | FoodPage | [lib/shared/widgets/evaluation_guide_page.dart:121](../../../lib/shared/widgets/evaluation_guide_page.dart) |
 | EvolutionPage | ActivityPage | [lib/shared/widgets/product_overviews.dart:145](../../../lib/shared/widgets/product_overviews.dart) |
 | EvolutionPage | TodayPage | [lib/shared/widgets/product_overviews.dart:52](../../../lib/shared/widgets/product_overviews.dart) |
-| ProductShell | CatalogPage | [lib/shared/widgets/product_shell.dart:193](../../../lib/shared/widgets/product_shell.dart) |
-| ProductShell | MealDraftPage | [lib/shared/widgets/product_shell.dart:167](../../../lib/shared/widgets/product_shell.dart) |
-| ProductShell | NutritionPage | [lib/shared/widgets/product_shell.dart:145](../../../lib/shared/widgets/product_shell.dart) |
-| ProductShell | AccountPage | [lib/shared/widgets/product_shell.dart:272](../../../lib/shared/widgets/product_shell.dart) |
-| ProductShell | EvolutionPage | [lib/shared/widgets/product_shell.dart:370](../../../lib/shared/widgets/product_shell.dart) |
+| ProductShell | CatalogPage | [lib/shared/widgets/product_shell.dart:211](../../../lib/shared/widgets/product_shell.dart) |
+| ProductShell | MealDraftPage | [lib/shared/widgets/product_shell.dart:185](../../../lib/shared/widgets/product_shell.dart) |
+| ProductShell | NutritionPage | [lib/shared/widgets/product_shell.dart:163](../../../lib/shared/widgets/product_shell.dart) |
+| ProductShell | AccountPage | [lib/shared/widgets/product_shell.dart:291](../../../lib/shared/widgets/product_shell.dart) |
+| ProductShell | EvolutionPage | [lib/shared/widgets/product_shell.dart:389](../../../lib/shared/widgets/product_shell.dart) |
 
 ## Flutter: chamadas e registros Go
 

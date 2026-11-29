@@ -58,6 +58,21 @@ abstract interface class NutritionPreview {
   );
 }
 
+/// One day of the diary: its entries (newest first) and its totals, shaped
+/// like [NutritionRepository.summary].
+class DiaryDay {
+  final List<Json> entries;
+  final Json summary;
+  const DiaryDay(this.entries, this.summary);
+}
+
+/// Reads many days in one pass over the diary (the history needs whole
+/// months; one read per day and per page froze the screen).
+abstract interface class DiaryDays {
+  /// Keyed by day (`yyyy-MM-dd`); each day with its own time zone.
+  Future<Map<String, DiaryDay>> diaryDays(List<(String, String)> days);
+}
+
 abstract interface class LocalizedNutritionRepository {
   Future<NutritionPageData> localizedEntries(
     String day,

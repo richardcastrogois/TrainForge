@@ -246,4 +246,13 @@ Aprovado pelo autor a partir do esboço "Histórico mensal e registro de aliment
 - **Ícone do peso:** corpo com "kg" ao lado, desenhado no app (`WeighIcon`), sem caixa, porque os botões do "+" não têm nome.
 - **Monte o prato:** "Registrar refeição" abre o prato (`MealDraftPage`): nome pelo horário, kcal e macros somados dos valores da fonte de cada alimento (mesmo cálculo do diário, `NutritionPreview`), − e + de meia medida caseira da fonte (ou 10 g/ml), "Trocar", remover e adicionar; valor ausente na fonte deixa o total em branco. Salvar como modelo ficou para depois.
 - **Regras do app** listadas em Fontes e transparência: médias só com dias registrados e comparação com o mês anterior inteiro; passo do − e + e nome da refeição pelo horário.
-- **Topo flutuante:** logo, nome e foto flutuam sobre as páginas das abas, sem faixa de cor atrás; só um desfoque leve (25% escolhido pelo autor = 4 px, mais fraco na borda de baixo). As páginas começam abaixo do topo (`FloatingHeaderInset`) e o puxar-para-atualizar aparece abaixo dele.
+- **Topo flutuante:** logo, nome e foto flutuam sobre as páginas das abas, sem faixa de cor atrás; só um desfoque leve (25% escolhido pelo autor = 4 px). Desde a 0.5.17 é uma única passada e só existe enquanto há conteúdo rolado sob o topo: três camadas de desfoque sobre as animações contínuas (garrafa, anel, botão verde) refaziam o desfoque a cada quadro e travavam o A34. As páginas começam abaixo do topo (`FloatingHeaderInset`) e o puxar-para-atualizar aparece abaixo dele.
+
+## Desempenho após o teste da 0.5.16 no A34
+
+O autor relatou travamentos ao carregar e ao registrar durante animações. Causas encontradas no código:
+
+- **Desfoque do topo:** três `BackdropFilter` sempre ativos sobre animações que não param. Agora uma passada, ligada só quando a página rolou (`ProductShell._onScroll`, por aba).
+- **Histórico:** cada dia (e cada página de 10 itens) lia e decodificava o diário inteiro; dois meses davam ~180 leituras na thread da tela. Agora `DiaryDays.diaryDays` lê o diário uma vez e separa por dia (mesmos itens e totais do `entries`/`summary`, coberto por teste).
+- **Prato:** cada − / + relia do catálogo todos os itens. A prévia guarda as versões já lidas (versão de alimento não muda); salvar continua lendo o alimento.
+- **Pendente (anterior à 0.5.16):** cada registro de água ainda relê o diário algumas vezes; cresce com o número de registros.

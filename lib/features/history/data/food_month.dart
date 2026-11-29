@@ -11,6 +11,13 @@ Future<List<Json>> dayEntries(
   DateTime day,
 ) async {
   final date = DateTime(day.year, day.month, day.day, 12);
+  if (repository is DiaryDays) {
+    final key = localDay(date);
+    final days = await (repository as DiaryDays).diaryDays([
+      (key, offsetZone(date)),
+    ]);
+    return [...?days[key]?.entries.where((e) => e['deletedAt'] == null)];
+  }
   final items = <Json>[];
   String? cursor;
   do {
@@ -32,39 +39,70 @@ Future<FoodMonth> loadFoodMonth(
   Month month,
   DateTime now,
 ) async {
-  final days = await Future.wait([
+  final dates = [
     for (var n = 1; n <= month.daysUntil(now); n++)
-      _day(repository, DateTime(month.year, month.month, n, 12)),
-  ]);
+      DateTime(month.year, month.month, n, 12),
+  ];
+  if (repository is DiaryDays) {
+    // The whole month in one read of the diary.
+    try {
+      final days = await (repository as DiaryDays).diaryDays([
+        for (final d in dates) (localDay(d), offsetZone(d)),
+      ]);
+      return {
+        for (final d in dates)
+          if (days[localDay(d)] case final day?)
+            d.day: _foodDay(
+              day.entries.where((e) => e['deletedAt'] == null),
+              day.summary,
+            ),
+      };
+    } catch (_) {
+      return {};
+    }
+  }
+  final days = await Future.wait([for (final d in dates) _day(repository, d)]);
   return {for (final (i, day) in days.indexed) i + 1: ?day};
 }
 
 Future<FoodDay?> _day(NutritionRepository repository, DateTime date) async {
   try {
     final items = await dayEntries(repository, date);
-    var water = 0.0, ate = false;
-    for (final item in items) {
-      if (item['foodId'] == waterFoodId) {
-        water += double.tryParse('${item['quantity']}') ?? 0;
-      } else {
-        ate = true;
-      }
-    }
-    int? kcal;
-    if (ate) {
+    Json? summary;
+    if (items.any((e) => e['foodId'] != waterFoodId)) {
       try {
-        final text = dailyEnergy(
-          await repository.summary(localDay(date), offsetZone(date)),
-        );
-        kcal = text == null
-            ? null
-            : double.tryParse(text.replaceAll(',', '.'))?.round();
+        summary = await repository.summary(localDay(date), offsetZone(date));
       } catch (_) {
-        kcal = null;
+        summary = null;
       }
     }
-    return FoodDay(waterMl: water.round(), ate: ate, kcal: kcal);
+    return _foodDay(items, summary);
   } catch (_) {
     return null;
   }
+}
+
+/// Water, whether anything was eaten and the day's kcal (from the summary,
+/// only when something was eaten).
+FoodDay _foodDay(Iterable<Json> items, Json? summary) {
+  var water = 0.0, ate = false;
+  for (final item in items) {
+    if (item['foodId'] == waterFoodId) {
+      water += double.tryParse('${item['quantity']}') ?? 0;
+    } else {
+      ate = true;
+    }
+  }
+  int? kcal;
+  if (ate && summary != null) {
+    try {
+      final text = dailyEnergy(summary);
+      kcal = text == null
+          ? null
+          : double.tryParse(text.replaceAll(',', '.'))?.round();
+    } catch (_) {
+      kcal = null;
+    }
+  }
+  return FoodDay(waterMl: water.round(), ate: ate, kcal: kcal);
 }

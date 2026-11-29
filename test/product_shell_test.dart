@@ -189,6 +189,42 @@ void main() {
       expect(t.takeException(), isNull);
     },
   );
+  testWidgets('the header blurs only while content is under it', (t) async {
+    final auth = AuthController(SessionFixture())..profile = fixtureProfile;
+    addTearDown(auth.dispose);
+    await t.pumpWidget(
+      MaterialApp(
+        theme: TrainForgeTheme.light,
+        home: ProductShell(
+          controller: auth,
+          nutritionRepository: FakeNutrition(),
+          pageBuilder: (destination) =>
+              destination == TrainForgeDestination.today
+              ? ListView(
+                  children: [
+                    for (var i = 0; i < 40; i++)
+                      SizedBox(height: 80, child: Text('linha $i')),
+                  ],
+                )
+              : Text(destination.label),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    // At the top there is nothing to blur: no blur pass at all.
+    expect(find.byType(BackdropFilter), findsNothing);
+    await t.drag(find.byType(ListView), const Offset(0, -300));
+    await t.pumpAndSettle();
+    expect(find.byType(BackdropFilter), findsOneWidget);
+    await t.tap(find.byTooltip('Treinos').first);
+    await t.pumpAndSettle();
+    expect(find.byType(BackdropFilter), findsNothing);
+    await t.tap(find.byTooltip('Hoje').first);
+    await t.pumpAndSettle();
+    // Each tab keeps its own scroll, so the blur comes back with it.
+    expect(find.byType(BackdropFilter), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
   testWidgets(
     'profile survives offline refresh and account erasure removes private routes',
     (t) async {

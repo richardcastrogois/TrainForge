@@ -21,7 +21,8 @@ class OfflineNutritionRepository extends ChangeNotifier
         NutritionRepository,
         LocalizedNutritionRepository,
         MealRepository,
-        NutritionPreview {
+        NutritionPreview,
+        DiaryDays {
   final NutritionLocalStore store;
   final LocalFoodRepository catalog;
   final bool autoSync;
@@ -122,7 +123,21 @@ class OfflineNutritionRepository extends ChangeNotifier
     String foodVersion,
     String quantity,
     String unit,
-  ) async => scaleCanonical(await _food(foodId, foodVersion), quantity, unit);
+  ) async {
+    // A food version never changes, so the plate's - / + reuse it instead
+    // of reading it again on every tap. Only the preview reads this copy;
+    // saving still reads the food itself.
+    final key = '$foodId@$foodVersion';
+    final food = _previewFoods.remove(key) ?? await _food(foodId, foodVersion);
+    _previewFoods[key] = food;
+    if (_previewFoods.length > 64) {
+      _previewFoods.remove(_previewFoods.keys.first);
+    }
+    return scaleCanonical(food, quantity, unit);
+  }
+
+  /// Recently previewed food versions (least recent first).
+  final _previewFoods = <String, Json>{};
 
   Future<Json> _food(String id, String version) async {
     if (id.startsWith('own:')) {
@@ -436,30 +451,55 @@ class OfflineNutritionRepository extends ChangeNotifier
     _saved();
   }
 
-  Future<List<Json>> _day(String day, String zone) async {
-    final entries = await store.resources('entry');
+  Future<List<Json>> _day(String day, String zone) async =>
+      (await diaryDays([(day, zone)]))[day]!.entries;
+
+  static int _zoneMinutes(String zone) {
     final offset = RegExp(r'^([+-])(\d{2}):(\d{2})$').firstMatch(zone);
     if (offset == null) {
       throw const FormatException('Unsupported timezone offset');
     }
-    final minutes =
-        (int.parse(offset[2]!) * 60 + int.parse(offset[3]!)) *
+    return (int.parse(offset[2]!) * 60 + int.parse(offset[3]!)) *
         (offset[1] == '-' ? -1 : 1);
-    return entries
-        .where(
-          (e) =>
-              localDay(
-                DateTime.parse(
-                  e['occurredAt'] as String,
-                ).toUtc().add(Duration(minutes: minutes)),
-              ) ==
-              day,
-        )
-        .toList()
-      ..sort(
-        (a, b) =>
-            (b['occurredAt'] as String).compareTo(a['occurredAt'] as String),
-      );
+  }
+
+  static Json _summary(String day, String zone, List<Json> values) => {
+    'date': day,
+    'timezone': zone,
+    ...exactTotals(values),
+    'confirmedTotals': exactTotals(
+      values.where((e) => e['syncState'] == 'confirmed').toList(),
+    ),
+  };
+
+  @override
+  Future<Map<String, DiaryDay>> diaryDays(List<(String, String)> days) async {
+    // One read of the diary; each entry's time is parsed once and sorted
+    // into its local day once per time zone asked for.
+    final entries = await store.resources('entry');
+    final times = [
+      for (final e in entries)
+        DateTime.parse(e['occurredAt'] as String).toUtc(),
+    ];
+    final byZone = <String, Map<String, List<Json>>>{};
+    final result = <String, DiaryDay>{};
+    for (final (day, zone) in days) {
+      final grouped = byZone.putIfAbsent(zone, () {
+        final shift = Duration(minutes: _zoneMinutes(zone));
+        final map = <String, List<Json>>{};
+        for (final (i, e) in entries.indexed) {
+          (map[localDay(times[i].add(shift))] ??= []).add(e);
+        }
+        return map;
+      });
+      final values = [...?grouped[day]]
+        ..sort(
+          (a, b) =>
+              (b['occurredAt'] as String).compareTo(a['occurredAt'] as String),
+        );
+      result[day] = DiaryDay(values, _summary(day, zone, values));
+    }
+    return result;
   }
 
   @override
@@ -515,15 +555,7 @@ class OfflineNutritionRepository extends ChangeNotifier
 
   @override
   Future<Json> summary(String day, String zone) async {
-    final values = await _day(day, zone);
-    return {
-      'date': day,
-      'timezone': zone,
-      ...exactTotals(values),
-      'confirmedTotals': exactTotals(
-        values.where((e) => e['syncState'] == 'confirmed').toList(),
-      ),
-    };
+    return _summary(day, zone, await _day(day, zone));
   }
 
   @override

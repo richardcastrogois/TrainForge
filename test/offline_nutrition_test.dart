@@ -246,6 +246,41 @@ void main() {
     },
   );
 
+  test('many days in one read match the day by day reads', () async {
+    final food = await repository.createFood(declaration, foodOperation);
+    // 02:30Z on the 18th is still the 17th at -03:00.
+    for (final (n, at) in [
+      (1, '2026-11-17T12:00:00Z'),
+      (2, '2026-11-18T02:30:00Z'),
+      (3, '2026-11-18T15:00:00Z'),
+    ]) {
+      await repository.saveEntry({
+        'foodId': food['id'],
+        'foodVersion': food['versionId'],
+        'quantity': '$n',
+        'unit': 'g',
+        'occurredAt': at,
+        'timezone': '-03:00',
+        'quantityEvidence': 'measured',
+        'revision': 0,
+      }, 'entry-op-$n');
+    }
+    final days = await repository.diaryDays([
+      ('2026-11-17', '-03:00'),
+      ('2026-11-18', '-03:00'),
+      ('2026-11-19', '-03:00'),
+    ]);
+    for (final day in ['2026-11-17', '2026-11-18', '2026-11-19']) {
+      final page = await repository.entries(day, '-03:00');
+      expect(
+        days[day]!.entries.map((e) => e['id']),
+        page.items.map((e) => e['id']),
+      );
+      expect(days[day]!.summary, await repository.summary(day, '-03:00'));
+    }
+    expect(days['2026-11-17']!.entries.length, 2);
+    expect(days['2026-11-19']!.entries, isEmpty);
+  });
   test('delete before first transmission cancels a pending create', () async {
     await intake();
     await repository.deleteEntry(

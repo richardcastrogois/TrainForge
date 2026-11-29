@@ -8,6 +8,7 @@ import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
 import 'package:trainforge/shared/widgets/app_loading.dart';
 import 'package:trainforge/features/catalog/presentation/catalog_controller.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/features/body/presentation/weigh_icon.dart';
@@ -59,6 +60,22 @@ class _ProductShellState extends State<ProductShell>
   static const _headerHeight = 80.0;
 
   TrainForgeDestination selected = TrainForgeDestination.today;
+
+  /// Whether content sits under the floating header, per tab. The blur only
+  /// runs then: at the top of a page there is nothing to blur, and a blur
+  /// over the looping animations costs a full pass every frame.
+  final _scrolled = <TrainForgeDestination, bool>{};
+  final _underHeader = ValueNotifier(false);
+
+  bool _onScroll(ScrollNotification n) {
+    if (n.depth == 0 && n.metrics.axis == Axis.vertical) {
+      final under = n.metrics.pixels > n.metrics.minScrollExtent + .5;
+      _scrolled[selected] = under;
+      _underHeader.value = under;
+    }
+    return false;
+  }
+
   final visited = {TrainForgeDestination.today};
   late final String accountId;
   late final NutritionRepository nutrition;
@@ -134,6 +151,7 @@ class _ProductShellState extends State<ProductShell>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     tabMotion.dispose();
+    _underHeader.dispose();
     daily.dispose();
     super.dispose();
   }
@@ -204,6 +222,7 @@ class _ProductShellState extends State<ProductShell>
       selected = value;
       visited.add(value);
     });
+    _underHeader.value = _scrolled[value] ?? false;
   }
 
   VoidCallback? get configure => configuration == null
@@ -432,23 +451,26 @@ class _ProductShellState extends State<ProductShell>
                                   context,
                                 ).copyWith(bottom: _navSpace),
                               ),
-                              child: FadeTransition(
-                                opacity: tabMotion.drive(
-                                  CurveTween(curve: Curves.easeOutCubic),
-                                ),
-                                child: IndexedStack(
-                                  index: selected.index,
-                                  children: [
-                                    for (final value
-                                        in TrainForgeDestination.values)
-                                      TickerMode(
-                                        enabled: value == selected,
-                                        child: ExcludeFocus(
-                                          excluding: value != selected,
-                                          child: page(value),
+                              child: NotificationListener<ScrollNotification>(
+                                onNotification: _onScroll,
+                                child: FadeTransition(
+                                  opacity: tabMotion.drive(
+                                    CurveTween(curve: Curves.easeOutCubic),
+                                  ),
+                                  child: IndexedStack(
+                                    index: selected.index,
+                                    children: [
+                                      for (final value
+                                          in TrainForgeDestination.values)
+                                        TickerMode(
+                                          enabled: value == selected,
+                                          child: ExcludeFocus(
+                                            excluding: value != selected,
+                                            child: page(value),
+                                          ),
                                         ),
-                                      ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -456,14 +478,14 @@ class _ProductShellState extends State<ProductShell>
                         ),
                         // Logo, name and photo float over the page: no band
                         // behind them, only a light blur (25%: 4 px) of what
-                        // scrolls under, fading out at the bottom edge.
+                        // scrolls under, only while something is under it.
                         Positioned(
                           top: 0,
                           left: 0,
                           right: 0,
                           child: Stack(
                             children: [
-                              const Positioned.fill(child: _HeaderBlur()),
+                              Positioned.fill(child: _HeaderBlur(_underHeader)),
                               FigmaHeader(
                                 name: profile.name,
                                 image: profile.image,
@@ -509,40 +531,21 @@ class _ProductShellState extends State<ProductShell>
   }
 }
 
-/// Light blur behind the floating header (no colour). The lower part blurs
-/// less so the edge does not draw a line.
+/// Light blur behind the floating header (no colour), one pass, and none
+/// at all while nothing is under the header.
 class _HeaderBlur extends StatelessWidget {
-  const _HeaderBlur();
+  final ValueListenable<bool> on;
+  const _HeaderBlur(this.on);
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Expanded(
-        flex: 7,
-        child: ClipRect(
-          child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-            child: const SizedBox.expand(),
-          ),
-        ),
-      ),
-      Expanded(
-        flex: 2,
-        child: ClipRect(
-          child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-            child: const SizedBox.expand(),
-          ),
-        ),
-      ),
-      Expanded(
-        flex: 1,
-        child: ClipRect(
-          child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: .8, sigmaY: .8),
-            child: const SizedBox.expand(),
-          ),
-        ),
-      ),
-    ],
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: on,
+    builder: (context, on, _) => on
+        ? ClipRect(
+            child: BackdropFilter(
+              filter: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+              child: const SizedBox.expand(),
+            ),
+          )
+        : const SizedBox.expand(),
   );
 }
