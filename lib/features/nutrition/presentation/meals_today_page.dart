@@ -43,7 +43,11 @@ class MealsTodayPage extends StatefulWidget {
   final FoodGoal goal;
   final NutritionRepository? diary;
   final DateTime Function() now;
-  final Future<void> Function({String? title, List<FoodReference> foods})?
+  final Future<void> Function({
+    String? title,
+    List<FoodReference> foods,
+    Map<String, String> quantities,
+  })?
   openPlate;
   final VoidCallback openDiary;
   const MealsTodayPage({
@@ -134,9 +138,11 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
       MaterialPageRoute(
         builder: (planContext) => MealPlanPage(
           kind: kind,
-          record: (foods) async {
+          diary: widget.diary,
+          now: widget.now,
+          record: (foods, quantities) async {
             Navigator.pop(planContext);
-            await open(title: title, foods: foods);
+            await open(title: title, foods: foods, quantities: quantities);
           },
         ),
       ),

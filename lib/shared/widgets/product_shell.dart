@@ -179,6 +179,7 @@ class _ProductShellState extends State<ProductShell>
   Future<void> openPlate({
     String? title,
     List<FoodReference> foods = const [],
+    Map<String, String> quantities = const {},
   }) async {
     final meals = nutrition;
     if (meals is! MealRepository) return;
@@ -193,6 +194,7 @@ class _ProductShellState extends State<ProductShell>
           sessionChanges: widget.controller,
           initialTitle: title,
           initialFoods: foods,
+          initialQuantities: quantities,
         ),
       ),
     );

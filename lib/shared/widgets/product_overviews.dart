@@ -30,7 +30,11 @@ class DailyOverview extends StatelessWidget {
   final VoidCallback? openVoice, openPhoto;
 
   /// "Monte o prato", when the diary can record meals.
-  final Future<void> Function({String? title, List<FoodReference> foods})?
+  final Future<void> Function({
+    String? title,
+    List<FoodReference> foods,
+    Map<String, String> quantities,
+  })?
   openPlate;
 
   /// The offline diary (water and today's meals), when available.

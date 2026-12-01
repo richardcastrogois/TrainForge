@@ -16,10 +16,13 @@ Iterable<String> shellLabelsEverywhere(String key) => [
 
 const _labels = <String, Map<String, String>>{
   'pt': {
+    'planKcal': '{k} kcal em {b}',
+    'planLast': 'última vez {q} {u}',
     'measureDue': 'Hora de medir',
     'measureReminder': 'Lembrete das medidas',
     'measureReminderHint': 'Avisa aqui quando fizer 7 dias sem medir',
-    'source_guia': 'Exemplos de refeições do plano (café, almoço, jantar e lanches)',
+    'source_guia':
+        'Exemplos de refeições do plano (café, almoço, jantar e lanches)',
     'source_taco': 'Calorias e nutrientes dos alimentos do plano',
     'historyTab_measures': "Medidas",
     'measuresNew': "Nova medição",
@@ -387,10 +390,13 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Não foi possível usar essa foto.',
   },
   'en': {
+    'planKcal': '{k} kcal in {b}',
+    'planLast': 'last time {q} {u}',
     'measureDue': 'Time to measure',
     'measureReminder': 'Measurement reminder',
     'measureReminderHint': 'Shows here after 7 days without measuring',
-    'source_guia': 'Meal examples in the plan (breakfast, lunch, dinner and snacks)',
+    'source_guia':
+        'Meal examples in the plan (breakfast, lunch, dinner and snacks)',
     'source_taco': 'Calories and nutrients of the foods in the plan',
     'historyTab_measures': "Measurements",
     'measuresNew': "New measurement",
@@ -755,10 +761,13 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Could not use this photo.',
   },
   'es': {
+    'planKcal': '{k} kcal en {b}',
+    'planLast': 'última vez {q} {u}',
     'measureDue': 'Hora de medir',
     'measureReminder': 'Recordatorio de medidas',
     'measureReminderHint': 'Avisa aquí tras 7 días sin medir',
-    'source_guia': 'Ejemplos de comidas del plan (desayuno, almuerzo, cena y meriendas)',
+    'source_guia':
+        'Ejemplos de comidas del plan (desayuno, almuerzo, cena y meriendas)',
     'source_taco': 'Calorías y nutrientes de los alimentos del plan',
     'historyTab_measures': "Medidas",
     'measuresNew': "Nueva medición",

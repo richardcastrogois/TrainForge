@@ -5,6 +5,7 @@ import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/food_reference/presentation/food_labels.dart';
 import 'package:trainforge/features/food_reference/presentation/food_page.dart';
 import 'package:trainforge/features/nutrition/domain/guia_meals.dart';
+import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/main_action.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
@@ -33,19 +34,31 @@ const guiaGroupIcons = {
 };
 
 /// One meal's plan: an example from the Guia Alimentar, one food per row
-/// with its group and "Trocar". "Outra sugestão" moves to the next example;
-/// "Registrar o que comi" opens the plate with these foods, where the
-/// person enters each amount (the Guia gives none).
+/// with its group, its kcal in 100 g from the source, the amount recorded
+/// the last time and "Trocar". "Outra sugestão" moves to the next example;
+/// "Registrar o que comi" opens the plate with these foods, each form
+/// starting from the last amount (the Guia gives none, so none is assumed
+/// for a food never recorded).
 class MealPlanPage extends StatefulWidget {
   /// The meal of the day ("breakfast", "lunch", ...).
   final String kind;
-  final Future<void> Function(List<FoodReference> foods) record;
+  final Future<void> Function(
+    List<FoodReference> foods,
+    Map<String, String> quantities,
+  )
+  record;
   final FoodRepository? repository;
+
+  /// The diary, to find the last amount of each food.
+  final NutritionRepository? diary;
+  final DateTime Function() now;
   const MealPlanPage({
     super.key,
     required this.kind,
     required this.record,
     this.repository,
+    this.diary,
+    this.now = DateTime.now,
   });
 
   @override
@@ -65,6 +78,15 @@ class _MealPlanPageState extends State<MealPlanPage> {
   List<_Row> rows = const [];
   bool loading = true;
   FoodRepository? _repository;
+
+  /// kcal in the source's basis (100 g), by food id; absent when unknown.
+  final kcal = <String, String>{};
+
+  /// The last amount recorded (quantity, unit), by food id.
+  final last = <String, (String, String)>{};
+
+  /// Days of diary read back for the last amounts (an app rule).
+  static const lookBack = 60;
 
   String get _examplesKey => switch (widget.kind) {
     'breakfast' || 'lunch' || 'dinner' => widget.kind,
@@ -98,6 +120,60 @@ class _MealPlanPageState extends State<MealPlanPage> {
       ];
       loading = false;
     });
+    await details([for (final f in found) ?f]);
+  }
+
+  /// kcal of each food and its last recorded amount, read after the rows
+  /// show so the plan appears at once.
+  Future<void> details(List<FoodReference> foods) async {
+    for (final food in foods) {
+      if (kcal.containsKey(food.id)) continue;
+      try {
+        final detail = await repository.detail(food);
+        for (final n in detail.nutrients) {
+          if (n.unit == 'kcal' && n.state == 'numeric' && n.value != null) {
+            kcal[food.id] = n.value!;
+            break;
+          }
+        }
+      } catch (_) {}
+    }
+    await lastAmounts(foods.map((f) => f.id).toSet());
+    if (mounted) setState(() {});
+  }
+
+  Future<void> lastAmounts(Set<String> ids) async {
+    final diary = widget.diary;
+    final missing = ids.difference(last.keys.toSet());
+    if (diary == null || missing.isEmpty) return;
+    final now = widget.now();
+    for (var d = 0; d < lookBack && missing.isNotEmpty; d++) {
+      final day = now.subtract(Duration(days: d));
+      String? cursor;
+      final items = <Json>[];
+      try {
+        do {
+          final page = await diary.entries(
+            localDay(day),
+            offsetZone(day),
+            cursor: cursor,
+          );
+          items.addAll(page.items);
+          cursor = page.cursor;
+        } while (cursor != null);
+      } catch (_) {
+        return;
+      }
+      items.sort(
+        (a, b) => '${b['occurredAt']}'.compareTo('${a['occurredAt']}'),
+      );
+      for (final e in items) {
+        final id = e['foodId'];
+        if (e['deletedAt'] != null || !missing.contains(id)) continue;
+        last[id as String] = ('${e['quantity']}', '${e['unit']}');
+        missing.remove(id);
+      }
+    }
   }
 
   Future<void> swap(int i) async {
@@ -116,6 +192,25 @@ class _MealPlanPageState extends State<MealPlanPage> {
       rows[i].food = picked;
       rows[i].name = picked.name;
     });
+    await details([picked]);
+  }
+
+  String note(BuildContext context, _Row r) {
+    String l(String k) => shellLabel(context, k);
+    final food = r.food;
+    if (food == null) return l('planNotFound');
+    final parts = <String>[
+      if (kcal[food.id] != null && food.basisQuantity != null)
+        l('planKcal')
+            .replaceAll('{k}', kcal[food.id]!)
+            .replaceAll('{b}', '${food.basisQuantity} ${food.basisUnit}'),
+      if (last[food.id] != null)
+        l('planLast')
+            .replaceAll('{q}', last[food.id]!.$1)
+            .replaceAll('{u}', last[food.id]!.$2),
+    ];
+    final source = food.sourceId == 'AL-TACO' ? 'TACO' : food.source.name;
+    return parts.isEmpty ? l('planFromTaco') : '${parts.join(' · ')} · $source';
   }
 
   @override
@@ -173,11 +268,7 @@ class _MealPlanPageState extends State<MealPlanPage> {
                       icon: guiaGroupIcons[r.group]!,
                       group: l('guiaGroup_${r.group.name}'),
                       name: r.food?.displayNameFor(locale) ?? r.name,
-                      note: r.food == null
-                          ? l('planNotFound')
-                          : r.food!.sourceId == 'AL-TACO'
-                          ? l('planFromTaco')
-                          : r.food!.source.name,
+                      note: note(context, r),
                       onSwap: () => swap(i),
                     ),
                     const SizedBox(height: 8),
@@ -197,7 +288,12 @@ class _MealPlanPageState extends State<MealPlanPage> {
               icon: Icons.check,
               onPressed: loading || ready.isEmpty
                   ? null
-                  : () => widget.record(ready),
+                  : () => widget.record(ready, {
+                      for (final f in ready)
+                        if (last[f.id] != null &&
+                            last[f.id]!.$2 == (f.basisUnit ?? 'g'))
+                          f.id: last[f.id]!.$1,
+                    }),
             ),
           ),
         ],

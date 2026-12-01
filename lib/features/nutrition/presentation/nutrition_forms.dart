@@ -47,6 +47,10 @@ class EntryFormPage extends StatefulWidget {
   final Json? entry;
   final bool prepareForMeal;
   final DateTime? initialWhen;
+
+  /// The amount to start with for a new entry (the last one recorded for
+  /// this food), in the food's basis unit; the person can change it.
+  final String? initialQuantity;
   const EntryFormPage({
     super.key,
     required this.food,
@@ -54,6 +58,7 @@ class EntryFormPage extends StatefulWidget {
     this.entry,
     this.prepareForMeal = false,
     this.initialWhen,
+    this.initialQuantity,
   }) : assert(!prepareForMeal || entry == null);
   @override
   State<EntryFormPage> createState() => _EntryFormPageState();
@@ -113,7 +118,7 @@ class _EntryFormPageState extends State<EntryFormPage> {
         ? widget.initialWhen ?? DateTime.now()
         : DateTime.parse(e['occurredAt'] as String).toLocal();
     unit = e?['unit'] as String? ?? widget.food.basisUnit ?? 'g';
-    quantity.text = e?['quantity'] as String? ?? '';
+    quantity.text = e?['quantity'] as String? ?? widget.initialQuantity ?? '';
     preparation.text = e == null
         ? ''
         : object(e['calculation'])['preparation'] as String;

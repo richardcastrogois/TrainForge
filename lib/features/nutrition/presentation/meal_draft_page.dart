@@ -37,6 +37,9 @@ class MealDraftPage extends StatefulWidget {
 
   /// Foods to start with (a meal plan): each one asks for its amount.
   final List<FoodReference> initialFoods;
+
+  /// The last amount recorded for a food (by food id), to start its form.
+  final Map<String, String> initialQuantities;
   const MealDraftPage({
     super.key,
     required this.repository,
@@ -48,6 +51,7 @@ class MealDraftPage extends StatefulWidget {
     this.initialWhen,
     this.initialTitle,
     this.initialFoods = const [],
+    this.initialQuantities = const {},
   });
   @override
   State<MealDraftPage> createState() => _MealDraftPageState();
@@ -185,17 +189,19 @@ class _MealDraftPageState extends State<MealDraftPage> {
   }
 
   /// The quantity form of the food (portions from its source or grams).
-  Future<Json?> prepare(FoodReference food) => Navigator.push<Json>(
-    context,
-    MaterialPageRoute(
-      builder: (_) => EntryFormPage(
-        food: food,
-        repository: widget.nutrition,
-        prepareForMeal: true,
-        initialWhen: controller.when,
-      ),
-    ),
-  );
+  Future<Json?> prepare(FoodReference food, {String? quantity}) =>
+      Navigator.push<Json>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => EntryFormPage(
+            food: food,
+            repository: widget.nutrition,
+            prepareForMeal: true,
+            initialWhen: controller.when,
+            initialQuantity: quantity,
+          ),
+        ),
+      );
 
   /// The plan's foods, one amount form after another; a closed form skips
   /// that food (the Guia gives no amount, so none is assumed).
@@ -204,7 +210,10 @@ class _MealDraftPageState extends State<MealDraftPage> {
       if (!mounted || !controller.active || controller.items.length >= 32) {
         return;
       }
-      final input = await prepare(food);
+      final input = await prepare(
+        food,
+        quantity: widget.initialQuantities[food.id],
+      );
       if (!mounted || !controller.active || input == null) continue;
       controller.add(food, input);
     }

@@ -34,7 +34,11 @@ class FoodBoard extends StatefulWidget {
   final VoidCallback? openVoice, openPhoto;
 
   /// The plate, with the meal's name when one is picked.
-  final Future<void> Function({String? title, List<FoodReference> foods})?
+  final Future<void> Function({
+    String? title,
+    List<FoodReference> foods,
+    Map<String, String> quantities,
+  })?
   openPlate;
   const FoodBoard({
     super.key,
