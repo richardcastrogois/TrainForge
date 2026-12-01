@@ -537,10 +537,7 @@ class _BodyPageState extends State<BodyPage> {
           _Panel(
             child: Row(
               children: [
-                const Icon(
-                  Icons.straighten,
-                  color: TrainForgeTheme.highlight,
-                ),
+                const Icon(Icons.straighten, color: TrainForgeTheme.highlight),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

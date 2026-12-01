@@ -195,4 +195,13 @@ const bodySources = [
     'source_isak',
     link: 'https://www.isak.global/',
   ),
+  FoodReferenceSource(
+    'Hodgdon JA, Beckett MB. Prediction of percent body fat for U.S. Navy '
+        'men (Report 84-11) and women (Report 84-29) from body '
+        'circumferences and height. San Diego: Naval Health Research '
+        'Center; 1984.',
+    '',
+    'source_navy',
+    link: 'https://apps.dtic.mil/sti/tr/pdf/ADA143890.pdf',
+  ),
 ];

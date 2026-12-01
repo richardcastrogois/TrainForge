@@ -14,7 +14,14 @@
 ///   male reference body and 0.85 with the female one (WHO, 2008).
 /// * The other sites have no official band: the app shows only how they
 ///   change.
+/// * Estimated body fat: U.S. Navy circumference equations (Hodgdon &
+///   Beckett, Naval Health Research Center reports 84-11, men, and 84-29,
+///   women, 1984). Male body: abdomen at the navel and neck; female body:
+///   waist, hip and neck; both with height, in inches. Standard error about
+///   3.5 percentage points: shown as an estimate for the trend only.
 library;
+
+import 'dart:math' as math;
 
 /// Where the tape goes, top to bottom. [basic] are the two with official
 /// bands; the full set follows the ISAK restricted profile's girths.
@@ -24,6 +31,9 @@ enum MeasureSite {
   arm,
   armFlexed,
   waist,
+
+  /// Abdomen at the navel (for the estimated body fat of the male body).
+  abdomen,
   hip,
   thigh,
   calf;
@@ -32,7 +42,7 @@ enum MeasureSite {
 
   /// The flexed arm is not asked any more (people could not tell it from
   /// the relaxed one); records that have it still show it.
-  static const full = [neck, chest, arm, waist, hip, thigh, calf];
+  static const full = [neck, chest, arm, waist, abdomen, hip, thigh, calf];
 }
 
 /// One day of measurements, in centimetres with one decimal.
@@ -126,6 +136,36 @@ bool measureDue(List<Measurement> all, DateTime now) {
   final today = DateTime(now.year, now.month, now.day);
   return today.difference(all.last.day).inDays >= 7;
 }
+
+/// Estimated body fat (%) by the U.S. Navy equations for the chosen body;
+/// null when a site, the height or the body is missing, or the result is
+/// outside 2–60%.
+double? navyBodyFat({
+  required String? reference,
+  required int? heightCm,
+  double? neck,
+  double? waist,
+  double? abdomen,
+  double? hip,
+}) {
+  if (heightCm == null || neck == null) return null;
+  double lg(double cm) => math.log(cm / 2.54) / math.ln10;
+  final height = heightCm.toDouble();
+  final double value;
+  if (reference == 'male') {
+    if (abdomen == null || abdomen <= neck) return null;
+    value = 86.010 * lg(abdomen - neck) - 70.041 * lg(height) + 36.76;
+  } else if (reference == 'female') {
+    if (waist == null || hip == null || waist + hip <= neck) return null;
+    value = 163.205 * lg(waist + hip - neck) - 97.684 * lg(height) - 78.387;
+  } else {
+    return null;
+  }
+  return value < 2 || value > 60 ? null : value;
+}
+
+/// The equations' standard error (percentage points), shown with the value.
+const navyError = 3.5;
 
 /// Waist-to-height bands (NICE NG246, 2025).
 enum WaistHeightBand {

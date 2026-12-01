@@ -16,6 +16,20 @@ Iterable<String> shellLabelsEverywhere(String key) => [
 
 const _labels = <String, Map<String, String>>{
   'pt': {
+    'site_abdomen': "Abdômen (umbigo)",
+    'siteShort_abdomen': "abdômen",
+    'siteHow_abdomen':
+        "Na altura do umbigo. Fita reta em volta do corpo, sem apertar. Solte o ar normalmente e leia.",
+    'fatTitle': "Gordura estimada",
+    'fatValue': "{v}% ± {e}",
+    'fatNote':
+        "Fórmula da Marinha dos EUA (medidas e altura). Serve para ver a tendência, não como exame.",
+    'fatNeeds_male':
+        "Gordura estimada: meça pescoço e abdômen no umbigo (e informe a altura).",
+    'fatNeeds_female':
+        "Gordura estimada: meça pescoço, cintura e quadril (e informe a altura).",
+    'source_navy':
+        "% de gordura estimado pelas medidas (erro de cerca de 3,5 pontos)",
     'planKcal': '{k} kcal em {b}',
     'planLast': 'última vez {q} {u}',
     'measureDue': 'Hora de medir',
@@ -390,6 +404,20 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Não foi possível usar essa foto.',
   },
   'en': {
+    'site_abdomen': "Abdomen (navel)",
+    'siteShort_abdomen': "abdomen",
+    'siteHow_abdomen':
+        "At the navel. Tape level around the body, not tight. Breathe out normally and read.",
+    'fatTitle': "Estimated body fat",
+    'fatValue': "{v}% ± {e}",
+    'fatNote':
+        "U.S. Navy formula (circumferences and height). For the trend, not a test.",
+    'fatNeeds_male':
+        "Estimated body fat: measure neck and abdomen at the navel (and add your height).",
+    'fatNeeds_female':
+        "Estimated body fat: measure neck, waist and hip (and add your height).",
+    'source_navy':
+        "Body fat estimated from circumferences (error about 3.5 points)",
     'planKcal': '{k} kcal in {b}',
     'planLast': 'last time {q} {u}',
     'measureDue': 'Time to measure',
@@ -761,6 +789,19 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Could not use this photo.',
   },
   'es': {
+    'site_abdomen': "Abdomen (ombligo)",
+    'siteShort_abdomen': "abdomen",
+    'siteHow_abdomen':
+        "A la altura del ombligo. Cinta recta alrededor del cuerpo, sin apretar. Suelta el aire y lee.",
+    'fatTitle': "Grasa estimada",
+    'fatValue': "{v}% ± {e}",
+    'fatNote':
+        "Fórmula de la Marina de EE. UU. (medidas y altura). Sirve para ver la tendencia, no como examen.",
+    'fatNeeds_male':
+        "Grasa estimada: mide cuello y abdomen en el ombligo (e indica tu altura).",
+    'fatNeeds_female':
+        "Grasa estimada: mide cuello, cintura y cadera (e indica tu altura).",
+    'source_navy': "Grasa estimada por las medidas (error de unos 3,5 puntos)",
     'planKcal': '{k} kcal en {b}',
     'planLast': 'última vez {q} {u}',
     'measureDue': 'Hora de medir',

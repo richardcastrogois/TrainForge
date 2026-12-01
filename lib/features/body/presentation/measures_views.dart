@@ -34,6 +34,7 @@ const _lines = {
     MeasureSite.arm: (18.0, 30.0, 84.0),
     MeasureSite.armFlexed: (18.0, 30.0, 78.0),
     MeasureSite.waist: (35.0, 85.0, 98.0),
+    MeasureSite.abdomen: (35.0, 85.0, 109.0),
     MeasureSite.hip: (34.0, 86.0, 122.0),
     MeasureSite.thigh: (64.0, 84.0, 150.0),
     MeasureSite.calf: (65.0, 81.0, 190.0),
@@ -44,6 +45,7 @@ const _lines = {
     MeasureSite.arm: (25.0, 36.0, 84.0),
     MeasureSite.armFlexed: (25.0, 36.0, 78.0),
     MeasureSite.waist: (40.0, 80.0, 94.0),
+    MeasureSite.abdomen: (39.0, 81.0, 108.0),
     MeasureSite.hip: (30.0, 90.0, 124.0),
     MeasureSite.thigh: (64.0, 86.0, 152.0),
     MeasureSite.calf: (65.0, 81.0, 190.0),
@@ -400,6 +402,14 @@ class _MeasuresCardState extends State<MeasuresCard> {
       latest[MeasureSite.hip]?.$2,
     );
     final cutoff = waistHipCutoff(reference);
+    final fat = navyBodyFat(
+      reference: reference,
+      heightCm: profile?.heightCm,
+      neck: latest[MeasureSite.neck]?.$2,
+      waist: latest[MeasureSite.waist]?.$2,
+      abdomen: latest[MeasureSite.abdomen]?.$2,
+      hip: latest[MeasureSite.hip]?.$2,
+    );
     return _Box(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -504,6 +514,38 @@ class _MeasuresCardState extends State<MeasuresCard> {
             whtr == null
                 ? Text(l('whtrNeedHeight'), style: muted)
                 : _WhtrBar(value: whtr),
+          // Estimated body fat: only with every site its equation needs.
+          if (fat != null)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: context.tf.soft,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l('fatTitle'),
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    Text(
+                      l('fatValue')
+                          .replaceAll('{v}', fat.round().toString())
+                          .replaceAll('{e}', _cm(context, navyError)),
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(l('fatNote'), style: muted),
+                  ],
+                ),
+              ),
+            )
+          else if (full)
+            Text(l('fatNeeds_$reference'), style: muted),
           if (whr != null && cutoff != null)
             Text(
               '${l('whr')}: ${_ratio(context, whr)} · '

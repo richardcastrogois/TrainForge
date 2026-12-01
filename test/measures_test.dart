@@ -72,4 +72,24 @@ void main() {
     expect(measureDue(all, DateTime(2026, 11, 30, 23)), isFalse);
     expect(measureDue(all, DateTime(2026, 12, 1, 7)), isTrue);
   });
+
+  test('estimated body fat follows the U.S. Navy equations', () {
+    expect(
+      navyBodyFat(reference: 'male', heightCm: 178, neck: 38, abdomen: 90),
+      closeTo(20.27, .01),
+    );
+    expect(
+      navyBodyFat(
+        reference: 'female',
+        heightCm: 165,
+        neck: 32,
+        waist: 75,
+        hip: 100,
+      ),
+      closeTo(30.24, .01),
+    );
+    // A missing site, height or body gives no number.
+    expect(navyBodyFat(reference: 'male', heightCm: 178, neck: 38), isNull);
+    expect(navyBodyFat(reference: null, heightCm: 178, neck: 38), isNull);
+  });
 }
