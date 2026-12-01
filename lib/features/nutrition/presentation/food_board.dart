@@ -13,6 +13,7 @@ import 'package:trainforge/features/nutrition/domain/day_meals.dart';
 import 'package:trainforge/features/nutrition/domain/food_goals.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:trainforge/features/nutrition/presentation/daily_summary_controller.dart';
+import 'package:trainforge/features/nutrition/presentation/eating_style_cards.dart';
 import 'package:trainforge/features/nutrition/presentation/hydration_card.dart';
 import 'package:trainforge/features/nutrition/presentation/meals_today_page.dart';
 import 'package:trainforge/features/onboarding/body_reference_sheet.dart';
@@ -478,6 +479,8 @@ class _DayCard extends StatelessWidget {
                   label: l('goal_${goal.id}'),
                 ),
               ),
+              const SizedBox(width: 6),
+              const Flexible(child: FastingPill()),
               const Spacer(),
               TextButton(
                 onPressed: onAdjust,

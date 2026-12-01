@@ -6,6 +6,7 @@ import 'package:trainforge/features/food_reference/presentation/food_labels.dart
 import 'package:trainforge/features/food_reference/presentation/food_page.dart';
 import 'package:trainforge/features/nutrition/domain/guia_meals.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
+import 'package:trainforge/features/nutrition/presentation/eating_style_cards.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/main_action.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
@@ -269,6 +270,7 @@ class _MealPlanPageState extends State<MealPlanPage> {
                       group: l('guiaGroup_${r.group.name}'),
                       name: r.food?.displayNameFor(locale) ?? r.name,
                       note: note(context, r),
+                      fit: FitChip(taco: r.name),
                       onSwap: () => swap(i),
                     ),
                     const SizedBox(height: 8),
@@ -374,12 +376,16 @@ class _FoodRow extends StatelessWidget {
   final IconData icon;
   final String group, name, note;
   final VoidCallback onSwap;
+
+  /// How the food fits "Seu jeito de comer".
+  final Widget fit;
   const _FoodRow({
     required this.icon,
     required this.group,
     required this.name,
     required this.note,
     required this.onSwap,
+    this.fit = const SizedBox.shrink(),
   });
 
   @override
@@ -426,6 +432,7 @@ class _FoodRow extends StatelessWidget {
                   note,
                   style: TextStyle(fontSize: 11.5, color: context.tf.muted),
                 ),
+                fit,
               ],
             ),
           ),

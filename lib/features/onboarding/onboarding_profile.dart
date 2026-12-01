@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:trainforge/features/body/domain/body.dart';
 import 'package:trainforge/features/body/domain/measures.dart';
+import 'package:trainforge/features/nutrition/domain/eating_style.dart';
 
 /// First-use answers that prepare the app. Every answer is optional and can be
 /// changed later. Kept encrypted on this device only (never sent to the API).
@@ -49,6 +50,12 @@ class OnboardingProfile {
   /// Origin for the BMI bands (see `bmiOrigins`); optional, never inferred.
   final String? origin;
 
+  /// "Seu jeito de comer" (see `eatingStyles`); marks the meal plans only.
+  final Set<String> eatingStyle;
+
+  /// Fasting: kind (`fastKinds`) and the person's own hours ("HH:mm").
+  final String? fastKind, fastFrom, fastTo;
+
   const OnboardingProfile({
     this.gender,
     this.heightCm,
@@ -65,6 +72,10 @@ class OnboardingProfile {
     this.measureFull = false,
     this.measureReminder = true,
     this.origin,
+    this.eatingStyle = const {},
+    this.fastKind,
+    this.fastFrom,
+    this.fastTo,
   });
 
   static const bodyReferences = ['female', 'male'];
@@ -119,6 +130,11 @@ class OnboardingProfile {
     bool? measureFull,
     bool? measureReminder,
     String? origin,
+    Set<String>? eatingStyle,
+    String? fastKind,
+    String? fastFrom,
+    String? fastTo,
+    bool clearFast = false,
     bool clearHeight = false,
     bool clearWeight = false,
   }) => OnboardingProfile(
@@ -137,6 +153,10 @@ class OnboardingProfile {
     measureFull: measureFull ?? this.measureFull,
     measureReminder: measureReminder ?? this.measureReminder,
     origin: origin ?? this.origin,
+    eatingStyle: eatingStyle ?? this.eatingStyle,
+    fastKind: clearFast ? null : fastKind ?? this.fastKind,
+    fastFrom: fastFrom ?? this.fastFrom,
+    fastTo: fastTo ?? this.fastTo,
   );
 
   Map<String, dynamic> toJson() => {
@@ -157,6 +177,10 @@ class OnboardingProfile {
     if (measureFull) 'measureFull': true,
     if (!measureReminder) 'measureReminder': false,
     if (origin != null) 'origin': origin,
+    if (eatingStyle.isNotEmpty) 'eatingStyle': eatingStyle.toList()..sort(),
+    if (fastKind != null) 'fastKind': fastKind,
+    if (fastFrom != null) 'fastFrom': fastFrom,
+    if (fastTo != null) 'fastTo': fastTo,
   };
 
   /// Unknown or out-of-range values are dropped instead of trusted.
@@ -196,6 +220,19 @@ class OnboardingProfile {
       measureFull: j['measureFull'] == true,
       measureReminder: j['measureReminder'] != false,
       origin: bmiOrigins.contains(j['origin']) ? j['origin'] as String : null,
+      eatingStyle: {
+        for (final s in j['eatingStyle'] as List? ?? const [])
+          if (eatingStyles.contains(s)) s as String,
+      },
+      fastKind: fastKinds.contains(j['fastKind'])
+          ? j['fastKind'] as String
+          : null,
+      fastFrom: minutesOf(j['fastFrom'] as String?) == null
+          ? null
+          : j['fastFrom'] as String,
+      fastTo: minutesOf(j['fastTo'] as String?) == null
+          ? null
+          : j['fastTo'] as String,
     );
   }
 }
@@ -399,6 +436,25 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
   Future<void> saveMeasureFull(bool full) => notifier!.save(
     accountId,
     (profile ?? const OnboardingProfile()).copyWith(measureFull: full),
+  );
+
+  Future<void> saveEatingStyle(Set<String> styles) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(eatingStyle: styles),
+  );
+
+  Future<void> saveFast(String kind, String from, String to) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(
+      fastKind: kind,
+      fastFrom: from,
+      fastTo: to,
+    ),
+  );
+
+  Future<void> clearFast() => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(clearFast: true),
   );
 
   Future<void> saveOrigin(String origin) => notifier!.save(

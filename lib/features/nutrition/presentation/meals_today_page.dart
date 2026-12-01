@@ -6,6 +6,7 @@ import 'package:trainforge/features/nutrition/domain/food_goals.dart';
 import 'package:trainforge/features/nutrition/domain/meals.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
+import 'package:trainforge/features/nutrition/presentation/eating_style_cards.dart';
 import 'package:trainforge/features/nutrition/presentation/hydration_card.dart';
 import 'package:trainforge/features/nutrition/presentation/meal_plan_page.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
@@ -201,6 +202,10 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
                 .replaceAll('{t}', '${kinds.length}'),
             style: muted,
           ),
+          const SizedBox(height: 14),
+          FastingCard(now: widget.now),
+          const SizedBox(height: 10),
+          const EatingStyleCard(),
           const SizedBox(height: 14),
           if (saved == null)
             const Center(child: CircularProgressIndicator())
