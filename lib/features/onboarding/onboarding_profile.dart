@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:trainforge/features/body/domain/body.dart';
+import 'package:trainforge/features/body/domain/measures.dart';
 
 /// First-use answers that prepare the app. Every answer is optional and can be
 /// changed later. Kept encrypted on this device only (never sent to the API).
@@ -31,6 +32,16 @@ class OnboardingProfile {
   /// Suggest a weigh-in after 7 days without one (on by default).
   final bool weighReminder;
 
+  /// Body circumferences, oldest first (only with health data granted).
+  final List<Measurement> measures;
+
+  /// The silhouette the person picked for measures and the calculations
+  /// that depend on a body ('female' or 'male'); never taken from gender.
+  final String? bodyReference;
+
+  /// Measure every site (true) or only waist and hip.
+  final bool measureFull;
+
   const OnboardingProfile({
     this.gender,
     this.heightCm,
@@ -42,7 +53,12 @@ class OnboardingProfile {
     this.bottleMl,
     this.weighIns = const [],
     this.weighReminder = true,
+    this.measures = const [],
+    this.bodyReference,
+    this.measureFull = false,
   });
+
+  static const bodyReferences = ['female', 'male'];
 
   static const genders = ['woman', 'man', 'nonbinary', 'other', 'undisclosed'];
   static const foodGoals = [
@@ -89,6 +105,9 @@ class OnboardingProfile {
     int? bottleMl,
     List<WeighIn>? weighIns,
     bool? weighReminder,
+    List<Measurement>? measures,
+    String? bodyReference,
+    bool? measureFull,
     bool clearHeight = false,
     bool clearWeight = false,
   }) => OnboardingProfile(
@@ -102,6 +121,9 @@ class OnboardingProfile {
     bottleMl: bottleMl ?? this.bottleMl,
     weighIns: weighIns ?? this.weighIns,
     weighReminder: weighReminder ?? this.weighReminder,
+    measures: measures ?? this.measures,
+    bodyReference: bodyReference ?? this.bodyReference,
+    measureFull: measureFull ?? this.measureFull,
   );
 
   Map<String, dynamic> toJson() => {
@@ -117,6 +139,9 @@ class OnboardingProfile {
     if (bottleMl != null) 'bottleMl': bottleMl,
     if (weighIns.isNotEmpty) 'weighIns': [for (final w in weighIns) w.toJson()],
     if (!weighReminder) 'weighReminder': false,
+    if (measures.isNotEmpty) 'measures': [for (final m in measures) m.toJson()],
+    if (bodyReference != null) 'bodyReference': bodyReference,
+    if (measureFull) 'measureFull': true,
   };
 
   /// Unknown or out-of-range values are dropped instead of trusted.
@@ -146,6 +171,14 @@ class OnboardingProfile {
           ?WeighIn.fromJson(w),
       ]..sort((a, b) => a.day.compareTo(b.day)),
       weighReminder: j['weighReminder'] != false,
+      measures: [
+        for (final m in j['measures'] as List? ?? const [])
+          ?Measurement.fromJson(m),
+      ]..sort((a, b) => a.day.compareTo(b.day)),
+      bodyReference: bodyReferences.contains(j['bodyReference'])
+          ? j['bodyReference'] as String
+          : null,
+      measureFull: j['measureFull'] == true,
     );
   }
 }
@@ -305,6 +338,51 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
       ),
     );
   }
+
+  /// Records a day of circumferences (merged with that day's).
+  Future<void> saveMeasurement(Measurement entry) {
+    final current = profile ?? const OnboardingProfile();
+    return notifier!.save(
+      accountId,
+      current.copyWith(measures: addMeasurement(current.measures, entry)),
+    );
+  }
+
+  /// Replaces the measurements of that day (an edit from the history).
+  Future<void> replaceMeasurementDay(Measurement entry) {
+    final current = profile ?? const OnboardingProfile();
+    return notifier!.save(
+      accountId,
+      current.copyWith(measures: replaceMeasurement(current.measures, entry)),
+    );
+  }
+
+  /// Removes the measurements of that day.
+  Future<void> deleteMeasurement(DateTime day) {
+    final current = profile ?? const OnboardingProfile();
+    return notifier!.save(
+      accountId,
+      current.copyWith(
+        measures: [
+          for (final m in current.measures)
+            if (!(m.day.year == day.year &&
+                m.day.month == day.month &&
+                m.day.day == day.day))
+              m,
+        ],
+      ),
+    );
+  }
+
+  Future<void> saveBodyReference(String reference) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(bodyReference: reference),
+  );
+
+  Future<void> saveMeasureFull(bool full) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(measureFull: full),
+  );
 
   Future<void> saveWeighReminder(bool on) => notifier!.save(
     accountId,

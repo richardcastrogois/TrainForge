@@ -3,6 +3,7 @@ import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/activity/domain/activity_repository.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
+import 'package:trainforge/features/body/presentation/measures_views.dart';
 import 'package:trainforge/features/history/data/food_month.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/features/history/presentation/month_widgets.dart';
@@ -146,7 +147,7 @@ class _HistoryPageState extends State<HistoryPage> {
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
     final tabs = [
-      if (bodyAllowed(context)) HistoryTab.weight,
+      if (bodyAllowed(context)) ...[HistoryTab.weight, HistoryTab.measures],
       if (widget.nutrition != null) ...[HistoryTab.water, HistoryTab.energy],
       HistoryTab.workouts,
     ];
@@ -187,8 +188,11 @@ class _HistoryPageState extends State<HistoryPage> {
             ),
           ),
           const SizedBox(height: 10),
-          MonthNav(month: month, current: current, onChange: changeMonth),
-          const SizedBox(height: 12),
+          // Measures are few and far apart: all of them, not a month.
+          if (shown != HistoryTab.measures) ...[
+            MonthNav(month: month, current: current, onChange: changeMonth),
+            const SizedBox(height: 12),
+          ],
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 280),
             child: KeyedSubtree(
@@ -198,6 +202,7 @@ class _HistoryPageState extends State<HistoryPage> {
                   month: month,
                   now: widget.now(),
                 ),
+                HistoryTab.measures => const MeasuresHistoryView(),
                 HistoryTab.water => _water(context),
                 HistoryTab.energy => _energy(context),
                 HistoryTab.workouts => _workouts(context),

@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:intl/intl.dart'
+    show DateFormat, NumberFormat, toBeginningOfSentenceCase;
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/body.dart';
+import 'package:trainforge/features/body/presentation/measures_views.dart';
 import 'package:trainforge/features/body/presentation/weigh_icon.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/features/history/presentation/history_page.dart';
@@ -329,7 +331,10 @@ class BodyCard extends StatelessWidget {
               else if (last != null)
                 Flexible(
                   child: Text(
-                    MaterialLocalizations.of(context).formatShortDate(last.day),
+                    // Day and month only: the year never fits a small card.
+                    DateFormat.MMMd(
+                      Localizations.localeOf(context).toLanguageTag(),
+                    ).format(last.day),
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 11.5, color: context.tf.muted),
                   ),
@@ -470,12 +475,8 @@ class _BodyPageState extends State<BodyPage> {
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
             onHistory: () => openHistory(context, tab: HistoryTab.weight),
           ),
-          const SizedBox(height: 12),
-          MonthNav(
-            month: month,
-            current: current,
-            onChange: (m) => setState(() => month = m),
-          ),
+          // The current month only: other months are in the history (the
+          // calendar button beside the title).
           const SizedBox(height: 12),
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 280),
@@ -485,6 +486,7 @@ class _BodyPageState extends State<BodyPage> {
               now: widget.now(),
               tiles: false,
               list: false,
+              onAdd: () => showWeighIn(context),
             ),
           ),
           if (index != null) ...[
@@ -500,13 +502,8 @@ class _BodyPageState extends State<BodyPage> {
             const SizedBox(height: 12),
             _Panel(child: Text(l('bmiNeedHeight'), style: muted)),
           ],
-          const SizedBox(height: 14),
-          MainAction(
-            label: l('weighRecord'),
-            icon: Icons.add,
-            onPressed: () => showWeighIn(context),
-          ),
-          _MonthWeighIns(month: month, top: 12),
+          const SizedBox(height: 12),
+          const MeasuresCard(),
           const SizedBox(height: 12),
           _Panel(
             child: Row(
@@ -556,12 +553,16 @@ class WeightMonthView extends StatelessWidget {
 
   /// The month's weigh-ins under the chart (Corpo shows them lower down).
   final bool list;
+
+  /// "Registrar peso" as a small "+" beside the month (Corpo).
+  final VoidCallback? onAdd;
   const WeightMonthView({
     super.key,
     required this.month,
     required this.now,
     this.tiles = true,
     this.list = true,
+    this.onAdd,
   });
 
   @override
@@ -610,6 +611,29 @@ class WeightMonthView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // On Corpo (no tiles, no month picker) the card names its month.
+              if (!tiles) ...[
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        toBeginningOfSentenceCase(
+                          DateFormat.MMMM(
+                            Localizations.localeOf(context).toLanguageTag(),
+                          ).format(month.first),
+                        ),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    if (onAdd != null)
+                      CardAddButton(label: l('weighRecord'), onTap: onAdd!),
+                  ],
+                ),
+                const SizedBox(height: 6),
+              ],
               if (values.isEmpty)
                 Text(
                   l('historyEmpty'),
@@ -654,8 +678,7 @@ class WeightMonthView extends StatelessWidget {
 /// Nothing when the month has none.
 class _MonthWeighIns extends StatelessWidget {
   final Month month;
-  final double top;
-  const _MonthWeighIns({required this.month, this.top = 0});
+  const _MonthWeighIns({required this.month});
   @override
   Widget build(BuildContext context) {
     final scope = OnboardingScope.maybeOf(context);
@@ -666,7 +689,7 @@ class _MonthWeighIns extends StatelessWidget {
     ].reversed.toList();
     if (list.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: EdgeInsets.only(top: top),
+      padding: EdgeInsets.zero,
       child: MonthPanel(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1148,6 +1171,35 @@ class _LinePainter extends CustomPainter {
   @override
   bool shouldRepaint(_LinePainter old) =>
       old.t != t || old.weeks != weeks || old.points != points;
+}
+
+/// A small round green "+" for a card's own action; the label is read out
+/// and shown on long press.
+class CardAddButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+  const CardAddButton({super.key, required this.label, required this.onTap});
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: label,
+    child: Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: context.tf.primary,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox.square(
+            dimension: 40,
+            child: Icon(Icons.add, color: context.tf.onPrimary, size: 22),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _Panel extends StatelessWidget {

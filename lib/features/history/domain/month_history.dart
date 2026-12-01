@@ -14,7 +14,7 @@ import 'package:trainforge/features/activity/domain/activity_session.dart';
 import 'package:trainforge/features/body/domain/body.dart';
 
 /// The tabs of the history page.
-enum HistoryTab { weight, water, energy, workouts }
+enum HistoryTab { weight, measures, water, energy, workouts }
 
 /// A calendar month.
 class Month {

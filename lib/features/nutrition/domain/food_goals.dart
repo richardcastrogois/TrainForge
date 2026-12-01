@@ -164,4 +164,35 @@ const bodySources = [
     'source_bmi',
     link: 'https://iris.who.int/handle/10665/42330',
   ),
+  FoodReferenceSource(
+    'Rubino F, Cummings DE, Eckel RH, et al. Definition and diagnostic '
+        'criteria of clinical obesity. The Lancet Diabetes & Endocrinology. '
+        '2025;13(3):221–262.',
+    '10.1016/S2213-8587(24)00316-4',
+    'source_bmiScreening',
+  ),
+  FoodReferenceSource(
+    'National Institute for Health and Care Excellence. Overweight and '
+        'obesity management (NG246): identifying and assessing overweight, '
+        'obesity and central adiposity. London: NICE; 2025.',
+    '',
+    'source_whtr',
+    link: 'https://www.nice.org.uk/guidance/ng246',
+  ),
+  FoodReferenceSource(
+    'World Health Organization. Waist circumference and waist–hip ratio: '
+        'report of a WHO expert consultation, Geneva, 8–11 December 2008. '
+        'Geneva: WHO; 2011.',
+    '',
+    'source_whr',
+    link: 'https://iris.who.int/handle/10665/44583',
+  ),
+  FoodReferenceSource(
+    'Stewart A, Marfell-Jones M, Olds T, de Ridder H. International '
+        'Standards for Anthropometric Assessment. International Society for '
+        'the Advancement of Kinanthropometry (ISAK); 2011.',
+    '',
+    'source_isak',
+    link: 'https://www.isak.global/',
+  ),
 ];

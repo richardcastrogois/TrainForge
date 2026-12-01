@@ -16,9 +16,101 @@ Iterable<String> shellLabelsEverywhere(String key) => [
 
 const _labels = <String, Map<String, String>>{
   'pt': {
-    'source_guia':
-        'Exemplos de refeições do plano (café, almoço, jantar e lanches)',
+    'source_guia': 'Exemplos de refeições do plano (café, almoço, jantar e lanches)',
     'source_taco': 'Calorias e nutrientes dos alimentos do plano',
+    'historyTab_measures': "Medidas",
+    'measuresNew': "Nova medição",
+    'measuresSaveToday': "Salvar medidas de hoje",
+    'measuresCancel': "Cancelar",
+    'measuresAdd': "+ medir",
+    'measuresLast': "último {v} ({d})",
+    'measuresSince': "{d} desde {date}",
+    'measuresBodyChip': "Silhueta: {b}",
+    'measuresSources': "Fontes",
+    'measuresTapHint':
+        "Toque numa caixa para medir. A linha laranja mostra onde passar a fita.",
+    'measuresHistoryEmpty': "Nenhuma medida ainda. Meça em Corpo → Medidas.",
+    'measuresHalfHeight':
+        "Tracejado laranja: metade da sua altura ({v} cm), o limite da NICE.",
+    'measuresTotalChange': "{d} cm desde {date}",
+    'measuresRecords': "Registros",
+    'measuresSitesCount': "{n} pontos",
+    'measuresDayTitle': "Medidas de {d}",
+    'measuresEditSave': "Salvar alterações",
+    'measuresDelete': "Apagar registro",
+    'measuresDeleteAsk': "Apagar as medidas deste dia? Não dá para desfazer.",
+    'siteShort_neck': "pescoço",
+    'siteShort_chest': "peito",
+    'siteShort_arm': "braço",
+    'siteShort_armFlexed': "contraído",
+    'siteShort_waist': "cintura",
+    'siteShort_hip': "quadril",
+    'siteShort_thigh': "coxa",
+    'siteShort_calf': "panturrilha",
+    'measuresUse': 'Usar esta',
+    'measuresTitle': 'Medidas',
+    'measuresPick': 'Qual silhueta usar nas medidas?',
+    'measuresPickHint':
+        'Toque em uma para começar. Ela muda o desenho e a referência de cintura ÷ quadril, e você pode trocar quando quiser.',
+    'body_female': 'Feminina',
+    'body_male': 'Masculina',
+    'measuresBasic': 'Básico',
+    'measuresFull': 'Completo',
+    'measuresEmpty':
+        'Meça com uma fita para ver onde o corpo muda, além do peso.',
+    'measuresNow': 'Medir agora',
+    'measuresCompare': 'Comparar medidas',
+    'measuresSource':
+        'Pontos: ISAK. Cintura ÷ altura: NICE 2025. Cintura ÷ quadril: OMS 2008. Pescoço, peito, braço, coxa e panturrilha não têm faixa oficial: o app mostra só a evolução.',
+    'whtr': 'Cintura ÷ altura',
+    'whtr_healthy': 'saudável',
+    'whtr_increased': 'aumentado',
+    'whtr_high': 'alto',
+    'whtrNeedHeight':
+        'Informe a altura nas primeiras perguntas para ver cintura ÷ altura.',
+    'whr': 'Cintura ÷ quadril',
+    'whrRisk': 'acima da referência da OMS ({c})',
+    'whrOk': 'abaixo da referência da OMS ({c})',
+    'site_neck': 'Pescoço',
+    'site_chest': 'Peito',
+    'site_arm': 'Braço',
+    'site_armFlexed': 'Braço contraído',
+    'site_waist': 'Cintura',
+    'site_hip': 'Quadril',
+    'site_thigh': 'Coxa',
+    'site_calf': 'Panturrilha',
+    'siteHow_neck':
+        'Logo abaixo do pomo de adão. Cabeça reta, fita reta em volta do pescoço, sem apertar.',
+    'siteHow_chest':
+        'No meio do peito, braços soltos ao lado do corpo. Leia ao fim de uma respiração normal.',
+    'siteHow_arm':
+        'Braço direito solto. Fita no meio do braço, entre a ponta do ombro e o cotovelo.',
+    'siteHow_armFlexed':
+        'Braço direito na altura do ombro, cotovelo dobrado e bíceps contraído. Fita na parte mais grossa.',
+    'siteHow_waist':
+        'Ache a última costela e o topo do osso do quadril. Fita no meio, reta. Solte o ar normalmente e leia.',
+    'siteHow_hip':
+        'Pés juntos. Fita na parte mais larga do bumbum, reta em volta do corpo.',
+    'siteHow_thigh':
+        'Em pé, peso nas duas pernas. Fita na coxa direita, logo abaixo da dobra do bumbum.',
+    'siteHow_calf':
+        'Em pé, peso nas duas pernas. Fita na parte mais grossa da panturrilha direita.',
+    'measureStep': '{n} de {t}',
+    'measureTips':
+        'Mesma fita, lado direito, de manhã e antes de treinar. Meça duas vezes e anote a média.',
+    'measureInvalid': 'Use um valor entre 10 e 250 cm.',
+    'measureNext': 'Próxima',
+    'measureSave': 'Salvar medidas',
+    'measureSkip': 'Pular este ponto',
+    'compareTitle': 'Comparar medidas',
+    'compareWeight': 'Peso',
+    'compareRead':
+        'A cintura diminuiu e {s} aumentou. A fita não separa gordura de músculo, mas é um bom sinal de mudança na barriga.',
+    'source_bmiScreening':
+        'IMC como triagem, a ser confirmado com cintura ou gordura corporal',
+    'source_whtr': 'Faixas de cintura ÷ altura e como medir a cintura',
+    'source_whr': 'Cintura ÷ quadril de risco (0,90 masculina e 0,85 feminina)',
+    'source_isak': 'Onde passar a fita em cada ponto',
     'planHint': 'Sugestão, não obrigação. Troque o que quiser.',
     'planFromGuia': 'Exemplo do Guia Alimentar',
     'planMissing': 'Sem dados na TACO: {f}',
@@ -133,7 +225,7 @@ const _labels = <String, Map<String, String>>{
     'bmi_over': 'Sobrepeso',
     'bmi_obese': 'Obesidade',
     'bmiNote':
-        'Peso ÷ altura². Faixas da OMS para adultos. É uma referência: não vale para menores de 18, gestantes e quem tem muita massa muscular.',
+        'Peso ÷ altura². Faixas da OMS para adultos. O IMC é uma triagem, não um diagnóstico: junto com a cintura mostra melhor onde está a gordura (Lancet 2025). Não vale para menores de 18, gestantes e quem tem muita massa muscular.',
     'weighQuestion': 'Quanto você pesa?',
     'weighLess': 'Menos 0,1 kg',
     'weighMore': 'Mais 0,1 kg',
@@ -292,9 +384,103 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Não foi possível usar essa foto.',
   },
   'en': {
-    'source_guia':
-        'Meal examples in the plan (breakfast, lunch, dinner and snacks)',
+    'source_guia': 'Meal examples in the plan (breakfast, lunch, dinner and snacks)',
     'source_taco': 'Calories and nutrients of the foods in the plan',
+    'historyTab_measures': "Measurements",
+    'measuresNew': "New measurement",
+    'measuresSaveToday': "Save today's measurements",
+    'measuresCancel': "Cancel",
+    'measuresAdd': "+ measure",
+    'measuresLast': "last {v} ({d})",
+    'measuresSince': "{d} since {date}",
+    'measuresBodyChip': "Silhouette: {b}",
+    'measuresSources': "Sources",
+    'measuresTapHint':
+        "Tap a box to measure. The orange line shows where the tape goes.",
+    'measuresHistoryEmpty':
+        "No measurements yet. Measure in Body → Measurements.",
+    'measuresHalfHeight':
+        "Dashed orange: half your height ({v} cm), the NICE limit.",
+    'measuresTotalChange': "{d} cm since {date}",
+    'measuresRecords': "Records",
+    'measuresSitesCount': "{n} sites",
+    'measuresDayTitle': "Measurements of {d}",
+    'measuresEditSave': "Save changes",
+    'measuresDelete': "Delete record",
+    'measuresDeleteAsk':
+        "Delete this day's measurements? This cannot be undone.",
+    'siteShort_neck': "neck",
+    'siteShort_chest': "chest",
+    'siteShort_arm': "arm",
+    'siteShort_armFlexed': "flexed",
+    'siteShort_waist': "waist",
+    'siteShort_hip': "hip",
+    'siteShort_thigh': "thigh",
+    'siteShort_calf': "calf",
+    'measuresUse': 'Use this one',
+    'measuresTitle': 'Measurements',
+    'measuresPick': 'Which silhouette for your measurements?',
+    'measuresPickHint':
+        'Tap one to start. It changes the drawing and the waist ÷ hip reference, and you can switch any time.',
+    'body_female': 'Female',
+    'body_male': 'Male',
+    'measuresBasic': 'Basic',
+    'measuresFull': 'Full',
+    'measuresEmpty':
+        'Measure with a tape to see where your body changes, beyond weight.',
+    'measuresNow': 'Measure now',
+    'measuresCompare': 'Compare measurements',
+    'measuresSource':
+        'Sites: ISAK. Waist ÷ height: NICE 2025. Waist ÷ hip: WHO 2008. Neck, chest, arm, thigh and calf have no official band: the app shows only how they change.',
+    'whtr': 'Waist ÷ height',
+    'whtr_healthy': 'healthy',
+    'whtr_increased': 'increased',
+    'whtr_high': 'high',
+    'whtrNeedHeight':
+        'Add your height in the first questions to see waist ÷ height.',
+    'whr': 'Waist ÷ hip',
+    'whrRisk': 'above the WHO reference ({c})',
+    'whrOk': 'below the WHO reference ({c})',
+    'site_neck': 'Neck',
+    'site_chest': 'Chest',
+    'site_arm': 'Arm',
+    'site_armFlexed': 'Arm, flexed',
+    'site_waist': 'Waist',
+    'site_hip': 'Hip',
+    'site_thigh': 'Thigh',
+    'site_calf': 'Calf',
+    'siteHow_neck':
+        'Just below the Adam\'s apple. Head straight, tape level around the neck, not tight.',
+    'siteHow_chest':
+        'Mid chest, arms relaxed at your sides. Read at the end of a normal breath out.',
+    'siteHow_arm':
+        'Right arm relaxed. Tape halfway between the tip of the shoulder and the elbow.',
+    'siteHow_armFlexed':
+        'Right arm at shoulder height, elbow bent and biceps tensed. Tape at the largest part.',
+    'siteHow_waist':
+        'Find your lowest rib and the top of your hip bone. Tape level halfway between them. Breathe out normally and read.',
+    'siteHow_hip':
+        'Feet together. Tape around the widest part of the buttocks, level.',
+    'siteHow_thigh':
+        'Standing, weight on both legs. Tape around the right thigh just below the buttock crease.',
+    'siteHow_calf':
+        'Standing, weight on both legs. Tape around the largest part of the right calf.',
+    'measureStep': '{n} of {t}',
+    'measureTips':
+        'Same tape, right side, in the morning and before training. Measure twice and write down the average.',
+    'measureInvalid': 'Use a value between 10 and 250 cm.',
+    'measureNext': 'Next',
+    'measureSave': 'Save measurements',
+    'measureSkip': 'Skip this site',
+    'compareTitle': 'Compare measurements',
+    'compareWeight': 'Weight',
+    'compareRead':
+        'Your waist went down and your {s} went up. A tape cannot tell fat from muscle, but it is a good sign of change around the belly.',
+    'source_bmiScreening':
+        'BMI as screening, to be confirmed with waist or body fat',
+    'source_whtr': 'Waist ÷ height bands and how to measure the waist',
+    'source_whr': 'Waist ÷ hip risk (0.90 male, 0.85 female)',
+    'source_isak': 'Where the tape goes at each site',
     'planHint': 'A suggestion, not a rule. Swap anything you like.',
     'planFromGuia': 'Example from the Brazilian Dietary Guidelines',
     'planMissing': 'No TACO data: {f}',
@@ -408,7 +594,7 @@ const _labels = <String, Map<String, String>>{
     'bmi_over': 'Overweight',
     'bmi_obese': 'Obesity',
     'bmiNote':
-        'Weight ÷ height². WHO bands for adults. It is a reference: not for under-18s, pregnancy or very muscular bodies.',
+        'Weight ÷ height². WHO bands for adults. BMI is screening, not a diagnosis: with your waist it shows better where fat is (Lancet 2025). Not for under-18s, pregnancy or very muscular bodies.',
     'weighQuestion': 'How much do you weigh?',
     'weighLess': 'Minus 0.1 kg',
     'weighMore': 'Plus 0.1 kg',
@@ -563,9 +749,102 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Could not use this photo.',
   },
   'es': {
-    'source_guia':
-        'Ejemplos de comidas del plan (desayuno, almuerzo, cena y meriendas)',
+    'source_guia': 'Ejemplos de comidas del plan (desayuno, almuerzo, cena y meriendas)',
     'source_taco': 'Calorías y nutrientes de los alimentos del plan',
+    'historyTab_measures': "Medidas",
+    'measuresNew': "Nueva medición",
+    'measuresSaveToday': "Guardar medidas de hoy",
+    'measuresCancel': "Cancelar",
+    'measuresAdd': "+ medir",
+    'measuresLast': "último {v} ({d})",
+    'measuresSince': "{d} desde {date}",
+    'measuresBodyChip': "Silueta: {b}",
+    'measuresSources': "Fuentes",
+    'measuresTapHint':
+        "Toca una casilla para medir. La línea naranja muestra dónde va la cinta.",
+    'measuresHistoryEmpty': "Aún no hay medidas. Mide en Cuerpo → Medidas.",
+    'measuresHalfHeight':
+        "Discontinua naranja: la mitad de tu altura ({v} cm), el límite de NICE.",
+    'measuresTotalChange': "{d} cm desde {date}",
+    'measuresRecords': "Registros",
+    'measuresSitesCount': "{n} puntos",
+    'measuresDayTitle': "Medidas del {d}",
+    'measuresEditSave': "Guardar cambios",
+    'measuresDelete': "Borrar registro",
+    'measuresDeleteAsk':
+        "¿Borrar las medidas de este día? No se puede deshacer.",
+    'siteShort_neck': "cuello",
+    'siteShort_chest': "pecho",
+    'siteShort_arm': "brazo",
+    'siteShort_armFlexed': "contraído",
+    'siteShort_waist': "cintura",
+    'siteShort_hip': "cadera",
+    'siteShort_thigh': "muslo",
+    'siteShort_calf': "pantorrilla",
+    'measuresUse': 'Usar esta',
+    'measuresTitle': 'Medidas',
+    'measuresPick': '¿Qué silueta usar en las medidas?',
+    'measuresPickHint':
+        'Toca una para empezar. Cambia el dibujo y la referencia de cintura ÷ cadera, y puedes cambiarla cuando quieras.',
+    'body_female': 'Femenina',
+    'body_male': 'Masculina',
+    'measuresBasic': 'Básico',
+    'measuresFull': 'Completo',
+    'measuresEmpty':
+        'Mide con una cinta para ver dónde cambia tu cuerpo, además del peso.',
+    'measuresNow': 'Medir ahora',
+    'measuresCompare': 'Comparar medidas',
+    'measuresSource':
+        'Puntos: ISAK. Cintura ÷ altura: NICE 2025. Cintura ÷ cadera: OMS 2008. Cuello, pecho, brazo, muslo y pantorrilla no tienen franja oficial: la app muestra solo su evolución.',
+    'whtr': 'Cintura ÷ altura',
+    'whtr_healthy': 'saludable',
+    'whtr_increased': 'aumentado',
+    'whtr_high': 'alto',
+    'whtrNeedHeight':
+        'Indica tu altura en las primeras preguntas para ver cintura ÷ altura.',
+    'whr': 'Cintura ÷ cadera',
+    'whrRisk': 'por encima de la referencia de la OMS ({c})',
+    'whrOk': 'por debajo de la referencia de la OMS ({c})',
+    'site_neck': 'Cuello',
+    'site_chest': 'Pecho',
+    'site_arm': 'Brazo',
+    'site_armFlexed': 'Brazo contraído',
+    'site_waist': 'Cintura',
+    'site_hip': 'Cadera',
+    'site_thigh': 'Muslo',
+    'site_calf': 'Pantorrilla',
+    'siteHow_neck':
+        'Justo debajo de la nuez. Cabeza recta, cinta recta alrededor del cuello, sin apretar.',
+    'siteHow_chest':
+        'En el medio del pecho, brazos sueltos. Lee al final de una espiración normal.',
+    'siteHow_arm':
+        'Brazo derecho suelto. Cinta a mitad del brazo, entre la punta del hombro y el codo.',
+    'siteHow_armFlexed':
+        'Brazo derecho a la altura del hombro, codo doblado y bíceps contraído. Cinta en la parte más gruesa.',
+    'siteHow_waist':
+        'Busca la última costilla y la parte de arriba del hueso de la cadera. Cinta recta en el medio. Suelta el aire y lee.',
+    'siteHow_hip':
+        'Pies juntos. Cinta en la parte más ancha de los glúteos, recta.',
+    'siteHow_thigh':
+        'De pie, peso en las dos piernas. Cinta en el muslo derecho, justo debajo del pliegue del glúteo.',
+    'siteHow_calf':
+        'De pie, peso en las dos piernas. Cinta en la parte más gruesa de la pantorrilla derecha.',
+    'measureStep': '{n} de {t}',
+    'measureTips':
+        'Misma cinta, lado derecho, por la mañana y antes de entrenar. Mide dos veces y anota el promedio.',
+    'measureInvalid': 'Usa un valor entre 10 y 250 cm.',
+    'measureNext': 'Siguiente',
+    'measureSave': 'Guardar medidas',
+    'measureSkip': 'Saltar este punto',
+    'compareTitle': 'Comparar medidas',
+    'compareWeight': 'Peso',
+    'compareRead':
+        'La cintura bajó y {s} subió. La cinta no separa grasa de músculo, pero es una buena señal de cambio en el abdomen.',
+    'source_bmiScreening':
+        'IMC como cribado, a confirmar con cintura o grasa corporal',
+    'source_whtr': 'Franjas de cintura ÷ altura y cómo medir la cintura',
+    'source_whr': 'Cintura ÷ cadera de riesgo (0,90 masculina y 0,85 femenina)',
+    'source_isak': 'Dónde va la cinta en cada punto',
     'planHint': 'Una sugerencia, no una obligación. Cambia lo que quieras.',
     'planFromGuia': 'Ejemplo de la Guía Alimentaria de Brasil',
     'planMissing': 'Sin datos en la TACO: {f}',
@@ -680,7 +959,7 @@ const _labels = <String, Map<String, String>>{
     'bmi_over': 'Sobrepeso',
     'bmi_obese': 'Obesidad',
     'bmiNote':
-        'Peso ÷ altura². Rangos de la OMS para adultos. Es una referencia: no vale para menores de 18, embarazo ni cuerpos muy musculosos.',
+        'Peso ÷ altura². Rangos de la OMS para adultos. El IMC es un cribado, no un diagnóstico: con la cintura muestra mejor dónde está la grasa (Lancet 2025). No vale para menores de 18, embarazo ni cuerpos muy musculosos.',
     'weighQuestion': '¿Cuánto pesas?',
     'weighLess': 'Menos 0,1 kg',
     'weighMore': 'Más 0,1 kg',
