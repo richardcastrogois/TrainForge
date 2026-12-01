@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart'
     show DateFormat, NumberFormat, toBeginningOfSentenceCase;
@@ -307,9 +308,9 @@ class BodyCard extends StatelessWidget {
         ? null
         : weeks.last.kg - weeks[weeks.length - 2].kg;
     // Short phones: a tighter card so Evolução still fits one screen.
-    final short = MediaQuery.sizeOf(context).height < 800;
+    final short = context.uiCompact;
     return _Panel(
-      padding: short ? 10 : 14,
+      padding: context.ui(short ? 10 : 14),
       onTap: () => openBody(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

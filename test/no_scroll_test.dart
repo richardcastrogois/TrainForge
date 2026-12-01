@@ -6,12 +6,14 @@ import 'package:trainforge/features/body/domain/body.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
 import 'package:trainforge/features/nutrition/presentation/daily_summary_controller.dart';
+import 'package:trainforge/features/nutrition/presentation/food_board.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/l10n/generated/app_localizations.dart';
 import 'package:trainforge/shared/widgets/evolution_preview.dart';
 import 'package:trainforge/shared/widgets/figma_bottom_nav.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/product_overviews.dart';
+import 'package:trainforge/shared/widgets/ui_scale.dart';
 
 import 'nutrition_test.dart' show FakeNutrition;
 
@@ -25,7 +27,9 @@ class _Health extends LegalController {
 /// (status bar on top, 3-button navigation at the bottom). The A34 is the
 /// author's phone; 360×780 is a common small phone of today.
 const phones = {
-  'A34 (411×891)': (Size(411, 891), 30.0, 48.0),
+  // Galaxy A34: 1080×2340 px at 450 dpi = 384×832 logical pixels.
+  'A34 (384×832)': (Size(384, 832), 30.0, 48.0),
+  'grande (411×891)': (Size(411, 891), 30.0, 48.0),
   'compacto (360×780)': (Size(360, 780), 24.0, 48.0),
 };
 
@@ -68,21 +72,36 @@ Future<double> overflow(
 }
 
 /// A shell tab: floating header on top, the floating bar at the bottom.
-Widget tab(Widget content) => Builder(
-  builder: (context) => Scaffold(
-    body: SafeArea(
-      child: FloatingHeaderInset(
-        top: FigmaHeader.height,
-        child: MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            padding: const EdgeInsets.only(bottom: FigmaBottomNav.height + 16),
+Widget tab(Widget content) => Scaffold(
+  body: SafeArea(
+    // As in the shell: the tabs and the bottom bar grow with the phone.
+    child: UiScaleArea(
+      child: Builder(
+        builder: (context) => FloatingHeaderInset(
+          top: FigmaHeader.height,
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              padding: EdgeInsets.only(
+                bottom: (FigmaBottomNav.height + 16) * UiScale.of(context),
+              ),
+            ),
+            child: content,
           ),
-          child: content,
         ),
       ),
     ),
   ),
 );
+
+/// Share of the room above the bottom bar that [finder] fills, from the
+/// top of the body (0–1).
+double filled(WidgetTester t, (Size, double, double) phone, Finder finder) {
+  final (size, top, bottom) = phone;
+  final body = Size(size.width, size.height - top - bottom);
+  final f = UiScale.forBody(body);
+  final barTop = size.height - bottom - (FigmaBottomNav.height + 16) * f;
+  return (t.getBottomLeft(finder.first).dy - top) / (barTop - top);
+}
 
 final now = DateTime(2026, 11, 28, 12);
 final used = EvolutionData(
@@ -106,7 +125,8 @@ Widget evolution(EvolutionData data) => tab(
   Builder(
     builder: (context) => FigmaContent(
       title: 'Evolução',
-      subtitle: MediaQuery.sizeOf(context).height < 800
+      onHistory: () {},
+      subtitle: MediaQuery.sizeOf(context).height < 860
           ? ''
           : 'Seu histórico de treinos e refeições.',
       children: [
@@ -141,10 +161,45 @@ void main() {
     testWidgets('Evolução em uso cabe sem rolar: $name', (t) async {
       still(t);
       expect(await overflow(t, phone, evolution(used), profile: weighed), 0);
+      // No empty band at the bottom either: the board reaches near the bar.
+      final share = filled(t, phone, find.byType(EvolutionPreview));
+      expect(share, inInclusiveRange(.85, 1.0), reason: '$share');
     });
     testWidgets('Evolução de conta nova cabe sem rolar: $name', (t) async {
       still(t);
       expect(await overflow(t, phone, evolution(EvolutionData.empty)), 0);
+    });
+    testWidgets('Alimentação com objetivo cabe sem rolar: $name', (t) async {
+      still(t);
+      final daily = DailySummaryController(
+        repository: FakeNutrition(),
+        accountId: 'a',
+        currentAccountId: () => 'a',
+      );
+      addTearDown(daily.dispose);
+      await daily.load();
+      expect(
+        await overflow(
+          t,
+          phone,
+          tab(
+            DailyOverview(
+              controller: daily,
+              name: 'Pessoa',
+              food: true,
+              openNutrition: () {},
+              openCatalog: () {},
+              openActivity: () {},
+              openVoice: () {},
+              openPhoto: () {},
+            ),
+          ),
+          profile: const OnboardingProfile(foodGoal: 'ganhar', weightKg: 70),
+        ),
+        0,
+      );
+      final share = filled(t, phone, find.byType(FoodBoard));
+      expect(share, inInclusiveRange(.85, 1.0), reason: '$share');
     });
   }
 

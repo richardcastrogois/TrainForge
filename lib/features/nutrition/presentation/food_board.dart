@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -170,8 +171,8 @@ class _FoodBoardState extends State<FoodBoard>
     final proteinGoal = goal.proteinGrams(profile?.weightKg);
     final waterGoal = FoodGoal.waterMl(profile?.gender);
     final bottle = profile?.bottleMl ?? defaultBottleMl;
-    final compact = MediaQuery.sizeOf(context).height < 800;
-    final space = compact ? 8.0 : 10.0;
+    final compact = context.uiCompact;
+    final space = context.ui(compact ? 6.0 : 10.0);
     final day = _DayCard(
       loop: loop,
       goal: goal,
@@ -439,8 +440,8 @@ class _DayCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
-    final compact = MediaQuery.sizeOf(context).height < 800;
-    final ringSize = compact ? 92.0 : 104.0;
+    final compact = context.uiCompact;
+    final ringSize = context.ui(compact ? 92.0 : 104.0);
     final number = const TextStyle(
       fontSize: 19,
       fontWeight: FontWeight.w800,
@@ -451,7 +452,7 @@ class _DayCard extends StatelessWidget {
         if (m.kcal != null && m.kcal! > 0) m.kcal!,
     ];
     return _Card(
-      padding: 12,
+      padding: context.ui(compact ? 10 : 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -544,9 +545,9 @@ class _DayCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: context.ui(compact ? 6 : 10)),
           Divider(height: 1, color: context.tf.soft),
-          const SizedBox(height: 10),
+          SizedBox(height: context.ui(compact ? 6 : 10)),
           Text(
             l('foodHowLog'),
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
@@ -607,13 +608,13 @@ class _WaterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
-    final compact = MediaQuery.sizeOf(context).height < 800;
+    final compact = context.uiCompact;
     final muted = TextStyle(fontSize: 11.5, color: context.tf.muted);
     final format = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toLanguageTag(),
     );
     return _Card(
-      padding: 12,
+      padding: context.ui(compact ? 10 : 12),
       child: Row(
         children: [
           Semantics(
@@ -625,8 +626,8 @@ class _WaterCard extends StatelessWidget {
               // The bottle opens the water history.
               onTap: onWaterHistory,
               child: SizedBox(
-                width: compact ? 60 : 66,
-                height: compact ? 112 : 124,
+                width: context.ui(compact ? 60 : 66),
+                height: context.ui(compact ? 104 : 124),
                 child: _Bottle(loop: loop, share: (water ?? 0) / waterGoal),
               ),
             ),
@@ -913,7 +914,9 @@ class _WaterButton extends StatelessWidget {
               child: InkWell(
                 onTap: onTap,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 50),
+                  constraints: BoxConstraints(
+                    minHeight: context.ui(context.uiCompact ? 44 : 50),
+                  ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -1298,7 +1301,7 @@ class _GoalPickerState extends State<_GoalPicker> {
         Listener(
           onPointerDown: (_) => stop(),
           child: SizedBox(
-            height: 262 * scale,
+            height: 236 * scale,
             child: PageView.builder(
               controller: pages,
               itemCount: FoodGoal.values.length,
@@ -1356,7 +1359,7 @@ class _GoalPickerState extends State<_GoalPicker> {
               ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 6),
         _Card(
           padding: 12,
           child: Row(
@@ -1830,11 +1833,13 @@ class _Way extends StatelessWidget {
         ),
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
+          constraints: BoxConstraints(
+            minHeight: context.ui(context.uiCompact ? 50 : 56),
+          ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 20, color: context.tf.primary),
+              Icon(icon, size: context.ui(20), color: context.tf.primary),
               const SizedBox(height: 2),
               FittedBox(
                 fit: BoxFit.scaleDown,

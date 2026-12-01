@@ -1,4 +1,5 @@
 import 'package:trainforge/core/l10n/localized_context.dart';
+import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'package:trainforge/shared/widgets/app_loading.dart';
 import 'package:trainforge/features/home/presentation/pages/today_page.dart';
 import 'package:flutter/material.dart';
@@ -139,9 +140,7 @@ class EvolutionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
     // Short phones skip the intro line so the board fits one screen.
-    final intro = MediaQuery.sizeOf(context).height < 800
-        ? ''
-        : l('evolutionIntro');
+    final intro = context.uiCompact ? '' : l('evolutionIntro');
     // The dashboard on top, fed by real records; while there are none, its
     // cards preview how they fill and one button starts the first workout.
     Widget board(List<ActivityDetail> sessions) => EvolutionBoard(

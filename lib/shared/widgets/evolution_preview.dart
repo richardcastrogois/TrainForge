@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
@@ -152,7 +153,7 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
                 (_compact(context) ? .0125 : .0135))
             .clamp(8.0, 16.0);
     // Short screens get tighter gaps so the page still fits without scrolling.
-    final space = _compact(context) ? 6.0 : 8.0;
+    final space = context.ui(_compact(context) ? 6.0 : 8.0);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -192,7 +193,7 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
                   onTap: history(HistoryTab.workouts),
                   child: _Stat(
                     leading: SizedBox.square(
-                      dimension: 30,
+                      dimension: context.ui(30),
                       child: AnimatedBuilder(
                         animation: loop,
                         builder: (context, _) => CustomPaint(
@@ -236,7 +237,7 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
                       animation: loop,
                       builder: (context, _) => _Small(
                         icon: Icons.bolt_outlined,
-                        value: data.kcal?.toString(),
+                        value: data.kcal?.toString() ?? '—',
                         label: l('evolutionEnergy'),
                         iconScale: 1 + .15 * wave(.25),
                       ),
@@ -284,7 +285,7 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
     final rows = ((lead + days) / 7).ceil();
     final monday = DateTime(now.year, now.month, now.day - now.weekday + 1);
     final green = context.tf.primary;
-    final gap = _compact(context) ? 3.0 : 4.0;
+    final gap = context.ui(_compact(context) ? 3.0 : 4.0);
     final scores = data.dayScores;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -438,7 +439,7 @@ class _Card extends StatelessWidget {
           children: [
             if (background != null) Positioned.fill(child: background!),
             Padding(
-              padding: EdgeInsets.all(_compact(context) ? 10 : 14),
+              padding: EdgeInsets.all(context.ui(_compact(context) ? 10 : 14)),
               child: child,
             ),
           ],
@@ -506,7 +507,9 @@ class _Small extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ConstrainedBox(
     // Same height for the three cards, whatever they hold.
-    constraints: BoxConstraints(minHeight: _compact(context) ? 60 : 74),
+    constraints: BoxConstraints(
+      minHeight: context.ui(_compact(context) ? 58 : 74),
+    ),
     child: Stack(
       children: [
         // Icon in the top right corner (the card padding keeps it off the
@@ -515,7 +518,11 @@ class _Small extends StatelessWidget {
           alignment: Alignment.topRight,
           child: Transform.scale(
             scale: iconScale,
-            child: Icon(icon, size: 22, color: iconColor ?? context.tf.primary),
+            child: Icon(
+              icon,
+              size: context.ui(22),
+              color: iconColor ?? context.tf.primary,
+            ),
           ),
         ),
         // The number in the very middle of the card.
@@ -687,4 +694,4 @@ class _Water extends CustomPainter {
 }
 
 /// Phones shorter than 800 points (the page must still fit without scrolling).
-bool _compact(BuildContext context) => MediaQuery.sizeOf(context).height < 800;
+bool _compact(BuildContext context) => context.uiCompact;

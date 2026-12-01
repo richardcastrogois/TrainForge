@@ -1,4 +1,5 @@
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
+import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'package:trainforge/features/auth/data/auth_repository.dart';
 import 'package:trainforge/features/auth/data/profile_photos.dart';
 import 'package:trainforge/features/training_configuration/domain/training_configuration.dart';
@@ -442,87 +443,108 @@ class _ProductShellState extends State<ProductShell>
                       ),
                     ),
                   Expanded(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          // Pages leave room at the end for the floating bar
-                          // and at the top for the floating header.
-                          child: FloatingHeaderInset(
-                            top: _headerHeight,
-                            child: MediaQuery(
-                              data: MediaQuery.of(context).copyWith(
-                                padding: MediaQuery.paddingOf(
-                                  context,
-                                ).copyWith(bottom: _navSpace),
-                              ),
-                              child: NotificationListener<ScrollNotification>(
-                                onNotification: _onScroll,
-                                child: FadeTransition(
-                                  opacity: tabMotion.drive(
-                                    CurveTween(curve: Curves.easeOutCubic),
+                    // Everything below the status bar grows with the phone
+                    // (see UiScale), the bottom bar included.
+                    child: UiScaleArea(
+                      child: Builder(
+                        builder: (context) => Stack(
+                          children: [
+                            Positioned.fill(
+                              // Pages leave room at the end for the floating bar
+                              // and at the top for the floating header.
+                              child: FloatingHeaderInset(
+                                top: _headerHeight,
+                                child: MediaQuery(
+                                  data: MediaQuery.of(context).copyWith(
+                                    padding: MediaQuery.paddingOf(context)
+                                        .copyWith(
+                                          bottom:
+                                              _navSpace * UiScale.of(context),
+                                        ),
                                   ),
-                                  child: IndexedStack(
-                                    index: selected.index,
-                                    children: [
-                                      for (final value
-                                          in TrainForgeDestination.values)
-                                        TickerMode(
-                                          enabled: value == selected,
-                                          child: ExcludeFocus(
-                                            excluding: value != selected,
-                                            child: page(value),
+                                  child:
+                                      NotificationListener<ScrollNotification>(
+                                        onNotification: _onScroll,
+                                        child: FadeTransition(
+                                          opacity: tabMotion.drive(
+                                            CurveTween(
+                                              curve: Curves.easeOutCubic,
+                                            ),
+                                          ),
+                                          child: IndexedStack(
+                                            index: selected.index,
+                                            children: [
+                                              for (final value
+                                                  in TrainForgeDestination
+                                                      .values)
+                                                TickerMode(
+                                                  enabled: value == selected,
+                                                  child: ExcludeFocus(
+                                                    excluding:
+                                                        value != selected,
+                                                    child: page(value),
+                                                  ),
+                                                ),
+                                            ],
                                           ),
                                         ),
-                                    ],
-                                  ),
+                                      ),
                                 ),
                               ),
                             ),
-                          ),
-                        ),
-                        // Logo, name and photo float over the page: no band
-                        // behind them, only a light blur (25%: 4 px) of what
-                        // scrolls under, only while something is under it.
-                        Positioned(
-                          top: 0,
-                          left: 0,
-                          right: 0,
-                          child: Stack(
-                            children: [
-                              Positioned.fill(child: HeaderBlur(_underHeader)),
-                              FigmaHeader(
-                                name: profile.name,
-                                image: profile.image,
-                                accountId: profile.id,
-                                onProfile: openProfile,
+                            // Logo, name and photo float over the page: no band
+                            // behind them, only a light blur (25%: 4 px) of what
+                            // scrolls under, only while something is under it.
+                            Positioned(
+                              top: 0,
+                              left: 0,
+                              right: 0,
+                              child: Stack(
+                                children: [
+                                  Positioned.fill(
+                                    child: HeaderBlur(_underHeader),
+                                  ),
+                                  FigmaHeader(
+                                    name: profile.name,
+                                    image: profile.image,
+                                    accountId: profile.id,
+                                    onProfile: openProfile,
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
+                            ),
+                            Positioned(
+                              left: 16,
+                              right: 16,
+                              bottom: 8,
+                              child: scaledFromBottom(
+                                context,
+                                FigmaBottomNav(
+                                  selected: selected,
+                                  onSelected: select,
+                                  onAdd: openAdd,
+                                  open: adding,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              left: 16,
+                              right: 16,
+                              bottom: 8,
+                              // A tap anywhere else closes the fan and still
+                              // reaches the page.
+                              child: scaledFromBottom(
+                                context,
+                                NavFan(
+                                  open: adding,
+                                  actions: addActions(context),
+                                  onClose: closeAdd,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                        Positioned(
-                          left: 16,
-                          right: 16,
-                          bottom: 8,
-                          child: FigmaBottomNav(
-                            selected: selected,
-                            onSelected: select,
-                            onAdd: openAdd,
-                            open: adding,
-                          ),
-                        ),
-                        Positioned(
-                          left: 16,
-                          right: 16,
-                          bottom: 8,
-                          // A tap anywhere else closes the fan and still
-                          // reaches the page.
-                          child: NavFan(
-                            open: adding,
-                            actions: addActions(context),
-                            onClose: closeAdd,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ],
@@ -533,4 +555,22 @@ class _ProductShellState extends State<ProductShell>
       ),
     );
   }
+}
+
+/// The bottom bar (or its fan) at the tabs' scale, anchored to the bottom:
+/// laid out narrower and painted bigger, so it keeps the full width.
+Widget scaledFromBottom(BuildContext context, Widget child) {
+  final f = UiScale.of(context);
+  if (f == 1) return child;
+  return LayoutBuilder(
+    builder: (context, box) => Align(
+      alignment: Alignment.bottomCenter,
+      heightFactor: 1,
+      child: Transform.scale(
+        scale: f,
+        alignment: Alignment.bottomCenter,
+        child: SizedBox(width: box.maxWidth / f, child: child),
+      ),
+    ),
+  );
 }
