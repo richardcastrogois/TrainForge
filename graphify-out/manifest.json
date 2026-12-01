@@ -54,15 +54,15 @@
     "semantic_hash": ""
   },
   "main.dart": {
-    "mtime": 1795788775.8707776,
-    "seen": 1795788942.1163657,
-    "ast_hash": "540f39da1f0e769415e88a1ffd2f0ef7",
+    "mtime": 1796163867.2689474,
+    "seen": 1796167251.459795,
+    "ast_hash": "901571205c3d1e726b0d4e7516d29704",
     "semantic_hash": ""
   },
   "shared/widgets/auth_gate.dart": {
-    "mtime": 1795659726.532494,
-    "seen": 1795730805.2588377,
-    "ast_hash": "e831c2d46d9263347f249fab201b3b49",
+    "mtime": 1796163867.2694964,
+    "seen": 1796167251.459795,
+    "ast_hash": "5f7f745cf1c456713566cc0f635447c3",
     "semantic_hash": ""
   },
   "features/auth/data/session_refresh.dart": {
@@ -228,15 +228,15 @@
     "semantic_hash": ""
   },
   "shared/widgets/product_overviews.dart": {
-    "mtime": 1796126026.1133714,
-    "seen": 1796126608.7711966,
-    "ast_hash": "2684c0d4f6fc18be3a77f4854d5e2c65",
+    "mtime": 1796164604.4545934,
+    "seen": 1796167251.459795,
+    "ast_hash": "54b74a297303c5ed7d4cb20dcbebecf3",
     "semantic_hash": ""
   },
   "shared/widgets/product_shell.dart": {
-    "mtime": 1796125854.5633402,
-    "seen": 1796126608.7711966,
-    "ast_hash": "7c4e11c4b79c2f402a1f0d0bb4024e19",
+    "mtime": 1796166667.7549126,
+    "seen": 1796167251.459795,
+    "ast_hash": "af3882589129b863420e13f525b1f6b0",
     "semantic_hash": ""
   },
   "core/motion/app_motion.dart": {
@@ -360,26 +360,26 @@
     "semantic_hash": "86f580c2e7459f20bd5462171429437e"
   },
   "l10n/generated/app_localizations.dart": {
-    "mtime": 1795830140.2647064,
-    "seen": 1795835083.365678,
+    "mtime": 1796163529.9373462,
+    "seen": 1796167251.459795,
     "ast_hash": "8b7fa5cd191e591ecf62eeb2c940056f",
     "semantic_hash": ""
   },
   "l10n/generated/app_localizations_en.dart": {
-    "mtime": 1795830140.2076874,
-    "seen": 1795835083.365678,
+    "mtime": 1796163529.8746614,
+    "seen": 1796167251.459795,
     "ast_hash": "791e119a6d7dc764cef82126c8b29871",
     "semantic_hash": ""
   },
   "l10n/generated/app_localizations_es.dart": {
-    "mtime": 1795830140.2183442,
-    "seen": 1795835083.365678,
+    "mtime": 1796163529.8856566,
+    "seen": 1796167251.459795,
     "ast_hash": "8841a9514b0a20c447c9268f7d346e0d",
     "semantic_hash": ""
   },
   "l10n/generated/app_localizations_pt.dart": {
-    "mtime": 1795830140.254354,
-    "seen": 1795835083.365678,
+    "mtime": 1796163529.9236107,
+    "seen": 1796167251.459795,
     "ast_hash": "7750257326aa291a2751171ca3d9749f",
     "semantic_hash": ""
   },
@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "features/legal/legal_documents.dart": {
-    "mtime": 1796135098.9205065,
-    "seen": 1796135105.073863,
-    "ast_hash": "56fb1b4f03bf455790e7fe2df6dc0feb",
+    "mtime": 1796167243.2326536,
+    "seen": 1796167251.459795,
+    "ast_hash": "7e19125765305c7a4178f69433d79641",
     "semantic_hash": ""
   },
   "features/legal/presentation/legal_labels.dart": {
@@ -750,15 +750,15 @@
     "semantic_hash": ""
   },
   "features/onboarding/onboarding_page.dart": {
-    "mtime": 1796134969.391063,
-    "seen": 1796135105.073863,
-    "ast_hash": "7db1005ad50e22c8be8521bca9fee5e9",
+    "mtime": 1796166226.8996463,
+    "seen": 1796167251.459795,
+    "ast_hash": "2242f22b64d6595dc45c698c95809cc7",
     "semantic_hash": ""
   },
   "features/onboarding/onboarding_profile.dart": {
-    "mtime": 1796126029.7315197,
-    "seen": 1796126608.7711966,
-    "ast_hash": "9d2f08ebed5634239539503089a31c68",
+    "mtime": 1796166233.079547,
+    "seen": 1796167251.459795,
+    "ast_hash": "b5a6094edcd4ef30d82eae43b05a6b96",
     "semantic_hash": ""
   },
   "features/onboarding/place_photos.dart": {
@@ -786,9 +786,9 @@
     "semantic_hash": ""
   },
   "shared/widgets/shell_labels.dart": {
-    "mtime": 1796134477.1335244,
-    "seen": 1796135105.073863,
-    "ast_hash": "dcdbce72dbb98a62e41200216f1bd61d",
+    "mtime": 1796166233.5040574,
+    "seen": 1796167251.459795,
+    "ast_hash": "296b096550b95a2d58d4239c9da3ca4c",
     "semantic_hash": ""
   },
   "shared/widgets/workouts_overview.dart": {
@@ -834,9 +834,9 @@
     "semantic_hash": ""
   },
   "features/nutrition/presentation/food_board.dart": {
-    "mtime": 1796135020.1191225,
-    "seen": 1796135105.073863,
-    "ast_hash": "be8f3696f2b8a69fdf7b9a6fd6a46d36",
+    "mtime": 1796164604.3103075,
+    "seen": 1796167251.459795,
+    "ast_hash": "d99f014c23242b2758a2563624e49d61",
     "semantic_hash": ""
   },
   "features/nutrition/domain/day_meals.dart": {
@@ -858,9 +858,9 @@
     "semantic_hash": ""
   },
   "features/body/presentation/body_views.dart": {
-    "mtime": 1796125402.804848,
-    "seen": 1796126608.770195,
-    "ast_hash": "94e9197000cd4a34ca90accfe489609a",
+    "mtime": 1796166232.2340164,
+    "seen": 1796167251.459795,
+    "ast_hash": "85c2097c34fc914c88de619ffc6b150f",
     "semantic_hash": ""
   },
   "shared/widgets/main_action.dart": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "features/nutrition/presentation/meals_today_page.dart": {
-    "mtime": 1796125854.5633402,
-    "seen": 1796126608.7711966,
-    "ast_hash": "b8ac61e326e191392a0ace3d346aa13c",
+    "mtime": 1796164662.3791444,
+    "seen": 1796167251.459795,
+    "ast_hash": "d187686c077237897c44a87fc8bcfa46",
     "semantic_hash": ""
   },
   "shared/widgets/ui_scale.dart": {
@@ -975,6 +975,12 @@
     "mtime": 1796134296.4194517,
     "seen": 1796135105.073863,
     "ast_hash": "97a1b81f120b4726d958c01b081efca1",
+    "semantic_hash": ""
+  },
+  "core/log/perf_trace.dart": {
+    "mtime": 1796163850.1119,
+    "seen": 1796167251.459795,
+    "ast_hash": "940562a5011900fb515bd9dee3122cb8",
     "semantic_hash": ""
   }
 }

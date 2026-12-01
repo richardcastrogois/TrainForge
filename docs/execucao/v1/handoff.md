@@ -17,7 +17,7 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | A5 | Tela inicial, opção C: primeiros passos | **Feita**: `a6fff8b` |
 | A6 | Navbar: ícone da tela aberta laranja | **Feita**: `982d7ec` |
 | A7 | Tirar a seta de histórico da água e o "Histórico ›" da Consistência | **Feita**: `982d7ec` |
-| A8 | Open Food Facts: baixar a base completa de novo | **Aguardando o autor**: o catálogo completo leva cerca de 20 h para gerar (17–18/11), passa de 4 GB e o disco C: tem 34 GB livres |
+| A8 | Open Food Facts: baixar a base completa de novo | **Não precisa agora** (autor, 01/12): a base de 17/11/2026 já é do ano corrente, que é o que o plano pede. Atualizar periodicamente; o catálogo completo leva cerca de 20 h para gerar e passa de 4 GB |
 | A9 | Versão 0.5.19, publicar o APK e registrar | **Publicada** em 01/12: [v0.5.19](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.19), SHA-256 `2cf7f3beb3153d48…`, 153.366.292 bytes, download público conferido; com a base Open Food Facts de 17/11 (A8 fica pendente) |
 
 ### Rodada de 01/12 (tarde): travamento e prints 1–3 do celular
@@ -29,15 +29,34 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | B3 | Print 1: objetivo | Cartão mais largo, título em 2 linhas, bolinhas visíveis, dica dentro do cartão, sem o card repetido "Como fica o seu dia", rodapé virou uma linha clara que abre fonte e aviso |
 | B4 | Print 2: folha da água | Padrão de notas do app (💡 Dica, ⚠️ Atenção, 📚 Fonte) em `info_note.dart`; a escolha fica marcada antes de a folha fechar |
 | B5 | Print 3: Alimentação | Selo do objetivo em tamanho normal (o espaço do jejum dividia a linha), "Ajustar" menor à direita, "+ Garrafa" centralizado como o copo |
-| B6 | Prints 4–7 | Aguardando o autor |
-| B7 | Medir no aparelho (gfxinfo) | Não medido: depuração sem fio caiu; medir na próxima conexão |
+| B6 | Prints 4–7 | Viraram a rodada C abaixo |
+| B7 | Medir no aparelho | Feito na rodada C (C1–C3) |
+
+### Rodada de 01/12 (noite): teste no celular e prints 1–6
+
+Medido no Galaxy A34 (60 Hz) com build `TF_FRAME_LOG` (quadros acima de 16,7 ms e bloqueio da linha da interface no logcat).
+
+| # | Item | Estado |
+|---|---|---|
+| C1 | Régua de altura e peso no celular | **Corrigida**: arrastar pelo meio, devagar ou rápido não gera quadro lento nem bloqueio. Achado no aparelho: o deslize até a marca era cancelado na hora (começava dentro do próprio "fim de rolagem") e a régua parava entre duas marcas; agora começa logo depois e sempre encaixa (6 de 6 arrastes) |
+| C2 | Troca de abas | **Otimizada**: cada troca reconstruía todas as abas visitadas (30–53 ms); agora as páginas são reaproveitadas. Quadros com construção acima de 16 ms: 11 → 4 na mesma sequência. Sobra 1–2 quadros por troca no desenho da aba que entra (fotos), ver P31 |
+| C3 | Abertura do app | 293 ms até o app a frio, sem bloqueio. Só na primeira abertura depois de instalar: ~4,6 s de preparação (conferência do catálogo, sem travar a tela) e um quadro de 2,8 s (sombreadores do Impeller), ver P32 |
+| C4 | "Refazer perguntas iniciais" sumiu do Perfil | **Corrigido**: a página procurava as respostas a partir da própria rota, acima delas. Refazer agora guarda as respostas e os dados do corpo (antes apagava pesagens e medidas) |
+| C5 | Atalhos do "+" | Treino, Água e Peso já iam ao lugar certo; **Refeição** agora abre "Refeições de hoje" (antes só trocava de aba). Fecha P2 |
+| C6 | Print 2: IMC só com o peso | **Corrigido**: o IMC aparece depois de medir a cintura (Lancet 2025: o IMC é triagem e precisa de outra medida); sem a cintura, uma linha pede a medida |
+| C7 | Print 1: subtítulo amarelo e nota azul | Subtítulo "0 de 4 · na ordem…" removido; nota do jeito de comer reescrita |
+| C8 | Print 6: nota vermelha | Encurtada: "Pulou ou mudou a ordem? Tudo bem, nada fica bloqueado." |
+| C9 | Print 1: jejum e jeito de comer | **Esboços para o autor escolher** (3 de cada): [Esboços Refeições de Hoje](https://claude.ai/artifact/DJn7orHhCCfD15FsNmg7ms) |
+| C10 | Prints 3–5: plano e troca no modelo do app de referência (foto, porção em g e kcal, total, Trocar; tela "Escolha um alimento") | Esboço no mesmo link; **aguardando decisão das fotos**: TACO e USDA não têm imagens; OFF só tem fotos de embalados, com CC BY-SA (crédito e mesma licença) |
+| C11 | Print 6: estimativa por refeição com margem | **Aguardando decisão**: precisa de meta de energia (NASEM 2023 pede idade e sexo de nascimento) e de fonte para dividir entre refeições |
+| C12 | Atualizar a base Open Food Facts | Não precisa agora: o download de 17/11/2026 já é do ano corrente; atualizar periodicamente (ver A8) |
 
 ### Pendentes
 
 | # | Pendência | Observação |
 |---|---|---|
 | P1 | Alimentos sugeridos conforme cultura, religião e origem (a inclusão muda o que aparece da base) | Depende de A1 |
-| P2 | Atalhos do botão "+" ainda não levam a nada | Definir destinos |
+| P2 | Atalhos do botão "+" ainda não levam a nada | **Fechado** em C5 |
 | P3 | Unificar o registro de refeição: hoje há três caminhos ("Como quer registrar?", anel → Refeições de hoje → plano, atalho do "+"); o plano por etapas não tem voz nem foto | Precisa de esboço |
 | P4 | Treinos de fato (programas) | Bloqueado por conteúdo revisado (V1-015/016) |
 | P5 | Vídeos e GIFs dos exercícios: pesquisar, comprar/licenciar e implementar | Compra só com autorização |
@@ -65,6 +84,11 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | P27 | Fotos de exemplo escolhidas pela pessoa ("todas as pessoas"), do esboço de inclusão | Parte da inclusão não feita |
 | P29 | Aplicar o padrão de notas (💡 Dica, ⚠️ Atenção, 📚 Fonte) nos outros textos explicativos do app | Começou na folha da água e no objetivo |
 | P30 | Medir o custo do vidro (Liquid Glass "premium") na barra e no topo em celulares mais fracos e, se pesar, usar uma qualidade menor | Medir no aparelho |
+| P31 | Troca de abas: 1–2 quadros de 27–38 ms no desenho da aba que entra (fotos e vidro) | Medir de novo depois de P30 |
+| P32 | Primeira abertura depois de instalar: aquecer os sombreadores do vidro durante a abertura | Avaliar; só acontece uma vez por instalação |
+| P33 | Jejum e jeito de comer no formato escolhido | Aguardando escolha nos esboços (C9) |
+| P34 | Plano e troca com fotos | Aguardando decisão das fotos (C10) |
+| P35 | Estimativa de kcal por refeição | Aguardando decisão (C11) |
 | P28 | Revisar as frases do jejum da Quaresma no texto do Código e os horários do Ramadã (a pessoa digita; o app não calcula o sol) | Conferir fontes |
 
 ## Fluxo pedido pelo autor
