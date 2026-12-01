@@ -1,6 +1,6 @@
 # Handoff vigente — TrainForge
 
-Atualizado em **01/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`. Última versão publicada: 0.5.21+51 (01/12, noite): [v0.5.21](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.21), SHA-256 `56f5664c38b2c8ba…`, 153.366.180 bytes, download público conferido; régua, Refazer, troca de abas, "+" Refeição e IMC com cintura (rodada C). Anterior: v0.5.20 (`4acf6325d53f580b…`). Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
+Atualizado em **01/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`. Última versão publicada: 0.5.22+52 (01/12, noite): [v0.5.22](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.22), SHA-256 `ab13064301c0c0c5…`, 153.382.564 bytes, download público conferido; jejum e jeito de comer com pergunta Não/Sim (C9). Antes: 0.5.21+51 (`56f5664c38b2c8ba…`): régua, Refazer, troca de abas, "+" Refeição e IMC com cintura (rodada C). Anterior: v0.5.20 (`4acf6325d53f580b…`). Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
 
 ## Pendências do app (lista do autor, 01/12)
 
