@@ -9,7 +9,10 @@
 ///   stand "Protein and exercise" (Jäger et al., 2017,
 ///   doi:10.1186/s12970-017-0177-8): 1.4–2.0 for people who exercise;
 ///   higher during an energy deficit to keep lean mass. General adults:
-///   0.8 (Recommended Dietary Allowance, US Institute of Medicine, 2005).
+///   1.2, the lower end of the 1.2–1.6 g/kg/day in the Dietary Guidelines
+///   for Americans 2025–2030 (USDA/HHS, January 2026), which replaced the
+///   0.8 g/kg Recommended Dietary Allowance (IOM 2005) as the newest
+///   general-population reference.
 /// * Meals a day: ISSN "Nutrient timing" (Kerksick et al., 2017,
 ///   doi:10.1186/s12970-017-0189-4): protein spread evenly every 3–4 h
 ///   (4 meals in a waking day); more meals mainly help appetite, so the
@@ -45,7 +48,7 @@ enum FoodGoal {
   ),
 
   /// Eat better, no body change in mind.
-  eatBetter('saude', meals: 4, proteinPerKg: 0.8, tipSource: 'source_rda');
+  eatBetter('saude', meals: 4, proteinPerKg: 1.2, tipSource: 'source_dga');
 
   final String id;
   final int meals;
@@ -106,11 +109,12 @@ const foodGoalSources = [
     'source_protein',
   ),
   FoodReferenceSource(
-    'Institute of Medicine. Dietary Reference Intakes for Energy, '
-        'Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and '
-        'Amino Acids. Washington, DC: The National Academies Press; 2005.',
-    '10.17226/10490',
-    'source_rda',
+    'U.S. Department of Agriculture and U.S. Department of Health and Human '
+        'Services. Dietary Guidelines for Americans, 2025–2030. Washington, '
+        'DC; January 2026.',
+    '',
+    'source_dga',
+    link: 'https://www.dietaryguidelines.gov/',
   ),
   FoodReferenceSource(
     'Kerksick CM, Arent S, Schoenfeld BJ, et al. International Society of '

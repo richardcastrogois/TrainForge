@@ -52,11 +52,15 @@ void main() {
     expect(nextMeal(late, 4), isNull);
   });
 
-  test('every food reference has a DOI and a label', () {
+  test('every food reference has a DOI or an official link', () {
     expect(foodGoalSources, hasLength(4));
     for (final s in foodGoalSources) {
-      expect(s.doi, startsWith('10.'));
-      expect(s.url, 'https://doi.org/${s.doi}');
+      if (s.doi.isEmpty) {
+        expect(s.link, startsWith('https://'));
+      } else {
+        expect(s.doi, startsWith('10.'));
+        expect(s.url, 'https://doi.org/${s.doi}');
+      }
     }
   });
 }

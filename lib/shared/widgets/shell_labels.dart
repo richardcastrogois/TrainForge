@@ -128,7 +128,7 @@ const _labels = <String, Map<String, String>>{
     'historyWaterAverage': 'Média por dia',
     'historyGoalDays': 'Dias na meta',
     'historyWaterLegend':
-        'Toque num dia para ver os registros. Linha laranja: sua meta de água (IOM 2005). Azul forte: dia que chegou na meta.',
+        'Toque num dia para ver os registros. Linha laranja: sua meta de água (EFSA 2010). Azul forte: dia que chegou na meta.',
     'historyKcalAverage': 'Média por dia',
     'historyFoodDays': 'Dias com refeição',
     'historyKcalNote':
@@ -204,7 +204,7 @@ const _labels = <String, Map<String, String>>{
     'goalTip_desempenho':
         'Proteína a cada 3–4 h ajuda na recuperação entre os treinos.',
     'goalTip_saude':
-        '0,8 g por kg é a referência geral de proteína para adultos.',
+        '1,2 g por kg: o mínimo das diretrizes alimentares dos EUA 2025–2030 para adultos.',
     'sourcesFoodTips': 'Dicas de cada objetivo',
     'sourcesFoodTitle': 'Alimentação, água e peso',
     'sourcesFoodIntro':
@@ -217,8 +217,8 @@ const _labels = <String, Map<String, String>>{
     'sourcesFoodOther': 'Outro ou não informado',
     'source_protein':
         'Proteína de quem treina (1,4–2,0 g/kg/dia; mais alta ao perder gordura)',
-    'source_rda':
-        'Proteína de "Comer melhor" (0,8 g/kg/dia, referência geral para adultos)',
+    'source_dga':
+        'Proteína de "Comer melhor" (1,2 g/kg/dia, diretrizes dos EUA 2025–2030)',
     'source_timing': 'Número de refeições e intervalo de 3–4 h entre elas',
     'source_water':
         'Água: 2,0 L/dia mulheres e 2,5 L/dia homens no total; cerca de 20% vem da comida, então 1,6 L e 2,0 L para beber (meio-termo de 1,8 L para outro gênero)',
@@ -371,7 +371,7 @@ const _labels = <String, Map<String, String>>{
     'historyWaterAverage': 'Daily average',
     'historyGoalDays': 'Days on target',
     'historyWaterLegend':
-        'Tap a day to see its records. Orange line: your water target (IOM 2005). Strong blue: day on target.',
+        'Tap a day to see its records. Orange line: your water target (EFSA 2010). Strong blue: day on target.',
     'historyKcalAverage': 'Daily average',
     'historyFoodDays': 'Days with meals',
     'historyKcalNote':
@@ -444,7 +444,7 @@ const _labels = <String, Map<String, String>>{
     'goalTip_desempenho':
         'Protein every 3–4 h helps recovery between sessions.',
     'goalTip_saude':
-        '0.8 g per kg is the general protein reference for adults.',
+        '1.2 g per kg: the low end of the 2025–2030 US Dietary Guidelines for adults.',
     'sourcesFoodTips': 'Tips for each goal',
     'sourcesFoodTitle': 'Food, water and weight',
     'sourcesFoodIntro':
@@ -457,8 +457,8 @@ const _labels = <String, Map<String, String>>{
     'sourcesFoodOther': 'Other or not given',
     'source_protein':
         'Protein for people who train (1.4–2.0 g/kg/day; higher when losing fat)',
-    'source_rda':
-        'Protein for "Eat better" (0.8 g/kg/day, general adult reference)',
+    'source_dga':
+        'Protein for "Eat better" (1.2 g/kg/day, US guidelines 2025–2030)',
     'source_timing': 'Number of meals and 3–4 h between them',
     'source_water':
         'Water: 2.0 L/day women and 2.5 L/day men in total; about 20% comes from food, so 1.6 L and 2.0 L to drink (1.8 L midpoint for other genders)',
@@ -611,7 +611,7 @@ const _labels = <String, Map<String, String>>{
     'historyWaterAverage': 'Media por día',
     'historyGoalDays': 'Días en la meta',
     'historyWaterLegend':
-        'Toca un día para ver sus registros. Línea naranja: tu meta de agua (IOM 2005). Azul fuerte: día en la meta.',
+        'Toca un día para ver sus registros. Línea naranja: tu meta de agua (EFSA 2010). Azul fuerte: día en la meta.',
     'historyKcalAverage': 'Media por día',
     'historyFoodDays': 'Días con comida',
     'historyKcalNote':
@@ -687,7 +687,7 @@ const _labels = <String, Map<String, String>>{
     'goalTip_desempenho':
         'Proteína cada 3–4 h ayuda a recuperarte entre entrenamientos.',
     'goalTip_saude':
-        '0,8 g por kg es la referencia general de proteína para adultos.',
+        '1,2 g por kg: el mínimo de las guías alimentarias de EE. UU. 2025–2030 para adultos.',
     'sourcesFoodTips': 'Consejos de cada objetivo',
     'sourcesFoodTitle': 'Alimentación, agua y peso',
     'sourcesFoodIntro':
@@ -700,8 +700,8 @@ const _labels = <String, Map<String, String>>{
     'sourcesFoodOther': 'Otro o no indicado',
     'source_protein':
         'Proteína de quien entrena (1,4–2,0 g/kg/día; más alta al perder grasa)',
-    'source_rda':
-        'Proteína de "Comer mejor" (0,8 g/kg/día, referencia general para adultos)',
+    'source_dga':
+        'Proteína de "Comer mejor" (1,2 g/kg/día, guías de EE. UU. 2025–2030)',
     'source_timing': 'Número de comidas y 3–4 h entre ellas',
     'source_water':
         'Agua: 2,0 L/día mujeres y 2,5 L/día hombres en total; cerca del 20% viene de la comida, así que 1,6 L y 2,0 L para beber (1,8 L intermedio para otro género)',

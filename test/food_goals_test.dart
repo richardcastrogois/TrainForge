@@ -6,10 +6,10 @@ void main() {
   test('each goal has the meals and protein of its reference', () {
     expect(FoodGoal.gainMuscle.meals, 5);
     expect(FoodGoal.loseFat.meals, 4);
-    // ISSN 1.4–2.0 g/kg for people who exercise; 0.8 g/kg RDA otherwise.
+    // ISSN 1.4–2.0 g/kg for people who exercise; 1.2 g/kg (DGA 2025–2030) otherwise.
     expect(FoodGoal.gainMuscle.proteinGrams(70), 112);
     expect(FoodGoal.loseFat.proteinGrams(70), 140);
-    expect(FoodGoal.eatBetter.proteinGrams(70), 56);
+    expect(FoodGoal.eatBetter.proteinGrams(70), 84);
     expect(FoodGoal.maintain.proteinGrams(null), isNull);
   });
 
