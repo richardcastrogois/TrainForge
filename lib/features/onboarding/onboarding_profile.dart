@@ -35,8 +35,9 @@ class OnboardingProfile {
   /// Body circumferences, oldest first (only with health data granted).
   final List<Measurement> measures;
 
-  /// The silhouette the person picked for measures and the calculations
-  /// that depend on a body ('female' or 'male'); never taken from gender.
+  /// The table the person picked for the calculations that depend on a
+  /// body ('female' or 'male'; 'neutral' for "Não sei"); never taken from
+  /// gender. Also draws the silhouette in Medidas.
   final String? bodyReference;
 
   /// Measure every site (true) or only waist and hip.
@@ -182,7 +183,7 @@ class OnboardingProfile {
         for (final m in j['measures'] as List? ?? const [])
           ?Measurement.fromJson(m),
       ]..sort((a, b) => a.day.compareTo(b.day)),
-      bodyReference: bodyReferences.contains(j['bodyReference'])
+      bodyReference: [...bodyReferences, 'neutral'].contains(j['bodyReference'])
           ? j['bodyReference'] as String
           : null,
       measureFull: j['measureFull'] == true,

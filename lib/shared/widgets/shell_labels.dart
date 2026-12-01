@@ -16,6 +16,13 @@ Iterable<String> shellLabelsEverywhere(String key) => [
 
 const _labels = <String, Map<String, String>>{
   'pt': {
+    'refTitle': "Qual tabela usar na sua água?",
+    'refHint': "As tabelas de saúde só têm duas versões. Escolha pelo seu corpo hoje, não pelo seu gênero.",
+    'refTable_female': "tabela feminina",
+    'refTable_male': "tabela masculina",
+    'refUnknown': "🤷 Não sei: usar o meio,",
+    'refHormones': "💊 Faz terapia hormonal? Em um ano de tratamento, a gordura do corpo muda de lugar (Klaver 2018). Por isso a melhor referência pode mudar com o tempo. Troque quando quiser em Perfil → Sobre você.",
+    'refSource': "Valores da EFSA (2010). Seu gênero não muda esta conta.",
     'site_abdomen': "Abdômen (umbigo)",
     'siteShort_abdomen': "abdômen",
     'siteHow_abdomen':
@@ -404,6 +411,13 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Não foi possível usar essa foto.',
   },
   'en': {
+    'refTitle': "Which table for your water?",
+    'refHint': "Health tables come in only two versions. Pick by your body today, not by your gender.",
+    'refTable_female': "female table",
+    'refTable_male': "male table",
+    'refUnknown': "🤷 Don't know: use the middle,",
+    'refHormones': "💊 On hormone therapy? Within a year of treatment, body fat moves (Klaver 2018), so the best table may change over time. Switch any time in Profile → About you.",
+    'refSource': "EFSA values (2010). Your gender does not change this.",
     'site_abdomen': "Abdomen (navel)",
     'siteShort_abdomen': "abdomen",
     'siteHow_abdomen':
@@ -789,6 +803,13 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Could not use this photo.',
   },
   'es': {
+    'refTitle': "¿Qué tabla usar para tu agua?",
+    'refHint': "Las tablas de salud solo tienen dos versiones. Elige por tu cuerpo hoy, no por tu género.",
+    'refTable_female': "tabla femenina",
+    'refTable_male': "tabla masculina",
+    'refUnknown': "🤷 No sé: usar el medio,",
+    'refHormones': "💊 ¿Haces terapia hormonal? En un año de tratamiento, la grasa del cuerpo cambia de lugar (Klaver 2018), así que la mejor tabla puede cambiar. Cámbiala cuando quieras en Perfil → Sobre ti.",
+    'refSource': "Valores de la EFSA (2010). Tu género no cambia esta cuenta.",
     'site_abdomen': "Abdomen (ombligo)",
     'siteShort_abdomen': "abdomen",
     'siteHow_abdomen':

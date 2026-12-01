@@ -268,7 +268,11 @@ class _MeasuresCardState extends State<MeasuresCard> {
     final scope = OnboardingScope.maybeOf(context);
     if (scope == null) return const SizedBox.shrink();
     final profile = scope.profile;
-    final reference = profile?.bodyReference;
+    // "Não sei" has no silhouette: Medidas asks for one to draw.
+    final reference =
+        OnboardingProfile.bodyReferences.contains(profile?.bodyReference)
+        ? profile!.bodyReference
+        : null;
     final full = profile?.measureFull ?? false;
     final all = profile?.measures ?? const <Measurement>[];
     final sites = full ? MeasureSite.full : MeasureSite.basic;

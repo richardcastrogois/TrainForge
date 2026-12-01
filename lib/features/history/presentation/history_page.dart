@@ -260,7 +260,7 @@ class _HistoryPageState extends State<HistoryPage> {
     final data = food;
     if (data == null) return _loading();
     final goal = FoodGoal.waterMl(
-      OnboardingScope.maybeOf(context)?.profile?.gender,
+      OnboardingScope.maybeOf(context)?.profile?.bodyReference,
     );
     final stats = monthStats(
       month: month,

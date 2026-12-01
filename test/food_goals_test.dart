@@ -14,9 +14,11 @@ void main() {
   });
 
   test('water to drink follows EFSA minus food water', () {
-    expect(FoodGoal.waterMl('woman'), 1600);
-    expect(FoodGoal.waterMl('man'), 2000);
-    expect(FoodGoal.waterMl('nonbinary'), 1800);
+    // By the table the person picked, never by gender.
+    expect(FoodGoal.waterMl('female'), 1600);
+    expect(FoodGoal.waterMl('male'), 2000);
+    expect(FoodGoal.waterMl('neutral'), 1800);
+    expect(FoodGoal.waterMl('woman'), 1800);
     expect(FoodGoal.waterMl(null), 1800);
   });
 

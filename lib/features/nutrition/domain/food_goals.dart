@@ -19,8 +19,9 @@
 ///   goals that need more food get 5.
 /// * Water to drink: EFSA dietary reference values for water (2010,
 ///   doi:10.2903/j.efsa.2010.1459): total water 2.0 L/day women, 2.5 L/day
-///   men, about 20% of it from food, so 1.6 L and 2.0 L to drink. Other or
-///   undisclosed gender: the midpoint, 1.8 L.
+///   men, about 20% of it from food, so 1.6 L and 2.0 L to drink. The
+///   person picks the table by their body today (the reference body, never
+///   their gender); "Não sei" uses the midpoint, 1.8 L (an app rule).
 enum FoodGoal {
   /// Lose fat while keeping muscle.
   loseFat('perder', meals: 4, proteinPerKg: 2.0, tipSource: 'source_protein'),
@@ -76,9 +77,9 @@ enum FoodGoal {
       weightKg == null ? null : (weightKg * proteinPerKg).round();
 
   /// Water to drink a day, in ml (see EFSA above).
-  static int waterMl(String? gender) => switch (gender) {
-    'woman' => 1600,
-    'man' => 2000,
+  static int waterMl(String? reference) => switch (reference) {
+    'female' => 1600,
+    'male' => 2000,
     _ => 1800,
   };
 }

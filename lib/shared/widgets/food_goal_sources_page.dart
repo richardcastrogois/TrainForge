@@ -54,8 +54,8 @@ class FoodGoalSourcesPage extends StatelessWidget {
                 Text(l('sourcesFoodWater'), style: bold),
                 const SizedBox(height: 8),
                 Text(
-                  '${l('sourcesFoodWoman')}: ${FoodGoal.waterMl('woman')} ml · '
-                  '${l('sourcesFoodMan')}: ${FoodGoal.waterMl('man')} ml · '
+                  '${l('sourcesFoodWoman')}: ${FoodGoal.waterMl('female')} ml · '
+                  '${l('sourcesFoodMan')}: ${FoodGoal.waterMl('male')} ml · '
                   '${l('sourcesFoodOther')}: ${FoodGoal.waterMl(null)} ml',
                 ),
               ],

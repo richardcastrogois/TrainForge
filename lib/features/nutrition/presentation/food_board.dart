@@ -15,6 +15,7 @@ import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:trainforge/features/nutrition/presentation/daily_summary_controller.dart';
 import 'package:trainforge/features/nutrition/presentation/hydration_card.dart';
 import 'package:trainforge/features/nutrition/presentation/meals_today_page.dart';
+import 'package:trainforge/features/onboarding/body_reference_sheet.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/main_action.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
@@ -147,7 +148,7 @@ class _FoodBoardState extends State<FoodBoard>
       return _GoalPicker(
         initial: goal ?? FoodGoal.gainMuscle,
         weightKg: profile?.weightKg,
-        gender: profile?.gender,
+        reference: profile?.bodyReference,
         loop: loop,
         onCancel: goal == null ? null : () => setState(() => choosing = false),
         onChoose: scope == null
@@ -161,19 +162,28 @@ class _FoodBoardState extends State<FoodBoard>
     return _day(context, scope, profile, goal);
   }
 
+  /// The body table is asked once, the first time the water goal shows.
+  bool _askedReference = false;
+
   Widget _day(
     BuildContext context,
     OnboardingScope? scope,
     OnboardingProfile? profile,
     FoodGoal goal,
   ) {
+    if (scope != null && profile?.bodyReference == null && !_askedReference) {
+      _askedReference = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) showBodyReferenceSheet(context);
+      });
+    }
     final summary = widget.controller.summary;
     final kcal = double.tryParse(
       (dailyEnergy(summary) ?? '0').replaceAll(',', '.'),
     );
     final protein = _protein(summary);
     final proteinGoal = goal.proteinGrams(profile?.weightKg);
-    final waterGoal = FoodGoal.waterMl(profile?.gender);
+    final waterGoal = FoodGoal.waterMl(profile?.bodyReference);
     final bottle = profile?.bottleMl ?? defaultBottleMl;
     final compact = context.uiCompact;
     final space = context.ui(compact ? 6.0 : 10.0);
@@ -1200,14 +1210,16 @@ class _BottlePainter extends CustomPainter {
 class _GoalPicker extends StatefulWidget {
   final FoodGoal initial;
   final int? weightKg;
-  final String? gender;
+
+  /// The body table for the water goal (see FoodGoal.waterMl).
+  final String? reference;
   final AnimationController loop;
   final VoidCallback? onCancel;
   final ValueChanged<FoodGoal>? onChoose;
   const _GoalPicker({
     required this.initial,
     required this.weightKg,
-    required this.gender,
+    required this.reference,
     required this.loop,
     required this.onCancel,
     required this.onChoose,
@@ -1259,7 +1271,7 @@ class _GoalPickerState extends State<_GoalPicker> {
     String l(String k) => shellLabel(context, k);
     final goal = FoodGoal.values[current];
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.4);
-    final waterMl = FoodGoal.waterMl(widget.gender);
+    final waterMl = FoodGoal.waterMl(widget.reference);
     final liters = NumberFormat(
       '0.0',
       Localizations.localeOf(context).toLanguageTag(),
