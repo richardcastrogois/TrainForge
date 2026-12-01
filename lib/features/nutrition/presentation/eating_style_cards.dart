@@ -16,8 +16,9 @@ const _styleIcons = {
 
 const _fastIcons = {'ramadan': '🌙', 'lent': '✝️', 'own': '⏱'};
 
-/// "Seu jeito de comer": chips that only mark the meal plans; nothing is
-/// hidden or blocked.
+/// "Seu jeito de comer": first "Tem algo que você não come?"; "Como de
+/// tudo" folds the card to one line, "Sim" shows the marks. The marks only
+/// flag the meal plans; nothing is hidden or blocked.
 class EatingStyleCard extends StatelessWidget {
   const EatingStyleCard({super.key});
 
@@ -27,59 +28,54 @@ class EatingStyleCard extends StatelessWidget {
     final scope = OnboardingScope.maybeOf(context);
     if (scope == null) return const SizedBox.shrink();
     final chosen = scope.profile?.eatingStyle ?? const <String>{};
+    final answer = scope.profile?.restrictAnswer;
+    if (answer == false) {
+      return _Answered(
+        text: '🍽️ ${l('styleAll')}',
+        onChange: () => scope.answerRestricts(null),
+      );
+    }
     return _Card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '🍽 ${l('styleTitle')}',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-              ),
-              if (chosen.isNotEmpty)
-                _Pill(l('styleActive').replaceAll('{n}', '${chosen.length}')),
-            ],
+          _Question('🍽️ ${l('styleAsk')}'),
+          _YesNo(
+            no: l('styleAll'),
+            yes: l('answerYes'),
+            value: answer,
+            onAnswer: scope.answerRestricts,
           ),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final s in eatingStyles)
-                FilterChip(
-                  label: Text('${_styleIcons[s]} ${l('style_$s')}'),
-                  selected: chosen.contains(s),
-                  showCheckmark: false,
-                  selectedColor: context.tf.primary,
-                  labelStyle: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: chosen.contains(s)
-                        ? context.tf.onPrimary
-                        : context.tf.primary,
+          if (answer == true) ...[
+            _Hint(l('stylePick'), strong: true),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final s in eatingStyles)
+                  _Chip(
+                    label: '${_styleIcons[s]} ${l('style_$s')}',
+                    on: chosen.contains(s),
+                    onTap: (on) => scope.saveEatingStyle({
+                      ...chosen.where((x) => x != s),
+                      if (on) s,
+                    }),
                   ),
-                  onSelected: (on) => scope.saveEatingStyle({
-                    ...chosen.where((x) => x != s),
-                    if (on) s,
-                  }),
-                ),
-            ],
-          ),
-          Text(
-            l('styleNote'),
-            style: TextStyle(fontSize: 12, color: context.tf.muted),
-          ),
+              ],
+            ),
+            _Hint(l('styleNote')),
+          ] else
+            _Hint(l('styleAskHint')),
         ],
       ),
     );
   }
 }
 
-/// Fasting: the kind and the hours the person sets; inside the window the
-/// app does not ask for meals or water.
+/// Fasting: first "Você faz jejum?"; "Não" folds the card to one line,
+/// "Sim" shows the kinds and the hours. Inside the window the app does not
+/// ask for meals or water.
 class FastingCard extends StatelessWidget {
   final DateTime Function() now;
   const FastingCard({super.key, this.now = DateTime.now});
@@ -91,8 +87,16 @@ class FastingCard extends StatelessWidget {
     if (scope == null) return const SizedBox.shrink();
     final p = scope.profile;
     final kind = p?.fastKind;
+    final answer = p?.fastAnswer;
     final from = p?.fastFrom ?? '04:40', to = p?.fastTo ?? '18:00';
     final active = fastingAt(kind, from, to, now());
+    if (answer == false) {
+      return _Answered(
+        text: '🌙 ${l('fastNone')}',
+        color: _fastBlue,
+        onChange: () => scope.answerFasts(null),
+      );
+    }
     Future<void> pick(bool start) async {
       final current = minutesOf(start ? from : to) ?? 0;
       final t = await showTimePicker(
@@ -118,65 +122,170 @@ class FastingCard extends StatelessWidget {
     }
 
     return _Card(
-      color: const Color(0xffe8eef6),
+      color: _fastBlue,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
         children: [
-          Text(
+          _Question(
             active
                 ? '${_fastIcons[kind]} ${l('fastNow').replaceAll('{t}', fmt(to))}'
-                : '🌙 ${l('fastTitle')}',
-            style: const TextStyle(fontWeight: FontWeight.w800),
+                : '🌙 ${l('fastAsk')}',
           ),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final k in fastKinds)
-                ChoiceChip(
-                  label: Text('${_fastIcons[k]} ${l('fast_$k')}'),
-                  selected: kind == k,
-                  showCheckmark: false,
-                  selectedColor: context.tf.primary,
-                  labelStyle: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: kind == k
-                        ? context.tf.onPrimary
-                        : context.tf.primary,
-                  ),
-                  onSelected: (on) =>
-                      on ? scope.saveFast(k, from, to) : scope.clearFast(),
-                ),
-            ],
+          _YesNo(
+            no: l('answerNo'),
+            yes: l('answerYes'),
+            value: answer,
+            onAnswer: scope.answerFasts,
           ),
-          if (kind != null)
-            Row(
-              spacing: 8,
+          if (answer == true) ...[
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
               children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => pick(true),
-                    child: Text('${l('fastFrom')} ${fmt(from)}'),
+                for (final k in fastKinds)
+                  _Chip(
+                    label: '${_fastIcons[k]} ${l('fast_$k')}',
+                    on: kind == k,
+                    onTap: (on) =>
+                        on ? scope.saveFast(k, from, to) : scope.clearFast(),
                   ),
-                ),
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => pick(false),
-                    child: Text('${l('fastTo')} ${fmt(to)}'),
-                  ),
-                ),
               ],
             ),
-          Text(
-            l('fastNote'),
-            style: TextStyle(fontSize: 12, color: context.tf.muted),
-          ),
+            if (kind != null)
+              Row(
+                spacing: 8,
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => pick(true),
+                      child: Text('${l('fastFrom')} ${fmt(from)}'),
+                    ),
+                  ),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => pick(false),
+                      child: Text('${l('fastTo')} ${fmt(to)}'),
+                    ),
+                  ),
+                ],
+              ),
+            _Hint(l('fastNote')),
+          ] else
+            _Hint(l('fastAskHint')),
         ],
       ),
     );
   }
+}
+
+const _fastBlue = Color(0xffe8eef6);
+
+class _Question extends StatelessWidget {
+  final String text;
+  const _Question(this.text);
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+  );
+}
+
+class _Hint extends StatelessWidget {
+  final String text;
+  final bool strong;
+  const _Hint(this.text, {this.strong = false});
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: TextStyle(
+      fontSize: 12,
+      fontWeight: strong ? FontWeight.w700 : FontWeight.w400,
+      color: context.tf.muted,
+    ),
+  );
+}
+
+/// Two answers side by side; the chosen one is filled.
+class _YesNo extends StatelessWidget {
+  final String no, yes;
+  final bool? value;
+  final ValueChanged<bool> onAnswer;
+  const _YesNo({
+    required this.no,
+    required this.yes,
+    required this.value,
+    required this.onAnswer,
+  });
+  @override
+  Widget build(BuildContext context) {
+    Widget answer(String label, bool v) {
+      final on = value == v;
+      final child = Text(label, maxLines: 1, overflow: TextOverflow.ellipsis);
+      return Expanded(
+        child: Semantics(
+          selected: on,
+          child: on
+              ? FilledButton(onPressed: () => onAnswer(v), child: child)
+              : OutlinedButton(
+                  onPressed: () => onAnswer(v),
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: context.tf.surface,
+                  ),
+                  child: child,
+                ),
+        ),
+      );
+    }
+
+    return Row(spacing: 8, children: [answer(no, false), answer(yes, true)]);
+  }
+}
+
+class _Chip extends StatelessWidget {
+  final String label;
+  final bool on;
+  final ValueChanged<bool> onTap;
+  const _Chip({required this.label, required this.on, required this.onTap});
+  @override
+  Widget build(BuildContext context) => FilterChip(
+    label: Text(label),
+    selected: on,
+    showCheckmark: false,
+    selectedColor: context.tf.primary,
+    labelStyle: TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w700,
+      color: on ? context.tf.onPrimary : context.tf.primary,
+    ),
+    onSelected: onTap,
+  );
+}
+
+/// A "no" answer, folded to one line with "Mudar".
+class _Answered extends StatelessWidget {
+  final String text;
+  final Color? color;
+  final VoidCallback onChange;
+  const _Answered({required this.text, required this.onChange, this.color});
+  @override
+  Widget build(BuildContext context) => _Card(
+    color: color,
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+        ),
+        TextButton(
+          onPressed: onChange,
+          child: Text(shellLabel(context, 'answerChange')),
+        ),
+      ],
+    ),
+  );
 }
 
 /// How a planned food fits the person's choices, as a small chip; nothing

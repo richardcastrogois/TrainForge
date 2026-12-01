@@ -60,6 +60,10 @@ class OnboardingProfile {
   /// Fasting: kind (`fastKinds`) and the person's own hours ("HH:mm").
   final String? fastKind, fastFrom, fastTo;
 
+  /// The answers to "Você faz jejum?" and "Tem algo que você não come?":
+  /// null until answered, so a "no" is kept and the card folds to a line.
+  final bool? fasts, restricts;
+
   const OnboardingProfile({
     this.gender,
     this.nickname,
@@ -82,7 +86,15 @@ class OnboardingProfile {
     this.fastKind,
     this.fastFrom,
     this.fastTo,
+    this.fasts,
+    this.restricts,
   });
+
+  /// "Você faz jejum?": a kind already chosen counts as yes.
+  bool? get fastAnswer => fastKind != null ? true : fasts;
+
+  /// "Tem algo que você não come?": a style already marked counts as yes.
+  bool? get restrictAnswer => eatingStyle.isNotEmpty ? true : restricts;
 
   static const bodyReferences = ['female', 'male'];
 
@@ -149,6 +161,12 @@ class OnboardingProfile {
     String? fastFrom,
     String? fastTo,
     bool clearFast = false,
+    bool? fasts,
+    bool? restricts,
+
+    /// Back to "not answered" (the question shows again).
+    bool clearFasts = false,
+    bool clearRestricts = false,
     bool clearHeight = false,
     bool clearWeight = false,
   }) => OnboardingProfile(
@@ -173,6 +191,10 @@ class OnboardingProfile {
     fastKind: clearFast || clearAbout ? null : fastKind ?? this.fastKind,
     fastFrom: clearAbout ? null : fastFrom ?? this.fastFrom,
     fastTo: clearAbout ? null : fastTo ?? this.fastTo,
+    fasts: clearAbout || clearFasts ? null : fasts ?? this.fasts,
+    restricts: clearAbout || clearRestricts
+        ? null
+        : restricts ?? this.restricts,
   );
 
   Map<String, dynamic> toJson() => {
@@ -199,6 +221,8 @@ class OnboardingProfile {
     if (fastKind != null) 'fastKind': fastKind,
     if (fastFrom != null) 'fastFrom': fastFrom,
     if (fastTo != null) 'fastTo': fastTo,
+    if (fasts != null) 'fasts': fasts,
+    if (restricts != null) 'restricts': restricts,
   };
 
   /// Unknown or out-of-range values are dropped instead of trusted.
@@ -258,6 +282,8 @@ class OnboardingProfile {
       fastTo: minutesOf(j['fastTo'] as String?) == null
           ? null
           : j['fastTo'] as String,
+      fasts: j['fasts'] is bool ? j['fasts'] as bool : null,
+      restricts: j['restricts'] is bool ? j['restricts'] as bool : null,
     );
   }
 }
@@ -487,6 +513,27 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
   Future<void> clearFast() => notifier!.save(
     accountId,
     (profile ?? const OnboardingProfile()).copyWith(clearFast: true),
+  );
+
+  /// "Você faz jejum?": no also forgets the kind; null asks again.
+  Future<void> answerFasts(bool? yes) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(
+      fasts: yes,
+      clearFasts: yes == null,
+      clearFast: yes != true,
+    ),
+  );
+
+  /// "Tem algo que você não come?": no also forgets the marks; null asks
+  /// again.
+  Future<void> answerRestricts(bool? yes) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(
+      restricts: yes,
+      clearRestricts: yes == null,
+      eatingStyle: yes == true ? null : const {},
+    ),
   );
 
   Future<void> saveIdentity(String? nickname, String? pronouns) {

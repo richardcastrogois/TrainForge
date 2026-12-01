@@ -58,6 +58,18 @@ const _labels = <String, Map<String, String>>{
     'aboutClearAsk':
         "Apagar nome, pronomes, tabela, origem, jeito de comer e jejum? Peso e medidas ficam.",
     'styleTitle': "Seu jeito de comer",
+    'styleAsk': "Tem algo que você não come?",
+    'styleAll': "Como de tudo",
+    'stylePick': "Marque o que vale para você",
+    'styleAskHint':
+        "Se marcar Sim, o plano avisa quando um alimento não combina.",
+    'answerYes': "Sim",
+    'answerNo': "Não",
+    'answerChange': "Mudar",
+    'fastAsk': "Você faz jejum?",
+    'fastNone': "Sem jejum",
+    'fastAskHint':
+        "Se marcar Sim, você escolhe Ramadã, Quaresma ou o seu horário.",
     'styleActive': "{n} ativos",
     'styleNote':
         "Marque o que você não come. No plano, o alimento que não combina aparece avisado; se a tabela não disser, aparece \"sem informação\".",
@@ -75,7 +87,7 @@ const _labels = <String, Map<String, String>>{
     'fastShort': "jejum até {t}",
     'fast_ramadan': "Ramadã",
     'fast_lent': "Quaresma",
-    'fast_own': "Jejum próprio",
+    'fast_own': "Meu horário",
     'fastFrom': "De",
     'fastTo': "Até",
     'fastNote':
@@ -540,6 +552,16 @@ const _labels = <String, Map<String, String>>{
     'aboutClearAsk':
         "Delete name, pronouns, table, origin, how you eat and fasting? Weight and measurements stay.",
     'styleTitle': "How you eat",
+    'styleAsk': "Is there anything you do not eat?",
+    'styleAll': "I eat everything",
+    'stylePick': "Mark what applies to you",
+    'styleAskHint': "If you say Yes, the plan flags foods that do not fit.",
+    'answerYes': "Yes",
+    'answerNo': "No",
+    'answerChange': "Change",
+    'fastAsk': "Do you fast?",
+    'fastNone': "No fasting",
+    'fastAskHint': "If you say Yes, you pick Ramadan, Lent or your own hours.",
     'styleActive': "{n} on",
     'styleNote':
         "Mark what you do not eat. In the plan, a food that does not fit is flagged; if the table does not say, it shows \"no information\".",
@@ -1020,6 +1042,16 @@ const _labels = <String, Map<String, String>>{
     'aboutClearAsk':
         "¿Borrar nombre, pronombres, tabla, origen, forma de comer y ayuno? Peso y medidas se quedan.",
     'styleTitle': "Tu forma de comer",
+    'styleAsk': "¿Hay algo que no comes?",
+    'styleAll': "Como de todo",
+    'stylePick': "Marca lo que vale para ti",
+    'styleAskHint': "Si marcas Sí, el plan avisa cuando un alimento no encaja.",
+    'answerYes': "Sí",
+    'answerNo': "No",
+    'answerChange': "Cambiar",
+    'fastAsk': "¿Haces ayuno?",
+    'fastNone': "Sin ayuno",
+    'fastAskHint': "Si marcas Sí, eliges Ramadán, Cuaresma o tu horario.",
     'styleActive': "{n} activos",
     'styleNote':
         "Marca lo que no comes. En el plan, el alimento que no encaja aparece avisado; si la tabla no lo dice, aparece \"sin información\".",
