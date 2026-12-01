@@ -262,9 +262,9 @@ class _TrainingHeroCardState extends State<TrainingHeroCard> {
                           // Looks like a button; the whole card is the tap target.
                           child: GlassSurface(
                             borderRadius: BorderRadius.circular(18),
-                            tint: TrainForgeTheme.highlight.withValues(
-                              alpha: .92,
-                            ),
+                            // Lime, the brand's light green: orange stays for
+                            // the "+" only, so the page keeps its green.
+                            tint: TrainForgeTheme.accent.withValues(alpha: .95),
                             blur: 10,
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
@@ -281,14 +281,14 @@ class _TrainingHeroCardState extends State<TrainingHeroCard> {
                                       style: const TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.w800,
-                                        color: TrainForgeTheme.ink,
+                                        color: TrainForgeTheme.deep,
                                       ),
                                     ),
                                     const SizedBox(width: 8),
                                     const Icon(
                                       Icons.arrow_forward,
                                       size: 24,
-                                      color: TrainForgeTheme.ink,
+                                      color: TrainForgeTheme.deep,
                                     ),
                                   ],
                                 ),

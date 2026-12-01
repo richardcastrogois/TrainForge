@@ -284,7 +284,7 @@ class _Week extends StatelessWidget {
                     fontSize: 13,
                     height: 1.35,
                     fontWeight: FontWeight.w700,
-                    color: today ? TrainForgeTheme.ink : context.tf.ink,
+                    color: today ? context.tf.onPrimary : context.tf.ink,
                   );
                   return Semantics(
                     label: context.displayDate(day),
@@ -294,7 +294,7 @@ class _Week extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       decoration: ShapeDecoration(
                         color: today
-                            ? TrainForgeTheme.highlight
+                            ? context.tf.primary
                             : context.tf.surface.withValues(alpha: .55),
                         shape: RoundedSuperellipseBorder(
                           borderRadius: BorderRadius.circular(16),
