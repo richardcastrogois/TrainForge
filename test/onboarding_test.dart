@@ -183,4 +183,47 @@ void main() {
       expect(asked, 1);
     },
   );
+
+  testWidgets('dragging the height ruler from its middle changes the value', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(800, 1800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    OnboardingProfile? done;
+    await t.pumpWidget(
+      _app(OnboardingPage(askBody: true, onDone: (p) => done = p)),
+    );
+    await t.tap(find.text('Vamos lá'));
+    await t.pump(const Duration(seconds: 1));
+    await t.tap(find.byKey(const Key('onboarding-next')));
+    await t.pumpAndSettle();
+    final ruler = find.byWidgetPredicate(
+      (w) => w is ListView && w.scrollDirection == Axis.horizontal,
+    );
+    final position = t
+        .state<ScrollableState>(
+          find.descendant(of: ruler, matching: find.byType(Scrollable)),
+        )
+        .position;
+    // The finger starts right on the centre mark, where people grab it.
+    final g = await t.startGesture(t.getCenter(ruler));
+    for (var i = 0; i < 12; i++) {
+      await g.moveBy(const Offset(-14, 0));
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    await g.up();
+    await t.pumpAndSettle();
+    expect(position.pixels, greaterThan(910));
+    expect(position.pixels % 14, 0);
+    final cm = 100 + position.pixels ~/ 14;
+    expect(find.textContaining('$cm'), findsWidgets);
+    await t.tap(find.byKey(const Key('onboarding-next')));
+    await t.pumpAndSettle();
+    for (var i = 0; i < 3; i++) {
+      await t.tap(find.text('Pular'));
+      await t.pumpAndSettle();
+    }
+    expect(done!.heightCm, cm);
+  });
 }

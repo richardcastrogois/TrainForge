@@ -122,14 +122,19 @@ class _TrainingHeroCardState extends State<TrainingHeroCard> {
     return out.isEmpty ? [for (final p in chosen) (p, null)] : out;
   }
 
+  /// Whether this tab is the one on screen (the shell keeps every tab
+  /// mounted); a hidden card does not change or decode photos.
+  bool _visible = true;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _visible = TickerMode.valuesOf(context).enabled;
     timer?.cancel();
     if (AppMotion.ambient && !AppMotion.reduced(context)) {
       timer = Timer.periodic(const Duration(seconds: 5), (_) {
         final all = slides;
-        if (!mounted || all.length < 2) return;
+        if (!mounted || !_visible || all.length < 2) return;
         setState(() => shown = (shown + 1) % all.length);
         final next = all[(shown + 1) % all.length].$2;
         if (next != null) precacheImage(AssetImage(next), context);

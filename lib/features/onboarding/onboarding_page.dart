@@ -916,9 +916,13 @@ class _RulerState extends State<_Ruler> {
     initialScrollOffset: (widget.value - widget.min) * tick,
   );
 
+  /// The value shown while the ruler moves; the page gets it on settle.
+  late final shown = ValueNotifier(widget.value);
+
   @override
   void didUpdateWidget(covariant _Ruler old) {
     super.didUpdateWidget(old);
+    shown.value = widget.value;
     final target = (widget.value - widget.min) * tick;
     if (controller.hasClients &&
         (controller.offset - target).abs() > tick / 2) {
@@ -926,18 +930,59 @@ class _RulerState extends State<_Ruler> {
     }
   }
 
+  /// While dragging: only the number and a light haptic, no page rebuild.
+  void preview(int v) {
+    final next = v.clamp(widget.min, widget.max);
+    if (next == shown.value) return;
+    HapticFeedback.selectionClick();
+    shown.value = next;
+  }
+
+  bool _snapping = false;
+
+  /// At the end of a drag: commit the nearest value and glide onto its
+  /// tick. The glide itself ends with another "scroll end", which used to
+  /// start a new glide forever (a stack overflow that froze the screen):
+  /// it now runs once, and only when the ruler is not already on a tick.
+  void snap() {
+    if (_snapping || !controller.hasClients) return;
+    final position = controller.position;
+    final snapped = (widget.min + (position.pixels / tick).round()).clamp(
+      widget.min,
+      widget.max,
+    );
+    set(snapped);
+    final target = ((snapped - widget.min) * tick).clamp(
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
+    if ((position.pixels - target).abs() < .5) return;
+    _snapping = true;
+    controller
+        .animateTo(
+          target,
+          duration: const Duration(milliseconds: 120),
+          curve: Curves.easeOut,
+        )
+        .whenComplete(() => _snapping = false);
+  }
+
   @override
   void dispose() {
     controller.dispose();
+    shown.dispose();
     super.dispose();
   }
 
+  /// - / + and the snap at the end of a drag: the page gets the value (one
+  /// haptic per new number, never twice for the same one).
   void set(int v) {
     final next = v.clamp(widget.min, widget.max);
-    if (next != widget.value) {
+    if (next != shown.value) {
       HapticFeedback.selectionClick();
-      widget.onChanged(next);
+      shown.value = next;
     }
+    if (next != widget.value) widget.onChanged(next);
   }
 
   @override
@@ -970,23 +1015,26 @@ class _RulerState extends State<_Ruler> {
               ),
               const SizedBox(width: 16),
               ExcludeSemantics(
-                child: Text.rich(
-                  TextSpan(
-                    text: '${widget.value}',
-                    style: const TextStyle(
-                      fontSize: 64,
-                      fontWeight: FontWeight.w700,
-                      color: TrainForgeTheme.ink,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: ' ${widget.unit}',
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w500,
-                        ),
+                child: ValueListenableBuilder<int>(
+                  valueListenable: shown,
+                  builder: (context, value, _) => Text.rich(
+                    TextSpan(
+                      text: '$value',
+                      style: const TextStyle(
+                        fontSize: 64,
+                        fontWeight: FontWeight.w700,
+                        color: TrainForgeTheme.ink,
                       ),
-                    ],
+                      children: [
+                        TextSpan(
+                          text: ' ${widget.unit}',
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -1011,64 +1059,66 @@ class _RulerState extends State<_Ruler> {
                   children: [
                     NotificationListener<ScrollEndNotification>(
                       onNotification: (_) {
-                        final snapped =
-                            widget.min + (controller.offset / tick).round();
-                        set(snapped);
-                        controller.animateTo(
-                          (snapped.clamp(widget.min, widget.max) - widget.min) *
-                              tick,
-                          duration: const Duration(milliseconds: 120),
-                          curve: Curves.easeOut,
-                        );
+                        snap();
                         return false;
                       },
                       child: NotificationListener<ScrollUpdateNotification>(
                         onNotification: (_) {
-                          set(widget.min + (controller.offset / tick).round());
+                          preview(
+                            widget.min + (controller.offset / tick).round(),
+                          );
                           return false;
                         },
-                        child: ListView.builder(
-                          controller: controller,
-                          scrollDirection: Axis.horizontal,
-                          padding: EdgeInsets.symmetric(horizontal: pad),
-                          itemExtent: tick,
-                          itemCount: widget.max - widget.min + 1,
-                          itemBuilder: (context, i) {
-                            final v = widget.min + i;
-                            final major = v % 10 == 0;
-                            return Column(
-                              children: [
-                                Container(
-                                  width: 2,
-                                  height: major ? 34 : (v % 5 == 0 ? 24 : 14),
-                                  color: TrainForgeTheme.ink.withValues(
-                                    alpha: major ? .9 : .45,
+                        // The ticks repaint on their own layer while moving.
+                        child: RepaintBoundary(
+                          child: ListView.builder(
+                            controller: controller,
+                            scrollDirection: Axis.horizontal,
+                            padding: EdgeInsets.symmetric(horizontal: pad),
+                            itemExtent: tick,
+                            itemCount: widget.max - widget.min + 1,
+                            itemBuilder: (context, i) {
+                              final v = widget.min + i;
+                              final major = v % 10 == 0;
+                              return Column(
+                                children: [
+                                  Container(
+                                    width: 2,
+                                    height: major ? 34 : (v % 5 == 0 ? 24 : 14),
+                                    color: TrainForgeTheme.ink.withValues(
+                                      alpha: major ? .9 : .45,
+                                    ),
                                   ),
-                                ),
-                                if (major)
-                                  SizedBox(
-                                    height: 20,
-                                    child: OverflowBox(
-                                      maxWidth: 40,
-                                      child: Text(
-                                        '$v',
-                                        style: const TextStyle(
-                                          fontSize: 13,
-                                          color: TrainForgeTheme.ink,
+                                  if (major)
+                                    SizedBox(
+                                      height: 20,
+                                      child: OverflowBox(
+                                        maxWidth: 40,
+                                        child: Text(
+                                          '$v',
+                                          style: const TextStyle(
+                                            fontSize: 13,
+                                            color: TrainForgeTheme.ink,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                              ],
-                            );
-                          },
+                                ],
+                              );
+                            },
+                          ),
                         ),
                       ),
                     ),
-                    Container(
-                      width: 3,
-                      height: 44,
-                      color: TrainForgeTheme.primary,
+                    // The centre mark is drawn on top but lets the finger
+                    // through: grabbing the ruler at its middle must drag
+                    // it (it used to swallow the touch and look frozen).
+                    IgnorePointer(
+                      child: Container(
+                        width: 3,
+                        height: 44,
+                        color: TrainForgeTheme.primary,
+                      ),
                     ),
                   ],
                 );

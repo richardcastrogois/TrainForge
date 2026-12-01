@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 
@@ -76,9 +77,20 @@ class TrainingLibrary {
       if (s.cells.contains(cell)) s,
   ];
 
-  static Future<TrainingLibrary> load([
-    Future<String> Function()? read,
-  ]) async => parse(await (read ?? () => rootBundle.loadString(asset))());
+  /// The bundled library is read and parsed once (about 330 KB of JSON),
+  /// in a background isolate, and shared by every screen that shows it.
+  static Future<TrainingLibrary>? _bundled;
+
+  static Future<TrainingLibrary> load([Future<String> Function()? read]) {
+    if (read != null) return read().then(parse);
+    return _bundled ??= rootBundle
+        .loadString(asset)
+        .then((text) => Isolate.run(() => parse(text)))
+        .catchError((Object e) {
+          _bundled = null;
+          throw e;
+        });
+  }
 
   static TrainingLibrary parse(String text) {
     final data = jsonDecode(text) as Map<String, dynamic>;

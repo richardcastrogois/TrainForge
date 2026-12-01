@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:archive/archive_io.dart';
 import 'package:crypto/crypto.dart' as hashes;
@@ -93,8 +94,7 @@ class CatalogInstaller {
 
   Future<void> _verifyFile(File file, Map<String, dynamic> manifest) async {
     if (await file.length() != _databaseBytes(manifest) ||
-        (await hashes.sha256.bind(file.openRead()).first).toString() !=
-            _databaseHash(manifest)) {
+        await _sha256OffMain(file.path) != _databaseHash(manifest)) {
       throw const FormatException('Catalog integrity check failed');
     }
     // Android's FTS4 integrity check needs a writable connection. Opening one
@@ -126,8 +126,7 @@ class CatalogInstaller {
       await verification.delete(recursive: true);
     }
     if (await file.length() != _databaseBytes(manifest) ||
-        (await hashes.sha256.bind(file.openRead()).first).toString() !=
-            _databaseHash(manifest)) {
+        await _sha256OffMain(file.path) != _databaseHash(manifest)) {
       throw const FormatException('Catalog changed during database validation');
     }
   }
@@ -273,9 +272,7 @@ class CatalogInstaller {
       }
       if (compressed != null) {
         if (await compressed.length() != manifest['bytes'] ||
-            (await hashes.sha256.bind(compressed.openRead()).first)
-                    .toString() !=
-                manifest['sha256']) {
+            await _sha256OffMain(compressed.path) != manifest['sha256']) {
           throw const FormatException(
             'Compressed catalog integrity check failed',
           );
@@ -332,3 +329,10 @@ class CatalogInstaller {
     }
   }
 }
+
+/// SHA-256 of a large file in a background isolate, so hashing the catalog
+/// (about 100 MB) never freezes the interface.
+Future<String> _sha256OffMain(String path) => Isolate.run(
+  () async =>
+      (await hashes.sha256.bind(File(path).openRead()).first).toString(),
+);
