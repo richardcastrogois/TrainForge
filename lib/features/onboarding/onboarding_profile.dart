@@ -10,8 +10,12 @@ import 'package:trainforge/features/nutrition/domain/eating_style.dart';
 /// changed later. Kept encrypted on this device only (never sent to the API).
 /// Body measurements are asked only when the account granted health data.
 class OnboardingProfile {
-  /// 'woman', 'man', 'nonbinary', 'other' or 'undisclosed'.
+  /// 'woman', 'man', 'nonbinary', 'other' or 'undisclosed'. Asked by
+  /// earlier versions; no calculation uses it.
   final String? gender;
+
+  /// How the app calls the person, and their pronouns ([pronounSets]).
+  final String? nickname, pronouns;
   final int? heightCm, weightKg;
 
   /// Training places from the workout library: casa, praca, academia, pausa.
@@ -58,6 +62,8 @@ class OnboardingProfile {
 
   const OnboardingProfile({
     this.gender,
+    this.nickname,
+    this.pronouns,
     this.heightCm,
     this.weightKg,
     this.places = const {},
@@ -81,6 +87,8 @@ class OnboardingProfile {
   static const bodyReferences = ['female', 'male'];
 
   static const genders = ['woman', 'man', 'nonbinary', 'other', 'undisclosed'];
+  static const pronounSets = ['ela', 'ele', 'elu', 'nome'];
+  static const nicknameMax = 40;
   static const foodGoals = [
     'perder',
     'manter',
@@ -116,6 +124,12 @@ class OnboardingProfile {
 
   OnboardingProfile copyWith({
     String? gender,
+    String? nickname,
+    String? pronouns,
+
+    /// Forgets the answers of "Sobre você" (name, pronouns, body table,
+    /// origin, how you eat and fasting).
+    bool clearAbout = false,
     int? heightCm,
     int? weightKg,
     Set<String>? places,
@@ -139,6 +153,8 @@ class OnboardingProfile {
     bool clearWeight = false,
   }) => OnboardingProfile(
     gender: gender ?? this.gender,
+    nickname: clearAbout ? null : nickname ?? this.nickname,
+    pronouns: clearAbout ? null : pronouns ?? this.pronouns,
     heightCm: clearHeight ? null : heightCm ?? this.heightCm,
     weightKg: clearWeight ? null : weightKg ?? this.weightKg,
     places: places ?? this.places,
@@ -149,19 +165,21 @@ class OnboardingProfile {
     weighIns: weighIns ?? this.weighIns,
     weighReminder: weighReminder ?? this.weighReminder,
     measures: measures ?? this.measures,
-    bodyReference: bodyReference ?? this.bodyReference,
+    bodyReference: clearAbout ? null : bodyReference ?? this.bodyReference,
     measureFull: measureFull ?? this.measureFull,
     measureReminder: measureReminder ?? this.measureReminder,
-    origin: origin ?? this.origin,
-    eatingStyle: eatingStyle ?? this.eatingStyle,
-    fastKind: clearFast ? null : fastKind ?? this.fastKind,
-    fastFrom: fastFrom ?? this.fastFrom,
-    fastTo: fastTo ?? this.fastTo,
+    origin: clearAbout ? null : origin ?? this.origin,
+    eatingStyle: clearAbout ? const {} : eatingStyle ?? this.eatingStyle,
+    fastKind: clearFast || clearAbout ? null : fastKind ?? this.fastKind,
+    fastFrom: clearAbout ? null : fastFrom ?? this.fastFrom,
+    fastTo: clearAbout ? null : fastTo ?? this.fastTo,
   );
 
   Map<String, dynamic> toJson() => {
     'v': 1,
     if (gender != null) 'gender': gender,
+    if (nickname != null) 'nickname': nickname,
+    if (pronouns != null) 'pronouns': pronouns,
     if (heightCm != null) 'heightCm': heightCm,
     if (weightKg != null) 'weightKg': weightKg,
     'places': places.toList()..sort(),
@@ -191,6 +209,13 @@ class OnboardingProfile {
     final confidence = j['confidence'];
     return OnboardingProfile(
       gender: genders.contains(gender) ? gender as String : null,
+      nickname: () {
+        final n = (j['nickname'] as String? ?? '').trim();
+        return n.isEmpty || n.runes.length > nicknameMax ? null : n;
+      }(),
+      pronouns: pronounSets.contains(j['pronouns'])
+          ? j['pronouns'] as String
+          : null,
       heightCm: range(j['heightCm'], 90, 230),
       weightKg: range(j['weightKg'], 25, 250),
       places: {
@@ -455,6 +480,23 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
   Future<void> clearFast() => notifier!.save(
     accountId,
     (profile ?? const OnboardingProfile()).copyWith(clearFast: true),
+  );
+
+  Future<void> saveIdentity(String? nickname, String? pronouns) {
+    final current = profile ?? const OnboardingProfile();
+    final name = nickname?.trim() ?? '';
+    return notifier!.save(
+      accountId,
+      OnboardingProfile.fromJson(
+        {...current.toJson(), 'nickname': name, 'pronouns': ?pronouns}
+          ..removeWhere((k, v) => k == 'pronouns' && pronouns == null),
+      ),
+    );
+  }
+
+  Future<void> clearAbout() => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(clearAbout: true),
   );
 
   Future<void> saveOrigin(String origin) => notifier!.save(

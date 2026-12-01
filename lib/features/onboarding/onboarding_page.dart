@@ -1,3 +1,5 @@
+import 'package:trainforge/features/onboarding/about_you_page.dart';
+import 'package:trainforge/shared/widgets/shell_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
@@ -203,18 +205,32 @@ class _OnboardingPageState extends State<OnboardingPage> {
   late OnboardingProfile answers = widget.initial ?? const OnboardingProfile();
   late final steps = [
     'welcome',
-    'gender',
+    'identity',
     if (widget.askBody) ...['height', 'weight'],
     'places',
     'confidence',
   ];
   int index = 0;
   late int height = answers.heightCm ?? 165, weight = answers.weightKg ?? 70;
+  late final nickname = TextEditingController(text: answers.nickname ?? '');
+
+  @override
+  void dispose() {
+    nickname.dispose();
+    super.dispose();
+  }
+
+  /// The name typed on the identity step, kept with the answers.
+  OnboardingProfile withName(OnboardingProfile a) {
+    final name = nickname.text.trim();
+    return OnboardingProfile.fromJson({...a.toJson(), 'nickname': name});
+  }
 
   String get step => steps[index];
   bool get last => index == steps.length - 1;
 
   void go(int delta) {
+    if (step == 'identity') answers = withName(answers);
     if (step == 'height') answers = answers.copyWith(heightCm: height);
     if (step == 'weight') answers = answers.copyWith(weightKg: weight);
     if (delta > 0 && last) {
@@ -374,29 +390,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
         ],
       ),
     ),
-    'gender' => ListView(
+    // "Como podemos te chamar?": name and pronouns only change how the app
+    // talks to the person; no calculation uses them.
+    'identity' => ListView(
       children: [
-        _title(l('genderTitle'), l('genderHint')),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 14,
-          runSpacing: 14,
-          children: [
-            for (final g in OnboardingProfile.genders)
-              _ChoiceBubble(
-                label: l(g),
-                icon: switch (g) {
-                  'woman' => Icons.female,
-                  'man' => Icons.male,
-                  'nonbinary' => Icons.transgender,
-                  'other' => Icons.diversity_3_outlined,
-                  _ => Icons.lock_outline,
-                },
-                selected: answers.gender == g,
-                onTap: () =>
-                    setState(() => answers = answers.copyWith(gender: g)),
-              ),
-          ],
+        const NameBubble(),
+        _title(
+          shellLabel(context, 'nickTitle'),
+          shellLabel(context, 'nickHint'),
+        ),
+        IdentityFields(
+          name: nickname,
+          pronouns: answers.pronouns,
+          onPronouns: (p) => setState(
+            () => answers = OnboardingProfile.fromJson(
+              {...answers.toJson(), 'pronouns': ?p}
+                ..removeWhere((k, _) => k == 'pronouns' && p == null),
+            ),
+          ),
         ),
       ],
     ),
@@ -658,66 +669,6 @@ class _PlaceTile extends StatelessWidget {
       ),
     );
   }
-}
-
-class _ChoiceBubble extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final bool selected;
-  final VoidCallback onTap;
-  const _ChoiceBubble({
-    required this.label,
-    required this.icon,
-    required this.selected,
-    required this.onTap,
-  });
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: selected,
-    inMutuallyExclusiveGroup: true,
-    label: label,
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(24),
-      child: SizedBox(
-        width: 128,
-        child: Column(
-          children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: 96,
-              height: 96,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: selected ? TrainForgeTheme.accent : context.tf.surface,
-                border: Border.all(
-                  color: selected
-                      ? TrainForgeTheme.primary
-                      : context.tf.muted.withValues(alpha: .35),
-                  width: selected ? 3 : 1.5,
-                ),
-              ),
-              child: ExcludeSemantics(
-                child: Icon(icon, size: 44, color: TrainForgeTheme.primary),
-              ),
-            ),
-            const SizedBox(height: 8),
-            ExcludeSemantics(
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
 }
 
 const _levelIcons = {

@@ -1,3 +1,4 @@
+import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'package:trainforge/shared/widgets/app_loading.dart';
@@ -60,7 +61,8 @@ class DailyOverview extends StatelessWidget {
       if (!food) {
         return TodayPage(
           controller: controller,
-          name: name,
+          // The name the person asked to be called, when given.
+          name: OnboardingScope.maybeOf(context)?.profile?.nickname ?? name,
           openNutrition: openNutrition,
           openCatalog: openCatalog,
           openActivity: openActivity,

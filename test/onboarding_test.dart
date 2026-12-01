@@ -81,9 +81,11 @@ void main() {
     );
     expect(find.text('Vamos preparar o app para você'), findsOneWidget);
     await t.tap(find.text('Vamos lá'));
-    await t.pumpAndSettle();
-    expect(find.text('Como você se identifica?'), findsOneWidget);
-    await t.tap(find.text('Prefiro não dizer'));
+    // The name bubble keeps changing, so the page never settles here.
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text('Como podemos te chamar?'), findsOneWidget);
+    await t.enterText(find.byType(TextField), 'Rafa');
+    await t.tap(find.text('elu/delu'));
     await t.tap(find.byKey(const Key('onboarding-next')));
     await t.pumpAndSettle();
     expect(find.text('Onde você pensa em se exercitar?'), findsOneWidget);
@@ -97,7 +99,10 @@ void main() {
     await t.tap(find.text('Começar'));
     await t.pumpAndSettle();
     expect(done!.completed, isTrue);
-    expect(done!.gender, 'undisclosed');
+    // Name and pronouns only; gender is no longer asked.
+    expect(done!.nickname, 'Rafa');
+    expect(done!.pronouns, 'elu');
+    expect(done!.gender, isNull);
     expect(done!.places, {'casa', 'praca'});
     expect(done!.confidence, 'iniciante');
     expect(done!.heightCm, isNull);

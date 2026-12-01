@@ -1,3 +1,5 @@
+import 'package:trainforge/features/onboarding/about_you_page.dart';
+import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'profile_photo_sheet.dart';
 import 'shell_labels.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
@@ -166,6 +168,18 @@ class AccountPage extends StatelessWidget {
                                 context,
                                 EvaluationTopic.firstAccess,
                               ),
+                        ),
+                        SizedBox(height: 12),
+                        // Name, pronouns, body table, origin, how you eat
+                        // and fasting, editable in one place.
+                        FigmaActionCard(
+                          title: shellLabel(context, 'aboutTitle'),
+                          subtitle: shellLabel(context, 'aboutCard'),
+                          asset: 'user',
+                          onTap: () => pushWithProfile<void>(
+                            context,
+                            const AboutYouPage(),
+                          ),
                         ),
                         if (redoFirstQuestions != null) ...[
                           SizedBox(height: 12),
