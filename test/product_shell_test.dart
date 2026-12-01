@@ -257,6 +257,23 @@ void main() {
       await t.tap(find.byTooltip('Abrir perfil'));
       await t.pumpAndSettle();
       expect(find.text(fixtureProfile.email), findsOneWidget);
+      // The account page offers to redo the first questions (it used to
+      // look for the answers from the route, above them, and hide).
+      await t.tap(find.text(fixtureProfile.email));
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(
+        find.text('Redo the first questions'),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(AccountPage),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(find.text('Redo the first questions'), findsOneWidget);
+      Navigator.of(t.element(find.byType(AccountPage))).pop();
+      await t.pumpAndSettle();
       auth.accountErased(fixtureProfile.id);
       await t.pumpAndSettle();
       expect(find.text(fixtureProfile.email), findsNothing);

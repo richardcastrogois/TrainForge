@@ -345,11 +345,18 @@ class OnboardingController extends ChangeNotifier {
   }
 
   /// "Redo the first questions": forget the answers on this device.
+  /// "Refazer primeiras perguntas": the questions show again with the
+  /// current answers; weigh-ins, measurements and "Sobre você" stay (it
+  /// used to erase the whole profile).
   Future<void> reset(String accountId) async {
-    _profiles[accountId] = null;
+    final current = _profiles[accountId];
+    final again = current == null
+        ? null
+        : OnboardingProfile.fromJson(current.toJson()..remove('completedAt'));
+    _profiles[accountId] = again;
     notifyListeners();
     try {
-      await store.write(accountId, null);
+      await store.write(accountId, again);
     } catch (_) {}
   }
 }

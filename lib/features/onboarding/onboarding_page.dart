@@ -1059,7 +1059,12 @@ class _RulerState extends State<_Ruler> {
                   children: [
                     NotificationListener<ScrollEndNotification>(
                       onNotification: (_) {
-                        snap();
+                        // Started inside the "scroll end" itself, the glide
+                        // was cancelled at once and the ruler stayed between
+                        // two ticks: it starts right after.
+                        Future.microtask(() {
+                          if (mounted) snap();
+                        });
                         return false;
                       },
                       child: NotificationListener<ScrollUpdateNotification>(

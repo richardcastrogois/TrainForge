@@ -300,7 +300,9 @@ class _ProductShellState extends State<ProductShell>
 
   AccountPage account(BuildContext context) => AccountPage(
     controller: widget.controller,
-    redoFirstQuestions: redoFirstQuestions(context),
+    // The shell's own context: the route's sits above the answers' scope,
+    // where the card would never show.
+    redoFirstQuestions: redoFirstQuestions(this.context),
     configure: configure,
   );
 

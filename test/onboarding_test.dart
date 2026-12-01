@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:trainforge/features/body/domain/body.dart';
 import 'package:trainforge/features/home/presentation/widgets/home_cards.dart';
 import 'package:trainforge/features/onboarding/onboarding_page.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
@@ -63,10 +64,20 @@ void main() {
     await c.load('a');
     expect(c.loaded('a'), isTrue);
     expect(c.profile('a'), isNull);
-    await c.save('a', const OnboardingProfile(places: {'casa'}));
+    await c.save(
+      'a',
+      OnboardingProfile(
+        places: const {'casa'},
+        completedAt: DateTime(2026, 12, 1),
+        weighIns: [WeighIn(DateTime(2026, 12, 1), 59)],
+      ),
+    );
     expect(store.values['a']!.places, {'casa'});
+    // Redoing the questions keeps the answers and the body data.
     await c.reset('a');
-    expect(store.values['a'], isNull);
+    expect(store.values['a']!.completed, isFalse);
+    expect(store.values['a']!.places, {'casa'});
+    expect(store.values['a']!.weighIns, hasLength(1));
   });
 
   testWidgets('without health consent the flow skips height and weight', (
