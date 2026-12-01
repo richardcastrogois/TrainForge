@@ -1,6 +1,6 @@
 # Handoff vigente — TrainForge
 
-Atualizado em **01/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`. Última versão publicada: 0.5.19+49 (01/12). Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
+Atualizado em **01/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`. Última versão publicada: 0.5.20+50 (01/12, tarde): [v0.5.20](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.20), SHA-256 `4acf6325d53f580b…`, 153.366.180 bytes, download público conferido. Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
 
 ## Pendências do app (lista do autor, 01/12)
 
