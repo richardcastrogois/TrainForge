@@ -54,4 +54,14 @@ void main() {
     expect(back.weighReminder, isFalse);
     expect(const OnboardingProfile().weighReminder, isTrue);
   });
+
+  test('BMI bands by origin only when the person says so', () {
+    expect(BmiBand.of(24), BmiBand.normal);
+    expect(BmiBand.of(24, 'unknown'), BmiBand.normal);
+    expect(BmiBand.of(24, 'undisclosed'), BmiBand.normal);
+    expect(BmiBand.of(24, 'south_asian'), BmiBand.over);
+    expect(BmiBand.of(28, 'black_african'), BmiBand.obese);
+    expect(BmiBand.of(28), BmiBand.over);
+    expect(BmiBand.of(18), BmiBand.under);
+  });
 }

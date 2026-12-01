@@ -205,4 +205,12 @@ const bodySources = [
     'source_navy',
     link: 'https://apps.dtic.mil/sti/tr/pdf/ADA143890.pdf',
   ),
+  FoodReferenceSource(
+    'WHO Expert Consultation. Appropriate body-mass index for Asian '
+        'populations and its implications for policy and intervention '
+        'strategies. The Lancet. 2004;363(9403):157–163.',
+    '',
+    'source_bmiAsian',
+    link: 'https://pubmed.ncbi.nlm.nih.gov/14726171/',
+  ),
 ];

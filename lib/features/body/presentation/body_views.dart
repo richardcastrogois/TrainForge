@@ -391,7 +391,11 @@ class BodyCard extends StatelessWidget {
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                            _Chip(l('bmi_${BmiBand.of(index).name}')),
+                            _Chip(
+                              l(
+                                'bmi_${BmiBand.of(index, profile?.origin).name}',
+                              ),
+                            ),
                           ],
                         ),
                       ],
@@ -502,6 +506,10 @@ class _BodyPageState extends State<BodyPage> {
           ] else if (last != null) ...[
             const SizedBox(height: 12),
             _Panel(child: Text(l('bmiNeedHeight'), style: muted)),
+          ],
+          if (index != null) ...[
+            const SizedBox(height: 12),
+            const _OriginCard(),
           ],
           const SizedBox(height: 12),
           const MeasuresCard(),
@@ -840,7 +848,8 @@ class _BmiBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final band = BmiBand.of(value);
+    final origin = OnboardingScope.maybeOf(context)?.profile?.origin;
+    final band = BmiBand.of(value, origin);
     final at = ((value - lo) / (hi - lo)).clamp(0.0, 1.0);
     final avgAt = average == null
         ? null
@@ -857,7 +866,7 @@ class _BmiBlock extends StatelessWidget {
       Color(0xffffd7b5),
       Color(0xfff6b39a),
     ];
-    const cuts = [lo, 18.5, 25.0, 30.0, hi];
+    final cuts = [lo, ...bmiCuts(origin), hi];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1197,6 +1206,103 @@ class _LinePainter extends CustomPainter {
   @override
   bool shouldRepaint(_LinePainter old) =>
       old.t != t || old.weeks != weeks || old.points != points;
+}
+
+/// "Quer um resultado mais certo para a sua origem?": optional chips
+/// that only change the BMI bands; once answered, one line says which
+/// bands are used, with "Trocar".
+class _OriginCard extends StatefulWidget {
+  const _OriginCard();
+  @override
+  State<_OriginCard> createState() => _OriginCardState();
+}
+
+class _OriginCardState extends State<_OriginCard> {
+  bool editing = false;
+
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    final scope = OnboardingScope.maybeOf(context);
+    if (scope == null) return const SizedBox.shrink();
+    final origin = scope.profile?.origin;
+    final muted = TextStyle(fontSize: 12, color: context.tf.muted);
+    if (origin != null && !editing) {
+      return _Panel(
+        onTap: () => setState(() => editing = true),
+        child: Row(
+          children: [
+            const Text('🌍'),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                (lowerBmiOrigins.contains(origin)
+                        ? l('originUsingNice')
+                        : l('originUsingWho'))
+                    .replaceAll('{o}', l('origin_$origin')),
+                style: muted,
+              ),
+            ),
+            Text(
+              l('originChange'),
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: context.tf.primary,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: context.tf.surface,
+        shape: RoundedSuperellipseBorder(
+          borderRadius: BorderRadius.circular(22),
+          side: BorderSide(color: context.tf.primary, width: 1.2),
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
+          children: [
+            Text(
+              l('originTitle'),
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+            Text(l('originHint'), style: muted),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final o in bmiOrigins)
+                  ChoiceChip(
+                    label: Text(l('origin_$o')),
+                    selected: o == origin,
+                    showCheckmark: false,
+                    selectedColor: context.tf.primary,
+                    labelStyle: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: o == origin
+                          ? context.tf.onPrimary
+                          : context.tf.primary,
+                    ),
+                    onSelected: (_) async {
+                      await scope.saveOrigin(o);
+                      if (mounted) setState(() => editing = false);
+                    },
+                  ),
+              ],
+            ),
+            Text(l('originNote'), style: muted),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// A small round green "+" for a card's own action; the label is read out

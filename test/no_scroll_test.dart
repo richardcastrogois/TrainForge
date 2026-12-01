@@ -221,7 +221,7 @@ void main() {
     // A tall screen shows the whole page, so the order reads top to bottom.
     await overflow(
       t,
-      (const Size(411, 1400), 30.0, 48.0),
+      (const Size(411, 2200), 30.0, 48.0),
       BodyPage(now: () => now),
       profile: weighed,
     );

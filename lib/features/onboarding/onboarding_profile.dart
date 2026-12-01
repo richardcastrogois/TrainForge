@@ -46,6 +46,9 @@ class OnboardingProfile {
   /// Suggest a measurement after 7 days without one (on by default).
   final bool measureReminder;
 
+  /// Origin for the BMI bands (see `bmiOrigins`); optional, never inferred.
+  final String? origin;
+
   const OnboardingProfile({
     this.gender,
     this.heightCm,
@@ -61,6 +64,7 @@ class OnboardingProfile {
     this.bodyReference,
     this.measureFull = false,
     this.measureReminder = true,
+    this.origin,
   });
 
   static const bodyReferences = ['female', 'male'];
@@ -114,6 +118,7 @@ class OnboardingProfile {
     String? bodyReference,
     bool? measureFull,
     bool? measureReminder,
+    String? origin,
     bool clearHeight = false,
     bool clearWeight = false,
   }) => OnboardingProfile(
@@ -131,6 +136,7 @@ class OnboardingProfile {
     bodyReference: bodyReference ?? this.bodyReference,
     measureFull: measureFull ?? this.measureFull,
     measureReminder: measureReminder ?? this.measureReminder,
+    origin: origin ?? this.origin,
   );
 
   Map<String, dynamic> toJson() => {
@@ -150,6 +156,7 @@ class OnboardingProfile {
     if (bodyReference != null) 'bodyReference': bodyReference,
     if (measureFull) 'measureFull': true,
     if (!measureReminder) 'measureReminder': false,
+    if (origin != null) 'origin': origin,
   };
 
   /// Unknown or out-of-range values are dropped instead of trusted.
@@ -188,6 +195,7 @@ class OnboardingProfile {
           : null,
       measureFull: j['measureFull'] == true,
       measureReminder: j['measureReminder'] != false,
+      origin: bmiOrigins.contains(j['origin']) ? j['origin'] as String : null,
     );
   }
 }
@@ -391,6 +399,11 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
   Future<void> saveMeasureFull(bool full) => notifier!.save(
     accountId,
     (profile ?? const OnboardingProfile()).copyWith(measureFull: full),
+  );
+
+  Future<void> saveOrigin(String origin) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(origin: origin),
   );
 
   Future<void> saveMeasureReminder(bool on) => notifier!.save(

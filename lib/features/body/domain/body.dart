@@ -89,18 +89,40 @@ double? bmi(double kg, int? heightCm) {
   return double.parse((kg / (m * m)).toStringAsFixed(1));
 }
 
-/// WHO adult bands.
+/// Origins with lower BMI thresholds for overweight (23) and obesity
+/// (27.5): NICE NG246 (2025), after the WHO expert consultation on Asian
+/// populations (Lancet 2004). Optional; "Não sei", "Prefiro não dizer" and
+/// no answer keep the general WHO bands. Never inferred.
+const lowerBmiOrigins = {
+  'south_asian',
+  'east_asian',
+  'other_asian',
+  'middle_eastern',
+  'black_african',
+};
+
+/// Every answer the origin question offers, in order.
+const bmiOrigins = [...lowerBmiOrigins, 'other', 'unknown', 'undisclosed'];
+
+/// The cuts between underweight, normal, overweight and obesity.
+List<double> bmiCuts(String? origin) => lowerBmiOrigins.contains(origin)
+    ? const [18.5, 23, 27.5]
+    : const [18.5, 25, 30];
+
+/// Adult bands (WHO; lower cuts by origin, see [bmiCuts]).
 enum BmiBand {
-  under(0, 18.5),
-  normal(18.5, 25),
-  over(25, 30),
-  obese(30, double.infinity);
+  under,
+  normal,
+  over,
+  obese;
 
-  final double from, to;
-  const BmiBand(this.from, this.to);
-
-  static BmiBand of(double value) =>
-      values.firstWhere((b) => value >= b.from && value < b.to);
+  static BmiBand of(double value, [String? origin]) {
+    final cuts = bmiCuts(origin);
+    if (value < cuts[0]) return under;
+    if (value < cuts[1]) return normal;
+    if (value < cuts[2]) return over;
+    return obese;
+  }
 }
 
 /// True when the last weigh-in is 7 or more days old (or there is none).
