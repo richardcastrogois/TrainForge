@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "features/legal/legal_documents.dart": {
-    "mtime": 1796167243.2326536,
-    "seen": 1796167251.459795,
-    "ast_hash": "7e19125765305c7a4178f69433d79641",
+    "mtime": 1796168419.432439,
+    "seen": 1796168425.9583397,
+    "ast_hash": "55ad0595b9ee717bb7f7bf5f90f983be",
     "semantic_hash": ""
   },
   "features/legal/presentation/legal_labels.dart": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "features/onboarding/onboarding_profile.dart": {
-    "mtime": 1796166233.079547,
-    "seen": 1796167251.459795,
-    "ast_hash": "b5a6094edcd4ef30d82eae43b05a6b96",
+    "mtime": 1796167946.4597855,
+    "seen": 1796168425.9583397,
+    "ast_hash": "80224f1c2e65ec67496ddf5d99284af0",
     "semantic_hash": ""
   },
   "features/onboarding/place_photos.dart": {
@@ -786,9 +786,9 @@
     "semantic_hash": ""
   },
   "shared/widgets/shell_labels.dart": {
-    "mtime": 1796166233.5040574,
-    "seen": 1796167251.459795,
-    "ast_hash": "296b096550b95a2d58d4239c9da3ca4c",
+    "mtime": 1796168034.5522835,
+    "seen": 1796168425.9593377,
+    "ast_hash": "43ebf27330bde215df1f5f227a55d112",
     "semantic_hash": ""
   },
   "shared/widgets/workouts_overview.dart": {
@@ -948,9 +948,9 @@
     "semantic_hash": ""
   },
   "features/nutrition/presentation/eating_style_cards.dart": {
-    "mtime": 1796125705.1053567,
-    "seen": 1796126608.7711966,
-    "ast_hash": "2cfb56c4839b3bbd895a2a6007c59c2b",
+    "mtime": 1796168034.550894,
+    "seen": 1796168425.9583397,
+    "ast_hash": "a8a7821253fedb390d1ea8498dabafcc",
     "semantic_hash": ""
   },
   "features/onboarding/about_you_page.dart": {

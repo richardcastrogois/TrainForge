@@ -46,7 +46,7 @@ Medido no Galaxy A34 (60 Hz) com build `TF_FRAME_LOG` (quadros acima de 16,7 ms 
 | C6 | Print 2: IMC só com o peso | **Corrigido**: o IMC aparece depois de medir a cintura (Lancet 2025: o IMC é triagem e precisa de outra medida); sem a cintura, uma linha pede a medida |
 | C7 | Print 1: subtítulo amarelo e nota azul | Subtítulo "0 de 4 · na ordem…" removido; nota do jeito de comer reescrita |
 | C8 | Print 6: nota vermelha | Encurtada: "Pulou ou mudou a ordem? Tudo bem, nada fica bloqueado." |
-| C9 | Print 1: jejum e jeito de comer | **Esboços para o autor escolher** (3 de cada): [Esboços Refeições de Hoje](https://claude.ai/artifact/DJn7orHhCCfD15FsNmg7ms) |
+| C9 | Print 1: jejum e jeito de comer | **Feito (opção 1 nos dois, escolha do autor)**: "Você faz jejum?" e "Tem algo que você não come?" com Não/Sim; "Não" fecha o cartão em uma linha com "Mudar"; "Sim" mostra as opções. A resposta fica salva no perfil (`fasts`, `restricts`). Esboços: [Esboços Refeições de Hoje](https://claude.ai/artifact/DJn7orHhCCfD15FsNmg7ms). Conferência na tela do celular pendente: exige login |
 | C10 | Prints 3–5: plano e troca no modelo do app de referência (foto, porção em g e kcal, total, Trocar; tela "Escolha um alimento") | Esboço no mesmo link; **aguardando decisão das fotos**: TACO e USDA não têm imagens; OFF só tem fotos de embalados, com CC BY-SA (crédito e mesma licença) |
 | C11 | Print 6: estimativa por refeição com margem | **Aguardando decisão**: precisa de meta de energia (NASEM 2023 pede idade e sexo de nascimento) e de fonte para dividir entre refeições |
 | C12 | Atualizar a base Open Food Facts | Não precisa agora: o download de 17/11/2026 já é do ano corrente; atualizar periodicamente (ver A8) |
@@ -86,7 +86,7 @@ Medido no Galaxy A34 (60 Hz) com build `TF_FRAME_LOG` (quadros acima de 16,7 ms 
 | P30 | Medir o custo do vidro (Liquid Glass "premium") na barra e no topo em celulares mais fracos e, se pesar, usar uma qualidade menor | Medir no aparelho |
 | P31 | Troca de abas: 1–2 quadros de 27–38 ms no desenho da aba que entra (fotos e vidro) | Medir de novo depois de P30 |
 | P32 | Primeira abertura depois de instalar: aquecer os sombreadores do vidro durante a abertura | Avaliar; só acontece uma vez por instalação |
-| P33 | Jejum e jeito de comer no formato escolhido | Aguardando escolha nos esboços (C9) |
+| P33 | Jejum e jeito de comer no formato escolhido | **Fechado** em C9 (0.5.22) |
 | P34 | Plano e troca com fotos | Aguardando decisão das fotos (C10) |
 | P35 | Estimativa de kcal por refeição | Aguardando decisão (C11) |
 | P28 | Revisar as frases do jejum da Quaresma no texto do Código e os horários do Ramadã (a pessoa digita; o app não calcula o sol) | Conferir fontes |

@@ -45694,118 +45694,6 @@
       "_origin": "ast"
     },
     {
-      "id": "features_nutrition_presentation_eating_style_cards",
-      "label": "eating_style_cards.dart",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_eatingstylecard",
-      "label": "EatingStyleCard",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_fastingcard",
-      "label": "FastingCard",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_fitchip",
-      "label": "FitChip",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_fastingpill",
-      "label": "FastingPill",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_pill",
-      "label": "_Pill",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_card",
-      "label": "_Card",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_styleicons",
-      "label": "_styleIcons",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_fasticons",
-      "label": "_fastIcons",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_taco",
-      "label": "taco",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_text",
-      "label": "text",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_child",
-      "label": "child",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_color",
-      "label": "color",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_eating_style_cards_build",
-      "label": "build",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "package_trainforge_features_nutrition_domain_eating_style_dart",
       "label": "package:trainforge/features/nutrition/domain/eating_style.dart",
       "file_type": "code",
@@ -50158,142 +50046,6 @@
       "_origin": "ast"
     },
     {
-      "id": "features_legal_legal_documents",
-      "label": "legal_documents.dart",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaldocument",
-      "label": "LegalDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaltexts",
-      "label": "LegalTexts",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legalappversion",
-      "label": "legalAppVersion",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legalpublicbase",
-      "label": "legalPublicBase",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_id",
-      "label": "id",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_version",
-      "label": "version",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_asset",
-      "label": "asset",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_titlekey",
-      "label": "titleKey",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_changeskey",
-      "label": "changesKey",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_publicurl",
-      "label": "publicUrl",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_termsdocument",
-      "label": "termsDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_privacydocument",
-      "label": "privacyDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaldocuments",
-      "label": "legalDocuments",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_healthconsentversion",
-      "label": "healthConsentVersion",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_sha",
-      "label": "_sha",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_text",
-      "label": "text",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "features_nutrition_presentation_food_board",
       "label": "food_board.dart",
       "file_type": "code",
@@ -51758,558 +51510,6 @@
       "_origin": "ast"
     },
     {
-      "id": "features_onboarding_onboarding_profile",
-      "label": "onboarding_profile.dart",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_onboardingprofile",
-      "label": "OnboardingProfile",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_onboardingstore",
-      "label": "OnboardingStore",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_secureonboardingstore",
-      "label": "SecureOnboardingStore",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_memoryonboardingstore",
-      "label": "MemoryOnboardingStore",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_onboardingcontroller",
-      "label": "OnboardingController",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_onboardingscope",
-      "label": "OnboardingScope",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_gender",
-      "label": "gender",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_pronouns",
-      "label": "pronouns",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_weightkg",
-      "label": "weightKg",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_places",
-      "label": "places",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_confidence",
-      "label": "confidence",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_completedat",
-      "label": "completedAt",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_foodgoal",
-      "label": "foodGoal",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_bottleml",
-      "label": "bottleMl",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_weighins",
-      "label": "weighIns",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_weighreminder",
-      "label": "weighReminder",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_measures",
-      "label": "measures",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_bodyreference",
-      "label": "bodyReference",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_measurefull",
-      "label": "measureFull",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_measurereminder",
-      "label": "measureReminder",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_origin",
-      "label": "origin",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_eatingstyle",
-      "label": "eatingStyle",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_fastto",
-      "label": "fastTo",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_bodyreferences",
-      "label": "bodyReferences",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_genders",
-      "label": "genders",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_pronounsets",
-      "label": "pronounSets",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_nicknamemax",
-      "label": "nicknameMax",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_foodgoals",
-      "label": "foodGoals",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_bottlemin",
-      "label": "bottleMin",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_placeids",
-      "label": "placeIds",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_confidences",
-      "label": "confidences",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_completed",
-      "label": "completed",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_storage",
-      "label": "_storage",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_prefix",
-      "label": "_prefix",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_values",
-      "label": "values",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_store",
-      "label": "store",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_profiles",
-      "label": "_profiles",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_loading",
-      "label": "_loading",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_accountid",
-      "label": "accountId",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_profile",
-      "label": "profile",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_cellfor",
-      "label": "cellFor",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_copywith",
-      "label": "copyWith",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_tojson",
-      "label": "toJson",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_fromjson",
-      "label": "fromJson",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_read",
-      "label": "read",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_write",
-      "label": "write",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_loaded",
-      "label": "loaded",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_load",
-      "label": "load",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_save",
-      "label": "save",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_reset",
-      "label": "reset",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_maybeof",
-      "label": "maybeOf",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_savefoodgoal",
-      "label": "saveFoodGoal",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_savebottleml",
-      "label": "saveBottleMl",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_saveweighin",
-      "label": "saveWeighIn",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_deleteweighin",
-      "label": "deleteWeighIn",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_savemeasurement",
-      "label": "saveMeasurement",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_replacemeasurementday",
-      "label": "replaceMeasurementDay",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_deletemeasurement",
-      "label": "deleteMeasurement",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_savebodyreference",
-      "label": "saveBodyReference",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_savemeasurefull",
-      "label": "saveMeasureFull",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_saveeatingstyle",
-      "label": "saveEatingStyle",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_savefast",
-      "label": "saveFast",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_clearfast",
-      "label": "clearFast",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_saveidentity",
-      "label": "saveIdentity",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_clearabout",
-      "label": "clearAbout",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_saveorigin",
-      "label": "saveOrigin",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_savemeasurereminder",
-      "label": "saveMeasureReminder",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_onboarding_onboarding_profile_saveweighreminder",
-      "label": "saveWeighReminder",
-      "file_type": "code",
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "main",
       "label": "main.dart",
       "file_type": "code",
@@ -52946,6 +52146,974 @@
       "label": "scaledFromBottom",
       "file_type": "code",
       "source_file": "shared/widgets/product_shell.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents",
+      "label": "legal_documents.dart",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaldocument",
+      "label": "LegalDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaltexts",
+      "label": "LegalTexts",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legalappversion",
+      "label": "legalAppVersion",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legalpublicbase",
+      "label": "legalPublicBase",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_id",
+      "label": "id",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_asset",
+      "label": "asset",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_titlekey",
+      "label": "titleKey",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_changeskey",
+      "label": "changesKey",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_publicurl",
+      "label": "publicUrl",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_termsdocument",
+      "label": "termsDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_privacydocument",
+      "label": "privacyDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaldocuments",
+      "label": "legalDocuments",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_healthconsentversion",
+      "label": "healthConsentVersion",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_sha",
+      "label": "_sha",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_text",
+      "label": "text",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards",
+      "label": "eating_style_cards.dart",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_eatingstylecard",
+      "label": "EatingStyleCard",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_fastingcard",
+      "label": "FastingCard",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_question",
+      "label": "_Question",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_hint",
+      "label": "_Hint",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_yesno",
+      "label": "_YesNo",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_chip",
+      "label": "_Chip",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_answered",
+      "label": "_Answered",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_fitchip",
+      "label": "FitChip",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_fastingpill",
+      "label": "FastingPill",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_pill",
+      "label": "_Pill",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_card",
+      "label": "_Card",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_styleicons",
+      "label": "_styleIcons",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_fasticons",
+      "label": "_fastIcons",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_fastblue",
+      "label": "_fastBlue",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_text",
+      "label": "text",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_strong",
+      "label": "strong",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_yes",
+      "label": "yes",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "string_no",
+      "label": "String no,",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_value",
+      "label": "value",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_onanswer",
+      "label": "onAnswer",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_label",
+      "label": "label",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_on",
+      "label": "on",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_ontap",
+      "label": "onTap",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_color",
+      "label": "color",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_onchange",
+      "label": "onChange",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_taco",
+      "label": "taco",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_child",
+      "label": "child",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_eating_style_cards_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile",
+      "label": "onboarding_profile.dart",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_onboardingprofile",
+      "label": "OnboardingProfile",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_onboardingstore",
+      "label": "OnboardingStore",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_secureonboardingstore",
+      "label": "SecureOnboardingStore",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_memoryonboardingstore",
+      "label": "MemoryOnboardingStore",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_onboardingcontroller",
+      "label": "OnboardingController",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_onboardingscope",
+      "label": "OnboardingScope",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_gender",
+      "label": "gender",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_pronouns",
+      "label": "pronouns",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_weightkg",
+      "label": "weightKg",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_places",
+      "label": "places",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_confidence",
+      "label": "confidence",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_completedat",
+      "label": "completedAt",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_foodgoal",
+      "label": "foodGoal",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_bottleml",
+      "label": "bottleMl",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_weighins",
+      "label": "weighIns",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_weighreminder",
+      "label": "weighReminder",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_measures",
+      "label": "measures",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_bodyreference",
+      "label": "bodyReference",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_measurefull",
+      "label": "measureFull",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_measurereminder",
+      "label": "measureReminder",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_origin",
+      "label": "origin",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_eatingstyle",
+      "label": "eatingStyle",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_fastto",
+      "label": "fastTo",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_restricts",
+      "label": "restricts",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "bool_fasts",
+      "label": "bool? fasts,",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_fastanswer",
+      "label": "fastAnswer",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_restrictanswer",
+      "label": "restrictAnswer",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_bodyreferences",
+      "label": "bodyReferences",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_genders",
+      "label": "genders",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_pronounsets",
+      "label": "pronounSets",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_nicknamemax",
+      "label": "nicknameMax",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_foodgoals",
+      "label": "foodGoals",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_bottlemin",
+      "label": "bottleMin",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_placeids",
+      "label": "placeIds",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_confidences",
+      "label": "confidences",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_completed",
+      "label": "completed",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_storage",
+      "label": "_storage",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_prefix",
+      "label": "_prefix",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_values",
+      "label": "values",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_store",
+      "label": "store",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_profiles",
+      "label": "_profiles",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_loading",
+      "label": "_loading",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_accountid",
+      "label": "accountId",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_profile",
+      "label": "profile",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_cellfor",
+      "label": "cellFor",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_copywith",
+      "label": "copyWith",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_tojson",
+      "label": "toJson",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_fromjson",
+      "label": "fromJson",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_read",
+      "label": "read",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_write",
+      "label": "write",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_loaded",
+      "label": "loaded",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_load",
+      "label": "load",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_save",
+      "label": "save",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_reset",
+      "label": "reset",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_maybeof",
+      "label": "maybeOf",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_savefoodgoal",
+      "label": "saveFoodGoal",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_savebottleml",
+      "label": "saveBottleMl",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_saveweighin",
+      "label": "saveWeighIn",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_deleteweighin",
+      "label": "deleteWeighIn",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_savemeasurement",
+      "label": "saveMeasurement",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_replacemeasurementday",
+      "label": "replaceMeasurementDay",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_deletemeasurement",
+      "label": "deleteMeasurement",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_savebodyreference",
+      "label": "saveBodyReference",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_savemeasurefull",
+      "label": "saveMeasureFull",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_saveeatingstyle",
+      "label": "saveEatingStyle",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_savefast",
+      "label": "saveFast",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_clearfast",
+      "label": "clearFast",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_answerfasts",
+      "label": "answerFasts",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_answerrestricts",
+      "label": "answerRestricts",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_saveidentity",
+      "label": "saveIdentity",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_clearabout",
+      "label": "clearAbout",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_saveorigin",
+      "label": "saveOrigin",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_savemeasurereminder",
+      "label": "saveMeasureReminder",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_saveweighreminder",
+      "label": "saveWeighReminder",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
       "source_location": null,
       "_origin": "ast"
     },
@@ -57618,7 +57786,29 @@
       "source_location": null,
       "weight": 1.0,
       "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards_answered",
+      "target": "statelesswidget"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
       "source": "features_nutrition_presentation_eating_style_cards_card",
+      "target": "statelesswidget"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards_chip",
       "target": "statelesswidget"
     },
     {
@@ -57673,7 +57863,40 @@
       "source_location": null,
       "weight": 1.0,
       "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards_hint",
+      "target": "statelesswidget"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
       "source": "features_nutrition_presentation_eating_style_cards_pill",
+      "target": "statelesswidget"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards_question",
+      "target": "statelesswidget"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards_yesno",
       "target": "statelesswidget"
     },
     {
@@ -58525,6 +58748,18 @@
       "context": "variable_type",
       "_origin": "ast",
       "source": "features_legal_presentation_legal_pages",
+      "target": "valuechanged"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
       "target": "valuechanged"
     },
     {
@@ -61379,6 +61614,18 @@
       "context": "variable_type",
       "_origin": "ast",
       "source": "features_legal_presentation_legal_pages",
+      "target": "bool"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
       "target": "bool"
     },
     {
@@ -66820,6 +67067,18 @@
       "context": "variable_type",
       "_origin": "ast",
       "source": "features_legal_presentation_staggered_entrance",
+      "target": "voidcallback"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
       "target": "voidcallback"
     },
     {
@@ -131926,149 +132185,6 @@
       "target": "features_nutrition_domain_nutrition_json"
     },
     {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_build"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_card"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_child"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_color"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_eatingstylecard"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_fasticons"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_fastingcard"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_fastingpill"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_fitchip"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_pill"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_styleicons"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_taco"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "features_nutrition_presentation_eating_style_cards_text"
-    },
-    {
       "relation": "imports",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -138182,182 +138298,6 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_asset"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_changeskey"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_healthconsentversion"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_id"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legalappversion"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaldocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaldocuments"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legalpublicbase"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaltexts"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_privacydocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_publicurl"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_sha"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_termsdocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_text"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_titlekey"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_version"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "features/nutrition/presentation/food_board.dart",
       "source_location": null,
       "weight": 1.0,
@@ -140405,799 +140345,6 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_accountid"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_bodyreference"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_bodyreferences"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_bottlemin"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_bottleml"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_cellfor"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_clearabout"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_clearfast"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_completed"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_completedat"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_confidence"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_confidences"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_copywith"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_deletemeasurement"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_deleteweighin"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_eatingstyle"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_fastto"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_foodgoal"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_foodgoals"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_fromjson"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_gender"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_genders"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_load"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_loaded"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_loading"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_maybeof"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_measurefull"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_measurereminder"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_measures"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_memoryonboardingstore"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_nicknamemax"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_onboardingcontroller"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_onboardingprofile"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_onboardingscope"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_onboardingstore"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_origin"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_placeids"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_places"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_prefix"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_profile"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_profiles"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_pronouns"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_pronounsets"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_read"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_replacemeasurementday"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_reset"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_save"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_savebodyreference"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_savebottleml"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_saveeatingstyle"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_savefast"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_savefoodgoal"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_saveidentity"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_savemeasurefull"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_savemeasurement"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_savemeasurereminder"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_saveorigin"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_saveweighin"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_saveweighreminder"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_secureonboardingstore"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_storage"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_store"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_tojson"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_values"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_weighins"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_weighreminder"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_weightkg"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_write"
-    },
-    {
-      "relation": "implements",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile_memoryonboardingstore",
-      "target": "features_onboarding_onboarding_profile_onboardingstore"
-    },
-    {
-      "relation": "implements",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile_secureonboardingstore",
-      "target": "features_onboarding_onboarding_profile_onboardingstore"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile_onboardingscope",
-      "target": "features_onboarding_onboarding_profile_onboardingcontroller"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "context": "variable_type",
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "features_onboarding_onboarding_profile_onboardingcontroller"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "main.dart",
       "source_location": null,
       "weight": 1.0,
@@ -141248,6 +140395,18 @@
       "_origin": "ast",
       "source": "shared_widgets_product_shell",
       "target": "package_trainforge_core_log_perf_trace_dart"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "features_onboarding_onboarding_profile_onboardingcontroller"
     },
     {
       "relation": "defines",
@@ -142073,6 +141232,1339 @@
       "_origin": "ast",
       "source": "shared_widgets_product_shell_productshellstate",
       "target": "shared_widgets_product_shell_productshell"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_asset"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_changeskey"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_healthconsentversion"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_id"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legalappversion"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaldocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaldocuments"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legalpublicbase"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaltexts"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_privacydocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_publicurl"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_sha"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_termsdocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_text"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_titlekey"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_version"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_answered"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_build"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_card"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_child"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_chip"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_color"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_eatingstylecard"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_fastblue"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_fasticons"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_fastingcard"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_fastingpill"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_fitchip"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_hint"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_label"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_on"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_onanswer"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_onchange"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_ontap"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_pill"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_question"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_strong"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_styleicons"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_taco"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_text"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_value"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_yes"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_yesno"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "string_no"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "bool_fasts"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_accountid"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_answerfasts"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_answerrestricts"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_bodyreference"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_bodyreferences"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_bottlemin"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_bottleml"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_cellfor"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_clearabout"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_clearfast"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_completed"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_completedat"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_confidence"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_confidences"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_copywith"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_deletemeasurement"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_deleteweighin"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_eatingstyle"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_fastanswer"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_fastto"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_foodgoal"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_foodgoals"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_fromjson"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_gender"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_genders"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_load"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_loaded"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_loading"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_maybeof"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_measurefull"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_measurereminder"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_measures"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_memoryonboardingstore"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_nicknamemax"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_onboardingcontroller"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_onboardingprofile"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_onboardingscope"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_onboardingstore"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_origin"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_placeids"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_places"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_prefix"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_profile"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_profiles"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_pronouns"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_pronounsets"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_read"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_replacemeasurementday"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_reset"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_restrictanswer"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_restricts"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_save"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_savebodyreference"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_savebottleml"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_saveeatingstyle"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_savefast"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_savefoodgoal"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_saveidentity"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_savemeasurefull"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_savemeasurement"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_savemeasurereminder"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_saveorigin"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_saveweighin"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_saveweighreminder"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_secureonboardingstore"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_storage"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_store"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_tojson"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_values"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_weighins"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_weighreminder"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_weightkg"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_write"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile_memoryonboardingstore",
+      "target": "features_onboarding_onboarding_profile_onboardingstore"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile_secureonboardingstore",
+      "target": "features_onboarding_onboarding_profile_onboardingstore"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile_onboardingscope",
+      "target": "features_onboarding_onboarding_profile_onboardingcontroller"
     },
     {
       "relation": "defines",
