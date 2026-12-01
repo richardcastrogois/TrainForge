@@ -1,6 +1,57 @@
 # Handoff vigente — TrainForge
 
-Atualizado em **19/11/2026 (noite, BRT)**. Checkout `C:/dev/TrainForge/trainforge`. Objetivo do dia: APK v0.1 público para a feira (link + QR code), API hospedada e apresentação da etapa 02.
+Atualizado em **01/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`. Última versão publicada: 0.5.18+48. Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
+
+## Pendências do app (lista do autor, 01/12)
+
+Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar, muda o estado e ganha o commit. Ordem não é prioridade.
+
+### Rodada de 01/12
+
+| # | Pendência | Estado |
+|---|---|---|
+| A1 | Inclusão (esboço v3): tabela do corpo para a água (nunca o gênero), origem opcional nas faixas do IMC, jeito de comer e jejum, nome e pronomes no primeiro uso, "Sobre você" no Perfil | **Feita**: `1d6b859`, `9bbfb79`, `ab3de68`, `11ed4ca`, `1f7d8b8`. O card "Seu jeito de comer" ficou em "Refeições de hoje" (não na tela principal, para não rolar). Fotos de exemplo por pessoa: não feito |
+| A2 | Gordura estimada pela fórmula da Marinha dos EUA, com o ponto "abdômen no umbigo" | **Feita**: `fbc8fd9` |
+| A3 | Lembrete semanal das medidas (aviso dentro do app) | **Feita**: `4173b33`. O do peso também é aviso dentro do app, não notificação do sistema (ver P8) |
+| A4 | Plano: kcal de cada item e última quantidade registrada | **Feita**: `3a6194a` (diário lido 60 dias para trás) |
+| A5 | Tela inicial, opção C: primeiros passos | **Feita**: `a6fff8b` |
+| A6 | Navbar: ícone da tela aberta laranja | **Feita**: `982d7ec` |
+| A7 | Tirar a seta de histórico da água e o "Histórico ›" da Consistência | **Feita**: `982d7ec` |
+| A8 | Open Food Facts: baixar a base completa de novo | **Aguardando o autor**: o catálogo completo leva cerca de 20 h para gerar (17–18/11), passa de 4 GB e o disco C: tem 34 GB livres |
+| A9 | Versão 0.5.19, publicar o APK e registrar | Em andamento |
+
+### Pendentes
+
+| # | Pendência | Observação |
+|---|---|---|
+| P1 | Alimentos sugeridos conforme cultura, religião e origem (a inclusão muda o que aparece da base) | Depende de A1 |
+| P2 | Atalhos do botão "+" ainda não levam a nada | Definir destinos |
+| P3 | Unificar o registro de refeição: hoje há três caminhos ("Como quer registrar?", anel → Refeições de hoje → plano, atalho do "+"); o plano por etapas não tem voz nem foto | Precisa de esboço |
+| P4 | Treinos de fato (programas) | Bloqueado por conteúdo revisado (V1-015/016) |
+| P5 | Vídeos e GIFs dos exercícios: pesquisar, comprar/licenciar e implementar | Compra só com autorização |
+| P6 | UX da tela de treino | Precisa de esboço |
+| P7 | Tour guiado do app (onboarding tour) na primeira abertura | Precisa de esboço |
+| P8 | Notificações reais do sistema (push), alegres, animadas e leves, inclusive durante o treino | Hoje os lembretes são avisos dentro do app |
+| P9 | Widgets do app na tela inicial do Android | — |
+| P10 | Modo escuro em todas as telas (depois de todas prontas) | Esboços seguem só no claro |
+| P11 | Atualizar o Figma com base no app atual | — |
+| P12 | Documentação, diagramas e graphify revisados como um todo | — |
+| P13 | Instalar a skill "Untangle Codebase" (Maze) e procurar funções duplicadas e arquivos sem uso | — |
+| P14 | MiroFish (666ghj, GitHub): simular público para avaliar o app | Avaliar custo de IA antes |
+| P15 | Revisar os 40 requisitos de conformidade (autenticação, criptografia, LGPD, consentimento, cookies, termos, preços, reembolso, logs, backups, incidentes, testes de segurança, CDC, Marco Civil etc.) | Auditoria de conformidade |
+| P16 | Pesquisar se Redis vale a pena | — |
+| P17 | Revisão geral de segurança | — |
+| P18 | Avaliar se webhooks são necessários | — |
+| P19 | Pesquisar hospedagem gratuita e segura (onde e qual) | Hoje: Vercel Hobby + Neon |
+| P20 | Regras da Play Store: pesquisar e implementar | — |
+| P21 | Claude e Codex revisando juntos: vulnerabilidades, UX, clean code, segurança e revisão geral | — |
+| P22 | Faixa da panturrilha: os cortes vêm de consensos de sarcopenia (AWGS 2019, EWGSOP2), definidos e validados em pessoas idosas; exigiria perguntar a idade | Decisão do autor |
+| P23 | Evolução com treinos registrados: a lista de sessões pode fazer a tela rolar | Verificar |
+| P24 | Texto do IMC mais curto, com "Saiba mais" | Sugestão, não aprovada |
+| P25 | Login Google real a confirmar no celular; pacotes regionais (itens 3 e 4 abaixo) | De 19/11 |
+| P26 | iOS e lojas (EP11) | Backlog |
+| P27 | Fotos de exemplo escolhidas pela pessoa ("todas as pessoas"), do esboço de inclusão | Parte da inclusão não feita |
+| P28 | Revisar as frases do jejum da Quaresma no texto do Código e os horários do Ramadã (a pessoa digita; o app não calcula o sol) | Conferir fontes |
 
 ## Fluxo pedido pelo autor
 
