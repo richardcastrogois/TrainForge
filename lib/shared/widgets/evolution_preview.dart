@@ -303,35 +303,17 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
             ),
             const SizedBox(width: 8),
             // Long month names and large text shrink instead of overflowing.
-            // With the history available, the month gives way to its link.
+            // The history opens from the calendar beside the page title;
+            // the card names its month.
             Flexible(
               fit: FlexFit.tight,
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerRight,
-                child: widget.onHistory == null
-                    ? Text(
-                        MaterialLocalizations.of(context).formatMonthYear(now),
-                        style: TextStyle(fontSize: 13, color: context.tf.muted),
-                      )
-                    : Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            shellLabel(context, 'historyOpen'),
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: context.tf.primary,
-                            ),
-                          ),
-                          Icon(
-                            Icons.chevron_right,
-                            size: 18,
-                            color: context.tf.primary,
-                          ),
-                        ],
-                      ),
+                child: Text(
+                  MaterialLocalizations.of(context).formatMonthYear(now),
+                  style: TextStyle(fontSize: 13, color: context.tf.muted),
+                ),
               ),
             ),
           ],

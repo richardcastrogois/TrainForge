@@ -148,9 +148,9 @@ class FigmaBottomNav extends StatelessWidget {
     horizontalPadding: 0,
     verticalPadding: 0,
     iconSize: 26,
-    // Only the icon of the open page changes colour, to the brand green;
-    // orange is kept for the "+" alone.
-    selectedIconColor: context.tf.primary,
+    // Only the icon of the open page changes colour, to the same orange
+    // as the "+": the bar shows where you are (the author's choice).
+    selectedIconColor: TrainForgeTheme.highlight,
     unselectedIconColor: context.tf.ink,
     // No coloured pill at rest; the clear glass lens shows up only
     // while the finger presses or drags along the bar.

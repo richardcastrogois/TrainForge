@@ -659,12 +659,6 @@ class _WaterCard extends StatelessWidget {
                           '${l('foodWaterTitle')}',
                           style: muted,
                         ),
-                        if (onWaterHistory != null)
-                          Icon(
-                            Icons.chevron_right,
-                            size: 16,
-                            color: context.tf.muted,
-                          ),
                       ],
                     ),
                   ),
