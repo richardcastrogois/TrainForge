@@ -1,3 +1,4 @@
+import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'dart:async';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'dart:math' as math;
@@ -246,16 +247,14 @@ class _FoodBoardState extends State<FoodBoard>
 
   /// "Refeições de hoje": the person picks which meal to record.
   Future<void> _openMealsToday(FoodGoal goal) async {
-    await Navigator.push<void>(
+    await pushWithProfile<void>(
       context,
-      MaterialPageRoute(
-        builder: (_) => MealsTodayPage(
-          goal: goal,
-          diary: widget.diary,
-          now: widget.controller.now,
-          openPlate: widget.openPlate,
-          openDiary: widget.openNutrition,
-        ),
+      MealsTodayPage(
+        goal: goal,
+        diary: widget.diary,
+        now: widget.controller.now,
+        openPlate: widget.openPlate,
+        openDiary: widget.openNutrition,
       ),
     );
     if (!mounted) return;

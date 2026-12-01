@@ -1,3 +1,4 @@
+import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'package:trainforge/features/auth/data/auth_repository.dart';
@@ -307,7 +308,9 @@ class _ProductShellState extends State<ProductShell>
     final profile = widget.controller.profile!;
     void openAccount() => Navigator.push<void>(
       context,
-      MaterialPageRoute(builder: (route) => account(route)),
+      MaterialPageRoute(
+        builder: (route) => withProfileScopes(context, account(route)),
+      ),
     );
     showTopMenu(
       context,

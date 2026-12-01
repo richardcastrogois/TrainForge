@@ -1,3 +1,4 @@
+import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/food_reference/presentation/food_labels.dart';
@@ -137,14 +138,17 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
     await Navigator.push<void>(
       context,
       MaterialPageRoute(
-        builder: (planContext) => MealPlanPage(
-          kind: kind,
-          diary: widget.diary,
-          now: widget.now,
-          record: (foods, quantities) async {
-            Navigator.pop(planContext);
-            await open(title: title, foods: foods, quantities: quantities);
-          },
+        builder: (planContext) => withProfileScopes(
+          context,
+          MealPlanPage(
+            kind: kind,
+            diary: widget.diary,
+            now: widget.now,
+            record: (foods, quantities) async {
+              Navigator.pop(planContext);
+              await open(title: title, foods: foods, quantities: quantities);
+            },
+          ),
         ),
       ),
     );
