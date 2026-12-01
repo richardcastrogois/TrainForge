@@ -1,6 +1,6 @@
 # Handoff vigente — TrainForge
 
-Atualizado em **01/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`. Última versão publicada: 0.5.18+48. Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
+Atualizado em **01/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`. Última versão publicada: 0.5.19+49 (01/12). Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
 
 ## Pendências do app (lista do autor, 01/12)
 
@@ -18,7 +18,7 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | A6 | Navbar: ícone da tela aberta laranja | **Feita**: `982d7ec` |
 | A7 | Tirar a seta de histórico da água e o "Histórico ›" da Consistência | **Feita**: `982d7ec` |
 | A8 | Open Food Facts: baixar a base completa de novo | **Aguardando o autor**: o catálogo completo leva cerca de 20 h para gerar (17–18/11), passa de 4 GB e o disco C: tem 34 GB livres |
-| A9 | Versão 0.5.19, publicar o APK e registrar | Em andamento |
+| A9 | Versão 0.5.19, publicar o APK e registrar | **Publicada** em 01/12: [v0.5.19](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.19), SHA-256 `2cf7f3beb3153d48…`, 153.366.292 bytes, download público conferido; com a base Open Food Facts de 17/11 (A8 fica pendente) |
 
 ### Pendentes
 
