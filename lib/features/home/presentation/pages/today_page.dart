@@ -1,3 +1,4 @@
+import 'package:trainforge/features/home/presentation/widgets/first_steps_card.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -129,21 +130,23 @@ class _TodayPageState extends State<TodayPage> with WidgetsBindingObserver {
               ? context.l10n.moveNow
               : context.l10n.moveWithName(name.first),
           subtitle: first
-              ? shellLabel(context, 'firstQuestion')
+              ? shellLabel(context, 'stepsSubtitle')
               : context.displayLongDate(now),
           children: [
+            // First use: three steps with a progress ring, then the
+            // training card at its usual size (the step carries the button).
+            if (first)
+              FirstStepsCard(
+                answered:
+                    (answers?.places.isNotEmpty ?? false) &&
+                    answers?.confidence != null,
+                answer: () => completeAnswers(context, scope),
+                recordMeal: widget.openNutrition,
+              ),
             TrainingHeroCard(
               profile: answers,
-              first: first,
               completeAnswers: () => completeAnswers(context, scope),
             ),
-            // First use: the week only shows where each day will be; today
-            // in orange. Nothing to tap yet.
-            if (first)
-              Padding(
-                padding: const EdgeInsets.only(top: 14),
-                child: _Week(now: now),
-              ),
             // Week strip and day numbers only once there is something recorded.
             if (hasRecords) ...[
               Text(
