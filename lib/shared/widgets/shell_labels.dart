@@ -322,6 +322,10 @@ const _labels = <String, Map<String, String>>{
     'bodyWeekAverage': 'Média desta semana',
     'bmiNeedHeight':
         'Informe sua altura nas primeiras perguntas para ver o IMC.',
+    'bmiNeedWaist':
+        'O IMC aparece quando você medir a cintura. Só com o peso ele não separa gordura de músculo; com a cintura, mostra melhor onde está a gordura (Lancet 2025).',
+    'bmiNeedWaistShort': 'Meça a cintura para ver o IMC',
+    'bmiNeedHeightShort': 'Informe a altura para ver o IMC',
     'weighReminder': 'Lembrete semanal',
     'weighReminderHint': 'Avisa aqui quando fizer 7 dias sem pesar',
     'bodyWeeks': 'Semanas',
@@ -801,6 +805,10 @@ const _labels = <String, Map<String, String>>{
     'bodyInWeeks': 'in {n} weeks',
     'bodyWeekAverage': 'This week\'s average',
     'bmiNeedHeight': 'Add your height in the first questions to see your BMI.',
+    'bmiNeedWaist':
+        'Your BMI shows once you measure your waist. Weight alone does not tell fat from muscle; with the waist it shows better where fat is (Lancet 2025).',
+    'bmiNeedWaistShort': 'Measure your waist to see your BMI',
+    'bmiNeedHeightShort': 'Add your height to see your BMI',
     'weighReminder': 'Weekly reminder',
     'weighReminderHint': 'Shows here after 7 days without a weigh-in',
     'bodyWeeks': 'Weeks',
@@ -1275,6 +1283,10 @@ const _labels = <String, Map<String, String>>{
     'bodyWeekAverage': 'Media de esta semana',
     'bmiNeedHeight':
         'Indica tu altura en las primeras preguntas para ver el IMC.',
+    'bmiNeedWaist':
+        'El IMC aparece cuando midas la cintura. Solo con el peso no distingue grasa de músculo; con la cintura muestra mejor dónde está la grasa (Lancet 2025).',
+    'bmiNeedWaistShort': 'Mide la cintura para ver el IMC',
+    'bmiNeedHeightShort': 'Indica la altura para ver el IMC',
     'weighReminder': 'Recordatorio semanal',
     'weighReminderHint': 'Avisa aquí tras 7 días sin pesarte',
     'bodyWeeks': 'Semanas',

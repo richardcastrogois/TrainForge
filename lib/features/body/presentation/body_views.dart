@@ -6,6 +6,7 @@ import 'package:intl/intl.dart'
     show DateFormat, NumberFormat, toBeginningOfSentenceCase;
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/body.dart';
+import 'package:trainforge/features/body/domain/measures.dart';
 import 'package:trainforge/features/body/presentation/measures_views.dart';
 import 'package:trainforge/features/body/presentation/weigh_icon.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
@@ -303,7 +304,7 @@ class BodyCard extends StatelessWidget {
     final now = DateTime.now();
     final due = (profile?.weighReminder ?? true) && weighInDue(all, now);
     final last = all.isEmpty ? null : all.last;
-    final index = last == null ? null : bmi(last.kg, profile?.heightCm);
+    final index = _bmiWithWaist(last, profile);
     final change = weeks.length < 2
         ? null
         : weeks.last.kg - weeks[weeks.length - 2].kg;
@@ -372,6 +373,21 @@ class BodyCard extends StatelessWidget {
                           '${_signed(context, change)} kg ${l('bodyInWeek')}',
                           orange: change > 0,
                         ),
+                      if (index == null)
+                        Padding(
+                          padding: EdgeInsets.only(top: short ? 4 : 6),
+                          child: Text(
+                            l(
+                              profile?.heightCm == null
+                                  ? 'bmiNeedHeightShort'
+                                  : 'bmiNeedWaistShort',
+                            ),
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: context.tf.muted,
+                            ),
+                          ),
+                        ),
                       if (index != null) ...[
                         SizedBox(height: short ? 4 : 8),
                         Wrap(
@@ -414,6 +430,17 @@ class BodyCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The BMI shows only once the waist was measured: alone it does not tell
+/// fat from muscle, and the Lancet commission (Rubino et al., 2025) reads
+/// it as a screening to be confirmed with the waist or another measure.
+double? _bmiWithWaist(WeighIn? last, OnboardingProfile? profile) {
+  if (last == null || profile == null) return null;
+  if (!latestMeasures(profile.measures).containsKey(MeasureSite.waist)) {
+    return null;
+  }
+  return bmi(last.kg, profile.heightCm);
 }
 
 /// Opens the body page with the same answers in scope (routes sit above
@@ -462,7 +489,7 @@ class _BodyPageState extends State<BodyPage> {
     final profile = scope?.profile;
     final all = profile?.weighIns ?? const <WeighIn>[];
     final last = all.isEmpty ? null : all.last;
-    final index = last == null ? null : bmi(last.kg, profile?.heightCm);
+    final index = _bmiWithWaist(last, profile);
     final muted = TextStyle(fontSize: 12, color: context.tf.muted);
     final monthBmi = _monthBmi(context, all, month, profile?.heightCm);
     return FigmaRouteFrame(
@@ -505,7 +532,12 @@ class _BodyPageState extends State<BodyPage> {
             ),
           ] else if (last != null) ...[
             const SizedBox(height: 12),
-            _Panel(child: Text(l('bmiNeedHeight'), style: muted)),
+            _Panel(
+              child: Text(
+                l(profile?.heightCm == null ? 'bmiNeedHeight' : 'bmiNeedWaist'),
+                style: muted,
+              ),
+            ),
           ],
           if (index != null) ...[
             const SizedBox(height: 12),

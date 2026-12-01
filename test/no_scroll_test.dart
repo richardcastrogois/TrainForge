@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/body.dart';
+import 'package:trainforge/features/body/domain/measures.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
 import 'package:trainforge/features/nutrition/presentation/daily_summary_controller.dart';
@@ -118,6 +119,10 @@ final weighed = OnboardingProfile(
     WeighIn(DateTime(2026, 11, 14), 59.6),
     WeighIn(DateTime(2026, 11, 28), 59),
   ],
+  // The BMI shows only with the waist measured.
+  measures: [
+    Measurement(DateTime(2026, 11, 28), {MeasureSite.waist: 70}),
+  ],
 );
 
 // Same rule as EvolutionPage: short phones skip the intro line.
@@ -216,6 +221,15 @@ void main() {
     expect(find.text('IMC médio'), findsNothing);
     expect(find.bySemanticsLabel(RegExp('média 59,3 kg')), findsOneWidget);
     expect(find.textContaining('média 20,5'), findsOneWidget);
+    // Weight alone (no waist): no BMI, a line asks for the waist.
+    await overflow(
+      t,
+      phones.values.first,
+      BodyPage(now: () => now),
+      profile: weighed.copyWith(measures: const []),
+    );
+    expect(find.textContaining('média 20,5'), findsNothing);
+    expect(find.textContaining('medir a cintura'), findsOneWidget);
     // Order: chart, BMI, the reminder (the weigh-ins
     // are in the history).
     // A tall screen shows the whole page, so the order reads top to bottom.
