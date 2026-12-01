@@ -8,6 +8,7 @@ import 'package:trainforge/core/motion/app_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
+import 'package:trainforge/shared/widgets/shell_labels.dart';
 
 /// Room the shell's floating header takes over the top of its pages, so a
 /// page starts below it and scrolls under it. Zero outside the shell.
@@ -28,11 +29,15 @@ class FloatingHeaderInset extends InheritedWidget {
 class FigmaContent extends StatelessWidget {
   final String title, subtitle;
   final List<Widget> children;
+
+  /// "Histórico" beside the title, when the page has one.
+  final VoidCallback? onHistory;
   const FigmaContent({
     super.key,
     required this.title,
     required this.subtitle,
     required this.children,
+    this.onHistory,
   });
   @override
   Widget build(BuildContext context) => ListView(
@@ -45,9 +50,10 @@ class FigmaContent extends StatelessWidget {
       16 + MediaQuery.paddingOf(context).bottom,
     ),
     children: [
-      Semantics(
-        header: true,
-        child: Text(title, style: Theme.of(context).textTheme.headlineLarge),
+      PageTitle(
+        title: title,
+        style: Theme.of(context).textTheme.headlineLarge,
+        onHistory: onHistory,
       ),
       SizedBox(height: 12),
       if (subtitle.isNotEmpty) ...[
@@ -59,6 +65,117 @@ class FigmaContent extends StatelessWidget {
       ],
       for (final child in children) ...[child, SizedBox(height: 12)],
     ],
+  );
+}
+
+/// A page title with, when [onHistory] is set, a small green "Histórico"
+/// button on the same line.
+class PageTitle extends StatelessWidget {
+  final String title;
+  final TextStyle? style;
+  final VoidCallback? onHistory;
+  const PageTitle({super.key, required this.title, this.style, this.onHistory});
+  @override
+  Widget build(BuildContext context) {
+    final text = Semantics(header: true, child: Text(title, style: style));
+    if (onHistory == null) return text;
+    final label = shellLabel(context, 'historyButton');
+    // The title stays on one line and shrinks instead of breaking a word;
+    // on narrow phones or large text the button keeps only its icon.
+    return LayoutBuilder(
+      builder: (context, box) {
+        final compact =
+            box.maxWidth < 360 ||
+            MediaQuery.textScalerOf(context).scale(1) > 1.3;
+        return Row(
+          children: [
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: style,
+                    maxLines: 1,
+                    softWrap: false,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            compact
+                ? _historyIcon(context, label)
+                : _historyButton(context, label),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _historyIcon(BuildContext context, String label) => Tooltip(
+    message: label,
+    child: Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: context.tf.soft,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onHistory,
+          child: SizedBox.square(
+            dimension: 48,
+            child: Icon(
+              Icons.calendar_month_outlined,
+              size: 22,
+              color: context.tf.primary,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget _historyButton(BuildContext context, String label) => Semantics(
+    button: true,
+    label: label,
+    excludeSemantics: true,
+    child: Material(
+      color: context.tf.soft,
+      shape: const StadiumBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onHistory,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 40),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.calendar_month_outlined,
+                  size: 17,
+                  color: context.tf.primary,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: context.tf.primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 }
 

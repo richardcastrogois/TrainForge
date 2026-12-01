@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
-import 'package:trainforge/features/food_reference/presentation/food_labels.dart';
+import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/features/history/presentation/history_page.dart';
 import 'package:trainforge/features/nutrition/domain/day_meals.dart';
@@ -13,15 +13,16 @@ import 'package:trainforge/features/nutrition/domain/food_goals.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:trainforge/features/nutrition/presentation/daily_summary_controller.dart';
 import 'package:trainforge/features/nutrition/presentation/hydration_card.dart';
+import 'package:trainforge/features/nutrition/presentation/meals_today_page.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/main_action.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
 
 /// The food page. Without a goal (or while changing it): a carousel that
 /// explains each goal, a preview of the day it gives and "Escolher". With
-/// one: the day card (goal, meals ring, water bottle, protein, energy and
-/// the water buttons), the green "Registrar refeição", the ways to record
-/// and today's meals. Everything moves lightly while the page is open and
+/// one: the day card (goal, meals ring that opens "Refeições de hoje",
+/// protein, energy and "Como quer registrar?") and the water card (bottle
+/// with the water buttons beside it), all on one screen. Everything moves lightly while the page is open and
 /// stays still when motion is reduced.
 class FoodBoard extends StatefulWidget {
   final DailySummaryController controller;
@@ -31,8 +32,9 @@ class FoodBoard extends StatefulWidget {
   final VoidCallback openNutrition;
   final VoidCallback? openVoice, openPhoto;
 
-  /// "Registrar refeição": the plate; without it, the diary page.
-  final VoidCallback? openPlate;
+  /// The plate, with the meal's name when one is picked.
+  final Future<void> Function({String? title, List<FoodReference> foods})?
+  openPlate;
   const FoodBoard({
     super.key,
     required this.controller,
@@ -160,7 +162,6 @@ class _FoodBoardState extends State<FoodBoard>
     OnboardingProfile? profile,
     FoodGoal goal,
   ) {
-    String l(String k) => shellLabel(context, k);
     final summary = widget.controller.summary;
     final kcal = double.tryParse(
       (dailyEnergy(summary) ?? '0').replaceAll(',', '.'),
@@ -171,19 +172,25 @@ class _FoodBoardState extends State<FoodBoard>
     final bottle = profile?.bottleMl ?? defaultBottleMl;
     final compact = MediaQuery.sizeOf(context).height < 800;
     final space = compact ? 8.0 : 10.0;
-    Widget card(int? total, ValueChanged<int>? add) => _DayCard(
+    final day = _DayCard(
       loop: loop,
       goal: goal,
       meals: dayMeals,
-      water: total,
-      waterGoal: waterGoal,
       protein: protein,
       proteinGoal: proteinGoal,
       kcal: kcal,
+      openMeals: () => _openMealsToday(goal),
+      onAdjust: () => setState(() => choosing = true),
+      openSearch: widget.openNutrition,
+      openVoice: widget.openVoice,
+      openPhoto: widget.openPhoto,
+    );
+    Widget water(int? total, ValueChanged<int>? add) => _WaterCard(
+      loop: loop,
+      water: total,
+      waterGoal: waterGoal,
       bottleMl: bottle,
       add: add,
-      openMeals: widget.openNutrition,
-      onAdjust: () => setState(() => choosing = true),
       onBottle: scope == null
           ? null
           : () => _editBottle(context, bottle, scope.saveBottleMl),
@@ -204,72 +211,39 @@ class _FoodBoardState extends State<FoodBoard>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        _Enter(child: day),
+        SizedBox(height: space),
         _Enter(
+          delay: 1,
           child: widget.diary == null
-              ? card(null, null)
+              ? water(null, null)
               : HydrationCard(
                   key: ValueKey(waterVersion),
                   repository: widget.diary!,
                   changed: widget.controller.load,
-                  builder: (context, total, add) => card(total, add),
+                  builder: (context, total, add) => water(total, add),
                 ),
         ),
-        SizedBox(height: space + 4),
-        _Enter(
-          delay: 1,
-          child: MainAction(
-            label: l('foodRecord'),
-            icon: Icons.add,
-            height: compact ? 50 : 56,
-            onPressed: widget.openPlate ?? widget.openNutrition,
-          ),
-        ),
-        SizedBox(height: space),
-        _Enter(
-          delay: 2,
-          child: Row(
-            spacing: space,
-            children: [
-              if (widget.openVoice != null)
-                Expanded(
-                  child: _Way(
-                    icon: Icons.mic_none,
-                    label: l('foodTalk'),
-                    onTap: widget.openVoice!,
-                  ),
-                ),
-              if (widget.openPhoto != null)
-                Expanded(
-                  child: _Way(
-                    icon: Icons.photo_camera_outlined,
-                    label: l('foodPhoto'),
-                    onTap: widget.openPhoto!,
-                  ),
-                ),
-              Expanded(
-                child: _Way(
-                  icon: Icons.search,
-                  label: l('foodSearch'),
-                  onTap: widget.openNutrition,
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (widget.diary != null) ...[
-          SizedBox(height: space),
-          _Enter(
-            delay: 3,
-            child: _MealsToday(
-              meals: dayMeals,
-              target: goal.meals,
-              now: widget.controller.now(),
-              open: widget.openNutrition,
-            ),
-          ),
-        ],
       ],
     );
+  }
+
+  /// "Refeições de hoje": the person picks which meal to record.
+  Future<void> _openMealsToday(FoodGoal goal) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => MealsTodayPage(
+          goal: goal,
+          diary: widget.diary,
+          now: widget.controller.now,
+          openPlate: widget.openPlate,
+          openDiary: widget.openNutrition,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    await widget.controller.load();
   }
 }
 
@@ -438,42 +412,37 @@ double _wave(AnimationController loop, [double shift = 0]) {
 const _waterBlue = Color(0xff2f7fcf);
 const _waterSoft = Color(0xffdcebf9);
 
-/// Goal, meals ring, water bottle, protein, energy and the water buttons.
+/// Goal, meals ring with protein and energy beside it, and "Como quer
+/// registrar?" with the ways to record a meal.
 class _DayCard extends StatelessWidget {
   final AnimationController loop;
   final FoodGoal goal;
   final List<DayMeal> meals;
-  final int? water, protein, proteinGoal;
-  final int waterGoal, bottleMl;
+  final int? protein, proteinGoal;
   final double? kcal;
-  final ValueChanged<int>? add;
-  final VoidCallback openMeals, onAdjust;
-  final VoidCallback? onBottle, onWaterHistory;
+  final VoidCallback openMeals, onAdjust, openSearch;
+  final VoidCallback? openVoice, openPhoto;
   const _DayCard({
-    this.onWaterHistory,
     required this.loop,
     required this.goal,
     required this.meals,
-    required this.water,
-    required this.waterGoal,
     required this.protein,
     required this.proteinGoal,
     required this.kcal,
-    required this.bottleMl,
-    required this.add,
     required this.openMeals,
     required this.onAdjust,
-    required this.onBottle,
+    required this.openSearch,
+    this.openVoice,
+    this.openPhoto,
   });
 
   @override
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
     final compact = MediaQuery.sizeOf(context).height < 800;
-    final ringSize = compact ? 112.0 : 124.0;
-    final muted = TextStyle(fontSize: 11.5, color: context.tf.muted);
+    final ringSize = compact ? 92.0 : 104.0;
     final number = const TextStyle(
-      fontSize: 21,
+      fontSize: 19,
       fontWeight: FontWeight.w800,
       fontFeatures: [FontFeature.tabularFigures()],
     );
@@ -482,7 +451,7 @@ class _DayCard extends StatelessWidget {
         if (m.kcal != null && m.kcal! > 0) m.kcal!,
     ];
     return _Card(
-      padding: 14,
+      padding: 12,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -505,161 +474,216 @@ class _DayCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 4),
           Row(
             children: [
-              Expanded(
-                child: Semantics(
-                  button: true,
-                  label:
-                      '${meals.length} ${l('mealsOf')} ${goal.meals} '
-                      '${l('foodMeals')}',
-                  excludeSemantics: true,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: openMeals,
-                    child: Center(
-                      child: _MealRing(
-                        loop: loop,
-                        size: ringSize,
-                        share: meals.length / goal.meals,
-                        label: '${meals.length} ${l('mealsOf')} ${goal.meals}',
-                        sub: l('foodMeals'),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Semantics(
-                  label:
-                      '${l('foodWaterTitle')}: ${water ?? 0} / $waterGoal ml',
-                  button: onWaterHistory != null,
-                  excludeSemantics: true,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    // The bottle opens the water history.
-                    onTap: onWaterHistory,
-                    child: Column(
-                      children: [
-                        SizedBox(
-                          width: ringSize * .52,
-                          height: ringSize * .86,
-                          child: _Bottle(
-                            loop: loop,
-                            share: (water ?? 0) / waterGoal,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.baseline,
-                            textBaseline: TextBaseline.alphabetic,
-                            children: [
-                              _Count(
-                                water ?? 0,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              Text(
-                                ' / ${NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag()).format(waterGoal)} ml',
-                                style: muted,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(l('foodWaterTitle'), style: muted),
-                            if (onWaterHistory != null)
-                              Icon(
-                                Icons.chevron_right,
-                                size: 16,
-                                color: context.tf.muted,
-                              ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: _Measure(
-                  label: l('foodProtein'),
-                  value: protein,
-                  // The target needs the weight from the first questions.
-                  target: proteinGoal == null
-                      ? l('foodNeedWeight')
-                      : '/ $proteinGoal g',
-                  number: number,
-                  bar: _GrowBar(
+              Semantics(
+                button: true,
+                label:
+                    '${meals.length} ${l('mealsOf')} ${goal.meals} '
+                    '${l('foodMeals')}',
+                excludeSemantics: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  // The ring opens "Refeições de hoje".
+                  onTap: openMeals,
+                  child: _MealRing(
                     loop: loop,
-                    shares: [
-                      if (protein != null && proteinGoal != null)
-                        (protein! / proteinGoal!).clamp(0.0, 1.0),
-                    ],
-                    colors: [context.tf.primary],
-                    tip: true,
+                    size: ringSize,
+                    share: meals.length / goal.meals,
+                    label: '${meals.length} ${l('mealsOf')} ${goal.meals}',
+                    sub: '${l('foodMeals')} ›',
                   ),
                 ),
               ),
               const SizedBox(width: 14),
               Expanded(
-                // No energy target yet (it needs age and activity): the bar
-                // splits today's kcal by meal.
-                child: _Measure(
-                  label: l('foodEnergy'),
-                  value: kcal?.round(),
-                  target: l('foodEnergyToday'),
-                  number: number,
-                  bar: _GrowBar(
-                    loop: loop,
-                    shares: [
-                      for (final k in energy)
-                        k / energy.fold<double>(0, (a, b) => a + b),
-                    ],
-                    colors: const [
-                      Color(0xfff3c9a8),
-                      Color(0xffffad73),
-                      TrainForgeTheme.highlight,
-                    ],
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _Measure(
+                      label: l('foodProtein'),
+                      value: protein,
+                      // The target needs the weight from the first questions.
+                      target: proteinGoal == null
+                          ? l('foodNeedWeight')
+                          : '/ $proteinGoal g',
+                      number: number,
+                      bar: _GrowBar(
+                        loop: loop,
+                        shares: [
+                          if (protein != null && proteinGoal != null)
+                            (protein! / proteinGoal!).clamp(0.0, 1.0),
+                        ],
+                        colors: [context.tf.primary],
+                        tip: true,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    // No energy target (it needs age and activity): the bar
+                    // splits today's kcal by meal.
+                    _Measure(
+                      label: l('foodEnergy'),
+                      value: kcal?.round(),
+                      target: l('foodEnergyToday'),
+                      number: number,
+                      bar: _GrowBar(
+                        loop: loop,
+                        shares: [
+                          for (final k in energy)
+                            k / energy.fold<double>(0, (a, b) => a + b),
+                        ],
+                        colors: const [
+                          Color(0xfff3c9a8),
+                          Color(0xffffad73),
+                          TrainForgeTheme.highlight,
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
+          Divider(height: 1, color: context.tf.soft),
+          const SizedBox(height: 10),
+          Text(
+            l('foodHowLog'),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
           Row(
+            spacing: 8,
             children: [
+              if (openVoice != null)
+                Expanded(
+                  child: _Way(
+                    icon: Icons.mic_none,
+                    label: l('foodTalk'),
+                    onTap: openVoice!,
+                  ),
+                ),
+              if (openPhoto != null)
+                Expanded(
+                  child: _Way(
+                    icon: Icons.photo_camera_outlined,
+                    label: l('foodPhoto'),
+                    onTap: openPhoto!,
+                  ),
+                ),
               Expanded(
-                child: _WaterButton(
+                child: _Way(
+                  icon: Icons.search,
+                  label: l('foodSearch'),
+                  onTap: openSearch,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Water: a tall bottle (opens the water history) with today's total and
+/// "+ Copo" / "+ Garrafa" stacked beside it.
+class _WaterCard extends StatelessWidget {
+  final AnimationController loop;
+  final int? water;
+  final int waterGoal, bottleMl;
+  final ValueChanged<int>? add;
+  final VoidCallback? onBottle, onWaterHistory;
+  const _WaterCard({
+    required this.loop,
+    required this.water,
+    required this.waterGoal,
+    required this.bottleMl,
+    required this.add,
+    required this.onBottle,
+    required this.onWaterHistory,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    final compact = MediaQuery.sizeOf(context).height < 800;
+    final muted = TextStyle(fontSize: 11.5, color: context.tf.muted);
+    final format = NumberFormat.decimalPattern(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+    return _Card(
+      padding: 12,
+      child: Row(
+        children: [
+          Semantics(
+            label: '${l('foodWaterTitle')}: ${water ?? 0} / $waterGoal ml',
+            button: onWaterHistory != null,
+            excludeSemantics: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              // The bottle opens the water history.
+              onTap: onWaterHistory,
+              child: SizedBox(
+                width: compact ? 60 : 66,
+                height: compact ? 112 : 124,
+                child: _Bottle(loop: loop, share: (water ?? 0) / waterGoal),
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                InkWell(
+                  onTap: onWaterHistory,
+                  borderRadius: BorderRadius.circular(8),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        _Count(
+                          water ?? 0,
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          ' / ${format.format(waterGoal)} ml · '
+                          '${l('foodWaterTitle')}',
+                          style: muted,
+                        ),
+                        if (onWaterHistory != null)
+                          Icon(
+                            Icons.chevron_right,
+                            size: 16,
+                            color: context.tf.muted,
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                _WaterButton(
                   label: l('foodGlass'),
                   ml: glassMl,
                   onTap: add == null ? null : () => add!(glassMl),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _WaterButton(
+                const SizedBox(height: 8),
+                _WaterButton(
                   label: l('foodBottle'),
                   ml: bottleMl,
                   onTap: add == null ? null : () => add!(bottleMl),
                   onEdit: onBottle,
                   editLabel: l('bottleEdit'),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -1821,203 +1845,5 @@ class _Way extends StatelessWidget {
         ),
       ),
     ),
-  );
-}
-
-/// "Refeições de hoje": one row per meal (name by the time of day, time,
-/// what was eaten, kcal) and, while meals are missing, when the next fits.
-class _MealsToday extends StatelessWidget {
-  final List<DayMeal> meals;
-  final int target;
-  final DateTime now;
-  final VoidCallback open;
-  const _MealsToday({
-    required this.meals,
-    required this.target,
-    required this.now,
-    required this.open,
-  });
-
-  static const _icons = {
-    'breakfast': Icons.free_breakfast_outlined,
-    'morningSnack': Icons.apple,
-    'lunch': Icons.restaurant,
-    'afternoonSnack': Icons.cookie_outlined,
-    'dinner': Icons.dinner_dining_outlined,
-    'supper': Icons.nightlight_outlined,
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    String l(String k) => shellLabel(context, k);
-    final locale = foodContentLocale(context);
-    String time(DateTime at) =>
-        MaterialLocalizations.of(context).formatTimeOfDay(
-          TimeOfDay.fromDateTime(at.toLocal()),
-          alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-        );
-    final energy = [for (final m in meals) m.kcal];
-    final total = meals.isEmpty || energy.contains(null)
-        ? null
-        : energy.fold<double>(0, (a, b) => a + b!).round();
-    final next = nextMeal(meals, target);
-    final muted = TextStyle(fontSize: 11.5, color: context.tf.muted);
-    return _Card(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8,
-            children: [
-              Text(
-                l('mealsToday'),
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                '${meals.length} ${l('mealsOf')} $target'
-                '${total == null ? '' : ' · $total kcal'}',
-                style: muted,
-              ),
-            ],
-          ),
-          if (meals.isEmpty) ...[
-            const SizedBox(height: 12),
-            Row(
-              spacing: 6,
-              children: [
-                for (var i = 0; i < target; i++)
-                  Expanded(
-                    child: Container(
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: context.tf.soft,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(l('mealsEmpty'), textAlign: TextAlign.center, style: muted),
-          ],
-          for (final (i, meal) in meals.indexed) ...[
-            if (i > 0) Divider(height: 1, color: context.tf.soft),
-            InkWell(
-              onTap: open,
-              borderRadius: BorderRadius.circular(12),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Row(
-                  children: [
-                    _Round(
-                      icon: _icons[meal.slot]!,
-                      fill: context.tf.soft,
-                      color: context.tf.primary,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l('meal_${meal.slot}'),
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            '${time(meal.start)} · '
-                            '${meal.entries.map((e) => entryDisplayName(e, locale)).join(', ')}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: muted,
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (meal.kcal != null)
-                      Padding(
-                        padding: const EdgeInsets.only(left: 8),
-                        child: Text(
-                          '${meal.kcal!.round()} kcal',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: context.tf.primary,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-          if (next != null) ...[
-            Divider(height: 1, color: context.tf.soft),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Row(
-                children: [
-                  _Round(
-                    icon: Icons.schedule,
-                    fill: Colors.transparent,
-                    color: context.tf.muted,
-                    outlined: true,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          next.isAfter(now)
-                              ? '${l('mealsNext')} ${time(next)}'
-                              : l('mealsNow'),
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: context.tf.muted,
-                          ),
-                        ),
-                        Text(l('mealsEvery'), style: muted),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _Round extends StatelessWidget {
-  final IconData icon;
-  final Color fill, color;
-  final bool outlined;
-  const _Round({
-    required this.icon,
-    required this.fill,
-    required this.color,
-    this.outlined = false,
-  });
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 32,
-    height: 32,
-    decoration: BoxDecoration(
-      color: fill,
-      shape: BoxShape.circle,
-      border: outlined ? Border.all(color: color.withValues(alpha: .5)) : null,
-    ),
-    child: Icon(icon, size: 17, color: color),
   );
 }

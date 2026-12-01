@@ -28,6 +28,9 @@ class ActivityPage extends StatefulWidget {
 
   /// Extra cards after the history (e.g. the food diary).
   final List<Widget> extra;
+
+  /// "Histórico" beside the title, with the sessions read so far.
+  final void Function(ActivityFeed? feed)? onHistory;
   const ActivityPage({
     super.key,
     required this.repository,
@@ -41,6 +44,7 @@ class ActivityPage extends StatefulWidget {
     this.empty,
     this.header,
     this.extra = const [],
+    this.onHistory,
   });
 
   @override
@@ -215,9 +219,12 @@ class _ActivityPageState extends State<ActivityPage>
   List<Widget> feedRows() {
     final value = controller.feed;
     return [
-      Text(
-        widget.title ?? context.l10n.activity,
+      PageTitle(
+        title: widget.title ?? context.l10n.activity,
         style: Theme.of(context).textTheme.headlineLarge,
+        onHistory: widget.onHistory == null
+            ? null
+            : () => widget.onHistory!(value),
       ),
       if (widget.intro != '')
         Text(widget.intro ?? context.l10n.activitySessionIntro),

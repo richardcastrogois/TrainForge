@@ -62,7 +62,7 @@ class FoodGoalSourcesPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          for (final source in foodGoalSources) ...[
+          for (final source in [...foodGoalSources, ...mealPlanSources]) ...[
             FigmaSection(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

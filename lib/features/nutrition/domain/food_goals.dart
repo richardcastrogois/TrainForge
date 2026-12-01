@@ -132,6 +132,28 @@ const foodGoalSources = [
   ),
 ];
 
+/// Behind the meal plans of "Refeições de hoje": the examples and the
+/// food values.
+const mealPlanSources = [
+  FoodReferenceSource(
+    'Brasil. Ministério da Saúde. Guia alimentar para a população '
+        'brasileira. 2. ed. Brasília: Ministério da Saúde; 2014.',
+    '',
+    'source_guia',
+    link:
+        'https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf',
+  ),
+  FoodReferenceSource(
+    'Núcleo de Estudos e Pesquisas em Alimentação (NEPA/UNICAMP). Tabela '
+        'brasileira de composição de alimentos (TACO). 4. ed. rev. e ampl. '
+        'Campinas: NEPA-UNICAMP; 2011.',
+    '',
+    'source_taco',
+    link:
+        'https://www.nepa.unicamp.br/arquivo/uploads/taco-4a-edicao/taco-4a-edicao-2/',
+  ),
+];
+
 /// Behind the BMI bands on the body page.
 const bodySources = [
   FoodReferenceSource(

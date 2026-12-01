@@ -31,6 +31,12 @@ class MealDraftPage extends StatefulWidget {
   final Listenable sessionChanges;
   final Future<FoodReference?> Function(BuildContext)? chooseFood;
   final DateTime? initialWhen;
+
+  /// The meal's name when it was picked before (e.g. "Almoço").
+  final String? initialTitle;
+
+  /// Foods to start with (a meal plan): each one asks for its amount.
+  final List<FoodReference> initialFoods;
   const MealDraftPage({
     super.key,
     required this.repository,
@@ -40,6 +46,8 @@ class MealDraftPage extends StatefulWidget {
     required this.sessionChanges,
     this.chooseFood,
     this.initialWhen,
+    this.initialTitle,
+    this.initialFoods = const [],
   });
   @override
   State<MealDraftPage> createState() => _MealDraftPageState();
@@ -68,7 +76,11 @@ class _MealDraftPageState extends State<MealDraftPage> {
       currentAccountId: widget.currentAccountId,
       occurredAt: widget.initialWhen ?? DateTime.now(),
     );
+    if (widget.initialTitle != null) title.text = widget.initialTitle!;
     widget.sessionChanges.addListener(accountChanged);
+    if (widget.initialFoods.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => addPlanned());
+    }
   }
 
   void accountChanged() {
@@ -184,6 +196,20 @@ class _MealDraftPageState extends State<MealDraftPage> {
       ),
     ),
   );
+
+  /// The plan's foods, one amount form after another; a closed form skips
+  /// that food (the Guia gives no amount, so none is assumed).
+  Future<void> addPlanned() async {
+    for (final food in widget.initialFoods) {
+      if (!mounted || !controller.active || controller.items.length >= 32) {
+        return;
+      }
+      final input = await prepare(food);
+      if (!mounted || !controller.active || input == null) continue;
+      controller.add(food, input);
+    }
+    if (mounted) await refreshPreviews();
+  }
 
   Future<void> add() async {
     if (!controller.active ||

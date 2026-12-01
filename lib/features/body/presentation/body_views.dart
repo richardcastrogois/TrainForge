@@ -6,6 +6,7 @@ import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/body.dart';
 import 'package:trainforge/features/body/presentation/weigh_icon.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
+import 'package:trainforge/features/history/presentation/history_page.dart';
 import 'package:trainforge/features/history/presentation/month_widgets.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
@@ -464,9 +465,10 @@ class _BodyPageState extends State<BodyPage> {
           28 + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
-          Text(
-            l('bodyTitle'),
+          PageTitle(
+            title: l('bodyTitle'),
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+            onHistory: () => openHistory(context, tab: HistoryTab.weight),
           ),
           const SizedBox(height: 12),
           MonthNav(

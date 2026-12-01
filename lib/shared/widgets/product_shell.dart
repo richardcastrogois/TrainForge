@@ -1,3 +1,4 @@
+import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/auth/data/auth_repository.dart';
 import 'package:trainforge/features/auth/data/profile_photos.dart';
 import 'package:trainforge/features/training_configuration/domain/training_configuration.dart';
@@ -172,8 +173,12 @@ class _ProductShellState extends State<ProductShell>
     }
   }
 
-  /// "Monte o prato": records one meal with several foods.
-  Future<void> openPlate() async {
+  /// "Monte o prato": records one meal with several foods; [title] names
+  /// it when the person picked the meal in "Refeições de hoje".
+  Future<void> openPlate({
+    String? title,
+    List<FoodReference> foods = const [],
+  }) async {
     final meals = nutrition;
     if (meals is! MealRepository) return;
     await Navigator.push<void>(
@@ -185,6 +190,8 @@ class _ProductShellState extends State<ProductShell>
           accountId: accountId,
           currentAccountId: () => widget.controller.profile?.id,
           sessionChanges: widget.controller,
+          initialTitle: title,
+          initialFoods: foods,
         ),
       ),
     );

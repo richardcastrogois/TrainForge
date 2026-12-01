@@ -12,6 +12,9 @@ import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'shell_labels.dart';
 import 'package:trainforge/features/activity/domain/activity_repository.dart';
 import 'package:trainforge/features/activity/presentation/activity_page.dart';
+import 'package:trainforge/features/food_reference/domain/food_reference.dart';
+import 'package:trainforge/features/history/domain/month_history.dart';
+import 'package:trainforge/features/history/presentation/history_page.dart';
 
 const tfBlue = Color(0xffc9eaf7), tfYellow = Color(0xfff8eba5);
 
@@ -26,7 +29,8 @@ class DailyOverview extends StatelessWidget {
   final VoidCallback? openVoice, openPhoto;
 
   /// "Monte o prato", when the diary can record meals.
-  final VoidCallback? openPlate;
+  final Future<void> Function({String? title, List<FoodReference> foods})?
+  openPlate;
 
   /// The offline diary (water and today's meals), when available.
   final NutritionRepository? diary;
@@ -70,7 +74,16 @@ class DailyOverview extends StatelessWidget {
         child: FigmaContent(
           // Short title, like Evolução, so the page fits one screen.
           title: TrainForgeDestination.food.localizedLabel(context),
-          subtitle: context.displayLongDate(controller.now()),
+          // No date line: the page fits one screen (the day is today).
+          subtitle: '',
+          onHistory: diary == null
+              ? null
+              : () => openHistory(
+                  context,
+                  tab: HistoryTab.energy,
+                  nutrition: diary,
+                  openDay: openDay,
+                ),
           children: [
             // Only the first read shows progress: a reload after a tap
             // keeps the board in place (no jump or flash).
@@ -142,6 +155,12 @@ class EvolutionPage extends StatelessWidget {
       return FigmaContent(
         title: l('evolutionTitle'),
         subtitle: intro,
+        onHistory: () => openHistory(
+          context,
+          tab: HistoryTab.workouts,
+          nutrition: nutrition,
+          openDay: openDay,
+        ),
         children: [board(const [])],
       );
     }
@@ -153,6 +172,13 @@ class EvolutionPage extends StatelessWidget {
       title: l('evolutionTitle'),
       intro: intro,
       header: (feed) => board(feed.sessions),
+      onHistory: (feed) => openHistory(
+        context,
+        tab: HistoryTab.workouts,
+        nutrition: nutrition,
+        sessions: feed?.sessions ?? const [],
+        openDay: openDay,
+      ),
       // Nothing else while the history is empty: the board says it all.
       empty: const SizedBox.shrink(),
     );
