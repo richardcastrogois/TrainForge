@@ -19,6 +19,7 @@ import 'package:trainforge/features/nutrition/presentation/hydration_card.dart';
 import 'package:trainforge/features/nutrition/presentation/meals_today_page.dart';
 import 'package:trainforge/features/onboarding/body_reference_sheet.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 import 'package:trainforge/shared/widgets/main_action.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
 
@@ -470,22 +471,33 @@ class _DayCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // The goal (and the fasting pill, only while fasting) take the
+          // line; "Ajustar" sits small at the right edge.
           Row(
             children: [
-              Flexible(
-                child: _GoalPill(
-                  icon: _goalIcons[goal]!,
-                  label: l('goal_${goal.id}'),
+              Expanded(
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    _GoalPill(
+                      icon: _goalIcons[goal]!,
+                      label: l('goal_${goal.id}'),
+                    ),
+                    const FastingPill(),
+                  ],
                 ),
               ),
-              const SizedBox(width: 6),
-              const Flexible(child: FastingPill()),
-              const Spacer(),
               TextButton(
                 onPressed: onAdjust,
                 style: TextButton.styleFrom(
-                  minimumSize: const Size(48, 40),
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  minimumSize: const Size(44, 40),
+                  padding: const EdgeInsets.only(left: 8),
+                  textStyle: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 child: Text(l('foodGoalChange')),
               ),
@@ -914,57 +926,66 @@ class _WaterButton extends StatelessWidget {
         side: BorderSide(color: _waterBlue.withValues(alpha: .25)),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Row(
+      // The label is centred on the whole button, like "+ Copo"; the edit
+      // pencil sits on top at the right without pushing it.
+      child: Stack(
         children: [
-          Expanded(
+          Positioned.fill(
             child: Semantics(
               button: true,
               label: '$label, $volume',
               excludeSemantics: true,
-              child: InkWell(
-                onTap: onTap,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: context.ui(context.uiCompact ? 44 : 50),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          label,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
-                            color: ink,
-                          ),
+              child: InkWell(onTap: onTap),
+            ),
+          ),
+          IgnorePointer(
+            child: SizedBox(
+              width: double.infinity,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: context.ui(context.uiCompact ? 44 : 50),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        label,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: ink,
                         ),
                       ),
-                      Text(
-                        volume,
-                        style: const TextStyle(fontSize: 11, color: ink),
-                      ),
-                    ],
-                  ),
+                    ),
+                    Text(
+                      volume,
+                      style: const TextStyle(fontSize: 11, color: ink),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
           if (onEdit != null)
-            Semantics(
-              button: true,
-              label: editLabel,
-              excludeSemantics: true,
-              child: InkWell(
-                onTap: onEdit,
-                child: const SizedBox(
-                  width: 40,
-                  height: 50,
-                  child: Icon(
-                    Icons.edit_outlined,
-                    size: 17,
-                    color: TrainForgeTheme.highlight,
+            Positioned(
+              right: 0,
+              top: 0,
+              bottom: 0,
+              width: 44,
+              child: Semantics(
+                button: true,
+                label: editLabel,
+                excludeSemantics: true,
+                child: InkWell(
+                  onTap: onEdit,
+                  child: const Center(
+                    child: Icon(
+                      Icons.edit_outlined,
+                      size: 17,
+                      color: TrainForgeTheme.highlight,
+                    ),
                   ),
                 ),
               ),
@@ -1232,21 +1253,22 @@ class _GoalPicker extends StatefulWidget {
 
 class _GoalPickerState extends State<_GoalPicker> {
   late int current = widget.initial.index;
-  late final pages = PageController(
-    viewportFraction: .78,
-    initialPage: current,
-  );
+  late final pages = PageController(viewportFraction: .9, initialPage: current);
   Timer? turn;
   bool _started = false;
+
+  /// The carousel turns only while the food tab is on screen.
+  bool _visible = true;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _visible = TickerMode.valuesOf(context).enabled;
     if (_started) return;
     _started = true;
     if (!(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
       turn = Timer.periodic(const Duration(milliseconds: 3400), (_) {
-        if (!pages.hasClients) return;
+        if (!pages.hasClients || !_visible) return;
         pages.animateToPage(
           (current + 1) % FoodGoal.values.length,
           duration: const Duration(milliseconds: 650),
@@ -1271,14 +1293,12 @@ class _GoalPickerState extends State<_GoalPicker> {
   @override
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
-    final goal = FoodGoal.values[current];
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.4);
     final waterMl = FoodGoal.waterMl(widget.reference);
     final liters = NumberFormat(
       '0.0',
       Localizations.localeOf(context).toLanguageTag(),
     ).format(waterMl / 1000);
-    final protein = goal.proteinGrams(widget.weightKg);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1313,7 +1333,7 @@ class _GoalPickerState extends State<_GoalPicker> {
         Listener(
           onPointerDown: (_) => stop(),
           child: SizedBox(
-            height: 236 * scale,
+            height: 300 * scale,
             child: PageView.builder(
               controller: pages,
               itemCount: FoodGoal.values.length,
@@ -1331,6 +1351,7 @@ class _GoalPickerState extends State<_GoalPicker> {
                   );
                 },
                 child: _GoalCard(
+                  weightKg: widget.weightKg,
                   goal: FoodGoal.values[i],
                   active: i == current,
                   liters: liters,
@@ -1360,105 +1381,56 @@ class _GoalPickerState extends State<_GoalPicker> {
               AnimatedContainer(
                 duration: const Duration(milliseconds: 350),
                 margin: const EdgeInsets.symmetric(horizontal: 3),
-                width: i == current ? 20 : 7,
-                height: 7,
+                width: i == current ? 22 : 8,
+                height: 8,
                 decoration: BoxDecoration(
                   color: i == current
                       ? TrainForgeTheme.highlight
-                      : context.tf.soft,
+                      : context.tf.muted.withValues(alpha: .35),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
           ],
         ),
-        const SizedBox(height: 6),
-        _Card(
-          padding: 12,
-          child: Row(
-            children: [
-              _MealRing(
-                loop: widget.loop,
-                size: 84,
-                share: 0,
-                label: '0 ${l('mealsOf')} ${goal.meals}',
-                sub: l('foodMeals'),
+        const SizedBox(height: 10),
+        // What the numbers are and who should check them with a
+        // professional, as labelled notes.
+        InfoNote(
+          kind: NoteKind.source,
+          body: l('foodGoalNotesLink'),
+          onTap: () => showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 10,
+                children: [
+                  InfoNote(
+                    kind: NoteKind.source,
+                    body: l('foodGoalSourceNote'),
+                  ),
+                  InfoNote(kind: NoteKind.warning, body: l('foodGoalCareNote')),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 350),
-                  transitionBuilder: (child, a) => FadeTransition(
-                    opacity: a,
-                    child: SlideTransition(
-                      position: Tween(
-                        begin: const Offset(0, .08),
-                        end: Offset.zero,
-                      ).animate(a),
-                      child: child,
-                    ),
-                  ),
-                  child: Column(
-                    key: ValueKey(goal),
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        l('foodDayPreview'),
-                        style: const TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      _PreviewLine(
-                        l('foodMealsTitle'),
-                        '${goal.meals} ${l('foodPerDay')}',
-                      ),
-                      _PreviewLine(
-                        l('foodProtein'),
-                        protein == null
-                            ? '${NumberFormat('0.0', Localizations.localeOf(context).toLanguageTag()).format(goal.proteinPerKg)} g/kg'
-                            : '$protein g',
-                      ),
-                      _PreviewLine(l('foodWaterTitle'), '$liters L'),
-                    ],
-                  ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(MaterialLocalizations.of(context).okButtonLabel),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          l('foodGoalNote'),
-          style: TextStyle(fontSize: 11, height: 1.3, color: context.tf.muted),
         ),
       ],
     );
   }
 }
 
-class _PreviewLine extends StatelessWidget {
-  final String label, value;
-  const _PreviewLine(this.label, this.value);
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 1.5),
-    child: Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      spacing: 8,
-      children: [
-        Text(label, style: TextStyle(fontSize: 12, color: context.tf.muted)),
-        Text(
-          value,
-          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800),
-        ),
-      ],
-    ),
-  );
-}
-
 class _GoalCard extends StatelessWidget {
   final FoodGoal goal;
+
+  /// For the protein grams beside the g/kg (none without a weight).
+  final int? weightKg;
   final bool active;
   final String liters;
   final double waterShare;
@@ -1468,6 +1440,7 @@ class _GoalCard extends StatelessWidget {
   /// "Escolher" on the card in front.
   final VoidCallback? onChoose;
   const _GoalCard({
+    this.weightKg,
     required this.goal,
     required this.active,
     required this.liters,
@@ -1641,7 +1614,7 @@ class _GoalCard extends StatelessWidget {
                                         children: [
                                           Text(
                                             l('goal_${goal.id}'),
-                                            maxLines: 1,
+                                            maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
                                               fontSize: 15.5,
@@ -1709,7 +1682,9 @@ class _GoalCard extends StatelessWidget {
                                     context.tf.primary,
                                     TrainForgeTheme.highlight,
                                   ]),
-                                  '$perKg g/kg',
+                                  goal.proteinGrams(weightKg) == null
+                                      ? '$perKg g/kg'
+                                      : '${goal.proteinGrams(weightKg)} g',
                                 ),
                                 fact(
                                   l('foodWaterTitle'),
@@ -1752,36 +1727,9 @@ class _GoalCard extends StatelessWidget {
                                 ),
                               ),
                             ),
-                          ExcludeSemantics(
-                            child: Container(
-                              padding: const EdgeInsets.all(9),
-                              decoration: BoxDecoration(
-                                color: context.tf.soft,
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Icon(
-                                    Icons.lightbulb_outline,
-                                    size: 17,
-                                    color: TrainForgeTheme.highlight,
-                                  ),
-                                  const SizedBox(width: 7),
-                                  Expanded(
-                                    child: Text(
-                                      l('goalTip_${goal.id}'),
-                                      maxLines: 3,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontSize: 11.5,
-                                        height: 1.3,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                          InfoNote(
+                            kind: NoteKind.tip,
+                            body: l('goalTip_${goal.id}'),
                           ),
                         ],
                       ),

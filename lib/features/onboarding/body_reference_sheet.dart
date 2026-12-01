@@ -5,6 +5,7 @@ import 'package:trainforge/features/body/domain/measures.dart';
 import 'package:trainforge/features/body/presentation/measures_views.dart';
 import 'package:trainforge/features/nutrition/domain/food_goals.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
 
 /// "Qual tabela usar na sua água?": health tables come in a female and a
@@ -28,9 +29,24 @@ Future<void> showBodyReferenceSheet(BuildContext context) async {
   );
 }
 
-class _BodyReferenceSheet extends StatelessWidget {
+class _BodyReferenceSheet extends StatefulWidget {
   final String? current;
   const _BodyReferenceSheet({required this.current});
+  @override
+  State<_BodyReferenceSheet> createState() => _BodyReferenceSheetState();
+}
+
+class _BodyReferenceSheetState extends State<_BodyReferenceSheet> {
+  late String? picked = widget.current;
+
+  /// The choice is shown selected for a moment before the sheet closes, so
+  /// the person sees that the tap worked.
+  Future<void> pick(String reference) async {
+    setState(() => picked = reference);
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    await Future<void>.delayed(Duration(milliseconds: still ? 0 : 420));
+    if (mounted) Navigator.pop(context, reference);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +62,7 @@ class _BodyReferenceSheet extends StatelessWidget {
       color: context.tf.muted,
       height: 1.4,
     );
+    final unknown = picked == 'neutral';
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         20,
@@ -71,57 +88,60 @@ class _BodyReferenceSheet extends StatelessWidget {
                     reference: r,
                     value: liters(r),
                     label: l('refTable_$r'),
-                    selected: current == r,
+                    selected: picked == r,
+                    onTap: () => pick(r),
                   ),
                 ),
             ],
           ),
-          Material(
-            color: current == 'neutral' ? context.tf.primary : context.tf.soft,
-            shape: const StadiumBorder(),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: () => Navigator.pop(context, 'neutral'),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 12,
-                  horizontal: 14,
-                ),
-                child: Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(text: '${l('refUnknown')} '),
-                      TextSpan(
-                        text: liters('neutral'),
-                        style: const TextStyle(
-                          color: TrainForgeTheme.highlight,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
+          Semantics(
+            button: true,
+            selected: unknown,
+            child: Material(
+              color: unknown ? context.tf.primary : context.tf.soft,
+              shape: const StadiumBorder(),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => pick('neutral'),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 12,
+                    horizontal: 14,
                   ),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: current == 'neutral'
-                        ? context.tf.onPrimary
-                        : context.tf.primary,
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        if (unknown) const TextSpan(text: '✓ '),
+                        TextSpan(text: '${l('refUnknown')} '),
+                        TextSpan(
+                          text: liters('neutral'),
+                          style: TextStyle(
+                            color: unknown
+                                ? context.tf.onPrimary
+                                : TrainForgeTheme.highlight,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: unknown
+                          ? context.tf.onPrimary
+                          : context.tf.primary,
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: context.tf.soft,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(10),
-              child: Text(l('refHormones'), style: muted),
-            ),
+          InfoNote(
+            kind: NoteKind.tip,
+            title: l('refHormonesTitle'),
+            body: l('refHormones'),
           ),
-          Text(l('refSource'), textAlign: TextAlign.center, style: muted),
+          InfoNote(kind: NoteKind.source, body: l('refSource')),
         ],
       ),
     );
@@ -131,11 +151,13 @@ class _BodyReferenceSheet extends StatelessWidget {
 class _Choice extends StatelessWidget {
   final String reference, value, label;
   final bool selected;
+  final VoidCallback onTap;
   const _Choice({
     required this.reference,
     required this.value,
     required this.label,
     required this.selected,
+    required this.onTap,
   });
   @override
   Widget build(BuildContext context) => Semantics(
@@ -154,11 +176,27 @@ class _Choice extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => Navigator.pop(context, reference),
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
           child: Column(
             children: [
+              SizedBox(
+                height: 22,
+                child: AnimatedOpacity(
+                  opacity: selected ? 1 : 0,
+                  duration: const Duration(milliseconds: 180),
+                  child: CircleAvatar(
+                    radius: 11,
+                    backgroundColor: context.tf.primary,
+                    child: Icon(
+                      Icons.check,
+                      size: 14,
+                      color: context.tf.onPrimary,
+                    ),
+                  ),
+                ),
+              ),
               BodySilhouette(
                 reference: reference,
                 sites: MeasureSite.basic,

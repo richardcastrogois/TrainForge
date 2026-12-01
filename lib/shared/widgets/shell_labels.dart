@@ -16,6 +16,15 @@ Iterable<String> shellLabelsEverywhere(String key) => [
 
 const _labels = <String, Map<String, String>>{
   'pt': {
+    'foodGoalNotesLink': 'De onde vêm os números e quando falar com um profissional',
+    'foodGoalSourceNote':
+        'Os números vêm de referências científicas, listadas em Ajustes › Fontes e transparência.',
+    'foodGoalCareNote':
+        'Gestante, menor de 18 anos ou com alguma doença: combine estas metas com um profissional de saúde.',
+    'noteTip': 'Dica',
+    'noteWarning': 'Atenção',
+    'noteSource': 'Fonte',
+    'refHormonesTitle': 'Faz terapia hormonal?',
     'stepsSubtitle': '3 passos para o app ficar com a sua cara.',
     'stepsDone': '{n} de {t}',
     'stepsHint': 'começando',
@@ -45,10 +54,12 @@ const _labels = <String, Map<String, String>>{
     'aboutNone': "Não respondido",
     'aboutSave': "Salvar",
     'aboutClear': "Apagar estas respostas",
-    'aboutClearAsk': "Apagar nome, pronomes, tabela, origem, jeito de comer e jejum? Peso e medidas ficam.",
+    'aboutClearAsk':
+        "Apagar nome, pronomes, tabela, origem, jeito de comer e jejum? Peso e medidas ficam.",
     'styleTitle': "Seu jeito de comer",
     'styleActive': "{n} ativos",
-    'styleNote': "O plano marca o que não combina. Quando o alimento não informa, aparece \"sem informação\", nunca escondido.",
+    'styleNote':
+        "O plano marca o que não combina. Quando o alimento não informa, aparece \"sem informação\", nunca escondido.",
     'style_no_pork': "Sem porco",
     'style_vegetarian': "Vegetariano",
     'style_vegan': "Vegano",
@@ -66,10 +77,13 @@ const _labels = <String, Map<String, String>>{
     'fast_own': "Jejum próprio",
     'fastFrom': "De",
     'fastTo': "Até",
-    'fastNote': "Você escolhe o horário. Nesse período o app não cobra refeições nem água.",
+    'fastNote':
+        "Você escolhe o horário. Nesse período o app não cobra refeições nem água.",
     'originTitle': "🌍 Quer um resultado mais certo para a sua origem?",
-    'originHint': "Em algumas origens o risco começa com IMC 23, não 25 (NICE 2025). É opcional e só muda as faixas do IMC.",
-    'originNote': "Sem resposta, \"Não sei\" ou \"Prefiro não dizer\": faixas gerais da OMS. O app não adivinha pela maioria do país.",
+    'originHint':
+        "Em algumas origens o risco começa com IMC 23, não 25 (NICE 2025). É opcional e só muda as faixas do IMC.",
+    'originNote':
+        "Sem resposta, \"Não sei\" ou \"Prefiro não dizer\": faixas gerais da OMS. O app não adivinha pela maioria do país.",
     'originUsingNice': "Origem: {o} · faixas do IMC: 23 e 27,5 (NICE)",
     'originUsingWho': "Origem: {o} · faixas gerais da OMS",
     'originChange': "Trocar",
@@ -81,13 +95,16 @@ const _labels = <String, Map<String, String>>{
     'origin_other': "Outra",
     'origin_unknown': "Não sei",
     'origin_undisclosed': "Prefiro não dizer",
-    'source_bmiAsian': "IMC 23 e 27,5 para populações asiáticas (base da NICE por origem)",
+    'source_bmiAsian':
+        "IMC 23 e 27,5 para populações asiáticas (base da NICE por origem)",
     'refTitle': "Qual tabela usar na sua água?",
-    'refHint': "As tabelas de saúde só têm duas versões. Escolha pelo seu corpo hoje, não pelo seu gênero.",
+    'refHint':
+        "As tabelas de saúde só têm duas versões. Escolha pelo seu corpo hoje, não pelo seu gênero.",
     'refTable_female': "tabela feminina",
     'refTable_male': "tabela masculina",
     'refUnknown': "🤷 Não sei: usar o meio,",
-    'refHormones': "💊 Faz terapia hormonal? Em um ano de tratamento, a gordura do corpo muda de lugar (Klaver 2018). Por isso a melhor referência pode mudar com o tempo. Troque quando quiser em Perfil → Sobre você.",
+    'refHormones':
+        'Em um ano de tratamento, a gordura do corpo muda de lugar (Klaver 2018). A melhor tabela pode mudar com o tempo: troque quando quiser em Perfil → Sobre você.',
     'refSource': "Valores da EFSA (2010). Seu gênero não muda esta conta.",
     'site_abdomen': "Abdômen (umbigo)",
     'siteShort_abdomen': "abdômen",
@@ -477,6 +494,15 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Não foi possível usar essa foto.',
   },
   'en': {
+    'foodGoalNotesLink': 'Where the numbers come from and when to see a professional',
+    'foodGoalSourceNote':
+        'The numbers come from scientific references, listed in Settings › Sources and transparency.',
+    'foodGoalCareNote':
+        'Pregnant, under 18 or with a health condition: agree these targets with a health professional.',
+    'noteTip': 'Tip',
+    'noteWarning': 'Heads up',
+    'noteSource': 'Source',
+    'refHormonesTitle': 'On hormone therapy?',
     'stepsSubtitle': '3 steps to make the app yours.',
     'stepsDone': '{n} of {t}',
     'stepsHint': 'getting started',
@@ -506,10 +532,12 @@ const _labels = <String, Map<String, String>>{
     'aboutNone': "Not answered",
     'aboutSave': "Save",
     'aboutClear': "Delete these answers",
-    'aboutClearAsk': "Delete name, pronouns, table, origin, how you eat and fasting? Weight and measurements stay.",
+    'aboutClearAsk':
+        "Delete name, pronouns, table, origin, how you eat and fasting? Weight and measurements stay.",
     'styleTitle': "How you eat",
     'styleActive': "{n} on",
-    'styleNote': "The plan marks what does not fit. When a food does not say, it shows \"no information\", never hidden.",
+    'styleNote':
+        "The plan marks what does not fit. When a food does not say, it shows \"no information\", never hidden.",
     'style_no_pork': "No pork",
     'style_vegetarian': "Vegetarian",
     'style_vegan': "Vegan",
@@ -527,10 +555,13 @@ const _labels = <String, Map<String, String>>{
     'fast_own': "My own fast",
     'fastFrom': "From",
     'fastTo': "Until",
-    'fastNote': "You choose the hours. During them the app does not ask for meals or water.",
+    'fastNote':
+        "You choose the hours. During them the app does not ask for meals or water.",
     'originTitle': "🌍 Want a more accurate result for your origin?",
-    'originHint': "For some origins the risk starts at BMI 23, not 25 (NICE 2025). Optional; it only changes the BMI bands.",
-    'originNote': "No answer, \"Don't know\" or \"Prefer not to say\": general WHO bands. The app never guesses from the country's majority.",
+    'originHint':
+        "For some origins the risk starts at BMI 23, not 25 (NICE 2025). Optional; it only changes the BMI bands.",
+    'originNote':
+        "No answer, \"Don't know\" or \"Prefer not to say\": general WHO bands. The app never guesses from the country's majority.",
     'originUsingNice': "Origin: {o} · BMI bands: 23 and 27.5 (NICE)",
     'originUsingWho': "Origin: {o} · general WHO bands",
     'originChange': "Change",
@@ -542,13 +573,16 @@ const _labels = <String, Map<String, String>>{
     'origin_other': "Other",
     'origin_unknown': "Don't know",
     'origin_undisclosed': "Prefer not to say",
-    'source_bmiAsian': "BMI 23 and 27.5 for Asian populations (basis of the NICE bands by origin)",
+    'source_bmiAsian':
+        "BMI 23 and 27.5 for Asian populations (basis of the NICE bands by origin)",
     'refTitle': "Which table for your water?",
-    'refHint': "Health tables come in only two versions. Pick by your body today, not by your gender.",
+    'refHint':
+        "Health tables come in only two versions. Pick by your body today, not by your gender.",
     'refTable_female': "female table",
     'refTable_male': "male table",
     'refUnknown': "🤷 Don't know: use the middle,",
-    'refHormones': "💊 On hormone therapy? Within a year of treatment, body fat moves (Klaver 2018), so the best table may change over time. Switch any time in Profile → About you.",
+    'refHormones':
+        'Within a year of treatment, body fat moves (Klaver 2018). The best table may change over time: switch any time in Profile → About you.',
     'refSource': "EFSA values (2010). Your gender does not change this.",
     'site_abdomen': "Abdomen (navel)",
     'siteShort_abdomen': "abdomen",
@@ -935,6 +969,15 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Could not use this photo.',
   },
   'es': {
+    'foodGoalNotesLink': 'De dónde vienen los números y cuándo hablar con un profesional',
+    'foodGoalSourceNote':
+        'Los números vienen de referencias científicas, listadas en Ajustes › Fuentes y transparencia.',
+    'foodGoalCareNote':
+        'Embarazada, menor de 18 años o con alguna enfermedad: acuerda estas metas con un profesional de salud.',
+    'noteTip': 'Consejo',
+    'noteWarning': 'Atención',
+    'noteSource': 'Fuente',
+    'refHormonesTitle': '¿Haces terapia hormonal?',
     'stepsSubtitle': '3 pasos para que la app sea tuya.',
     'stepsDone': '{n} de {t}',
     'stepsHint': 'empezando',
@@ -964,10 +1007,12 @@ const _labels = <String, Map<String, String>>{
     'aboutNone': "Sin responder",
     'aboutSave': "Guardar",
     'aboutClear': "Borrar estas respuestas",
-    'aboutClearAsk': "¿Borrar nombre, pronombres, tabla, origen, forma de comer y ayuno? Peso y medidas se quedan.",
+    'aboutClearAsk':
+        "¿Borrar nombre, pronombres, tabla, origen, forma de comer y ayuno? Peso y medidas se quedan.",
     'styleTitle': "Tu forma de comer",
     'styleActive': "{n} activos",
-    'styleNote': "El plan marca lo que no encaja. Cuando el alimento no lo dice, aparece \"sin información\", nunca oculto.",
+    'styleNote':
+        "El plan marca lo que no encaja. Cuando el alimento no lo dice, aparece \"sin información\", nunca oculto.",
     'style_no_pork': "Sin cerdo",
     'style_vegetarian': "Vegetariano",
     'style_vegan': "Vegano",
@@ -985,10 +1030,13 @@ const _labels = <String, Map<String, String>>{
     'fast_own': "Ayuno propio",
     'fastFrom': "Desde",
     'fastTo': "Hasta",
-    'fastNote': "Tú eliges el horario. En ese periodo la app no pide comidas ni agua.",
+    'fastNote':
+        "Tú eliges el horario. En ese periodo la app no pide comidas ni agua.",
     'originTitle': "🌍 ¿Quieres un resultado más preciso para tu origen?",
-    'originHint': "En algunos orígenes el riesgo empieza con IMC 23, no 25 (NICE 2025). Es opcional y solo cambia las franjas del IMC.",
-    'originNote': "Sin respuesta, \"No sé\" o \"Prefiero no decirlo\": franjas generales de la OMS. La app no adivina por la mayoría del país.",
+    'originHint':
+        "En algunos orígenes el riesgo empieza con IMC 23, no 25 (NICE 2025). Es opcional y solo cambia las franjas del IMC.",
+    'originNote':
+        "Sin respuesta, \"No sé\" o \"Prefiero no decirlo\": franjas generales de la OMS. La app no adivina por la mayoría del país.",
     'originUsingNice': "Origen: {o} · franjas del IMC: 23 y 27,5 (NICE)",
     'originUsingWho': "Origen: {o} · franjas generales de la OMS",
     'originChange': "Cambiar",
@@ -1000,13 +1048,16 @@ const _labels = <String, Map<String, String>>{
     'origin_other': "Otra",
     'origin_unknown': "No sé",
     'origin_undisclosed': "Prefiero no decirlo",
-    'source_bmiAsian': "IMC 23 y 27,5 para poblaciones asiáticas (base de NICE por origen)",
+    'source_bmiAsian':
+        "IMC 23 y 27,5 para poblaciones asiáticas (base de NICE por origen)",
     'refTitle': "¿Qué tabla usar para tu agua?",
-    'refHint': "Las tablas de salud solo tienen dos versiones. Elige por tu cuerpo hoy, no por tu género.",
+    'refHint':
+        "Las tablas de salud solo tienen dos versiones. Elige por tu cuerpo hoy, no por tu género.",
     'refTable_female': "tabla femenina",
     'refTable_male': "tabla masculina",
     'refUnknown': "🤷 No sé: usar el medio,",
-    'refHormones': "💊 ¿Haces terapia hormonal? En un año de tratamiento, la grasa del cuerpo cambia de lugar (Klaver 2018), así que la mejor tabla puede cambiar. Cámbiala cuando quieras en Perfil → Sobre ti.",
+    'refHormones':
+        'En un año de tratamiento, la grasa del cuerpo cambia de lugar (Klaver 2018). La mejor tabla puede cambiar: cámbiala cuando quieras en Perfil → Sobre ti.',
     'refSource': "Valores de la EFSA (2010). Tu género no cambia esta cuenta.",
     'site_abdomen': "Abdomen (ombligo)",
     'siteShort_abdomen': "abdomen",
