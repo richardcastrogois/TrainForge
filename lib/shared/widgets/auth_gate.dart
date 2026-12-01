@@ -1,3 +1,4 @@
+import 'package:trainforge/core/log/perf_trace.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
 import 'startup_page.dart';
@@ -44,6 +45,7 @@ class _AuthGateState extends State<AuthGate> {
         );
     accountId = controller.profile?.id;
     controller.addListener(accountChanged);
+    perfMark('auth:restore');
     controller.restore();
   }
 

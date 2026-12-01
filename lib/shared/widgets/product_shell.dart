@@ -1,3 +1,4 @@
+import 'package:trainforge/core/log/perf_trace.dart';
 import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
@@ -124,7 +125,8 @@ class _ProductShellState extends State<ProductShell>
       currentAccountId: () => widget.controller.profile?.id,
     );
     WidgetsBinding.instance.addObserver(this);
-    if (widget.pageBuilder == null) daily.load();
+    perfMark('shell:init');
+    if (widget.pageBuilder == null) perfSpan('daily.load', daily.load);
     _googlePhoto();
   }
 
@@ -363,6 +365,25 @@ class _ProductShellState extends State<ProductShell>
     );
   }
 
+  /// The tab pages built once and reused: switching tabs (or opening the
+  /// "+" menu) used to rebuild every visited tab, 30–50 ms per switch on a
+  /// mid-range phone. A page is built again only when what it is made
+  /// from changes; the rest updates through its own listeners and scopes.
+  final _pages = <TrainForgeDestination, (int, Widget)>{};
+
+  Widget cachedPage(TrainForgeDestination value) {
+    final key = Object.hash(
+      visited.contains(value),
+      widget.pageBuilder,
+      widget.controller.profile?.name,
+    );
+    final hit = _pages[value];
+    if (hit != null && hit.$1 == key) return hit.$2;
+    final built = page(value);
+    _pages[value] = (key, built);
+    return built;
+  }
+
   Widget page(TrainForgeDestination value) {
     if (!visited.contains(value)) return const SizedBox.shrink();
     if (widget.pageBuilder != null) return widget.pageBuilder!(value);
@@ -487,7 +508,7 @@ class _ProductShellState extends State<ProductShell>
                                                   child: ExcludeFocus(
                                                     excluding:
                                                         value != selected,
-                                                    child: page(value),
+                                                    child: cachedPage(value),
                                                   ),
                                                 ),
                                             ],
