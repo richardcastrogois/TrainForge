@@ -3,6 +3,7 @@ import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'package:trainforge/shared/widgets/app_loading.dart';
 import 'package:trainforge/features/home/presentation/pages/today_page.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/features/nutrition/presentation/daily_summary_controller.dart';
@@ -40,6 +41,9 @@ class DailyOverview extends StatelessWidget {
 
   /// The offline diary (water and today's meals), when available.
   final NutritionRepository? diary;
+
+  /// The "+" menu's "Refeição" (food tab only).
+  final ValueListenable<int>? mealShortcut;
   const DailyOverview({
     super.key,
     required this.controller,
@@ -53,6 +57,7 @@ class DailyOverview extends StatelessWidget {
     this.openPhoto,
     this.openPlate,
     this.diary,
+    this.mealShortcut,
   });
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -110,6 +115,7 @@ class DailyOverview extends StatelessWidget {
               openVoice: openVoice,
               openPhoto: openPhoto,
               openPlate: openPlate,
+              mealShortcut: mealShortcut,
             ),
           ],
         ),

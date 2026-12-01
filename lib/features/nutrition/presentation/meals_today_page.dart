@@ -184,7 +184,6 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
           TimeOfDay.fromDateTime(at),
           alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
         );
-    final muted = TextStyle(fontSize: 12, color: context.tf.muted);
     return FigmaRouteFrame(
       floating: true,
       body: ListView(
@@ -198,13 +197,6 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
           Text(
             l('mealsToday'),
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l('mealsTodayHint')
-                .replaceAll('{n}', '${done.length}')
-                .replaceAll('{t}', '${kinds.length}'),
-            style: muted,
           ),
           const SizedBox(height: 14),
           FastingCard(now: widget.now),

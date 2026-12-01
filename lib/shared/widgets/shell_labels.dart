@@ -16,7 +16,8 @@ Iterable<String> shellLabelsEverywhere(String key) => [
 
 const _labels = <String, Map<String, String>>{
   'pt': {
-    'foodGoalNotesLink': 'De onde vêm os números e quando falar com um profissional',
+    'foodGoalNotesLink':
+        'De onde vêm os números e quando falar com um profissional',
     'foodGoalSourceNote':
         'Os números vêm de referências científicas, listadas em Ajustes › Fontes e transparência.',
     'foodGoalCareNote':
@@ -59,7 +60,7 @@ const _labels = <String, Map<String, String>>{
     'styleTitle': "Seu jeito de comer",
     'styleActive': "{n} ativos",
     'styleNote':
-        "O plano marca o que não combina. Quando o alimento não informa, aparece \"sem informação\", nunca escondido.",
+        "Marque o que você não come. No plano, o alimento que não combina aparece avisado; se a tabela não disser, aparece \"sem informação\".",
     'style_no_pork': "Sem porco",
     'style_vegetarian': "Vegetariano",
     'style_vegan': "Vegano",
@@ -247,8 +248,7 @@ const _labels = <String, Map<String, String>>{
     'mealsOther': 'Também registrado hoje',
     'mealsLoose': '{n} itens soltos',
     'mealsLooseHint': 'Registrados fora de uma refeição',
-    'mealsFlexible':
-        'Pulou uma refeição ou comeu em outra ordem? Tudo bem: nada fica bloqueado, e o que faltar no dia aparece nas próximas.',
+    'mealsFlexible': 'Pulou ou mudou a ordem? Tudo bem, nada fica bloqueado.',
     'historyButton': 'Histórico',
     'today': 'Hoje',
     'workouts': 'Treinos',
@@ -498,7 +498,8 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Não foi possível usar essa foto.',
   },
   'en': {
-    'foodGoalNotesLink': 'Where the numbers come from and when to see a professional',
+    'foodGoalNotesLink':
+        'Where the numbers come from and when to see a professional',
     'foodGoalSourceNote':
         'The numbers come from scientific references, listed in Settings › Sources and transparency.',
     'foodGoalCareNote':
@@ -541,7 +542,7 @@ const _labels = <String, Map<String, String>>{
     'styleTitle': "How you eat",
     'styleActive': "{n} on",
     'styleNote':
-        "The plan marks what does not fit. When a food does not say, it shows \"no information\", never hidden.",
+        "Mark what you do not eat. In the plan, a food that does not fit is flagged; if the table does not say, it shows \"no information\".",
     'style_no_pork': "No pork",
     'style_vegetarian': "Vegetarian",
     'style_vegan': "Vegan",
@@ -732,7 +733,7 @@ const _labels = <String, Map<String, String>>{
     'mealsLoose': '{n} loose items',
     'mealsLooseHint': 'Recorded outside a meal',
     'mealsFlexible':
-        'Skipped a meal or ate in another order? That is fine: nothing is locked, and what is missing for the day shows in the next ones.',
+        'Skipped one or changed the order? Fine, nothing is locked.',
     'historyButton': 'History',
     'today': 'Today',
     'workouts': 'Workouts',
@@ -977,7 +978,8 @@ const _labels = <String, Map<String, String>>{
     'photoFailed': 'Could not use this photo.',
   },
   'es': {
-    'foodGoalNotesLink': 'De dónde vienen los números y cuándo hablar con un profesional',
+    'foodGoalNotesLink':
+        'De dónde vienen los números y cuándo hablar con un profesional',
     'foodGoalSourceNote':
         'Los números vienen de referencias científicas, listadas en Ajustes › Fuentes y transparencia.',
     'foodGoalCareNote':
@@ -1020,7 +1022,7 @@ const _labels = <String, Map<String, String>>{
     'styleTitle': "Tu forma de comer",
     'styleActive': "{n} activos",
     'styleNote':
-        "El plan marca lo que no encaja. Cuando el alimento no lo dice, aparece \"sin información\", nunca oculto.",
+        "Marca lo que no comes. En el plan, el alimento que no encaja aparece avisado; si la tabla no lo dice, aparece \"sin información\".",
     'style_no_pork': "Sin cerdo",
     'style_vegetarian': "Vegetariano",
     'style_vegan': "Vegano",
@@ -1209,7 +1211,7 @@ const _labels = <String, Map<String, String>>{
     'mealsLoose': '{n} elementos sueltos',
     'mealsLooseHint': 'Registrados fuera de una comida',
     'mealsFlexible':
-        '¿Te saltaste una comida o comiste en otro orden? No pasa nada: nada se bloquea, y lo que falte del día aparece en las siguientes.',
+        '¿Saltaste una o cambiaste el orden? Bien, nada se bloquea.',
     'historyButton': 'Historial',
     'today': 'Hoy',
     'workouts': 'Entrenos',

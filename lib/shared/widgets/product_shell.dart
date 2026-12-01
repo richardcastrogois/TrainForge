@@ -155,6 +155,7 @@ class _ProductShellState extends State<ProductShell>
     tabMotion.dispose();
     _underHeader.dispose();
     daily.dispose();
+    mealShortcut.dispose();
     super.dispose();
   }
 
@@ -246,6 +247,9 @@ class _ProductShellState extends State<ProductShell>
   /// Whether the bar shows the "+" actions instead of the pages.
   bool adding = false;
 
+  /// The "+" menu's "Refeição" opens "Refeições de hoje" on the food tab.
+  final mealShortcut = ValueNotifier<int>(0);
+
   void closeAdd() {
     if (adding) setState(() => adding = false);
   }
@@ -275,7 +279,13 @@ class _ProductShellState extends State<ProductShell>
         icon: Icons.restaurant,
         label: l('addMeal'),
         color: context.tf.nutrition,
-        onTap: () => then(TrainForgeDestination.food),
+        onTap: () {
+          then(TrainForgeDestination.food);
+          // After the tab shows, so the page opens over it.
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => mealShortcut.value++,
+          );
+        },
       ),
       if (offline)
         NavAction(
@@ -415,6 +425,7 @@ class _ProductShellState extends State<ProductShell>
             : null,
         diary: nutrition is OfflineNutritionRepository ? nutrition : null,
         openPlate: nutrition is MealRepository ? openPlate : null,
+        mealShortcut: mealShortcut,
         openNutrition: openNutrition,
         openCatalog: openCatalog,
         openActivity: () => select(TrainForgeDestination.evolution),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -44,11 +45,15 @@ class FoodBoard extends StatefulWidget {
     Map<String, String> quantities,
   })?
   openPlate;
+
+  /// Bumped by the "+" menu's "Refeição": opens "Refeições de hoje".
+  final ValueListenable<int>? mealShortcut;
   const FoodBoard({
     super.key,
     required this.controller,
     required this.diary,
     required this.openNutrition,
+    this.mealShortcut,
     this.openVoice,
     this.openPlate,
     this.openPhoto,
@@ -82,7 +87,16 @@ class _FoodBoardState extends State<FoodBoard>
     super.initState();
     widget.controller.addListener(_summaryChanged);
     _diary?.addListener(_diaryChanged);
+    widget.mealShortcut?.addListener(_mealShortcut);
     loadMeals();
+  }
+
+  /// The goal on screen, for the "+" shortcut.
+  FoodGoal? _goal;
+
+  void _mealShortcut() {
+    final goal = _goal;
+    if (goal != null && mounted) _openMealsToday(goal);
   }
 
   /// The diary changed somewhere else (the history): the day reads again.
@@ -107,6 +121,7 @@ class _FoodBoardState extends State<FoodBoard>
   void dispose() {
     widget.controller.removeListener(_summaryChanged);
     _diary?.removeListener(_diaryChanged);
+    widget.mealShortcut?.removeListener(_mealShortcut);
     loop.dispose();
     super.dispose();
   }
@@ -180,6 +195,7 @@ class _FoodBoardState extends State<FoodBoard>
         if (mounted) showBodyReferenceSheet(context);
       });
     }
+    _goal = goal;
     final summary = widget.controller.summary;
     final kcal = double.tryParse(
       (dailyEnergy(summary) ?? '0').replaceAll(',', '.'),
