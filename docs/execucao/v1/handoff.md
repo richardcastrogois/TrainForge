@@ -20,6 +20,18 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | A8 | Open Food Facts: baixar a base completa de novo | **Aguardando o autor**: o catálogo completo leva cerca de 20 h para gerar (17–18/11), passa de 4 GB e o disco C: tem 34 GB livres |
 | A9 | Versão 0.5.19, publicar o APK e registrar | **Publicada** em 01/12: [v0.5.19](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.19), SHA-256 `2cf7f3beb3153d48…`, 153.366.292 bytes, download público conferido; com a base Open Food Facts de 17/11 (A8 fica pendente) |
 
+### Rodada de 01/12 (tarde): travamento e prints 1–3 do celular
+
+| # | Item | Estado |
+|---|---|---|
+| B1 | Travamento ao preencher altura e peso no cadastro | **Causa achada e corrigida**: ao terminar de arrastar, o encaixe da régua disparava outro "fim de rolagem", que pedia outro encaixe, sem parar (estouro de pilha reproduzido em teste); além disso, o traço verde do meio engolia o toque, e quem pegava a régua pelo meio não conseguia arrastar. Agora o encaixe roda uma vez, o traço deixa o toque passar e a régua só redesenha o número enquanto se move. Teste novo arrasta a partir do meio |
+| B2 | Outros pesos encontrados na varredura | Conferência do catálogo de alimentos (SHA-256 de 103 MB) e leitura da biblioteca de treinos (330 KB) saíram da linha da interface; o cartão de fotos da Hoje e o carrossel de objetivos param quando a aba não está na tela |
+| B3 | Print 1: objetivo | Cartão mais largo, título em 2 linhas, bolinhas visíveis, dica dentro do cartão, sem o card repetido "Como fica o seu dia", rodapé virou uma linha clara que abre fonte e aviso |
+| B4 | Print 2: folha da água | Padrão de notas do app (💡 Dica, ⚠️ Atenção, 📚 Fonte) em `info_note.dart`; a escolha fica marcada antes de a folha fechar |
+| B5 | Print 3: Alimentação | Selo do objetivo em tamanho normal (o espaço do jejum dividia a linha), "Ajustar" menor à direita, "+ Garrafa" centralizado como o copo |
+| B6 | Prints 4–7 | Aguardando o autor |
+| B7 | Medir no aparelho (gfxinfo) | Não medido: depuração sem fio caiu; medir na próxima conexão |
+
 ### Pendentes
 
 | # | Pendência | Observação |
@@ -51,9 +63,13 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | P25 | Login Google real a confirmar no celular; pacotes regionais (itens 3 e 4 abaixo) | De 19/11 |
 | P26 | iOS e lojas (EP11) | Backlog |
 | P27 | Fotos de exemplo escolhidas pela pessoa ("todas as pessoas"), do esboço de inclusão | Parte da inclusão não feita |
+| P29 | Aplicar o padrão de notas (💡 Dica, ⚠️ Atenção, 📚 Fonte) nos outros textos explicativos do app | Começou na folha da água e no objetivo |
+| P30 | Medir o custo do vidro (Liquid Glass "premium") na barra e no topo em celulares mais fracos e, se pesar, usar uma qualidade menor | Medir no aparelho |
 | P28 | Revisar as frases do jejum da Quaresma no texto do Código e os horários do Ramadã (a pessoa digita; o app não calcula o sol) | Conferir fontes |
 
 ## Fluxo pedido pelo autor
+
+Regra de 01/12: cada rodada de ajustes, melhorias ou complementos termina com uma varredura de impacto e desempenho (o que pode travar ou pesar no celular: trabalho pesado na linha da interface, página inteira redesenhada a cada quadro, animações contínuas, vidro/blur), medindo no aparelho quando conectado; o commit sai só depois dela.
 
 Pendências tratadas **uma por vez**; ao fechar cada uma: commit/push quando houver mudança (sem coautor Claude), `python tools/gerar_documentacao.py --write --check`, diagramas se o produto mudou e `python tools/atualizar_graphify.py --write`. Stage explícito por path, nunca `git add .`; gitleaks no staged antes de commitar.
 
