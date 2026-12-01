@@ -436,6 +436,30 @@ class _MeasuresCardState extends State<MeasuresCard> {
               ),
             ],
           ),
+          // After 7 days without measuring (the reminder can be turned off).
+          if ((profile?.measureReminder ?? true) &&
+              measureDue(all, widget.now()))
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: TrainForgeTheme.highlight.withValues(alpha: .16),
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(
+                  l('measureDue'),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xffb4520f),
+                  ),
+                ),
+              ),
+            ),
           Row(
             children: [
               Flexible(

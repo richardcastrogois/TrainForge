@@ -63,4 +63,13 @@ void main() {
     expect(edited.single.cm, {MeasureSite.waist: 87.5});
     expect(replaceMeasurement(all, Measurement(day, const {})), isEmpty);
   });
+
+  test('a measurement is suggested after 7 days, never before the first', () {
+    final all = [
+      Measurement(DateTime(2026, 11, 24), {MeasureSite.waist: 88}),
+    ];
+    expect(measureDue(const [], DateTime(2026, 12, 1)), isFalse);
+    expect(measureDue(all, DateTime(2026, 11, 30, 23)), isFalse);
+    expect(measureDue(all, DateTime(2026, 12, 1, 7)), isTrue);
+  });
 }

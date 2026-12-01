@@ -534,6 +534,34 @@ class _BodyPageState extends State<BodyPage> {
             ),
           ),
           const SizedBox(height: 12),
+          _Panel(
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.straighten,
+                  color: TrainForgeTheme.highlight,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l('measureReminder'),
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                      Text(l('measureReminderHint'), style: muted),
+                    ],
+                  ),
+                ),
+                Switch(
+                  value: profile?.measureReminder ?? true,
+                  onChanged: scope?.saveMeasureReminder,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
           Text(l('bodySourceNote'), style: muted),
         ],
       ),

@@ -42,6 +42,9 @@ class OnboardingProfile {
   /// Measure every site (true) or only waist and hip.
   final bool measureFull;
 
+  /// Suggest a measurement after 7 days without one (on by default).
+  final bool measureReminder;
+
   const OnboardingProfile({
     this.gender,
     this.heightCm,
@@ -56,6 +59,7 @@ class OnboardingProfile {
     this.measures = const [],
     this.bodyReference,
     this.measureFull = false,
+    this.measureReminder = true,
   });
 
   static const bodyReferences = ['female', 'male'];
@@ -108,6 +112,7 @@ class OnboardingProfile {
     List<Measurement>? measures,
     String? bodyReference,
     bool? measureFull,
+    bool? measureReminder,
     bool clearHeight = false,
     bool clearWeight = false,
   }) => OnboardingProfile(
@@ -124,6 +129,7 @@ class OnboardingProfile {
     measures: measures ?? this.measures,
     bodyReference: bodyReference ?? this.bodyReference,
     measureFull: measureFull ?? this.measureFull,
+    measureReminder: measureReminder ?? this.measureReminder,
   );
 
   Map<String, dynamic> toJson() => {
@@ -142,6 +148,7 @@ class OnboardingProfile {
     if (measures.isNotEmpty) 'measures': [for (final m in measures) m.toJson()],
     if (bodyReference != null) 'bodyReference': bodyReference,
     if (measureFull) 'measureFull': true,
+    if (!measureReminder) 'measureReminder': false,
   };
 
   /// Unknown or out-of-range values are dropped instead of trusted.
@@ -179,6 +186,7 @@ class OnboardingProfile {
           ? j['bodyReference'] as String
           : null,
       measureFull: j['measureFull'] == true,
+      measureReminder: j['measureReminder'] != false,
     );
   }
 }
@@ -382,6 +390,11 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
   Future<void> saveMeasureFull(bool full) => notifier!.save(
     accountId,
     (profile ?? const OnboardingProfile()).copyWith(measureFull: full),
+  );
+
+  Future<void> saveMeasureReminder(bool on) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(measureReminder: on),
   );
 
   Future<void> saveWeighReminder(bool on) => notifier!.save(

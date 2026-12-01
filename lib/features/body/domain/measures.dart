@@ -119,6 +119,14 @@ double? measureOn(List<Measurement> all, MeasureSite site, DateTime day) {
   return value;
 }
 
+/// After 7 days without measuring, Corpo suggests a new measurement (an
+/// app rule, like the weigh-in). Nothing is suggested before the first one.
+bool measureDue(List<Measurement> all, DateTime now) {
+  if (all.isEmpty) return false;
+  final today = DateTime(now.year, now.month, now.day);
+  return today.difference(all.last.day).inDays >= 7;
+}
+
 /// Waist-to-height bands (NICE NG246, 2025).
 enum WaistHeightBand {
   healthy,
