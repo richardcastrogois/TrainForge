@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "inputRevision": "2dc9a8c94d05ffce189c9f50baa248db19ac347a0030fa9d9e9eda2e945600d9",
+  "inputRevision": "85a5790e6d2258e4e63ded80862eef60a48c932c7f6b23aa9980cdd9188d6a8f",
   "inputs": {
     "contracts/generated/catalog-m1.swagger.json": "7f59b699f1c4c032e0652c31f44fac9a8d3a77115639a24408725427e97b0339",
     "contracts/generated/swagger-v1.json": "437504d14c4210b1a385fc87132aaea0f0970e67545e077b6bca6866cda530fa",
@@ -85,7 +85,7 @@
     "lib/features/legal/presentation/legal_pages.dart": "231cd9263852687c820524e5f7202ef42571793a86a083f80fba5067c8bd19db",
     "lib/features/legal/presentation/staggered_entrance.dart": "a2877f7614af7d3613c6e75d6508f0f97604ca4973ddf1b7ceb8f2a142ead1e7",
     "lib/features/nutrition/data/calculation_parity.dart": "4e09bf43be5beab92120f69d11adc18e93c48ba0bcdb60b0b315ec634a96b273",
-    "lib/features/nutrition/data/food_photo_index.dart": "7dbaf3a98938081d92bf61523def1b1ee19a8e1c3cfcced38105fb757d0d1e2d",
+    "lib/features/nutrition/data/food_photo_index.dart": "632cd5b84b1c831925a767cd6a0c8fe51dc6d73e6367201900bdb667ee6cbc9b",
     "lib/features/nutrition/data/nutrition_local_store.dart": "387e13b2c7de229a92e7d45ee916956c81a223a051faf81454547bce06fcca66",
     "lib/features/nutrition/data/nutrition_repository.dart": "4f6610b64dfbad5f84d0b51adadce495870b48da4a9b21204302666ec28dd343",
     "lib/features/nutrition/data/nutrition_sync.dart": "8efd622979ac47e66813235fcdbf51189ad503c35e57025c7419758cd0ed2cad",
