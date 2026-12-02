@@ -87,9 +87,54 @@ Medido no Galaxy A34 (60 Hz) com build `TF_FRAME_LOG` (quadros acima de 16,7 ms 
 | P31 | Troca de abas: 1–2 quadros de 27–38 ms no desenho da aba que entra (fotos e vidro) | Medir de novo depois de P30 |
 | P32 | Primeira abertura depois de instalar: aquecer os sombreadores do vidro durante a abertura | Avaliar; só acontece uma vez por instalação |
 | P33 | Jejum e jeito de comer no formato escolhido | **Fechado** em C9 (0.5.22) |
-| P34 | Fotos de alimentos reais (não embalados) no plano e na troca | Aguardando escolha do autor (01/12): OFF descartado (só embalados). Fontes gratuitas: Wikimedia Commons (licença por foto: CC0/domínio público/CC BY; evitar BY-SA), Unsplash, Pexels e Pixabay (uso comercial em app sem pagar e sem crédito obrigatório; proibido montar serviço de fotos concorrente; pessoas e marcas na foto à parte). Quantidade: 25 alimentos do plano do Guia; 247 nomes-base na TACO (597 itens). Peso estimado (mediana medida em fotos de 200 px ≈ 8 KB e 400 px ≈ 24 KB): 25 fotos ≈ 0,2–0,6 MB; 247 fotos ≈ 2–6 MB; 597 fotos ≈ 5–14 MB. Registrar autor, link e licença de cada foto e creditar em Fontes |
+| P34 | Fotos de alimentos reais no plano e na troca | **Feito (0.5.24)**: 205 entradas, 2 MB, fotos 200 px do Wikimedia Commons (só domínio público, CC0 ou CC BY; cada uma revisada à mão), créditos em Fontes → Fotos dos alimentos, `tools/fotos_alimentos.py` instala e confere. 469 de 597 itens da TACO e 45 de 49 do plano têm foto; faltam leite, castanha-do-pará, cocada e jiló (sem foto livre adequada) |
 | P35 | Estimativa de kcal por refeição | **Fechado** em C11 (0.5.23) |
+| P36 | Skeleton (esqueleto de carregamento) nas telas que leem dados, para internet ruim: mostrar a forma do conteúdo em vez de tela vazia ou só um círculo girando | Pedido do autor (01/12); começar por Hoje, Alimentação, Evolução e catálogo |
+| P37 | Auditoria de segurança e conformidade: conferir item por item (lista abaixo, prints do autor de 01/12) e registrar evidência, "não se aplica" com motivo ou correção | Pedido do autor (01/12); nada conferido ainda |
+| P38 | Ajuste rápido em popup | **Feito (0.5.24)**: ⚙️ ao lado do título abre folha de baixo (até 75% da tela, rola em celular pequeno, abre por cima da barra) em Refeições de hoje, Energia do dia, Corpo e Medidas |
+| P39 | Energia do dia com o visual vivo do app | **Feito (0.5.24, opção B)**: tela com anel colorido das refeições, cartões por refeição e perguntas uma por vez (ano na roleta, atividade em cartões, divisão do dia). Divisões prontas e "Do meu jeito" (− / + de 5%) só na ⚙️; só o padrão segue o PAT, as outras são escolha da pessoa |
+| P40 | Fotos dos alimentos: busca no Commons em 2 rodadas (TACO e fotos específicas), andamento em `.local/fotos-alimentos/andamento.md`; o celular ainda não tem fotos (0.5.23 não as inclui) | Em andamento; depois revisar uma a uma, instalar e publicar |
+| P41 | Revisar a tela que abre ao tocar em "Registrar" alimento: registro por fala, por foto e a busca | Pedido do autor (01/12), para uma próxima rodada; detalhar com o autor antes |
+| P42 | Alimentação: cartão do dia com anel colorido | **Feito (0.5.24, opção 1)**: anel com uma fatia por refeição (cor quando registrada), fundo padrão, sem os ícones; a energia mostra a meta do dia quando existe |
+| P43 | Varredura de desempenho no celular da 0.5.24 (anel, fotos, ⚙️) | A depuração sem fio caiu em 02/12; feita só por código e testes (320 px e texto 2×). Medir no aparelho na próxima conexão |
 | P28 | Revisar as frases do jejum da Quaresma no texto do Código e os horários do Ramadã (a pessoa digita; o app não calcula o sol) | Conferir fontes |
+
+### Auditoria pendente (P37): verificações pedidas pelo autor
+
+Fonte: dois prints enviados pelo autor em 01/12 ("40 requisitos para seu app feito com IA não ser processado" e "5 erros"). Estado de todos: **não conferido**. Ao conferir, anotar evidência (arquivo, teste, configuração) ou "não se aplica" com motivo; itens de cobrança só valem se o app passar a cobrar.
+
+| # | Verificação | # | Verificação |
+|---|---|---|---|
+| S1 | Autenticação segura | S21 | Termos de uso |
+| S2 | Controle de acesso | S22 | Transparência de preços |
+| S3 | Criptografia de dados | S23 | Cobranças transparentes |
+| S4 | HTTPS / TLS | S24 | Cancelamento de assinaturas |
+| S5 | Hashing de senhas | S25 | Política de reembolso |
+| S6 | SQL injection | S26 | Identificação do fornecedor |
+| S7 | XSS / CSRF | S27 | Publicidade transparente |
+| S8 | Rate limiting | S28 | Depoimentos autênticos |
+| S9 | Proteção de APIs | S29 | Licenças de uso |
+| S10 | Auditoria de dependências | S30 | Transparência sobre IA |
+| S11 | Política de privacidade | S31 | Backups automatizados |
+| S12 | Bases legais (LGPD) | S32 | Logs seguros |
+| S13 | Minimização de dados | S33 | Monitoramento de ameaças |
+| S14 | Finalidades documentadas | S34 | Resposta a incidentes |
+| S15 | Gestão de consentimento | S35 | Notificação de incidentes |
+| S16 | Política de cookies | S36 | Testes de segurança |
+| S17 | Direitos dos titulares | S37 | Revisão de código |
+| S18 | Exclusão de dados | S38 | Privilégios administrativos |
+| S19 | Retenção de dados | S39 | Gestão de vulnerabilidades |
+| S20 | Contratos com operadores | S40 | Auditoria de conformidade (LGPD, Código de Defesa do Consumidor) |
+
+Erros comuns do segundo print, conferir também:
+
+| # | Verificação |
+|---|---|
+| S41 | RLS (segurança por linha) desligado no banco: conferir se cada consulta filtra pela conta dona do dado |
+| S42 | Segredo no front end: nenhuma chave ou senha dentro do APK |
+| S43 | Permissão só no front: toda regra de acesso repetida no servidor |
+| S44 | Sem rate limit nas rotas da API |
+| S45 | Webhook sem assinatura: todo webhook recebido confere a assinatura |
 
 ## Fluxo pedido pelo autor
 
