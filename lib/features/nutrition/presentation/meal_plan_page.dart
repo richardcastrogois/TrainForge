@@ -205,7 +205,14 @@ class _MealPlanPageState extends State<MealPlanPage> {
     final parts = <String>[
       if (kcal[food.id] != null && food.basisQuantity != null)
         l('planKcal')
-            .replaceAll('{k}', kcal[food.id]!)
+            // The source keeps full precision; people read whole kcal.
+            .replaceAll(
+              '{k}',
+              double.tryParse(
+                    kcal[food.id]!.replaceAll(',', '.'),
+                  )?.round().toString() ??
+                  kcal[food.id]!,
+            )
             .replaceAll('{b}', '${food.basisQuantity} ${food.basisUnit}'),
       if (last[food.id] != null)
         l('planLast')
@@ -264,10 +271,7 @@ class _MealPlanPageState extends State<MealPlanPage> {
                 // installing, or an error): say so and offer to retry
                 // instead of a silent, disabled "Registrar".
                 if (!loading && ready.isEmpty) ...[
-                  InfoNote(
-                    kind: NoteKind.warning,
-                    body: l('planNotLoaded'),
-                  ),
+                  InfoNote(kind: NoteKind.warning, body: l('planNotLoaded')),
                   const SizedBox(height: 8),
                   OutlinedButton.icon(
                     onPressed: () => show(index),

@@ -193,9 +193,13 @@ class LocalFoodRepository
     final tokens = RegExp(
       r'[a-z0-9]+',
     ).allMatches(query).map((m) => m.group(0)!).take(12).toList();
+    // Terms separated by a space: every term must match in both FTS query
+    // syntaxes. With " AND ", the standard syntax (the phone's SQLite) reads
+    // AND as a word to find, so every name with two or more words found
+    // nothing (the meal plan showed "Não encontrado no catálogo").
     final search = tokens.isEmpty
         ? ''
-        : tokens.map((t) => '"$t"*').join(' AND ');
+        : tokens.map((t) => '"$t"*').join(' ');
     final effectiveSource = source.isEmpty && search.isEmpty
         ? 'AL-TACO'
         : source;
