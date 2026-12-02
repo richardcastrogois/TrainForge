@@ -1,3 +1,5 @@
+import 'package:trainforge/features/nutrition/presentation/energy_views.dart';
+import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
@@ -168,6 +170,10 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
     final kinds = mealKinds(widget.goal.meals);
+    final energy = energyOf(
+      OnboardingScope.maybeOf(context)?.profile,
+      widget.now(),
+    );
     final list = saved ?? const <_Saved>[];
     final done = <String, _Saved>{};
     final others = <_Saved>[];
@@ -199,6 +205,8 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 14),
+          EnergyCard(now: widget.now),
+          const SizedBox(height: 10),
           FastingCard(now: widget.now),
           const SizedBox(height: 10),
           const EatingStyleCard(),
@@ -211,7 +219,10 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
                 icon: _icons[kind]!,
                 name: l('meal_$kind'),
                 status: done[kind] == null
-                    ? l('mealRecord')
+                    ? [
+                        l('mealRecord'),
+                        ?mealEstimate(context, kind, energy),
+                      ].join(' · ')
                     : '${time(done[kind]!.at)}'
                           '${done[kind]!.kcal == null ? '' : ' · ${done[kind]!.kcal!.round()} kcal'}',
                 done: done[kind] != null,

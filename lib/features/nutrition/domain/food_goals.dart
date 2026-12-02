@@ -155,8 +155,24 @@ const mealPlanSources = [
   ),
 ];
 
-/// Behind the BMI bands on the body page.
+/// Behind the BMI bands on the body page (and the day's energy).
 const bodySources = [
+  FoodReferenceSource(
+    'National Academies of Sciences, Engineering, and Medicine. Dietary '
+        'Reference Intakes for Energy. Washington, DC: The National Academies '
+        'Press; 2023. Table S-3.',
+    '10.17226/26818',
+    'source_energy',
+  ),
+  FoodReferenceSource(
+    'Brasil. Portaria Interministerial nº 5, de 30 de novembro de 1999 '
+        '(Programa de Alimentação do Trabalhador), art. 5º, § 3º, com redação '
+        'da Portaria Interministerial nº 66, de 25 de agosto de 2006.',
+    '',
+    'source_mealSplit',
+    link:
+        'https://www.gov.br/trabalho-e-emprego/pt-br/servicos/empregador/programa-de-alimentacao-do-trabalhador-pat/arquivos-legislacao/portarias-interministeriais/pat_portaria_interministerial_05_1999_atualizada.pdf',
+  ),
   FoodReferenceSource(
     'World Health Organization. Obesity: preventing and managing the global '
         'epidemic. Report of a WHO consultation. WHO Technical Report Series '

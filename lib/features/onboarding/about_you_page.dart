@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:trainforge/features/nutrition/presentation/energy_views.dart';
+import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/body.dart';
 import 'package:trainforge/features/nutrition/presentation/eating_style_cards.dart';
@@ -243,6 +245,15 @@ class AboutYouPage extends StatelessWidget {
             : '${l('fast_${p!.fastKind}')} · ${p.fastFrom ?? ''}–${p.fastTo ?? ''}',
         () => sheet(const FastingCard()),
       ),
+      if (bodyAllowed(context))
+        (
+          '⚡',
+          l('aboutEnergy'),
+          p?.birthYear == null || p?.activity == null
+              ? l('aboutNone')
+              : '${p!.birthYear} · ${l('activity_${p.activity}')}',
+          () => showEnergySheet(context),
+        ),
     ];
     return FigmaRouteFrame(
       floating: true,

@@ -56,7 +56,50 @@ const _labels = <String, Map<String, String>>{
     'aboutSave': "Salvar",
     'aboutClear': "Apagar estas respostas",
     'aboutClearAsk':
-        "Apagar nome, pronomes, tabela, origem, jeito de comer e jejum? Peso e medidas ficam.",
+        "Apagar nome, pronomes, tabela, origem, jeito de comer, jejum, ano de nascimento e atividade? Peso e medidas ficam.",
+    'energyTitle': "Energia do dia",
+    'energyValue': "cerca de {k} kcal",
+    'energyMargin': "margem de ± {e} kcal · para manter o peso · NASEM 2023",
+    'energyAsk': "Quanto comer em cada refeição?",
+    'energyAskHint':
+        "Com o ano de nascimento e quanto você se movimenta, o app calcula a energia do dia e uma faixa para cada refeição.",
+    'energyMissing': "Falta: {x}.",
+    'energyNeedTable': "tabela do corpo",
+    'energyNeedHeight': "altura",
+    'energyNeedWeight': "peso",
+    'energyNeedYear': "ano de nascimento",
+    'energyNeedActivity': "nível de atividade",
+    'energyUnder19':
+        "As contas para menores de 19 anos são outras; aqui aparece só o que você já comeu.",
+    'energySheetHint':
+        "A conta usa a tabela do corpo, altura, peso, idade e atividade. O resultado é a energia para manter o peso, não uma dieta.",
+    'energyPickTable': "Escolher a tabela do corpo",
+    'energyNeedBody':
+        "Falta altura ou peso: informe em Perfil → Refazer perguntas iniciais ou registre o peso no botão +.",
+    'energyYear': "Ano de nascimento",
+    'energyYearHint': "Só para a idade na conta. Fica só neste celular.",
+    'energyYearError': "Digite o ano com 4 números, por exemplo 1990.",
+    'energyActivity': "Quanto você se movimenta?",
+    'energyActivityError': "Escolha quanto você se movimenta.",
+    'activity_inactive': "O básico do dia",
+    'activityHow_inactive':
+        "Só o movimento que a rotina pede para viver de forma independente.",
+    'activity_lowActive': "Um pouco além do básico",
+    'activityHow_lowActive':
+        "Anda mais que o mínimo e tem alguma atividade no trabalho ou no lazer.",
+    'activity_active': "Bastante movimento",
+    'activityHow_active':
+        "Anda ainda mais e tem atividade no trabalho ou no lazer.",
+    'activity_veryActive': "Esforço intenso",
+    'activityHow_veryActive':
+        "Além da rotina, esforço vigoroso no trabalho ou no lazer.",
+    'energySave': "Salvar",
+    'energySource':
+        "Energia do dia: equações para adultos da NASEM (Dietary Reference Intakes for Energy, 2023, Tabela S-3). Faixa por refeição: PAT, Portaria Interministerial nº 5/1999, art. 5º: 15–20% do dia no café e nos lanches, 30–40% no almoço e no jantar.",
+    'mealEstimate': "cerca de {a}–{b} kcal",
+    'aboutEnergy': "Energia do dia",
+    'source_energy': "Energia do dia (adultos, 19 anos ou mais)",
+    'source_mealSplit': "Faixa de energia por refeição",
     'styleTitle': "Seu jeito de comer",
     'styleAsk': "Tem algo que você não come?",
     'styleAll': "Como de tudo",
@@ -551,6 +594,49 @@ const _labels = <String, Map<String, String>>{
     'aboutClear': "Delete these answers",
     'aboutClearAsk':
         "Delete name, pronouns, table, origin, how you eat and fasting? Weight and measurements stay.",
+    'energyTitle': "Energy for the day",
+    'energyValue': "about {k} kcal",
+    'energyMargin': "margin ± {e} kcal · to keep your weight · NASEM 2023",
+    'energyAsk': "How much to eat at each meal?",
+    'energyAskHint':
+        "With your birth year and how much you move, the app works out the day's energy and a range for each meal.",
+    'energyMissing': "Missing: {x}.",
+    'energyNeedTable': "body table",
+    'energyNeedHeight': "height",
+    'energyNeedWeight': "weight",
+    'energyNeedYear': "birth year",
+    'energyNeedActivity': "activity level",
+    'energyUnder19':
+        "Under 19 the equations are different; here you only see what you ate.",
+    'energySheetHint':
+        "It uses the body table, height, weight, age and activity. The result is the energy to keep your weight, not a diet.",
+    'energyPickTable': "Pick the body table",
+    'energyNeedBody':
+        "Height or weight is missing: add it in Profile → Redo the first questions or record your weight with the + button.",
+    'energyYear': "Birth year",
+    'energyYearHint': "Only for your age in the equation. Stays on this phone.",
+    'energyYearError': "Type the year with 4 digits, for example 1990.",
+    'energyActivity': "How much do you move?",
+    'energyActivityError': "Pick how much you move.",
+    'activity_inactive': "Daily basics",
+    'activityHow_inactive':
+        "Only the movement daily life needs to live independently.",
+    'activity_lowActive': "A bit beyond the basics",
+    'activityHow_lowActive':
+        "Walks more than the minimum and has some activity at work or for leisure.",
+    'activity_active': "Plenty of movement",
+    'activityHow_active':
+        "Walks even more and is active at work or for leisure.",
+    'activity_veryActive': "Hard effort",
+    'activityHow_veryActive':
+        "Beyond daily life, vigorous effort at work or for leisure.",
+    'energySave': "Save",
+    'energySource':
+        "Energy for the day: NASEM adult equations (Dietary Reference Intakes for Energy, 2023, Table S-3). Range per meal: Brazil's PAT, Interministerial Ordinance 5/1999, art. 5: 15–20% of the day at breakfast and snacks, 30–40% at lunch and dinner.",
+    'mealEstimate': "about {a}–{b} kcal",
+    'aboutEnergy': "Energy for the day",
+    'source_energy': "Energy for the day (adults, 19 and over)",
+    'source_mealSplit': "Energy range per meal",
     'styleTitle': "How you eat",
     'styleAsk': "Is there anything you do not eat?",
     'styleAll': "I eat everything",
@@ -1041,6 +1127,49 @@ const _labels = <String, Map<String, String>>{
     'aboutClear': "Borrar estas respuestas",
     'aboutClearAsk':
         "¿Borrar nombre, pronombres, tabla, origen, forma de comer y ayuno? Peso y medidas se quedan.",
+    'energyTitle': "Energía del día",
+    'energyValue': "unas {k} kcal",
+    'energyMargin': "margen de ± {e} kcal · para mantener el peso · NASEM 2023",
+    'energyAsk': "¿Cuánto comer en cada comida?",
+    'energyAskHint':
+        "Con tu año de nacimiento y cuánto te mueves, la app calcula la energía del día y un rango para cada comida.",
+    'energyMissing': "Falta: {x}.",
+    'energyNeedTable': "tabla del cuerpo",
+    'energyNeedHeight': "altura",
+    'energyNeedWeight': "peso",
+    'energyNeedYear': "año de nacimiento",
+    'energyNeedActivity': "nivel de actividad",
+    'energyUnder19':
+        "Para menores de 19 años las ecuaciones son otras; aquí solo ves lo que ya comiste.",
+    'energySheetHint':
+        "Usa la tabla del cuerpo, altura, peso, edad y actividad. El resultado es la energía para mantener el peso, no una dieta.",
+    'energyPickTable': "Elegir la tabla del cuerpo",
+    'energyNeedBody':
+        "Falta altura o peso: indícalo en Perfil → Rehacer las primeras preguntas o registra el peso con el botón +.",
+    'energyYear': "Año de nacimiento",
+    'energyYearHint': "Solo para la edad en la cuenta. Queda en este teléfono.",
+    'energyYearError': "Escribe el año con 4 cifras, por ejemplo 1990.",
+    'energyActivity': "¿Cuánto te mueves?",
+    'energyActivityError': "Elige cuánto te mueves.",
+    'activity_inactive': "Lo básico del día",
+    'activityHow_inactive':
+        "Solo el movimiento que la rutina pide para vivir de forma independiente.",
+    'activity_lowActive': "Un poco más que lo básico",
+    'activityHow_lowActive':
+        "Camina más que el mínimo y tiene alguna actividad en el trabajo o el ocio.",
+    'activity_active': "Bastante movimiento",
+    'activityHow_active':
+        "Camina aún más y tiene actividad en el trabajo o el ocio.",
+    'activity_veryActive': "Esfuerzo intenso",
+    'activityHow_veryActive':
+        "Además de la rutina, esfuerzo vigoroso en el trabajo o el ocio.",
+    'energySave': "Guardar",
+    'energySource':
+        "Energía del día: ecuaciones para adultos de NASEM (Dietary Reference Intakes for Energy, 2023, Tabla S-3). Rango por comida: PAT de Brasil, Portaria Interministerial nº 5/1999, art. 5: 15–20% del día en desayuno y meriendas, 30–40% en almuerzo y cena.",
+    'mealEstimate': "unas {a}–{b} kcal",
+    'aboutEnergy': "Energía del día",
+    'source_energy': "Energía del día (adultos, 19 años o más)",
+    'source_mealSplit': "Rango de energía por comida",
     'styleTitle': "Tu forma de comer",
     'styleAsk': "¿Hay algo que no comes?",
     'styleAll': "Como de todo",

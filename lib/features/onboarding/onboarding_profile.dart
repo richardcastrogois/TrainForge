@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:trainforge/features/nutrition/domain/energy.dart';
 import 'package:trainforge/features/body/domain/body.dart';
 import 'package:trainforge/features/body/domain/measures.dart';
 import 'package:trainforge/features/nutrition/domain/eating_style.dart';
@@ -64,6 +65,11 @@ class OnboardingProfile {
   /// null until answered, so a "no" is kept and the card folds to a line.
   final bool? fasts, restricts;
 
+  /// For the day's energy (NASEM 2023): birth year (age in the equation)
+  /// and the activity level (`activityLevels`). Health data only.
+  final int? birthYear;
+  final String? activity;
+
   const OnboardingProfile({
     this.gender,
     this.nickname,
@@ -88,6 +94,8 @@ class OnboardingProfile {
     this.fastTo,
     this.fasts,
     this.restricts,
+    this.birthYear,
+    this.activity,
   });
 
   /// "Você faz jejum?": a kind already chosen counts as yes.
@@ -167,6 +175,8 @@ class OnboardingProfile {
     /// Back to "not answered" (the question shows again).
     bool clearFasts = false,
     bool clearRestricts = false,
+    int? birthYear,
+    String? activity,
     bool clearHeight = false,
     bool clearWeight = false,
   }) => OnboardingProfile(
@@ -195,6 +205,8 @@ class OnboardingProfile {
     restricts: clearAbout || clearRestricts
         ? null
         : restricts ?? this.restricts,
+    birthYear: clearAbout ? null : birthYear ?? this.birthYear,
+    activity: clearAbout ? null : activity ?? this.activity,
   );
 
   Map<String, dynamic> toJson() => {
@@ -223,6 +235,8 @@ class OnboardingProfile {
     if (fastTo != null) 'fastTo': fastTo,
     if (fasts != null) 'fasts': fasts,
     if (restricts != null) 'restricts': restricts,
+    if (birthYear != null) 'birthYear': birthYear,
+    if (activity != null) 'activity': activity,
   };
 
   /// Unknown or out-of-range values are dropped instead of trusted.
@@ -284,6 +298,10 @@ class OnboardingProfile {
           : j['fastTo'] as String,
       fasts: j['fasts'] is bool ? j['fasts'] as bool : null,
       restricts: j['restricts'] is bool ? j['restricts'] as bool : null,
+      birthYear: range(j['birthYear'], 1900, 2100),
+      activity: activityLevels.contains(j['activity'])
+          ? j['activity'] as String
+          : null,
     );
   }
 }
@@ -513,6 +531,15 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
   Future<void> clearFast() => notifier!.save(
     accountId,
     (profile ?? const OnboardingProfile()).copyWith(clearFast: true),
+  );
+
+  /// Birth year and activity level for the day's energy.
+  Future<void> saveEnergy(int birthYear, String activity) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(
+      birthYear: birthYear,
+      activity: activity,
+    ),
   );
 
   /// "Você faz jejum?": no also forgets the kind; null asks again.
