@@ -99,6 +99,20 @@ Medido no Galaxy A34 (60 Hz) com build `TF_FRAME_LOG` (quadros acima de 16,7 ms 
 | P43 | Varredura de desempenho no celular da 0.5.24 (anel, fotos, ⚙️) | A depuração sem fio caiu em 02/12; feita só por código e testes (320 px e texto 2×). Medir no aparelho na próxima conexão |
 | P44 | Fotos: 5ª busca no Commons para os 86 alimentos (119 itens da TACO) ainda sem foto: peixes e frutas regionais, pratos típicos, leite, chocolate, couve, couve-flor, amendoim, castanha-do-pará, noz, soja, paçoca | **Para 03/12** (autor, limite de uso). Andamento em `.local/fotos-alimentos/andamento.md`; termos mais precisos em pt e en; mesma regra (domínio público, CC0, CC BY) e revisão uma a uma |
 | P45 | Próxima ordem do autor (02/12): finalizar as telas Alimentação e Energia do dia (testar a 0.5.24 no celular), depois Treino e a questão dos vídeos | Registrado |
+| P46 | Cadastro (altura e peso): os botões − e + mexem quando o número muda de largura (1 ocupa menos que 8); fixar a largura do número (algarismos de mesma largura) | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P47 | Primeiro acesso: tela branca por alguns segundos entre o fim das perguntas e a tela inicial. Investigar se é carregamento (então skeleton) ou peso/bug, e remover | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P48 | Bug visual no menu do ícone de perfil (cartão com as opções) | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P49 | Evolução: ao registrar o peso, os pontos do gráfico que acompanham o dedo não estão fluidos como na tela inicial; descobrir qual dos dois está errado e corrigir | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P50 | Corpo/Medidas: o ícone de informação abaixo do título abre com atraso e bugado e está no lugar errado; deve ficar ao lado da ⚙️ das medidas | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P51 | Corpo: o cartão "Quer um resultado mais certo…" vem aberto por padrão. Deve mostrar só a pergunta, a explicação e a escolha entre responder ou manter como está (nunca pré-marcado); ao tocar, abre o cartão de baixo com as opções | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P52 | Alimentação: os cartões que passam com o objetivo cortam a caixa quando o texto é longo; rever | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P53 | Energia do dia: "só o padrão segue o PAT" sem explicar o que é o PAT; explicar em poucas palavras (programa do governo para a alimentação do trabalhador) | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P54 | Fotos: quando não houver foto do item exato, reaproveitar a de um alimento equivalente (ex.: leite de vaca integral e os outros leites, os bifes entre si); rever junto com a 5ª busca (P44) | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P55 | Registrar refeição: o botão de registrar ficou desabilitado e "Trocar" alimento não carrega nada. Investigar e corrigir (possível bug grave) | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P56 | Atalho "+" → Água: abrir o registro rápido de água (como o do peso), sem ir para a tela Alimentação. "Refeição" já está certo | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P57 | "Conheça o app sem criar conta": ajustar | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P58 | Privacidade e Conta: deixar mais intuitivo e organizado | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
+| P59 | Pesquisar conectores/MCP de criação de vídeo gratuitos (os do fal.ai são pagos); considerar Canva e Figma já conectados e a regra de treino sem IA | **Para 03/12**, assim que o limite de uso renovar, junto com P44 |
 | P28 | Revisar as frases do jejum da Quaresma no texto do Código e os horários do Ramadã (a pessoa digita; o app não calcula o sol) | Conferir fontes |
 
 ### Auditoria pendente (P37): verificações pedidas pelo autor
