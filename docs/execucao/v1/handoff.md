@@ -97,6 +97,8 @@ Medido no Galaxy A34 (60 Hz) com build `TF_FRAME_LOG` (quadros acima de 16,7 ms 
 | P41 | Revisar a tela que abre ao tocar em "Registrar" alimento: registro por fala, por foto e a busca | Pedido do autor (01/12), para uma próxima rodada; detalhar com o autor antes |
 | P42 | Alimentação: cartão do dia com anel colorido | **Feito (0.5.24, opção 1)**: anel com uma fatia por refeição (cor quando registrada), fundo padrão, sem os ícones; a energia mostra a meta do dia quando existe |
 | P43 | Varredura de desempenho no celular da 0.5.24 (anel, fotos, ⚙️) | A depuração sem fio caiu em 02/12; feita só por código e testes (320 px e texto 2×). Medir no aparelho na próxima conexão |
+| P44 | Fotos: 5ª busca no Commons para os 86 alimentos (119 itens da TACO) ainda sem foto: peixes e frutas regionais, pratos típicos, leite, chocolate, couve, couve-flor, amendoim, castanha-do-pará, noz, soja, paçoca | **Para 03/12** (autor, limite de uso). Andamento em `.local/fotos-alimentos/andamento.md`; termos mais precisos em pt e en; mesma regra (domínio público, CC0, CC BY) e revisão uma a uma |
+| P45 | Próxima ordem do autor (02/12): finalizar as telas Alimentação e Energia do dia (testar a 0.5.24 no celular), depois Treino e a questão dos vídeos | Registrado |
 | P28 | Revisar as frases do jejum da Quaresma no texto do Código e os horários do Ramadã (a pessoa digita; o app não calcula o sol) | Conferir fontes |
 
 ### Auditoria pendente (P37): verificações pedidas pelo autor
