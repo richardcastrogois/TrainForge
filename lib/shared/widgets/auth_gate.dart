@@ -1,3 +1,5 @@
+import 'package:trainforge/shared/widgets/shell_labels.dart';
+import 'package:trainforge/shared/widgets/app_opening.dart';
 import 'package:trainforge/shared/widgets/shader_warmup.dart';
 import 'package:trainforge/core/log/perf_trace.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
@@ -148,10 +150,13 @@ class _AuthGateState extends State<AuthGate> {
           // screen's slow first frame after installing (about 2 s on a
           // Galaxy A34), which showed as a blank screen. Without it the
           // previous screen stays until the content is drawn.
-          child: ProductShell(
-            key: ValueKey(profile.id),
-            controller: controller,
-            nutritionRepository: widget.nutritionRepository,
+          child: AppOpening(
+            label: shellLabel(context, 'openingPreparing'),
+            child: ProductShell(
+              key: ValueKey(profile.id),
+              controller: controller,
+              nutritionRepository: widget.nutritionRepository,
+            ),
           ),
         ),
       );

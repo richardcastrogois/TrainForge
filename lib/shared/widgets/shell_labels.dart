@@ -60,6 +60,7 @@ const _labels = <String, Map<String, String>>{
     'planNotLoaded':
         "Não consegui ler os alimentos agora. Na primeira vez depois de instalar, o catálogo leva alguns segundos para ficar pronto.",
     'planRetry': "Tentar de novo",
+    'openingPreparing': "Preparando o app…",
     'quickSettings': "Ajustes desta tela",
     'quickDone': "Pronto",
     'quickMealsTitle': "Ajustes das refeições",
@@ -635,6 +636,7 @@ const _labels = <String, Map<String, String>>{
     'planNotLoaded':
         "Could not read the foods now. The first time after installing, the catalog takes a few seconds to be ready.",
     'planRetry': "Try again",
+    'openingPreparing': "Getting the app ready…",
     'quickSettings': "Settings for this screen",
     'quickDone': "Done",
     'quickMealsTitle': "Meal settings",
@@ -1206,6 +1208,7 @@ const _labels = <String, Map<String, String>>{
     'planNotLoaded':
         "No pude leer los alimentos ahora. La primera vez tras instalar, el catálogo tarda unos segundos en estar listo.",
     'planRetry': "Intentar de nuevo",
+    'openingPreparing': "Preparando la app…",
     'quickSettings': "Ajustes de esta pantalla",
     'quickDone': "Listo",
     'quickMealsTitle': "Ajustes de las comidas",
