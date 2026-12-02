@@ -1,3 +1,4 @@
+import 'package:trainforge/shared/widgets/shader_warmup.dart';
 import 'package:trainforge/core/log/perf_trace.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
@@ -122,11 +123,15 @@ class _AuthGateState extends State<AuthGate> {
         return StartupPage(label: context.l10n.restoringSession);
       }
       if (onboarding.profile(profile.id)?.completed != true) {
-        return OnboardingPage(
-          key: ValueKey('onboarding-${profile.id}'),
-          initial: onboarding.profile(profile.id),
-          askBody: legal.healthGranted(profile.id) == true,
-          onDone: (answers) => onboarding.save(profile.id, answers),
+        // The first questions also warm up the main screen's effects, so
+        // it does not open blank right after installing.
+        return ShaderWarmup(
+          child: OnboardingPage(
+            key: ValueKey('onboarding-${profile.id}'),
+            initial: onboarding.profile(profile.id),
+            askBody: legal.healthGranted(profile.id) == true,
+            onDone: (answers) => onboarding.save(profile.id, answers),
+          ),
         );
       }
       return LegalScope(
