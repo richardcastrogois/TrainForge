@@ -84,7 +84,35 @@ void main() {
     expect(ageFrom(1990, DateTime(2026, 12, 1)), 36);
   });
 
-  testWidgets('the card asks, the sheet saves, then the number shows', (
+  test('splits: PAT middle, ready ways, own way with − / +', () {
+    final kinds = mealKinds(4);
+    final pat = mealShares(kinds);
+    expect(pat['lunch']! > pat['breakfast']!, isTrue);
+    expect(pat.values.fold<double>(0, (a, b) => a + b), closeTo(1, 1e-9));
+    final light = mealShares(kinds, split: 'lightDinner');
+    expect(light['lunch'], closeTo(.40, 1e-9));
+    expect(light['dinner'], closeTo(.20, 1e-9));
+    final percents = sharePercents(pat);
+    expect(percents.values.fold<int>(0, (a, b) => a + b), 100);
+    final more = nudgeShare(percents, 'breakfast', 1);
+    expect(more['breakfast'], percents['breakfast']! + 5);
+    expect(more.values.fold<int>(0, (a, b) => a + b), 100);
+    // Never under 5%.
+    final low = {
+      'breakfast': 5,
+      'lunch': 45,
+      'afternoonSnack': 5,
+      'dinner': 45,
+    };
+    expect(nudgeShare(low, 'breakfast', -1), low);
+    final custom = mealShares(kinds, split: 'custom', custom: low);
+    expect(custom['lunch'], closeTo(.45, 1e-9));
+    // Own split: one number per meal; PAT: the range.
+    expect(mealTarget('dinner', 2020, light, pat: false), (400, 400));
+    expect(mealTarget('dinner', 2020, pat, pat: true), (610, 810));
+  });
+
+  testWidgets('card opens Energia do dia; the gear changes the split', (
     t,
   ) async {
     t.view.physicalSize = const Size(400, 1600);
@@ -96,6 +124,8 @@ void main() {
       OnboardingProfile(
         bodyReference: 'female',
         heightCm: 165,
+        birthYear: 1996,
+        activity: 'inactive',
         weighIns: [WeighIn(DateTime(2026, 11, 30), 60)],
       ),
     );
@@ -115,20 +145,71 @@ void main() {
         ),
       ),
     );
-    expect(find.text('⚡ Quanto comer em cada refeição?'), findsOneWidget);
-    expect(
-      find.textContaining('Falta: ano de nascimento, nível de atividade.'),
-      findsOneWidget,
-    );
+    // 30 years old in 2026: the same woman worked out above.
+    expect(find.text('cerca de 2.020 kcal'), findsOneWidget);
     await t.tap(find.byType(EnergyCard));
     await t.pumpAndSettle();
-    await t.enterText(find.byKey(const Key('energy-year')), '1996');
-    await t.tap(find.text('O básico do dia'));
+    expect(find.textContaining('Padrão (PAT)'), findsOneWidget);
+    // The ready ways live behind the gear, not on the page.
+    expect(find.text('Jantar leve'), findsNothing);
+    await t.tap(find.byTooltip('Ajustes desta tela'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Divisão do dia'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Jantar leve'));
     await t.pump();
     await t.tap(find.text('Salvar'));
     await t.pumpAndSettle();
-    // 30 years old in 2026: the same woman worked out above.
-    expect(find.text('cerca de 2.020 kcal'), findsOneWidget);
-    expect(find.textContaining('± 246 kcal'), findsOneWidget);
+    expect(c.profile('a')!.mealSplit, 'lightDinner');
   });
+
+  testWidgets(
+    'Energia do dia and its questions fit a 320 px phone with 2× text',
+    (t) async {
+      t.view.physicalSize = const Size(320, 568);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final c = OnboardingController(store: MemoryOnboardingStore());
+      await c.save(
+        'a',
+        OnboardingProfile(
+          bodyReference: 'male',
+          heightCm: 178,
+          birthYear: 1986,
+          activity: 'active',
+          foodGoal: 'ganhar',
+          weighIns: [WeighIn(DateTime(2026, 11, 30), 80)],
+        ),
+      );
+      for (final page in const [
+        EnergyPage(),
+        EnergyQuestionsPage(steps: ['year', 'activity', 'split']),
+      ]) {
+        await t.pumpWidget(
+          MaterialApp(
+            locale: const Locale('pt', 'BR'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            theme: TrainForgeTheme.light,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(2)),
+              child: child!,
+            ),
+            home: LegalScope(
+              controller: _Health(),
+              child: OnboardingScope(
+                controller: c,
+                accountId: 'a',
+                child: page,
+              ),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull, reason: '$page');
+      }
+    },
+  );
 }

@@ -20,7 +20,9 @@ const _fastIcons = {'ramadan': '🌙', 'lent': '✝️', 'own': '⏱'};
 /// tudo" folds the card to one line, "Sim" shows the marks. The marks only
 /// flag the meal plans; nothing is hidden or blocked.
 class EatingStyleCard extends StatelessWidget {
-  const EatingStyleCard({super.key});
+  /// In the quick settings: the question stays open after a "no".
+  final bool expanded;
+  const EatingStyleCard({super.key, this.expanded = false});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +31,7 @@ class EatingStyleCard extends StatelessWidget {
     if (scope == null) return const SizedBox.shrink();
     final chosen = scope.profile?.eatingStyle ?? const <String>{};
     final answer = scope.profile?.restrictAnswer;
-    if (answer == false) {
+    if (answer == false && !expanded) {
       return _Answered(
         text: '🍽️ ${l('styleAll')}',
         onChange: () => scope.answerRestricts(null),
@@ -78,7 +80,14 @@ class EatingStyleCard extends StatelessWidget {
 /// ask for meals or water.
 class FastingCard extends StatelessWidget {
   final DateTime Function() now;
-  const FastingCard({super.key, this.now = DateTime.now});
+
+  /// In the quick settings: the question stays open after a "no".
+  final bool expanded;
+  const FastingCard({
+    super.key,
+    this.now = DateTime.now,
+    this.expanded = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +99,7 @@ class FastingCard extends StatelessWidget {
     final answer = p?.fastAnswer;
     final from = p?.fastFrom ?? '04:40', to = p?.fastTo ?? '18:00';
     final active = fastingAt(kind, from, to, now());
-    if (answer == false) {
+    if (answer == false && !expanded) {
       return _Answered(
         text: '🌙 ${l('fastNone')}',
         color: _fastBlue,

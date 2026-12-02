@@ -227,7 +227,7 @@ class AboutYouPage extends StatelessWidget {
         '🌍',
         l('aboutOrigin'),
         p?.origin == null ? l('aboutNone') : l('origin_${p!.origin}'),
-        () => sheet(const _OriginPicker()),
+        () => showOriginPicker(context),
       ),
       (
         '🍽',
@@ -252,7 +252,7 @@ class AboutYouPage extends StatelessWidget {
           p?.birthYear == null || p?.activity == null
               ? l('aboutNone')
               : '${p!.birthYear} · ${l('activity_${p.activity}')}',
-          () => showEnergySheet(context),
+          () => openEnergy(context),
         ),
     ];
     return FigmaRouteFrame(
@@ -382,6 +382,28 @@ class _IdentitySheetState extends State<_IdentitySheet> {
     ],
   );
 }
+
+/// "Origem" in a bottom sheet (Sobre você and ⚙️ of Corpo).
+Future<void> showOriginPicker(BuildContext context) =>
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (_) => withProfileScopes(
+        context,
+        SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            0,
+            20,
+            20 + MediaQuery.paddingOf(context).bottom,
+          ),
+          child: const _OriginPicker(),
+        ),
+      ),
+    );
 
 class _OriginPicker extends StatelessWidget {
   const _OriginPicker();

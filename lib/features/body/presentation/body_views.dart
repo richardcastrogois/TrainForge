@@ -1,5 +1,8 @@
 import 'dart:math' as math;
 
+import 'package:trainforge/features/onboarding/body_reference_sheet.dart';
+import 'package:trainforge/features/onboarding/about_you_page.dart';
+import 'package:trainforge/shared/widgets/quick_settings.dart';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart'
@@ -443,6 +446,78 @@ double? _bmiWithWaist(WeighIn? last, OnboardingProfile? profile) {
   return bmi(last.kg, profile.heightCm);
 }
 
+/// ⚙️ of Corpo and Medidas: body table, origin, basic or full measures and
+/// both reminders, in one bottom sheet.
+Future<void> showBodySettings(BuildContext context) {
+  String l(String k) => shellLabel(context, k);
+  return showQuickSettings(
+    context,
+    title: l('quickBodyTitle'),
+    rows: (sheet) {
+      final scope = OnboardingScope.maybeOf(sheet)!;
+      final p = scope.profile;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 10,
+        children: [
+          QuickSettingRow(
+            emoji: '🧍',
+            tint: context.tf.nutrition,
+            title: l('aboutTable'),
+            value: p?.bodyReference == null
+                ? l('aboutNone')
+                : l('aboutTable_${p!.bodyReference}'),
+            onTap: () => showBodyReferenceSheet(sheet),
+          ),
+          QuickSettingRow(
+            emoji: '🌍',
+            tint: context.tf.blue,
+            title: l('aboutOrigin'),
+            value: p?.origin == null
+                ? l('aboutNone')
+                : (lowerBmiOrigins.contains(p!.origin)
+                          ? l('originUsingNice')
+                          : l('originUsingWho'))
+                      .replaceAll('{o}', l('origin_${p.origin}')),
+            onTap: () => showOriginPicker(sheet),
+          ),
+          QuickSettingRow(
+            emoji: '📏',
+            title: l('measuresTitle'),
+            value: l(
+              (p?.measureFull ?? false) ? 'measuresFull' : 'measuresBasic',
+            ),
+            trailing: Switch(
+              value: p?.measureFull ?? false,
+              onChanged: scope.saveMeasureFull,
+            ),
+          ),
+          QuickSettingRow(
+            emoji: '🔔',
+            tint: context.tf.yellow,
+            title: l('weighReminder'),
+            value: l('weighReminderHint'),
+            trailing: Switch(
+              value: p?.weighReminder ?? true,
+              onChanged: scope.saveWeighReminder,
+            ),
+          ),
+          QuickSettingRow(
+            emoji: '📐',
+            tint: context.tf.yellow,
+            title: l('measureReminder'),
+            value: l('measureReminderHint'),
+            trailing: Switch(
+              value: p?.measureReminder ?? true,
+              onChanged: scope.saveMeasureReminder,
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}
+
 /// Opens the body page with the same answers in scope (routes sit above
 /// the signed-in tree).
 void openBody(BuildContext context) {
@@ -506,6 +581,7 @@ class _BodyPageState extends State<BodyPage> {
             title: l('bodyTitle'),
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
             onHistory: () => openHistory(context, tab: HistoryTab.weight),
+            onSettings: () => showBodySettings(context),
           ),
           // The current month only: other months are in the history (the
           // calendar button beside the title).
@@ -539,65 +615,13 @@ class _BodyPageState extends State<BodyPage> {
               ),
             ),
           ],
-          if (index != null) ...[
+          // The origin question until answered; then it lives in ⚙️.
+          if (index != null && profile?.origin == null) ...[
             const SizedBox(height: 12),
             const _OriginCard(),
           ],
           const SizedBox(height: 12),
           const MeasuresCard(),
-          const SizedBox(height: 12),
-          _Panel(
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.notifications_none,
-                  color: TrainForgeTheme.highlight,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l('weighReminder'),
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      Text(l('weighReminderHint'), style: muted),
-                    ],
-                  ),
-                ),
-                Switch(
-                  value: profile?.weighReminder ?? true,
-                  onChanged: scope?.saveWeighReminder,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          _Panel(
-            child: Row(
-              children: [
-                const Icon(Icons.straighten, color: TrainForgeTheme.highlight),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l('measureReminder'),
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      Text(l('measureReminderHint'), style: muted),
-                    ],
-                  ),
-                ),
-                Switch(
-                  value: profile?.measureReminder ?? true,
-                  onChanged: scope?.saveMeasureReminder,
-                ),
-              ],
-            ),
-          ),
           const SizedBox(height: 12),
           Text(l('bodySourceNote'), style: muted),
         ],

@@ -107,3 +107,107 @@ DayEnergy? dayEnergy({
 /// Age from the birth year (it may be one year more before the birthday).
 int? ageFrom(int? birthYear, DateTime now) =>
     birthYear == null ? null : now.year - birthYear;
+
+/// The meals of a day plan, in order: 5 meals add a morning snack.
+List<String> mealKinds(int meals) => meals >= 5
+    ? const ['breakfast', 'morningSnack', 'lunch', 'afternoonSnack', 'dinner']
+    : const ['breakfast', 'lunch', 'afternoonSnack', 'dinner'];
+
+/// How the day is split between the meals. 'pat' follows the PAT ranges;
+/// the others are the person's own choice (no health source says one is
+/// better), and 'custom' keeps the percentages they set with − / +.
+const splitPresets = ['pat', 'breakfast', 'lightDinner', 'equal'];
+
+bool _snack(String kind) => kind == 'morningSnack' || kind == 'afternoonSnack';
+bool _main(String kind) =>
+    kind == 'lunch' || kind == 'dinner' || kind == 'supper';
+
+/// Share of the day per meal, summing to 1.
+Map<String, double> mealShares(
+  List<String> kinds, {
+  String? split,
+  Map<String, int>? custom,
+}) {
+  Map<String, double> norm(Map<String, double> w) {
+    final total = w.values.fold<double>(0, (a, b) => a + b);
+    return {for (final e in w.entries) e.key: e.value / total};
+  }
+
+  final snacks = kinds.where(_snack).length;
+  double weight(
+    String k,
+    double breakfast,
+    double lunch,
+    double snacksAll,
+    double dinner,
+  ) {
+    if (k == 'breakfast') return breakfast;
+    if (k == 'lunch') return lunch;
+    if (k == 'dinner' || k == 'supper') return dinner;
+    return snacksAll / (snacks == 0 ? 1 : snacks);
+  }
+
+  switch (split) {
+    case 'custom' when custom != null && kinds.every(custom.containsKey):
+      return norm({for (final k in kinds) k: custom[k]!.toDouble()});
+    case 'breakfast':
+      return norm({for (final k in kinds) k: weight(k, 30, 35, 15, 20)});
+    case 'lightDinner':
+      return norm({for (final k in kinds) k: weight(k, 20, 40, 20, 20)});
+    case 'equal':
+      return {for (final k in kinds) k: 1 / kinds.length};
+    default:
+      // PAT: the middle of each range, scaled so the day adds up.
+      return norm({
+        for (final k in kinds) k: _main(k) ? (.30 + .40) / 2 : (.15 + .20) / 2,
+      });
+  }
+}
+
+/// Whole percentages for the − / + editor, summing to 100.
+Map<String, int> sharePercents(Map<String, double> shares) {
+  final out = {for (final e in shares.entries) e.key: (e.value * 100).round()};
+  final diff = 100 - out.values.fold<int>(0, (a, b) => a + b);
+  if (diff != 0 && out.isNotEmpty) {
+    final top = out.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
+    out[top] = out[top]! + diff;
+  }
+  return out;
+}
+
+/// One step of the − / + editor: [kind] gains (or gives) 5 points, taken
+/// from the largest other meal (or given to the smallest); no meal goes
+/// under 5%. The total stays 100.
+Map<String, int> nudgeShare(Map<String, int> percents, String kind, int sign) {
+  const step = 5, floor = 5;
+  final out = Map<String, int>.of(percents);
+  final others = out.keys.where((k) => k != kind).toList()
+    ..sort(
+      (a, b) =>
+          sign > 0 ? out[b]!.compareTo(out[a]!) : out[a]!.compareTo(out[b]!),
+    );
+  if (sign > 0) {
+    final from = others.where((k) => out[k]! - step >= floor).firstOrNull;
+    if (from == null) return percents;
+    out[from] = out[from]! - step;
+    out[kind] = out[kind]! + step;
+  } else {
+    if (out[kind]! - step < floor || others.isEmpty) return percents;
+    out[kind] = out[kind]! - step;
+    out[others.first] = out[others.first]! + step;
+  }
+  return out;
+}
+
+/// kcal for one meal: the PAT range when following the PAT, else one
+/// number (rounded to 10) from the person's own split.
+(int, int) mealTarget(
+  String kind,
+  int dayKcal,
+  Map<String, double> shares, {
+  required bool pat,
+}) {
+  if (pat) return mealRange(kind, dayKcal);
+  final v = _ten(dayKcal * (shares[kind] ?? 0));
+  return (v, v);
+}

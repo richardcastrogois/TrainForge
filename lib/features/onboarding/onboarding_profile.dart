@@ -70,6 +70,11 @@ class OnboardingProfile {
   final int? birthYear;
   final String? activity;
 
+  /// How the day's energy is split between meals (`splitPresets` or
+  /// 'custom'), and the custom percentages by meal kind.
+  final String? mealSplit;
+  final Map<String, int> mealPercents;
+
   const OnboardingProfile({
     this.gender,
     this.nickname,
@@ -96,6 +101,8 @@ class OnboardingProfile {
     this.restricts,
     this.birthYear,
     this.activity,
+    this.mealSplit,
+    this.mealPercents = const {},
   });
 
   /// "Você faz jejum?": a kind already chosen counts as yes.
@@ -177,6 +184,8 @@ class OnboardingProfile {
     bool clearRestricts = false,
     int? birthYear,
     String? activity,
+    String? mealSplit,
+    Map<String, int>? mealPercents,
     bool clearHeight = false,
     bool clearWeight = false,
   }) => OnboardingProfile(
@@ -207,6 +216,8 @@ class OnboardingProfile {
         : restricts ?? this.restricts,
     birthYear: clearAbout ? null : birthYear ?? this.birthYear,
     activity: clearAbout ? null : activity ?? this.activity,
+    mealSplit: clearAbout ? null : mealSplit ?? this.mealSplit,
+    mealPercents: clearAbout ? const {} : mealPercents ?? this.mealPercents,
   );
 
   Map<String, dynamic> toJson() => {
@@ -237,6 +248,8 @@ class OnboardingProfile {
     if (restricts != null) 'restricts': restricts,
     if (birthYear != null) 'birthYear': birthYear,
     if (activity != null) 'activity': activity,
+    if (mealSplit != null) 'mealSplit': mealSplit,
+    if (mealPercents.isNotEmpty) 'mealPercents': mealPercents,
   };
 
   /// Unknown or out-of-range values are dropped instead of trusted.
@@ -302,6 +315,16 @@ class OnboardingProfile {
       activity: activityLevels.contains(j['activity'])
           ? j['activity'] as String
           : null,
+      mealSplit: [...splitPresets, 'custom'].contains(j['mealSplit'])
+          ? j['mealSplit'] as String
+          : null,
+      mealPercents: {
+        for (final e in (j['mealPercents'] as Map? ?? const {}).entries)
+          if (e.value is int &&
+              (e.value as int) >= 0 &&
+              (e.value as int) <= 100)
+            e.key as String: e.value as int,
+      },
     );
   }
 }
@@ -532,6 +555,16 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
     accountId,
     (profile ?? const OnboardingProfile()).copyWith(clearFast: true),
   );
+
+  /// How the day is split between the meals.
+  Future<void> saveMealSplit(String split, [Map<String, int>? percents]) =>
+      notifier!.save(
+        accountId,
+        (profile ?? const OnboardingProfile()).copyWith(
+          mealSplit: split,
+          mealPercents: percents,
+        ),
+      );
 
   /// Birth year and activity level for the day's energy.
   Future<void> saveEnergy(int birthYear, String activity) => notifier!.save(

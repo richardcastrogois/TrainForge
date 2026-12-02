@@ -1,3 +1,6 @@
+import 'package:trainforge/features/nutrition/presentation/meal_ring.dart';
+import 'package:trainforge/features/nutrition/presentation/energy_views.dart';
+import 'package:trainforge/features/nutrition/domain/energy.dart';
 import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'dart:async';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
@@ -207,6 +210,7 @@ class _FoodBoardState extends State<FoodBoard>
     final compact = context.uiCompact;
     final space = context.ui(compact ? 6.0 : 10.0);
     final day = _DayCard(
+      profile: profile,
       loop: loop,
       goal: goal,
       meals: dayMeals,
@@ -447,6 +451,7 @@ const _waterSoft = Color(0xffdcebf9);
 /// Goal, meals ring with protein and energy beside it, and "Como quer
 /// registrar?" with the ways to record a meal.
 class _DayCard extends StatelessWidget {
+  final OnboardingProfile? profile;
   final AnimationController loop;
   final FoodGoal goal;
   final List<DayMeal> meals;
@@ -455,6 +460,7 @@ class _DayCard extends StatelessWidget {
   final VoidCallback openMeals, onAdjust, openSearch;
   final VoidCallback? openVoice, openPhoto;
   const _DayCard({
+    required this.profile,
     required this.loop,
     required this.goal,
     required this.meals,
@@ -482,6 +488,11 @@ class _DayCard extends StatelessWidget {
       for (final m in meals)
         if (m.kcal != null && m.kcal! > 0) m.kcal!,
     ];
+    // One slice per planned meal, sized by the person's split; the ones
+    // already recorded take their colour.
+    final kinds = mealKinds(goal.meals);
+    final shares = sharesOf(profile, kinds);
+    final dayGoal = energyOf(profile, DateTime.now());
     return _Card(
       padding: context.ui(compact ? 10 : 12),
       child: Column(
@@ -531,12 +542,31 @@ class _DayCard extends StatelessWidget {
                   behavior: HitTestBehavior.opaque,
                   // The ring opens "Refeições de hoje".
                   onTap: openMeals,
-                  child: _MealRing(
-                    loop: loop,
+                  child: MealSplitRing(
                     size: ringSize,
-                    share: meals.length / goal.meals,
-                    label: '${meals.length} ${l('mealsOf')} ${goal.meals}',
-                    sub: '${l('foodMeals')} ›',
+                    slices: [
+                      for (var i = 0; i < kinds.length; i++)
+                        (kinds[i], shares[kinds[i]]!, i < meals.length),
+                    ],
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${meals.length} ${l('mealsOf')} ${goal.meals}',
+                          style: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          '${l('foodMeals')} ›',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: context.tf.muted,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -569,13 +599,19 @@ class _DayCard extends StatelessWidget {
                     _Measure(
                       label: l('foodEnergy'),
                       value: kcal?.round(),
-                      target: l('foodEnergyToday'),
+                      // With the day's energy (NASEM), the target shows;
+                      // without it, the bar splits today's kcal by meal.
+                      target: dayGoal == null
+                          ? l('foodEnergyToday')
+                          : '/ ${NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag()).format(dayGoal.kcal)} kcal',
                       number: number,
                       bar: _GrowBar(
                         loop: loop,
                         shares: [
                           for (final k in energy)
-                            k / energy.fold<double>(0, (a, b) => a + b),
+                            dayGoal == null
+                                ? k / energy.fold<double>(0, (a, b) => a + b)
+                                : (k / dayGoal.kcal).clamp(0.0, 1.0),
                         ],
                         colors: const [
                           Color(0xfff3c9a8),
@@ -1012,141 +1048,6 @@ class _WaterButton extends StatelessWidget {
   }
 }
 
-/// Meals of the day as one continuous ring with a green gradient and an
-/// orange tip that glows; the count stays in the middle with room around it.
-class _MealRing extends StatelessWidget {
-  final AnimationController loop;
-  final double size, share;
-  final String label, sub;
-  const _MealRing({
-    required this.loop,
-    required this.size,
-    required this.share,
-    required this.label,
-    required this.sub,
-  });
-  @override
-  Widget build(BuildContext context) {
-    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final stroke = size * .095;
-    return SizedBox.square(
-      dimension: size,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(end: share.clamp(0.0, 1.0)),
-        duration: still ? Duration.zero : const Duration(milliseconds: 1500),
-        curve: Curves.easeOutCubic,
-        builder: (context, grown, _) => AnimatedBuilder(
-          animation: loop,
-          builder: (context, _) => CustomPaint(
-            painter: _RingPainter(
-              share: grown,
-              // Before the first meal a faint arc breathes to invite one.
-              idle: share == 0 ? .06 + .05 * _wave(loop) : 0,
-              glow: _wave(loop, .25),
-              stroke: stroke,
-              track: context.tf.soft,
-              start: context.tf.primary,
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(stroke + 12),
-              child: FittedBox(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      label,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      sub,
-                      style: TextStyle(fontSize: 11, color: context.tf.muted),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _RingPainter extends CustomPainter {
-  final double share, idle, glow, stroke;
-  final Color track, start;
-  const _RingPainter({
-    required this.share,
-    required this.idle,
-    required this.glow,
-    required this.stroke,
-    required this.track,
-    required this.start,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.width / 2 - stroke / 2 - 6;
-    final rect = Rect.fromCircle(center: c, radius: r);
-    canvas.drawCircle(
-      c,
-      r,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = stroke
-        ..color = track,
-    );
-    final sweep = math.pi * 2 * math.max(share, idle);
-    if (sweep <= 0) return;
-    // Angle taken by the round cap, so the gradient starts behind it.
-    final cap = stroke / 2 / r;
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke
-      ..strokeCap = StrokeCap.round
-      // The gradient spans only the drawn arc, so the start cap stays green.
-      ..shader = SweepGradient(
-        startAngle: 0,
-        endAngle: math.max(sweep, .01) + 2 * cap,
-        transform: GradientRotation(-math.pi / 2 - cap),
-        colors: [
-          start,
-          Color.lerp(start, const Color(0xff4f9a6e), .9)!,
-          const Color(0xffc9e27a),
-        ],
-        stops: const [0, .6, 1],
-      ).createShader(rect);
-    if (share == 0) {
-      paint
-        ..shader = null
-        ..color = start.withValues(alpha: .5);
-    }
-    canvas.drawArc(rect, -math.pi / 2, sweep, false, paint);
-    if (share <= 0) return;
-    final end = -math.pi / 2 + sweep;
-    final tip = c + Offset(math.cos(end), math.sin(end)) * r;
-    canvas.drawCircle(
-      tip,
-      stroke * .55 + 5 * glow,
-      Paint()..color = TrainForgeTheme.highlight.withValues(alpha: .28),
-    );
-    canvas.drawCircle(
-      tip,
-      stroke * .42,
-      Paint()..color = TrainForgeTheme.highlight,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_RingPainter old) =>
-      old.share != share || old.idle != idle || old.glow != glow;
-}
-
-/// A bottle filling with water whose surface moves in two slow waves.
 class _Bottle extends StatelessWidget {
   final AnimationController loop;
   final double share;

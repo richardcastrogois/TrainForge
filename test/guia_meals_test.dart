@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:trainforge/features/nutrition/domain/energy.dart';
 import 'package:trainforge/features/nutrition/domain/guia_meals.dart';
-import 'package:trainforge/features/nutrition/presentation/meals_today_page.dart';
 
 void main() {
   test('every meal of a goal has Guia examples with foods', () {

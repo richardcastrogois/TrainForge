@@ -230,8 +230,8 @@ void main() {
     );
     expect(find.textContaining('média 20,5'), findsNothing);
     expect(find.textContaining('medir a cintura'), findsOneWidget);
-    // Order: chart, BMI, the reminder (the weigh-ins
-    // are in the history).
+    // Order: chart, BMI, measures (the weigh-ins are in the history; the
+    // reminders moved to the ⚙️ beside the title).
     // A tall screen shows the whole page, so the order reads top to bottom.
     await overflow(
       t,
@@ -243,11 +243,13 @@ void main() {
       for (final f in [
         find.bySemanticsLabel(RegExp('média 59,3')),
         find.textContaining('média 20,5'),
-        find.text('Lembrete semanal'),
+        find.text('Medidas'),
       ])
         t.getTopLeft(f.first).dy,
     ];
     expect(tops, [...tops]..sort());
+    expect(find.text('Lembrete semanal'), findsNothing);
+    expect(find.byTooltip('Ajustes desta tela'), findsWidgets);
     expect(find.text('59,6 kg'), findsNothing);
     // "Registrar peso" is the small "+" in the weight card, read out.
     expect(find.text('Registrar peso'), findsNothing);

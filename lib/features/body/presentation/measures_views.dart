@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/measures.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
@@ -287,16 +288,10 @@ class _MeasuresCardState extends State<MeasuresCard> {
           ),
         ),
         if (reference != null)
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerRight,
-              child: _Segment(
-                options: [l('measuresBasic'), l('measuresFull')],
-                selected: full ? 1 : 0,
-                onSelect: (i) => scope.saveMeasureFull(i == 1),
-              ),
-            ),
+          IconButton(
+            tooltip: l('quickSettings'),
+            icon: Icon(Icons.settings_outlined, color: context.tf.primary),
+            onPressed: () => showBodySettings(context),
           ),
       ],
     );
@@ -332,27 +327,6 @@ class _MeasuresCardState extends State<MeasuresCard> {
     final bodyChip = Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Flexible(
-          child: ActionChip(
-            avatar: const Icon(Icons.swap_horiz, size: 16),
-            tooltip: l(
-              'measuresBodyChip',
-            ).replaceAll('{b}', l('body_$reference')),
-            // The body's name only, so it fits beside Básico/Completo.
-            label: Text(l('body_$reference'), overflow: TextOverflow.ellipsis),
-            labelStyle: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: context.tf.primary,
-            ),
-            backgroundColor: context.tf.soft,
-            side: BorderSide.none,
-            shape: const StadiumBorder(),
-            onPressed: () => scope.saveBodyReference(
-              reference == 'male' ? 'female' : 'male',
-            ),
-          ),
-        ),
         IconButton(
           tooltip: l('measuresSources'),
           icon: Icon(Icons.info_outline, color: context.tf.muted),

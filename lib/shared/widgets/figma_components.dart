@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
+import 'package:trainforge/shared/widgets/quick_settings.dart';
 import 'package:trainforge/features/auth/data/profile_photos.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
@@ -74,11 +75,20 @@ class PageTitle extends StatelessWidget {
   final String title;
   final TextStyle? style;
   final VoidCallback? onHistory;
-  const PageTitle({super.key, required this.title, this.style, this.onHistory});
+
+  /// Opens the page's quick settings (⚙️ beside the title).
+  final VoidCallback? onSettings;
+  const PageTitle({
+    super.key,
+    required this.title,
+    this.style,
+    this.onHistory,
+    this.onSettings,
+  });
   @override
   Widget build(BuildContext context) {
     final text = Semantics(header: true, child: Text(title, style: style));
-    if (onHistory == null) return text;
+    if (onHistory == null && onSettings == null) return text;
     final label = shellLabel(context, 'historyButton');
     // The title stays on one line and shrinks instead of breaking a word;
     // on narrow phones or large text the button keeps only its icon.
@@ -104,10 +114,16 @@ class PageTitle extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
-            compact
-                ? _historyIcon(context, label)
-                : _historyButton(context, label),
+            if (onHistory != null) ...[
+              const SizedBox(width: 8),
+              compact
+                  ? _historyIcon(context, label)
+                  : _historyButton(context, label),
+            ],
+            if (onSettings != null) ...[
+              const SizedBox(width: 8),
+              SettingsGearButton(onPressed: onSettings!),
+            ],
           ],
         );
       },

@@ -1,3 +1,5 @@
+import 'package:trainforge/features/nutrition/domain/energy.dart';
+import 'package:trainforge/shared/widgets/quick_settings.dart';
 import 'package:trainforge/features/nutrition/presentation/energy_views.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/scoped_route.dart';
@@ -17,9 +19,6 @@ import 'package:trainforge/shared/widgets/shell_labels.dart';
 
 /// The meals of a day for a goal, in the usual order. The person records
 /// them in any order: nothing is locked and none is named by the clock.
-List<String> mealKinds(int meals) => meals >= 5
-    ? const ['breakfast', 'morningSnack', 'lunch', 'afternoonSnack', 'dinner']
-    : const ['breakfast', 'lunch', 'afternoonSnack', 'dinner'];
 
 /// The kind a saved meal stands for, by its title in any app language;
 /// null for a meal with another name.
@@ -170,10 +169,8 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
     final kinds = mealKinds(widget.goal.meals);
-    final energy = energyOf(
-      OnboardingScope.maybeOf(context)?.profile,
-      widget.now(),
-    );
+    final profile = OnboardingScope.maybeOf(context)?.profile;
+    final energy = energyOf(profile, widget.now());
     final list = saved ?? const <_Saved>[];
     final done = <String, _Saved>{};
     final others = <_Saved>[];
@@ -200,16 +197,42 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
           28 + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
-          Text(
-            l('mealsToday'),
+          PageTitle(
+            title: l('mealsToday'),
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+            onSettings: () => showQuickSettings(
+              context,
+              title: l('quickMealsTitle'),
+              rows: (sheet) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 10,
+                children: [
+                  FastingCard(now: widget.now, expanded: true),
+                  const EatingStyleCard(expanded: true),
+                  QuickSettingRow(
+                    emoji: '⚡',
+                    tint: TrainForgeTheme.accent,
+                    title: l('energyTitle'),
+                    value: profile?.birthYear == null
+                        ? l('aboutNone')
+                        : '${profile!.birthYear} · ${l('activity_${profile.activity}')}',
+                    onTap: () => openEnergy(sheet),
+                  ),
+                ],
+              ),
+            ),
           ),
           const SizedBox(height: 14),
           EnergyCard(now: widget.now),
-          const SizedBox(height: 10),
-          FastingCard(now: widget.now),
-          const SizedBox(height: 10),
-          const EatingStyleCard(),
+          // Once answered, fasting and eating style move to ⚙️.
+          if (profile?.fastAnswer == null) ...[
+            const SizedBox(height: 10),
+            FastingCard(now: widget.now),
+          ],
+          if (profile?.restrictAnswer == null) ...[
+            const SizedBox(height: 10),
+            const EatingStyleCard(),
+          ],
           const SizedBox(height: 14),
           if (saved == null)
             const Center(child: CircularProgressIndicator())
@@ -221,7 +244,7 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
                 status: done[kind] == null
                     ? [
                         l('mealRecord'),
-                        ?mealEstimate(context, kind, energy),
+                        ?mealEstimate(context, kind, energy, profile, kinds),
                       ].join(' · ')
                     : '${time(done[kind]!.at)}'
                           '${done[kind]!.kcal == null ? '' : ' · ${done[kind]!.kcal!.round()} kcal'}',
