@@ -1,7 +1,6 @@
 import 'package:trainforge/shared/widgets/shader_warmup.dart';
 import 'package:trainforge/core/log/perf_trace.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
-import 'package:trainforge/core/motion/app_motion.dart';
 import 'startup_page.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:flutter/material.dart';
@@ -78,7 +77,9 @@ class _AuthGateState extends State<AuthGate> {
       final profile = controller.profile;
       // Only session restoration covers the screen; sign-in keeps the entry visible.
       if (controller.restoring && profile == null) {
-        return StartupPage(label: context.l10n.restoringSession);
+        return ShaderWarmup(
+          child: StartupPage(label: context.l10n.restoringSession),
+        );
       }
       if (profile == null) {
         // No fade: the entry continues the splash on the same green canvas.
@@ -97,7 +98,9 @@ class _AuthGateState extends State<AuthGate> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted) legal.loadAccount(id);
         });
-        return StartupPage(label: context.l10n.restoringSession);
+        return ShaderWarmup(
+          child: StartupPage(label: context.l10n.restoringSession),
+        );
       }
       if (legal.needsTerms(profile.id)) {
         return LegalConsentPage(
@@ -120,7 +123,9 @@ class _AuthGateState extends State<AuthGate> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted) onboarding.load(id);
         });
-        return StartupPage(label: context.l10n.restoringSession);
+        return ShaderWarmup(
+          child: StartupPage(label: context.l10n.restoringSession),
+        );
       }
       if (onboarding.profile(profile.id)?.completed != true) {
         // The first questions also warm up the main screen's effects, so
@@ -139,13 +144,14 @@ class _AuthGateState extends State<AuthGate> {
         child: OnboardingScope(
           controller: onboarding,
           accountId: profile.id,
-          child: AppAppear(
+          // No fade-in: its first frame (opacity 0) is also the main
+          // screen's slow first frame after installing (about 2 s on a
+          // Galaxy A34), which showed as a blank screen. Without it the
+          // previous screen stays until the content is drawn.
+          child: ProductShell(
             key: ValueKey(profile.id),
-            child: ProductShell(
-              key: ValueKey(profile.id),
-              controller: controller,
-              nutritionRepository: widget.nutritionRepository,
-            ),
+            controller: controller,
+            nutritionRepository: widget.nutritionRepository,
           ),
         ),
       );
