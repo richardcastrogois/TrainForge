@@ -87,7 +87,7 @@ Medido no Galaxy A34 (60 Hz) com build `TF_FRAME_LOG` (quadros acima de 16,7 ms 
 | P31 | Troca de abas: 1–2 quadros de 27–38 ms no desenho da aba que entra (fotos e vidro) | Medir de novo depois de P30 |
 | P32 | Primeira abertura depois de instalar: aquecer os sombreadores do vidro durante a abertura | Avaliar; só acontece uma vez por instalação |
 | P33 | Jejum e jeito de comer no formato escolhido | **Fechado** em C9 (0.5.22) |
-| P34 | Plano e troca com fotos | Aguardando decisão. Medido em 01/12 (40 produtos OFF do catálogo): 68% têm foto da frente; mediana 2,9 KB (100 px), 8,1 KB (200 px), 23,5 KB (400 px). Embutir no APK, ~24.900 fotos: ~70 MB, ~210 MB ou ~620 MB. Baixar sob demanda com cache: 0 MB no APK, ~8 KB por foto vista, precisa de internet na primeira vez. Os alimentos genéricos do plano (TACO/USDA) não têm foto no OFF |
+| P34 | Fotos de alimentos reais (não embalados) no plano e na troca | Aguardando escolha do autor (01/12): OFF descartado (só embalados). Fontes gratuitas: Wikimedia Commons (licença por foto: CC0/domínio público/CC BY; evitar BY-SA), Unsplash, Pexels e Pixabay (uso comercial em app sem pagar e sem crédito obrigatório; proibido montar serviço de fotos concorrente; pessoas e marcas na foto à parte). Quantidade: 25 alimentos do plano do Guia; 247 nomes-base na TACO (597 itens). Peso estimado (mediana medida em fotos de 200 px ≈ 8 KB e 400 px ≈ 24 KB): 25 fotos ≈ 0,2–0,6 MB; 247 fotos ≈ 2–6 MB; 597 fotos ≈ 5–14 MB. Registrar autor, link e licença de cada foto e creditar em Fontes |
 | P35 | Estimativa de kcal por refeição | **Fechado** em C11 (0.5.23) |
 | P28 | Revisar as frases do jejum da Quaresma no texto do Código e os horários do Ramadã (a pessoa digita; o app não calcula o sol) | Conferir fontes |
 
