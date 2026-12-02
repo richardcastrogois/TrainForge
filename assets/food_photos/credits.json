@@ -64,6 +64,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg"
  },
  {
+  "food": "Acerola",
+  "file": "acerola.jpg",
+  "author": "Marcelo P. B. Silva",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Acerola_Malpighia_glabra.jpg"
+ },
+ {
   "food": "Achocolatado",
   "file": "achocolatado.jpg",
   "author": "Sugar Bear",
@@ -142,6 +150,14 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Peanuts_in_their_shells.jpg"
+ },
+ {
+  "food": "Amêndoa",
+  "file": "amendoa.jpg",
+  "author": "Marek Ślusarczyk ( Tupungato ) Photo portfolio",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:05_Almond_picking_in_Gran_Canaria_-_freshly_picked_and_de-shelled_almonds.jpg"
  },
  {
   "food": "Apresuntado",
@@ -424,12 +440,28 @@
   "page": "https://commons.wikimedia.org/wiki/File:CASHEW_FRUIT.jpg"
  },
  {
+  "food": "Cajá",
+  "file": "caja_manga.jpg",
+  "author": "Anagoria",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2014-10-11_Spondias_dulcis_Goldpflaume_anagoria.JPG"
+ },
+ {
   "food": "Cajá-Manga",
   "file": "caja_manga.jpg",
   "author": "Anagoria",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:2014-10-11_Spondias_dulcis_Goldpflaume_anagoria.JPG"
+ },
+ {
+  "food": "Caldo de carne",
+  "file": "caldo_de_galinha.jpg",
+  "author": "Eli Hodapp from Naperville, United States",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Whole_Chicken_Noodle_Soup_(163937285).jpg"
  },
  {
   "food": "Caldo de galinha",
@@ -592,12 +624,28 @@
   "page": "https://commons.wikimedia.org/wiki/File:Vegan_whipped_cream.jpg"
  },
  {
+  "food": "Charuto",
+  "file": "charuto.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Delicious_stuffed_cabbage_rolls_prepared_in_a_pot.jpg"
+ },
+ {
   "food": "Chicória",
   "file": "chicoria.jpg",
   "author": "Cucchiaio pieno",
   "license": "CC BY 2.5 br",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/br/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Chic%C3%B3ria_refogada.jpg"
+ },
+ {
+  "food": "Chocolate",
+  "file": "chocolate.jpg",
+  "author": "Mx. Granger",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg"
  },
  {
   "food": "Chuchu",
@@ -696,6 +744,22 @@
   "page": "https://commons.wikimedia.org/wiki/File:0390jfFish_fillet_salad_pipino_tomatoes_mangoesfvf_02.jpg"
  },
  {
+  "food": "Couve",
+  "file": "couve.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Collard-Greens-Bundle.jpg"
+ },
+ {
+  "food": "Couve-flor",
+  "file": "couve_flor.jpg",
+  "author": "WordRidden",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cauliflower_florets.jpg"
+ },
+ {
   "food": "Coxinha de frango",
   "file": "coxinha_de_frango.jpg",
   "author": "Romerito Pontes from São Carlos",
@@ -710,6 +774,14 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Cream_Drop.jpg"
+ },
+ {
+  "food": "Creme de arroz",
+  "file": "creme_de_arroz.jpg",
+  "author": "Simplus Menegati",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Arroz_doce,_Paran%C3%A1.jpg"
  },
  {
   "food": "Creme de milho",
@@ -920,6 +992,22 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cafe_Caramel_Chicken_breast_and_French_Fries.jpg"
  },
  {
+  "food": "Fruta-pão",
+  "file": "fruta_pao.jpg",
+  "author": "Forest & Kim Starr",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Starr_040318-0066_Artocarpus_altilis.jpg"
+ },
+ {
+  "food": "Fécula",
+  "file": "farinha.jpg",
+  "author": "MACÍLIO GOMES",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FARINHA_DE_MANDIOCA,_EM_CESTO_DE_PALHA_DE_CARNA%C3%9ABA_-_panoramio.jpg"
+ },
+ {
   "food": "Gelatina",
   "file": "gelatina.jpg",
   "author": "SutKartonu",
@@ -1030,6 +1118,22 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:867Cuisine_foods_of_Bulacan_07.jpg"
+ },
+ {
+  "food": "Jiló",
+  "file": "jilo.jpg",
+  "author": "Forest and Kim Starr",
+  "license": "CC BY 3.0 us",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Starr-100217-1968-Solanum_gilo-green_fruit-Olinda-Maui_(24641305839).jpg"
+ },
+ {
+  "food": "Jurubeba",
+  "file": "jurubeba.jpg",
+  "author": "Alex Popovkin, Bahia, Brazil from Brazil",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Solanum_paniculatum_L._(4414146120).jpg"
  },
  {
   "food": "Kiwi",
@@ -1152,6 +1256,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Linguicabrazil.jpg"
  },
  {
+  "food": "Linhaça",
+  "file": "gergelim.jpg",
+  "author": "Marwa Siddig Aljally Altaueb",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:%D8%B3%D9%85%D8%B3%D9%85_%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%89_%D8%A3%D8%AD%D9%85%D8%B1.jpg"
+ },
+ {
   "food": "Macarrão",
   "file": "macarrao.jpg",
   "author": "Missvain",
@@ -1166,6 +1278,14 @@
   "license": "Public domain",
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese.jpg"
+ },
+ {
+  "food": "Macaúba",
+  "file": "pupunha.jpg",
+  "author": "Alex Popovkin, Bahia, Brazil from Brazil",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bactris_gasipaes_Kunth_-_Flickr_-_Alex_Popovkin,_Bahia,_Brazil_(1).jpg"
  },
  {
   "food": "Maionese",
@@ -1280,6 +1400,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Dulce_de_Membrillo.jpg"
  },
  {
+  "food": "Maxixe",
+  "file": "pepino.jpg",
+  "author": "Stephen Ausmus, USDA ARS",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg"
+ },
+ {
   "food": "Maçã",
   "file": "maca.jpg",
   "author": "Abhijit Tembhekar from Mumbai, India",
@@ -1352,6 +1480,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Corn_on_the_cob_-_Massachusetts.jpg"
  },
  {
+  "food": "Mingau tradicional",
+  "file": "creme_de_arroz.jpg",
+  "author": "Simplus Menegati",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Arroz_doce,_Paran%C3%A1.jpg"
+ },
+ {
   "food": "Morango",
   "file": "morango.jpg",
   "author": "George Chernilevsky",
@@ -1390,6 +1526,14 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Gnocchi_di_ricotta_burro_e_salvia.jpg"
+ },
+ {
+  "food": "Noz",
+  "file": "noz.jpg",
+  "author": "Billjones94",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Californian_walnut_kernel_within_a_half-broken_shell,_photographed_in_West_Bengal,_India,_on_January_14,_2024.jpg"
  },
  {
   "food": "Nêspera",
@@ -1432,6 +1576,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Palmito_de_pupunha_-_ABr_-_Valter_Campanato.jpg"
  },
  {
+  "food": "Pamonha",
+  "file": "milho.jpg",
+  "author": "Keith Weller, USDA",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:GEM_corn.jpg"
+ },
+ {
   "food": "Pastel",
   "file": "pastel.jpg",
   "author": "T Chu",
@@ -1440,12 +1592,28 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pastel_de_Bacalhau.jpg"
  },
  {
+  "food": "Paçoca",
+  "file": "amendoim.jpg",
+  "author": "TorbeyCharbel",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Peanuts_in_their_shells.jpg"
+ },
+ {
   "food": "Pepino",
   "file": "pepino.jpg",
   "author": "Stephen Ausmus, USDA ARS",
   "license": "Public domain",
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg"
+ },
+ {
+  "food": "Pequi",
+  "file": "pequi.jpg",
+  "author": "Denis A. C. Conrado",
+  "license": "Attribution",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Frutopequi.JPG"
  },
  {
   "food": "Peru",
@@ -1488,6 +1656,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Custard_apple_2017.jpg"
  },
  {
+  "food": "Pinhão",
+  "file": "pinhao.jpg",
+  "author": "Rodrigomorante",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Araucaria_seeds.JPG"
+ },
+ {
   "food": "Pintado",
   "file": "pescada.jpg",
   "author": "Judgefloro",
@@ -1504,12 +1680,28 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_Popcorn_(Unsplash).jpg"
  },
  {
+  "food": "Pitanga",
+  "file": "acerola.jpg",
+  "author": "Marcelo P. B. Silva",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Acerola_Malpighia_glabra.jpg"
+ },
+ {
   "food": "Polenta",
   "file": "polenta.jpg",
   "author": "Jennifer from Vancouver, Canada",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Polenta_fries_with_wasabi_pea_mayo_(vegan)_at_The_Acorn_Restaurant_in_Vancouver_(7749713224).jpg"
+ },
+ {
+  "food": "Polvilho",
+  "file": "farinha.jpg",
+  "author": "MACÍLIO GOMES",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FARINHA_DE_MANDIOCA,_EM_CESTO_DE_PALHA_DE_CARNA%C3%9ABA_-_panoramio.jpg"
  },
  {
   "food": "Porco",
@@ -1534,6 +1726,14 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Valley_Bar_and_Bottle_-_2021-05-16_-_Sarah_Stierch_01.jpg"
+ },
+ {
+  "food": "Pupunha",
+  "file": "pupunha.jpg",
+  "author": "Alex Popovkin, Bahia, Brazil from Brazil",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bactris_gasipaes_Kunth_-_Flickr_-_Alex_Popovkin,_Bahia,_Brazil_(1).jpg"
  },
  {
   "food": "Pão",
@@ -1800,6 +2000,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Soja_Sauce_zum_Sushi_(25966205154).jpg"
  },
  {
+  "food": "Soja",
+  "file": "soja.jpg",
+  "author": "",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Soybean.USDA.jpg"
+ },
+ {
   "food": "Soja, queijo (tofu)",
   "file": "tofu.jpg",
   "author": "Andy Li",
@@ -1822,6 +2030,14 @@
   "license": "Public domain",
   "licenseUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:MarciaDoCarmo_Gastronomia_Tacaca_Macapa_AP_(40929001712).jpg"
+ },
+ {
+  "food": "Taioba",
+  "file": "couve.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Collard-Greens-Bundle.jpg"
  },
  {
   "food": "Tamarindo",
@@ -1888,6 +2104,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Lupinus_albus.JPG"
  },
  {
+  "food": "Tucumã",
+  "file": "pupunha.jpg",
+  "author": "Alex Popovkin, Bahia, Brazil from Brazil",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bactris_gasipaes_Kunth_-_Flickr_-_Alex_Popovkin,_Bahia,_Brazil_(1).jpg"
+ },
+ {
   "food": "Tucunaré",
   "file": "pescada.jpg",
   "author": "Judgefloro",
@@ -1902,6 +2126,14 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tucupi_com_tacac%C3%A1.jpg"
+ },
+ {
+  "food": "Umbu",
+  "file": "umbu.jpg",
+  "author": "Daniele Gidsicki",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Spondias_tuberosa_Umbu.jpg"
  },
  {
   "food": "Uva",
