@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "inputRevision": "85a5790e6d2258e4e63ded80862eef60a48c932c7f6b23aa9980cdd9188d6a8f",
+  "inputRevision": "1248aff2b54021d5312cd15843b810f0530b1ae7a2f1056f29fa732d3e256f45",
   "inputs": {
     "contracts/generated/catalog-m1.swagger.json": "7f59b699f1c4c032e0652c31f44fac9a8d3a77115639a24408725427e97b0339",
     "contracts/generated/swagger-v1.json": "437504d14c4210b1a385fc87132aaea0f0970e67545e077b6bca6866cda530fa",
@@ -154,7 +154,8 @@
     "lib/main.dart": "a45a5edb282208a9316aa5028fd5164aad08748fb72490aa41d47c5d7198cdfc",
     "lib/shared/widgets/account_page.dart": "8b70303f9e5efccde007792491d9eb2b41c59f04771308c3573da3cbe5cd3c14",
     "lib/shared/widgets/app_loading.dart": "b041a11b964f4943b9902ee7dd380171a2cdca8f9440fa06658b329ee8bb66e3",
-    "lib/shared/widgets/auth_gate.dart": "011c61ed2968995d5c02a2ef890ce475a3f7f23ddcc9408684ddc6fd5812e87e",
+    "lib/shared/widgets/app_opening.dart": "466daee4026ea0524f26bc9acde1d15d141a08648892d35554be8b2c1f21f406",
+    "lib/shared/widgets/auth_gate.dart": "4f5dfa54d0dddea1d6182c3564ce873349237a6509fce68a1330971079b9bfe8",
     "lib/shared/widgets/content_sources_page.dart": "71454c9e12aa8c7b5d661f10be2fe3107e345d91d12c5bf3f81247cba1cc19f9",
     "lib/shared/widgets/draft_guard.dart": "e07551083f2f42de6b6787ab3c354a9f9d8c75b65f71e25a076f8bcbd596f28b",
     "lib/shared/widgets/evaluation_guide_page.dart": "c3866d7fae3f51165e60407bf3cf9d7c244e515290d14759c02db0d0d0ceb5cc",
@@ -175,7 +176,7 @@
     "lib/shared/widgets/quick_settings.dart": "a1131ccc33ac3e176d771d1b921085c59999935482866f1aaffed4188ed1a917",
     "lib/shared/widgets/scoped_route.dart": "38bf289fbd90625ac9e6ab3347c753259cc514ad29f85013737d6a156324b944",
     "lib/shared/widgets/shader_warmup.dart": "d032c591f21a93f2ea61378c4c38ea64ce10c4b0ea09e5d4f3f24067751fb2b9",
-    "lib/shared/widgets/shell_labels.dart": "cd4c43ffa7cdabe639e985ee80e91b279a9e9b1e676198da9d4b2469229f7d1f",
+    "lib/shared/widgets/shell_labels.dart": "4ee31b96fb61eb14b56ec4dbe1d9b63232baf30dc48a3ea0046837aaa2d78677",
     "lib/shared/widgets/startup_page.dart": "2ddd61e2ef4b9fe3bd6d84d31a3550dc1ed273891c3e5d88a2e04d4e9f83e168",
     "lib/shared/widgets/ui_scale.dart": "e23c296691d1657825fcb260571c339f6be765dbc2c17f489d05887bac02e8c3",
     "lib/shared/widgets/workouts_overview.dart": "907b107dd22d94a56f493e021a60382fa8ff38ad6af1be606edee240e2304e53",
@@ -410,7 +411,7 @@
     "tools/verificar_refeicoes_local.py": "3edaca4b221d8b2ed67a11813f719bbc4526bcd8a9e330c00600cbabfaab879c"
   },
   "coverage": {
-    "dartFiles": 172,
+    "dartFiles": 173,
     "httpCalls": 35,
     "goFiles": 101,
     "goRegistrations": 55
@@ -758,6 +759,11 @@
         {
           "repository": "trainforge",
           "path": "lib/shared/widgets/app_loading.dart",
+          "line": 1
+        },
+        {
+          "repository": "trainforge",
+          "path": "lib/shared/widgets/app_opening.dart",
           "line": 1
         },
         {
@@ -1667,7 +1673,7 @@
         {
           "repository": "trainforge",
           "path": "lib/shared/widgets/auth_gate.dart",
-          "line": 5
+          "line": 7
         },
         {
           "repository": "trainforge",
@@ -2146,7 +2152,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/auth_gate.dart",
-        "line": 16
+        "line": 18
       }
     },
     {
@@ -2788,7 +2794,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/auth_gate.dart",
-        "line": 88
+        "line": 90
       }
     },
     {
@@ -2797,7 +2803,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/auth_gate.dart",
-        "line": 106
+        "line": 108
       }
     },
     {
@@ -2806,7 +2812,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/auth_gate.dart",
-        "line": 114
+        "line": 116
       }
     },
     {
@@ -2815,7 +2821,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/auth_gate.dart",
-        "line": 134
+        "line": 136
       }
     },
     {
@@ -2824,7 +2830,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/auth_gate.dart",
-        "line": 151
+        "line": 155
       }
     },
     {
@@ -2833,7 +2839,7 @@
       "source": {
         "repository": "trainforge",
         "path": "lib/shared/widgets/auth_gate.dart",
-        "line": 81
+        "line": 83
       }
     },
     {

@@ -1,6 +1,6 @@
 # Referência técnica extraída do código
 
-> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `85a5790e6d2258e4`.
+> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `1248aff2b54021d5`.
 
 [Arquitetura explicada](../README.md) · [APIs](../diagramas/apis.md) · [Banco e colunas](../diagramas/banco.md) · [Backlog](../../execucao/v1/backlog.md)
 
@@ -8,7 +8,7 @@ Este inventário lê padrões estáticos de Dart, Go, SQL e Swagger. Não execut
 
 | Entrada | Quantidade detectada |
 | --- | --- |
-| Arquivos Dart | 172 |
+| Arquivos Dart | 173 |
 | Telas/widgets | 53 |
 | Literais HTTP Flutter | 35 |
 | Arquivos Go de produção | 101 |
@@ -66,7 +66,7 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | TrainingLibraryPage | [lib/features/training_library/presentation/training_library_page.dart:79](../../../lib/features/training_library/presentation/training_library_page.dart) |
 | TrainingSessionPage | [lib/features/training_library/presentation/training_library_page.dart:244](../../../lib/features/training_library/presentation/training_library_page.dart) |
 | AccountPage | [lib/shared/widgets/account_page.dart:23](../../../lib/shared/widgets/account_page.dart) |
-| AuthGate | [lib/shared/widgets/auth_gate.dart:16](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | [lib/shared/widgets/auth_gate.dart:18](../../../lib/shared/widgets/auth_gate.dart) |
 | ContentSourcesPage | [lib/shared/widgets/content_sources_page.dart:13](../../../lib/shared/widgets/content_sources_page.dart) |
 | EvaluationGuidePage | [lib/shared/widgets/evaluation_guide_page.dart:11](../../../lib/shared/widgets/evaluation_guide_page.dart) |
 | FoodCatalogCreditsPage | [lib/shared/widgets/food_catalog_credits_page.dart:10](../../../lib/shared/widgets/food_catalog_credits_page.dart) |
@@ -141,12 +141,12 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | AccountPage | AboutYouPage | [lib/shared/widgets/account_page.dart:181](../../../lib/shared/widgets/account_page.dart) |
 | AccountPage | PrivacyPage | [lib/shared/widgets/account_page.dart:38](../../../lib/shared/widgets/account_page.dart) |
 | AccountPage | ContentSourcesPage | [lib/shared/widgets/account_page.dart:262](../../../lib/shared/widgets/account_page.dart) |
-| AuthGate | AuthPage | [lib/shared/widgets/auth_gate.dart:88](../../../lib/shared/widgets/auth_gate.dart) |
-| AuthGate | LegalConsentPage | [lib/shared/widgets/auth_gate.dart:106](../../../lib/shared/widgets/auth_gate.dart) |
-| AuthGate | HealthConsentPage | [lib/shared/widgets/auth_gate.dart:114](../../../lib/shared/widgets/auth_gate.dart) |
-| AuthGate | OnboardingPage | [lib/shared/widgets/auth_gate.dart:134](../../../lib/shared/widgets/auth_gate.dart) |
-| AuthGate | ProductShell | [lib/shared/widgets/auth_gate.dart:151](../../../lib/shared/widgets/auth_gate.dart) |
-| AuthGate | StartupPage | [lib/shared/widgets/auth_gate.dart:81](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | AuthPage | [lib/shared/widgets/auth_gate.dart:90](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | LegalConsentPage | [lib/shared/widgets/auth_gate.dart:108](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | HealthConsentPage | [lib/shared/widgets/auth_gate.dart:116](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | OnboardingPage | [lib/shared/widgets/auth_gate.dart:136](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | ProductShell | [lib/shared/widgets/auth_gate.dart:155](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | StartupPage | [lib/shared/widgets/auth_gate.dart:83](../../../lib/shared/widgets/auth_gate.dart) |
 | ContentSourcesPage | CatalogPage | [lib/shared/widgets/content_sources_page.dart:37](../../../lib/shared/widgets/content_sources_page.dart) |
 | ContentSourcesPage | FoodPage | [lib/shared/widgets/content_sources_page.dart:44](../../../lib/shared/widgets/content_sources_page.dart) |
 | ContentSourcesPage | NutritionPage | [lib/shared/widgets/content_sources_page.dart:75](../../../lib/shared/widgets/content_sources_page.dart) |
