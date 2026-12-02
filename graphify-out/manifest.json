@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "shared/widgets/auth_gate.dart": {
-    "mtime": 1796216972.8704796,
-    "seen": 1796217539.1023734,
-    "ast_hash": "ce785fb21d5ec25a3d1931d2b9665093",
+    "mtime": 1796219659.460678,
+    "seen": 1796220123.4555528,
+    "ast_hash": "d704d2c3dbcb29068535f95fcaec3812",
     "semantic_hash": ""
   },
   "features/auth/data/session_refresh.dart": {
@@ -570,9 +570,9 @@
     "semantic_hash": ""
   },
   "features/food_reference/data/local_food_repository.dart": {
-    "mtime": 1795385696.9381857,
-    "seen": 1795386157.7138793,
-    "ast_hash": "357de31b4c273299182ad65a5c8fb42f",
+    "mtime": 1796218817.043571,
+    "seen": 1796220123.4555528,
+    "ast_hash": "cb123bddb5d1cdb422890cd80b9659f0",
     "semantic_hash": ""
   },
   "features/food_reference/presentation/barcode_scanner_page.dart": {
@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "features/legal/legal_documents.dart": {
-    "mtime": 1796217532.5630887,
-    "seen": 1796217539.1019976,
-    "ast_hash": "934964c930339fbc6c0ed32f13105d5b",
+    "mtime": 1796220116.9889092,
+    "seen": 1796220123.4555528,
+    "ast_hash": "e4f5fc7a348f73af9d9908b5d51e73ff",
     "semantic_hash": ""
   },
   "features/legal/presentation/legal_labels.dart": {
@@ -918,9 +918,9 @@
     "semantic_hash": ""
   },
   "features/nutrition/presentation/meal_plan_page.dart": {
-    "mtime": 1796217070.6119368,
-    "seen": 1796217539.1019976,
-    "ast_hash": "c67cb79dd7ce59462666b151a6e915ea",
+    "mtime": 1796219223.4201643,
+    "seen": 1796220123.4555528,
+    "ast_hash": "3580a9ad0dee9f965f0af10463b8380d",
     "semantic_hash": ""
   },
   "features/nutrition/presentation/meals_today_page.dart": {

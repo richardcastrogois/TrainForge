@@ -14054,174 +14054,6 @@
       "_origin": "ast"
     },
     {
-      "id": "features_food_reference_data_local_food_repository",
-      "label": "local_food_repository.dart",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_localfoodrepository",
-      "label": "LocalFoodRepository",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_catalogdatabase",
-      "label": "CatalogDatabase",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_text",
-      "label": "text",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_open",
-      "label": "open",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_installer",
-      "label": "installer",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_fallback",
-      "label": "fallback",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_decodecatalogjson",
-      "label": "decodeCatalogJson",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_jsondecode",
-      "label": "jsonDecode",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_normalize",
-      "label": "normalize",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_normalizedbarcode",
-      "label": "normalizedBarcode",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_validbarcode",
-      "label": "validBarcode",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_foodjson",
-      "label": "foodJson",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_food",
-      "label": "_food",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_list",
-      "label": "_list",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_localizedlist",
-      "label": "localizedList",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_facets",
-      "label": "facets",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_detail",
-      "label": "detail",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_localizeddetail",
-      "label": "localizedDetail",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_photofood",
-      "label": "photoFood",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_food_reference_data_local_food_repository_barcode",
-      "label": "barcode",
-      "file_type": "code",
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "foodphotoclassifier",
       "label": "FoodPhotoClassifier?",
       "file_type": "code",
@@ -51830,142 +51662,6 @@
       "_origin": "ast"
     },
     {
-      "id": "features_legal_legal_documents",
-      "label": "legal_documents.dart",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaldocument",
-      "label": "LegalDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaltexts",
-      "label": "LegalTexts",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legalappversion",
-      "label": "legalAppVersion",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legalpublicbase",
-      "label": "legalPublicBase",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_id",
-      "label": "id",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_version",
-      "label": "version",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_asset",
-      "label": "asset",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_titlekey",
-      "label": "titleKey",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_changeskey",
-      "label": "changesKey",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_publicurl",
-      "label": "publicUrl",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_termsdocument",
-      "label": "termsDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_privacydocument",
-      "label": "privacyDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaldocuments",
-      "label": "legalDocuments",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_healthconsentversion",
-      "label": "healthConsentVersion",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_sha",
-      "label": "_sha",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_text",
-      "label": "text",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "features_nutrition_data_food_photo_index",
       "label": "food_photo_index.dart",
       "file_type": "code",
@@ -52886,358 +52582,6 @@
       "_origin": "ast"
     },
     {
-      "id": "features_nutrition_presentation_meal_plan_page",
-      "label": "meal_plan_page.dart",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_mealplanpage",
-      "label": "MealPlanPage",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_row",
-      "label": "_Row",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_mealplanpagestate",
-      "label": "_MealPlanPageState",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_suggestion",
-      "label": "_Suggestion",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_foodrow",
-      "label": "_FoodRow",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_swapfoodpage",
-      "label": "SwapFoodPage",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_swapfoodpagestate",
-      "label": "_SwapFoodPageState",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_null",
-      "label": "null",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_guiagroupicons",
-      "label": "guiaGroupIcons",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_kind",
-      "label": "kind",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_repository",
-      "label": "repository",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_diary",
-      "label": "diary",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_group",
-      "label": "group",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_food",
-      "label": "food",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_name",
-      "label": "name",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_examples",
-      "label": "examples",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_index",
-      "label": "index",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_rows",
-      "label": "rows",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_loading",
-      "label": "loading",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_kcal",
-      "label": "kcal",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_last",
-      "label": "last",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_lookback",
-      "label": "lookBack",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_exampleskey",
-      "label": "_examplesKey",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_position",
-      "label": "position",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_missing",
-      "label": "missing",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_onnext",
-      "label": "onNext",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_icon",
-      "label": "icon",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_onswap",
-      "label": "onSwap",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_fit",
-      "label": "fit",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_current",
-      "label": "current",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_options",
-      "label": "options",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_findtaco",
-      "label": "findTaco",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_createstate",
-      "label": "createState",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_didchangedependencies",
-      "label": "didChangeDependencies",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_show",
-      "label": "show",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_details",
-      "label": "details",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_lastamounts",
-      "label": "lastAmounts",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_swap",
-      "label": "swap",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_note",
-      "label": "note",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_build",
-      "label": "build",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_initstate",
-      "label": "initState",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_load",
-      "label": "load",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_nutrition_presentation_meal_plan_page_searchall",
-      "label": "searchAll",
-      "file_type": "code",
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "features_onboarding_onboarding_page",
       "label": "onboarding_page.dart",
       "file_type": "code",
@@ -53646,114 +52990,10 @@
       "_origin": "ast"
     },
     {
-      "id": "shared_widgets_auth_gate",
-      "label": "auth_gate.dart",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_authgate",
-      "label": "AuthGate",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_authgatestate",
-      "label": "_AuthGateState",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_controller",
-      "label": "controller",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_nutritionrepository",
-      "label": "nutritionRepository",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_legal",
-      "label": "legal",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_onboarding",
-      "label": "onboarding",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "onboardingcontroller",
       "label": "OnboardingController?",
       "file_type": "code",
       "source_file": null,
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_accountid",
-      "label": "accountId",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_createstate",
-      "label": "createState",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_initstate",
-      "label": "initState",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_accountchanged",
-      "label": "accountChanged",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_dispose",
-      "label": "dispose",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_auth_gate_build",
-      "label": "build",
-      "file_type": "code",
-      "source_file": "shared/widgets/auth_gate.dart",
       "source_location": null,
       "_origin": "ast"
     },
@@ -54306,6 +53546,766 @@
       "label": "shellLabelsEverywhere",
       "file_type": "code",
       "source_file": "shared/widgets/shell_labels.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository",
+      "label": "local_food_repository.dart",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_localfoodrepository",
+      "label": "LocalFoodRepository",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_catalogdatabase",
+      "label": "CatalogDatabase",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_text",
+      "label": "text",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_open",
+      "label": "open",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_installer",
+      "label": "installer",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_fallback",
+      "label": "fallback",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_decodecatalogjson",
+      "label": "decodeCatalogJson",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_jsondecode",
+      "label": "jsonDecode",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_normalize",
+      "label": "normalize",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_normalizedbarcode",
+      "label": "normalizedBarcode",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_validbarcode",
+      "label": "validBarcode",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_foodjson",
+      "label": "foodJson",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_food",
+      "label": "_food",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_list",
+      "label": "_list",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_localizedlist",
+      "label": "localizedList",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_facets",
+      "label": "facets",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_detail",
+      "label": "detail",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_localizeddetail",
+      "label": "localizedDetail",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_photofood",
+      "label": "photoFood",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_food_reference_data_local_food_repository_barcode",
+      "label": "barcode",
+      "file_type": "code",
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents",
+      "label": "legal_documents.dart",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaldocument",
+      "label": "LegalDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaltexts",
+      "label": "LegalTexts",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legalappversion",
+      "label": "legalAppVersion",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legalpublicbase",
+      "label": "legalPublicBase",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_id",
+      "label": "id",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_asset",
+      "label": "asset",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_titlekey",
+      "label": "titleKey",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_changeskey",
+      "label": "changesKey",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_publicurl",
+      "label": "publicUrl",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_termsdocument",
+      "label": "termsDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_privacydocument",
+      "label": "privacyDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaldocuments",
+      "label": "legalDocuments",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_healthconsentversion",
+      "label": "healthConsentVersion",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_sha",
+      "label": "_sha",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_text",
+      "label": "text",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page",
+      "label": "meal_plan_page.dart",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_mealplanpage",
+      "label": "MealPlanPage",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_row",
+      "label": "_Row",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_mealplanpagestate",
+      "label": "_MealPlanPageState",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_suggestion",
+      "label": "_Suggestion",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_foodrow",
+      "label": "_FoodRow",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_swapfoodpage",
+      "label": "SwapFoodPage",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_swapfoodpagestate",
+      "label": "_SwapFoodPageState",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_null",
+      "label": "null",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_guiagroupicons",
+      "label": "guiaGroupIcons",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_kind",
+      "label": "kind",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_repository",
+      "label": "repository",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_diary",
+      "label": "diary",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_group",
+      "label": "group",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_food",
+      "label": "food",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_examples",
+      "label": "examples",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_index",
+      "label": "index",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_rows",
+      "label": "rows",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_loading",
+      "label": "loading",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_kcal",
+      "label": "kcal",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_last",
+      "label": "last",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_lookback",
+      "label": "lookBack",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_exampleskey",
+      "label": "_examplesKey",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_position",
+      "label": "position",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_missing",
+      "label": "missing",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_onnext",
+      "label": "onNext",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_icon",
+      "label": "icon",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_onswap",
+      "label": "onSwap",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_fit",
+      "label": "fit",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_current",
+      "label": "current",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_options",
+      "label": "options",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_findtaco",
+      "label": "findTaco",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_createstate",
+      "label": "createState",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_didchangedependencies",
+      "label": "didChangeDependencies",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_show",
+      "label": "show",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_details",
+      "label": "details",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_lastamounts",
+      "label": "lastAmounts",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_swap",
+      "label": "swap",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_note",
+      "label": "note",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_initstate",
+      "label": "initState",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_load",
+      "label": "load",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_nutrition_presentation_meal_plan_page_searchall",
+      "label": "searchAll",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate",
+      "label": "auth_gate.dart",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_authgate",
+      "label": "AuthGate",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_authgatestate",
+      "label": "_AuthGateState",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_controller",
+      "label": "controller",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_nutritionrepository",
+      "label": "nutritionRepository",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_legal",
+      "label": "legal",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_onboarding",
+      "label": "onboarding",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_accountid",
+      "label": "accountId",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_createstate",
+      "label": "createState",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_initstate",
+      "label": "initState",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_accountchanged",
+      "label": "accountChanged",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_dispose",
+      "label": "dispose",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_auth_gate_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "shared/widgets/auth_gate.dart",
       "source_location": null,
       "_origin": "ast"
     }
@@ -70033,17 +70033,6 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "shared_widgets_app_loading",
-      "target": "package_trainforge_core_motion_app_motion_dart"
-    },
-    {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
       "target": "package_trainforge_core_motion_app_motion_dart"
     },
     {
@@ -89154,226 +89143,6 @@
       "_origin": "ast",
       "source": "features_food_reference_data_food_photo_classifier_nativefoodphotoengine",
       "target": "features_food_reference_data_food_photo_classifier_foodphotoengine"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_barcode"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_catalogdatabase"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_decodecatalogjson"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_detail"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_facets"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_fallback"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_food"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_foodjson"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_installer"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_jsondecode"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_list"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_localfoodrepository"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_localizeddetail"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_localizedlist"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_normalize"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_normalizedbarcode"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_open"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_photofood"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_text"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/food_reference/data/local_food_repository.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_food_reference_data_local_food_repository",
-      "target": "features_food_reference_data_local_food_repository_validbarcode"
     },
     {
       "relation": "references",
@@ -142671,182 +142440,6 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_asset"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_changeskey"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_healthconsentversion"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_id"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legalappversion"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaldocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaldocuments"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legalpublicbase"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaltexts"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_privacydocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_publicurl"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_sha"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_termsdocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_text"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_titlekey"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_version"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "features/nutrition/data/food_photo_index.dart",
       "source_location": null,
       "weight": 1.0,
@@ -144112,501 +143705,6 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_build"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_createstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_current"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_details"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_diary"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_didchangedependencies"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_examples"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_exampleskey"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_findtaco"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_fit"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_food"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_foodrow"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_group"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_guiagroupicons"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_icon"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_index"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_initstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_kcal"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_kind"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_last"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_lastamounts"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_load"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_loading"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_lookback"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_mealplanpage"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_mealplanpagestate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_missing"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_name"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_note"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_null"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_onnext"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_onswap"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_options"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_position"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_repository"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_row"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_rows"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_searchall"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_show"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_suggestion"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_swap"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_swapfoodpage"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "features_nutrition_presentation_meal_plan_page_swapfoodpagestate"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page_mealplanpagestate",
-      "target": "features_nutrition_presentation_meal_plan_page_mealplanpage"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page_swapfoodpagestate",
-      "target": "features_nutrition_presentation_meal_plan_page_swapfoodpage"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "features/onboarding/onboarding_page.dart",
       "source_location": null,
       "weight": 1.0,
@@ -145186,149 +144284,6 @@
       "_origin": "ast",
       "source": "shared_widgets_auth_gate",
       "target": "package_trainforge_shared_widgets_shader_warmup_dart"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_accountchanged"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_accountid"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_authgate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_authgatestate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_build"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_controller"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_createstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_dispose"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_initstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_legal"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_nutritionrepository"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate",
-      "target": "shared_widgets_auth_gate_onboarding"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/auth_gate.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_auth_gate_authgatestate",
-      "target": "shared_widgets_auth_gate_authgate"
     },
     {
       "relation": "defines",
@@ -146044,6 +144999,1040 @@
       "_origin": "ast",
       "source": "shared_widgets_shell_labels",
       "target": "shared_widgets_shell_labels_shelllabelseverywhere"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_barcode"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_catalogdatabase"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_decodecatalogjson"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_detail"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_facets"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_fallback"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_food"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_foodjson"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_installer"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_jsondecode"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_list"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_localfoodrepository"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_localizeddetail"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_localizedlist"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_normalize"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_normalizedbarcode"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_open"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_photofood"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_text"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/food_reference/data/local_food_repository.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_food_reference_data_local_food_repository",
+      "target": "features_food_reference_data_local_food_repository_validbarcode"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_asset"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_changeskey"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_healthconsentversion"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_id"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legalappversion"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaldocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaldocuments"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legalpublicbase"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaltexts"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_privacydocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_publicurl"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_sha"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_termsdocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_text"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_titlekey"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_version"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_build"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_createstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_current"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_details"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_diary"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_didchangedependencies"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_examples"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_exampleskey"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_findtaco"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_fit"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_food"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_foodrow"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_group"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_guiagroupicons"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_icon"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_index"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_initstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_kcal"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_kind"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_last"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_lastamounts"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_load"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_loading"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_lookback"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_mealplanpage"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_mealplanpagestate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_missing"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_name"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_note"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_null"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_onnext"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_onswap"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_options"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_position"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_repository"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_row"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_rows"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_searchall"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_show"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_suggestion"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_swap"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_swapfoodpage"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "features_nutrition_presentation_meal_plan_page_swapfoodpagestate"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page_mealplanpagestate",
+      "target": "features_nutrition_presentation_meal_plan_page_mealplanpage"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page_swapfoodpagestate",
+      "target": "features_nutrition_presentation_meal_plan_page_swapfoodpage"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_accountchanged"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_accountid"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_authgate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_authgatestate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_build"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_controller"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_createstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_dispose"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_initstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_legal"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_nutritionrepository"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate",
+      "target": "shared_widgets_auth_gate_onboarding"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/auth_gate.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_auth_gate_authgatestate",
+      "target": "shared_widgets_auth_gate_authgate"
     }
   ],
   "hyperedges": [],
