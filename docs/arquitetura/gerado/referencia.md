@@ -1,6 +1,6 @@
 # Referência técnica extraída do código
 
-> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `2d8e0b1f54f8a7d5`.
+> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `9fe968e8d3afaf87`.
 
 [Arquitetura explicada](../README.md) · [APIs](../diagramas/apis.md) · [Banco e colunas](../diagramas/banco.md) · [Backlog](../../execucao/v1/backlog.md)
 
@@ -8,7 +8,7 @@ Este inventário lê padrões estáticos de Dart, Go, SQL e Swagger. Não execut
 
 | Entrada | Quantidade detectada |
 | --- | --- |
-| Arquivos Dart | 164 |
+| Arquivos Dart | 166 |
 | Telas/widgets | 50 |
 | Literais HTTP Flutter | 35 |
 | Arquivos Go de produção | 101 |
@@ -51,13 +51,13 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | MealMetadataPage | [lib/features/nutrition/presentation/meal_metadata_page.dart:10](../../../lib/features/nutrition/presentation/meal_metadata_page.dart) |
 | MealPlanPage | [lib/features/nutrition/presentation/meal_plan_page.dart:43](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
 | SwapFoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:455](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
-| MealsTodayPage | [lib/features/nutrition/presentation/meals_today_page.dart:44](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
+| MealsTodayPage | [lib/features/nutrition/presentation/meals_today_page.dart:46](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
 | EntryFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:44](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:554](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | NutritionPage | [lib/features/nutrition/presentation/nutrition_page.dart:34](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
 | OwnFoodPickerPage | [lib/features/nutrition/presentation/own_food_picker_page.dart:14](../../../lib/features/nutrition/presentation/own_food_picker_page.dart) |
 | VoiceMealPage | [lib/features/nutrition/presentation/voice_meal_page.dart:137](../../../lib/features/nutrition/presentation/voice_meal_page.dart) |
-| AboutYouPage | [lib/features/onboarding/about_you_page.dart:179](../../../lib/features/onboarding/about_you_page.dart) |
+| AboutYouPage | [lib/features/onboarding/about_you_page.dart:181](../../../lib/features/onboarding/about_you_page.dart) |
 | OnboardingPage | [lib/features/onboarding/onboarding_page.dart:188](../../../lib/features/onboarding/onboarding_page.dart) |
 | PrivacyPage | [lib/features/privacy/presentation/privacy_page.dart:11](../../../lib/features/privacy/presentation/privacy_page.dart) |
 | TrainingConfigurationPage | [lib/features/training_configuration/presentation/training_configuration_page.dart:35](../../../lib/features/training_configuration/presentation/training_configuration_page.dart) |
@@ -115,7 +115,7 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | MealPlanPage | SwapFoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:184](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
 | SwapFoodPage | FoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:492](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
 | SwapFoodPage | MealPlanPage | [lib/features/nutrition/presentation/meal_plan_page.dart:56](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
-| MealsTodayPage | MealPlanPage | [lib/features/nutrition/presentation/meals_today_page.dart:143](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
+| MealsTodayPage | MealPlanPage | [lib/features/nutrition/presentation/meals_today_page.dart:145](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
 | EntryFormPage | OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:557](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | OwnFoodFormPage | EntryFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:54](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | NutritionPage | BarcodeScannerPage | [lib/features/nutrition/presentation/nutrition_page.dart:229](../../../lib/features/nutrition/presentation/nutrition_page.dart) |

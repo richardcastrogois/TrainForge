@@ -48,7 +48,7 @@ Medido no Galaxy A34 (60 Hz) com build `TF_FRAME_LOG` (quadros acima de 16,7 ms 
 | C8 | Print 6: nota vermelha | Encurtada: "Pulou ou mudou a ordem? Tudo bem, nada fica bloqueado." |
 | C9 | Print 1: jejum e jeito de comer | **Feito (opção 1 nos dois, escolha do autor)**: "Você faz jejum?" e "Tem algo que você não come?" com Não/Sim; "Não" fecha o cartão em uma linha com "Mudar"; "Sim" mostra as opções. A resposta fica salva no perfil (`fasts`, `restricts`). Esboços: [Esboços Refeições de Hoje](https://claude.ai/artifact/DJn7orHhCCfD15FsNmg7ms). Conferência na tela do celular pendente: exige login |
 | C10 | Prints 3–5: plano e troca no modelo do app de referência (foto, porção em g e kcal, total, Trocar; tela "Escolha um alimento") | Esboço no mesmo link; **aguardando decisão das fotos**: TACO e USDA não têm imagens; OFF só tem fotos de embalados, com CC BY-SA (crédito e mesma licença) |
-| C11 | Print 6: estimativa por refeição com margem | **Aguardando decisão**: precisa de meta de energia (NASEM 2023 pede idade e sexo de nascimento) e de fonte para dividir entre refeições |
+| C11 | Print 6: estimativa por refeição com margem | **Feito (0.5.23)**: ano de nascimento e nível de atividade em Sobre você e no cartão "Energia do dia" de Refeições de hoje (só com consentimento de saúde); o sexo vem da tabela do corpo já existente ("Não sei" usa o meio, como a água). Energia: NASEM 2023, Tabela S-3 (19+, para manter o peso), margem = RMSE da Tabela S-1 (339/246 kcal). Por refeição: PAT, Portaria Interministerial 5/1999, art. 5º §3º (redação da 66/2006): 15–20% no café e lanches, 30–40% no almoço e jantar. Menor de 19 ou dado faltando: sem número. Conferência na tela do celular pendente (exige login) |
 | C12 | Atualizar a base Open Food Facts | Não precisa agora: o download de 17/11/2026 já é do ano corrente; atualizar periodicamente (ver A8) |
 
 ### Pendentes
@@ -87,8 +87,8 @@ Medido no Galaxy A34 (60 Hz) com build `TF_FRAME_LOG` (quadros acima de 16,7 ms 
 | P31 | Troca de abas: 1–2 quadros de 27–38 ms no desenho da aba que entra (fotos e vidro) | Medir de novo depois de P30 |
 | P32 | Primeira abertura depois de instalar: aquecer os sombreadores do vidro durante a abertura | Avaliar; só acontece uma vez por instalação |
 | P33 | Jejum e jeito de comer no formato escolhido | **Fechado** em C9 (0.5.22) |
-| P34 | Plano e troca com fotos | Aguardando decisão das fotos (C10) |
-| P35 | Estimativa de kcal por refeição | Aguardando decisão (C11) |
+| P34 | Plano e troca com fotos | Aguardando decisão. Medido em 01/12 (40 produtos OFF do catálogo): 68% têm foto da frente; mediana 2,9 KB (100 px), 8,1 KB (200 px), 23,5 KB (400 px). Embutir no APK, ~24.900 fotos: ~70 MB, ~210 MB ou ~620 MB. Baixar sob demanda com cache: 0 MB no APK, ~8 KB por foto vista, precisa de internet na primeira vez. Os alimentos genéricos do plano (TACO/USDA) não têm foto no OFF |
+| P35 | Estimativa de kcal por refeição | **Fechado** em C11 (0.5.23) |
 | P28 | Revisar as frases do jejum da Quaresma no texto do Código e os horários do Ramadã (a pessoa digita; o app não calcula o sol) | Conferir fontes |
 
 ## Fluxo pedido pelo autor
