@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trainforge/features/nutrition/presentation/food_thumb.dart';
 import 'package:trainforge/composition/app_dependency_scope.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
@@ -267,6 +268,8 @@ class _MealPlanPageState extends State<MealPlanPage> {
                   for (final (i, r) in rows.indexed) ...[
                     _FoodRow(
                       icon: guiaGroupIcons[r.group]!,
+                      taco: r.food?.name ?? r.name,
+                      sourceId: r.food?.sourceId ?? 'AL-TACO',
                       group: l('guiaGroup_${r.group.name}'),
                       name: r.food?.displayNameFor(locale) ?? r.name,
                       note: note(context, r),
@@ -374,13 +377,15 @@ class _Suggestion extends StatelessWidget {
 
 class _FoodRow extends StatelessWidget {
   final IconData icon;
-  final String group, name, note;
+  final String group, name, note, taco, sourceId;
   final VoidCallback onSwap;
 
   /// How the food fits "Seu jeito de comer".
   final Widget fit;
   const _FoodRow({
     required this.icon,
+    required this.taco,
+    required this.sourceId,
     required this.group,
     required this.name,
     required this.note,
@@ -398,15 +403,7 @@ class _FoodRow extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
       child: Row(
         children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: context.tf.soft,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, size: 20, color: context.tf.primary),
-          ),
+          FoodThumb(tacoName: taco, sourceId: sourceId, icon: icon),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -564,9 +561,11 @@ class _SwapFoodPageState extends State<SwapFoodPage> {
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: ListTile(
-                  leading: Icon(
-                    guiaGroupIcons[widget.group],
-                    color: context.tf.primary,
+                  leading: FoodThumb(
+                    tacoName: food.name,
+                    sourceId: food.sourceId,
+                    icon: guiaGroupIcons[widget.group]!,
+                    size: 44,
                   ),
                   title: Text(
                     food.displayNameFor(locale),

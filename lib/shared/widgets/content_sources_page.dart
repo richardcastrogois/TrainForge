@@ -7,6 +7,7 @@ import 'package:trainforge/features/nutrition/presentation/nutrition_page.dart';
 import 'figma_components.dart';
 import 'food_catalog_credits_page.dart';
 import 'food_goal_sources_page.dart';
+import 'food_photo_credits_page.dart';
 import 'shell_labels.dart';
 
 class ContentSourcesPage extends StatelessWidget {
@@ -48,6 +49,13 @@ class ContentSourcesPage extends StatelessWidget {
           subtitle: context.l10n.foodReferences,
           asset: 'plan',
           onTap: () => open(context, const FoodCatalogCreditsPage()),
+        ),
+        const SizedBox(height: 12),
+        FigmaActionCard(
+          title: shellLabel(context, 'photoCreditsTitle'),
+          subtitle: 'Wikimedia Commons',
+          asset: 'plan',
+          onTap: () => open(context, const FoodPhotoCreditsPage()),
         ),
         const SizedBox(height: 12),
         FigmaActionCard(

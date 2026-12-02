@@ -45,6 +45,7 @@ flutter:
     - assets/figma/
     - assets/fonts/OFL.txt
     - assets/food_catalog/
+    - assets/food_photos/
     - assets/banners/
     - assets/legal/
     - assets/models/
