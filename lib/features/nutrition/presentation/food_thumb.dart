@@ -9,12 +9,19 @@ import 'package:trainforge/features/nutrition/data/food_photo_index.dart';
 String? foodPhotoAsset(String tacoName, {String sourceId = 'AL-TACO'}) {
   if (sourceId != 'AL-TACO') return null;
   final parts = [for (final p in tacoName.split(',')) p.trim()];
+  // A shared photo would mislead here (a glass of milk is not condensed
+  // milk): these keep the icon.
+  if (parts.length > 1 && _noShared.contains('${parts[0]}, ${parts[1]}')) {
+    return null;
+  }
   for (var n = parts.length; n > 0; n--) {
     final file = foodPhotoFiles[parts.take(n).join(', ')];
     if (file != null) return 'assets/food_photos/$file';
   }
   return null;
 }
+
+const _noShared = {'Leite, condensado', 'Leite, de coco'};
 
 /// A small square photo of the food (200 px files from Wikimedia Commons,
 /// credited in Fontes), or the group icon when there is no photo. Decoded
