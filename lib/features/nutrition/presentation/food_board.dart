@@ -1250,7 +1250,9 @@ class _GoalPickerState extends State<_GoalPicker> {
         Listener(
           onPointerDown: (_) => stop(),
           child: SizedBox(
-            height: 300 * scale,
+            // Room for the longest goal text (the tip box at the bottom
+            // used to be cut and need an inner scroll on 1.1 font scale).
+            height: 324 * scale,
             child: PageView.builder(
               controller: pages,
               itemCount: FoodGoal.values.length,
@@ -1540,8 +1542,6 @@ class _GoalCard extends StatelessWidget {
                                           ),
                                           Text(
                                             l('goalFor_${goal.id}'),
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
                                             style: muted,
                                           ),
                                         ],

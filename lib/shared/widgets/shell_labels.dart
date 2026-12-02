@@ -57,6 +57,9 @@ const _labels = <String, Map<String, String>>{
     'aboutClear': "Apagar estas respostas",
     'aboutClearAsk':
         "Apagar nome, pronomes, tabela, origem, jeito de comer, jejum, ano de nascimento e atividade? Peso e medidas ficam.",
+    'planNotLoaded':
+        "Não consegui ler os alimentos agora. Na primeira vez depois de instalar, o catálogo leva alguns segundos para ficar pronto.",
+    'planRetry': "Tentar de novo",
     'quickSettings': "Ajustes desta tela",
     'quickDone': "Pronto",
     'quickMealsTitle': "Ajustes das refeições",
@@ -89,7 +92,7 @@ const _labels = <String, Map<String, String>>{
     'split_custom': "Do meu jeito",
     'splitHow_custom': "Você ajusta com − e +",
     'splitNote':
-        "Só o padrão segue o PAT. Os jeitos prontos e o seu ajuste são escolhas suas, sem fonte de saúde.",
+        "Só o padrão segue o PAT, a regra do governo para as refeições de quem trabalha (Programa de Alimentação do Trabalhador). Os jeitos prontos e o seu ajuste são escolhas suas, sem fonte de saúde.",
     'energyTitle': "Energia do dia",
     'energyValue': "cerca de {k} kcal",
     'energyMargin': "margem de ± {e} kcal · para manter o peso · NASEM 2023",
@@ -128,7 +131,7 @@ const _labels = <String, Map<String, String>>{
         "Além da rotina, esforço vigoroso no trabalho ou no lazer.",
     'energySave': "Salvar",
     'energySource':
-        "Energia do dia: equações para adultos da NASEM (Dietary Reference Intakes for Energy, 2023, Tabela S-3). Faixa por refeição: PAT, Portaria Interministerial nº 5/1999, art. 5º: 15–20% do dia no café e nos lanches, 30–40% no almoço e no jantar.",
+        "Energia do dia: equações para adultos da NASEM (Dietary Reference Intakes for Energy, 2023, Tabela S-3). Faixa por refeição: PAT (Programa de Alimentação do Trabalhador, do governo federal), Portaria Interministerial nº 5/1999, art. 5º: 15–20% do dia no café e nos lanches, 30–40% no almoço e no jantar.",
     'mealEstimate': "cerca de {a}–{b} kcal",
     'aboutEnergy': "Energia do dia",
     'source_energy': "Energia do dia (adultos, 19 anos ou mais)",
@@ -176,6 +179,8 @@ const _labels = <String, Map<String, String>>{
     'originUsingNice': "Origem: {o} · faixas do IMC: 23 e 27,5 (NICE)",
     'originUsingWho': "Origem: {o} · faixas gerais da OMS",
     'originChange': "Trocar",
+    'originKeep': "Manter como está",
+    'originOpen': "Escolher origem",
     'origin_south_asian': "Sul-asiática",
     'origin_east_asian': "Chinesa ou leste asiático",
     'origin_other_asian': "Outra asiática",
@@ -627,6 +632,9 @@ const _labels = <String, Map<String, String>>{
     'aboutClear': "Delete these answers",
     'aboutClearAsk':
         "Delete name, pronouns, table, origin, how you eat and fasting? Weight and measurements stay.",
+    'planNotLoaded':
+        "Could not read the foods now. The first time after installing, the catalog takes a few seconds to be ready.",
+    'planRetry': "Try again",
     'quickSettings': "Settings for this screen",
     'quickDone': "Done",
     'quickMealsTitle': "Meal settings",
@@ -659,7 +667,7 @@ const _labels = <String, Map<String, String>>{
     'split_custom': "My own way",
     'splitHow_custom': "You adjust with − and +",
     'splitNote':
-        "Only the standard follows the PAT. The ready ways and your own split are your choice, with no health source.",
+        "Only the standard follows the PAT, the Brazilian government rule for workers' meals (Programa de Alimentação do Trabalhador). The ready ways and your own split are your choice, with no health source.",
     'energyTitle': "Energy for the day",
     'energyValue': "about {k} kcal",
     'energyMargin': "margin ± {e} kcal · to keep your weight · NASEM 2023",
@@ -744,6 +752,8 @@ const _labels = <String, Map<String, String>>{
     'originUsingNice': "Origin: {o} · BMI bands: 23 and 27.5 (NICE)",
     'originUsingWho': "Origin: {o} · general WHO bands",
     'originChange': "Change",
+    'originKeep': "Keep as it is",
+    'originOpen': "Pick my origin",
     'origin_south_asian': "South Asian",
     'origin_east_asian': "Chinese or East Asian",
     'origin_other_asian': "Other Asian",
@@ -1193,6 +1203,9 @@ const _labels = <String, Map<String, String>>{
     'aboutClear': "Borrar estas respuestas",
     'aboutClearAsk':
         "¿Borrar nombre, pronombres, tabla, origen, forma de comer y ayuno? Peso y medidas se quedan.",
+    'planNotLoaded':
+        "No pude leer los alimentos ahora. La primera vez tras instalar, el catálogo tarda unos segundos en estar listo.",
+    'planRetry': "Intentar de nuevo",
     'quickSettings': "Ajustes de esta pantalla",
     'quickDone': "Listo",
     'quickMealsTitle': "Ajustes de las comidas",
@@ -1225,7 +1238,7 @@ const _labels = <String, Map<String, String>>{
     'split_custom': "A mi manera",
     'splitHow_custom': "Ajustas con − y +",
     'splitNote':
-        "Solo el estándar sigue el PAT. Las formas listas y tu ajuste son tu elección, sin fuente de salud.",
+        "Solo el estándar sigue el PAT, la regla del gobierno de Brasil para las comidas de quien trabaja (Programa de Alimentação do Trabalhador). Las formas listas y tu ajuste son tu elección, sin fuente de salud.",
     'energyTitle': "Energía del día",
     'energyValue': "unas {k} kcal",
     'energyMargin': "margen de ± {e} kcal · para mantener el peso · NASEM 2023",
@@ -1310,6 +1323,8 @@ const _labels = <String, Map<String, String>>{
     'originUsingNice': "Origen: {o} · franjas del IMC: 23 y 27,5 (NICE)",
     'originUsingWho': "Origen: {o} · franjas generales de la OMS",
     'originChange': "Cambiar",
+    'originKeep': "Dejar como está",
+    'originOpen': "Elegir mi origen",
     'origin_south_asian': "Surasiática",
     'origin_east_asian': "China o del este asiático",
     'origin_other_asian': "Otra asiática",

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 import 'package:trainforge/features/nutrition/presentation/food_thumb.dart';
 import 'package:trainforge/composition/app_dependency_scope.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
@@ -259,6 +260,22 @@ class _MealPlanPageState extends State<MealPlanPage> {
                       : () => show((index + 1) % examples.length),
                 ),
                 const SizedBox(height: 12),
+                // The catalog could not be read (first opening still
+                // installing, or an error): say so and offer to retry
+                // instead of a silent, disabled "Registrar".
+                if (!loading && ready.isEmpty) ...[
+                  InfoNote(
+                    kind: NoteKind.warning,
+                    body: l('planNotLoaded'),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () => show(index),
+                    icon: const Icon(Icons.refresh),
+                    label: Text(l('planRetry')),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 if (loading)
                   const Padding(
                     padding: EdgeInsets.all(24),
@@ -552,7 +569,18 @@ class _SwapFoodPageState extends State<SwapFoodPage> {
               padding: EdgeInsets.all(24),
               child: Center(child: CircularProgressIndicator()),
             )
-          else
+          else if (options!.isEmpty) ...[
+            InfoNote(kind: NoteKind.warning, body: l('planNotLoaded')),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () {
+                setState(() => options = null);
+                load();
+              },
+              icon: const Icon(Icons.refresh),
+              label: Text(l('planRetry')),
+            ),
+          ] else
             for (final food in options!) ...[
               Material(
                 color: context.tf.surface,

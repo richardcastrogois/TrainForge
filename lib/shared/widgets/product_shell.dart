@@ -1,3 +1,4 @@
+import 'package:trainforge/features/nutrition/presentation/hydration_card.dart';
 import 'package:trainforge/core/log/perf_trace.dart';
 import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
@@ -292,7 +293,28 @@ class _ProductShellState extends State<ProductShell>
           icon: Icons.water_drop_outlined,
           label: l('addWater'),
           color: context.tf.blue,
-          onTap: () => then(TrainForgeDestination.food),
+          // A quick sheet, like the weight: record and stay where you are.
+          onTap: () {
+            closeAdd();
+            showModalBottomSheet<void>(
+              context: context,
+              useRootNavigator: true,
+              showDragHandle: true,
+              useSafeArea: true,
+              builder: (sheet) => Padding(
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  0,
+                  16,
+                  16 + MediaQuery.viewPaddingOf(sheet).bottom,
+                ),
+                child: HydrationCard(
+                  repository: nutrition,
+                  changed: daily.load,
+                ),
+              ),
+            );
+          },
         ),
       if (bodyAllowed(context))
         NavAction(

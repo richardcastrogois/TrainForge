@@ -4,6 +4,8 @@ import 'package:trainforge/features/onboarding/body_reference_sheet.dart';
 import 'package:trainforge/features/onboarding/about_you_page.dart';
 import 'package:trainforge/shared/widgets/quick_settings.dart';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart'
     show DateFormat, NumberFormat, toBeginningOfSentenceCase;
@@ -94,11 +96,25 @@ class _WeighInSheetState extends State<_WeighInSheet> {
       : null;
   double drag = 0;
 
-  void nudge(double by) => setState(
-    () => kg = double.parse(
+  /// The part of a 0,1 kg step the finger has moved (−10…10 px): the ruler
+  /// follows it every frame, so it glides with the finger instead of
+  /// jumping once per step. Only the ruler repaints.
+  final residual = ValueNotifier<double>(0);
+
+  @override
+  void dispose() {
+    residual.dispose();
+    super.dispose();
+  }
+
+  void nudge(double by) {
+    final next = double.parse(
       (kg + by).clamp(WeighIn.minKg, WeighIn.maxKg).toStringAsFixed(1),
-    ),
-  );
+    );
+    if (next == kg) return;
+    HapticFeedback.selectionClick();
+    setState(() => kg = next);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -187,14 +203,22 @@ class _WeighInSheetState extends State<_WeighInSheet> {
                 nudge(drag > 0 ? .1 : -.1);
                 drag -= drag > 0 ? 10 : -10;
               }
+              residual.value = drag;
             },
-            child: SizedBox(
-              height: 40,
-              child: CustomPaint(
-                painter: _Ruler(
-                  offset: (kg * 100) % 100,
-                  tick: context.tf.primary,
-                  fill: context.tf.soft,
+            onHorizontalDragEnd: (_) {
+              drag = 0;
+              residual.value = 0;
+            },
+            child: RepaintBoundary(
+              child: SizedBox(
+                height: 40,
+                child: CustomPaint(
+                  painter: _Ruler(
+                    position: kg * 100,
+                    residual: residual,
+                    tick: context.tf.primary,
+                    fill: context.tf.soft,
+                  ),
                 ),
               ),
             ),
@@ -252,10 +276,19 @@ class _WeighInSheetState extends State<_WeighInSheet> {
   }
 }
 
+/// Ticks every 10 px (0,1 kg), a long one every 0,5 kg, under a fixed
+/// orange mark; [position] is the weight in 10-px steps and [residual]
+/// the finger's movement inside the current step.
 class _Ruler extends CustomPainter {
-  final double offset;
+  final double position;
+  final ValueListenable<double> residual;
   final Color tick, fill;
-  const _Ruler({required this.offset, required this.tick, required this.fill});
+  _Ruler({
+    required this.position,
+    required this.residual,
+    required this.tick,
+    required this.fill,
+  }) : super(repaint: residual);
   @override
   void paint(Canvas canvas, Size size) {
     canvas.drawRRect(
@@ -265,9 +298,13 @@ class _Ruler extends CustomPainter {
     final paint = Paint()
       ..color = tick.withValues(alpha: .4)
       ..strokeWidth = 1.5;
-    final shift = (offset % 10) / 10 * 10;
-    for (var x = -shift; x < size.width; x += 10) {
-      final long = ((x + shift) / 10).round() % 5 == 0;
+    final at = position + residual.value;
+    final center = size.width / 2;
+    final first = ((at - center) / 10).floor();
+    final last = ((at + center) / 10).ceil();
+    for (var i = first; i <= last; i++) {
+      final x = center + i * 10 - at;
+      final long = i % 5 == 0;
       canvas.drawLine(
         Offset(x, size.height),
         Offset(x, size.height * (long ? .35 : .6)),
@@ -277,7 +314,7 @@ class _Ruler extends CustomPainter {
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCenter(
-          center: Offset(size.width / 2, size.height / 2),
+          center: Offset(center, size.height / 2),
           width: 3,
           height: size.height - 8,
         ),
@@ -288,7 +325,8 @@ class _Ruler extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Ruler old) => old.offset != offset;
+  bool shouldRepaint(_Ruler old) =>
+      old.position != position || old.residual != residual;
 }
 
 /// Evolução's "Corpo": current weight, change in the week, the line of the
@@ -1305,6 +1343,40 @@ class _OriginCardState extends State<_OriginCard> {
                 fontWeight: FontWeight.w800,
                 color: context.tf.primary,
               ),
+            ),
+          ],
+        ),
+      );
+    }
+    // Not answered yet: only the question, why it matters and two equal
+    // choices (nothing pre-picked); the list opens on request.
+    if (origin == null && !editing) {
+      return _Panel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 8,
+          children: [
+            Text(
+              l('originTitle'),
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+            Text(l('originHint'), style: muted),
+            Row(
+              spacing: 8,
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => scope.saveOrigin('unknown'),
+                    child: Text(l('originKeep')),
+                  ),
+                ),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => setState(() => editing = true),
+                    child: Text(l('originOpen')),
+                  ),
+                ),
+              ],
             ),
           ],
         ),

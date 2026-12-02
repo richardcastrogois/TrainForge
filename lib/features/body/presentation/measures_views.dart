@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:trainforge/shared/widgets/quick_settings.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/measures.dart';
@@ -287,12 +288,6 @@ class _MeasuresCardState extends State<MeasuresCard> {
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
           ),
         ),
-        if (reference != null)
-          IconButton(
-            tooltip: l('quickSettings'),
-            icon: Icon(Icons.settings_outlined, color: context.tf.primary),
-            onPressed: () => showBodySettings(context),
-          ),
       ],
     );
     if (reference == null) {
@@ -324,27 +319,20 @@ class _MeasuresCardState extends State<MeasuresCard> {
         ),
       );
     }
-    final bodyChip = Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        IconButton(
-          tooltip: l('measuresSources'),
-          icon: Icon(Icons.info_outline, color: context.tf.muted),
-          onPressed: () => showDialog<void>(
-            context: context,
-            builder: (context) => AlertDialog(
-              title: Text(l('measuresSources')),
-              content: Text(l('measuresSource')),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: Text(MaterialLocalizations.of(context).okButtonLabel),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
+    // Sources of the measures, beside the ⚙️ (opens a short sheet).
+    final info = IconButton(
+      tooltip: l('measuresSources'),
+      icon: Icon(Icons.info_outline, color: context.tf.primary),
+      onPressed: () => showQuickSettings(
+        context,
+        title: l('measuresSources'),
+        rows: (_) => Text(l('measuresSource')),
+      ),
+    );
+    final gear = IconButton(
+      tooltip: l('quickSettings'),
+      icon: Icon(Icons.settings_outlined, color: context.tf.primary),
+      onPressed: () => showBodySettings(context),
     );
     if (drafting) {
       return _Box(
@@ -352,7 +340,15 @@ class _MeasuresCardState extends State<MeasuresCard> {
           key: ValueKey('draft-$full-$reference'),
           header: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [header, const SizedBox(height: 4), bodyChip],
+            children: [
+              Row(
+                children: [
+                  Expanded(child: header),
+                  info,
+                  gear,
+                ],
+              ),
+            ],
           ),
           reference: reference,
           sites: sites,
@@ -422,6 +418,8 @@ class _MeasuresCardState extends State<MeasuresCard> {
                   onPressed: () => setState(() => adding = true),
                 ),
               ),
+              info,
+              gear,
             ],
           ),
           // After 7 days without measuring (the reminder can be turned off).
@@ -448,23 +446,6 @@ class _MeasuresCardState extends State<MeasuresCard> {
                 ),
               ),
             ),
-          Row(
-            children: [
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: _Segment(
-                    options: [l('measuresBasic'), l('measuresFull')],
-                    selected: full ? 1 : 0,
-                    onSelect: (i) => scope.saveMeasureFull(i == 1),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 6),
-              Expanded(child: bodyChip),
-            ],
-          ),
           _Tiles(
             children: [
               for (final site in sites)
@@ -932,58 +913,6 @@ class _InputTile extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Segment extends StatelessWidget {
-  final List<String> options;
-  final int selected;
-  final ValueChanged<int> onSelect;
-  const _Segment({
-    required this.options,
-    required this.selected,
-    required this.onSelect,
-  });
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(3),
-    decoration: BoxDecoration(
-      color: context.tf.soft,
-      borderRadius: BorderRadius.circular(99),
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final (i, o) in options.indexed)
-          Semantics(
-            button: true,
-            selected: i == selected,
-            child: GestureDetector(
-              onTap: () => onSelect(i),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                constraints: const BoxConstraints(minHeight: 36),
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: i == selected ? context.tf.primary : null,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-                child: Text(
-                  o,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w800,
-                    color: i == selected
-                        ? context.tf.onPrimary
-                        : context.tf.primary,
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
-    ),
-  );
 }
 
 class _PickBody extends StatelessWidget {

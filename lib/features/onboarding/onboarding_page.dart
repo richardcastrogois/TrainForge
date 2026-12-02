@@ -1014,26 +1014,35 @@ class _RulerState extends State<_Ruler> {
                 icon: Icon(Icons.remove, semanticLabel: widget.less),
               ),
               const SizedBox(width: 16),
-              ExcludeSemantics(
-                child: ValueListenableBuilder<int>(
-                  valueListenable: shown,
-                  builder: (context, value, _) => Text.rich(
-                    TextSpan(
-                      text: '$value',
-                      style: const TextStyle(
-                        fontSize: 64,
-                        fontWeight: FontWeight.w700,
-                        color: TrainForgeTheme.ink,
-                      ),
-                      children: [
+              // The number takes the free space and the buttons stay put:
+              // "1" is narrower than "8", so a sized-to-text number used to
+              // push the − / + around as the value changed.
+              Expanded(
+                child: ExcludeSemantics(
+                  child: ValueListenableBuilder<int>(
+                    valueListenable: shown,
+                    builder: (context, value, _) => FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text.rich(
                         TextSpan(
-                          text: ' ${widget.unit}',
+                          text: '$value',
                           style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w500,
+                            fontSize: 64,
+                            fontWeight: FontWeight.w700,
+                            color: TrainForgeTheme.ink,
+                            fontFeatures: [FontFeature.tabularFigures()],
                           ),
+                          children: [
+                            TextSpan(
+                              text: ' ${widget.unit}',
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),

@@ -326,7 +326,9 @@ Future<void> showTopMenu(
             constraints: const BoxConstraints(maxWidth: 280),
             child: GlassSurface(
               borderRadius: BorderRadius.circular(22),
-              tint: menu.tf.surface.withValues(alpha: .78),
+              // Nearly opaque: at .78 the big greeting showed through the menu
+              // (read as a visual bug on the phone).
+              tint: menu.tf.surface.withValues(alpha: .96),
               blur: 16,
               shadows: const [
                 BoxShadow(
