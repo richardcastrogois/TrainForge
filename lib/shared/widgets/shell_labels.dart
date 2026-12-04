@@ -416,8 +416,7 @@ const _labels = <String, Map<String, String>>{
     'bodyWeekAverage': 'Média desta semana',
     'bmiNeedHeight':
         'Informe sua altura nas primeiras perguntas para ver o IMC.',
-    'bmiNeedWaist':
-        'O IMC aparece quando você medir a cintura. Só com o peso ele não separa gordura de músculo; com a cintura, mostra melhor onde está a gordura (Lancet 2025).',
+    'bmiNeedWaist': 'O IMC aparece quando você medir a cintura.',
     'bmiNeedWaistShort': 'Meça a cintura para ver o IMC',
     'bmiNeedHeightShort': 'Informe a altura para ver o IMC',
     'weighReminder': 'Lembrete semanal',
@@ -432,8 +431,77 @@ const _labels = <String, Map<String, String>>{
     'bmi_normal': 'Peso normal',
     'bmi_over': 'Sobrepeso',
     'bmi_obese': 'Obesidade',
-    'bmiNote':
-        'Peso ÷ altura². Faixas da OMS para adultos. O IMC é uma triagem, não um diagnóstico: junto com a cintura mostra melhor onde está a gordura (Lancet 2025). Não vale para menores de 18, gestantes e quem tem muita massa muscular.',
+    'bmiNoteShort': 'Uma triagem, não um diagnóstico.',
+    'guest_today_tag': "Hoje",
+    'guest_today_title': "O seu dia inteiro numa tela.",
+    'guest_today_body':
+        "Comida, água e treino num anel só. Você vê na hora o que falta.",
+    'guest_today_r1': "Café da manhã registrado",
+    'guest_today_r2': "1,2 de 2,1 L de água",
+    'guest_today_r3': "Treino de 25 min feito",
+    'guest_food_tag': "Alimentação",
+    'guest_food_title': "Comida de verdade, do Brasil.",
+    'guest_food_body':
+        "Mais de 57 mil alimentos da TACO e do Open Food Facts, com fotos reais e funcionando sem internet.",
+    'guest_food_r1': "Arroz branco cozido · 100 g",
+    'guest_food_r2': "Feijão carioca cozido · 80 g",
+    'guest_food_r3': "Couve refogada · 50 g",
+    'guest_food_total': "no prato, somado na hora",
+    'guest_training_tag': "Treino",
+    'guest_training_title': "Treino de quem é da área.",
+    'guest_training_body':
+        "Nada gerado por IA. Cada sessão mostra quem a criou e para que serve.",
+    'guest_training_place': "Em casa · iniciante",
+    'guest_training_card': "Sessão de exemplo",
+    'guest_training_source': "Autor e fonte de cada sessão no app",
+    'guest_training_r1': "Em casa",
+    'guest_training_r2': "Ao ar livre",
+    'guest_training_r3': "Na academia",
+    'guest_you_tag': "Do seu jeito",
+    'guest_you_title': "O app se ajusta a você.",
+    'guest_you_body': "Responda só o que quiser. Tudo fica no seu celular.",
+    'guest_you_chips':
+        "Seu nome e pronomes|Vegetariano|Vegano|Halal|Kosher|Sem porco|Jejum do Ramadã|Quaresma|Meu horário de jejum|Faixas do IMC pela origem|Prefiro não dizer",
+    'guest_trust_tag': "Confiança",
+    'guest_trust_title': "Feito para durar.",
+    'guest_trust_body':
+        "Funciona sem internet, mostra de onde vem cada número e deixa os seus dados com você.",
+    'guest_trust_r1': "Funciona sem internet",
+    'guest_trust_r2': "Cada número com a fonte",
+    'guest_trust_r3': "Exporte ou apague seus dados",
+    'guest_trust_r4': "Português, inglês e espanhol",
+    'tourNext': "Próximo",
+    'tourStart': "Começar",
+    'tourSkip': "Pular",
+    'tourBack': "Voltar",
+    'tourReplay': "Ver o tour do app",
+    'tour1Title': "Este é o seu dia",
+    'tour1Body':
+        "Aqui ficam os primeiros passos e o treino de hoje. Depois do primeiro registro, aparece o resumo do dia.",
+    'tour2Title': "O + registra tudo",
+    'tour2Body': "Refeição, água, peso ou treino: um toque, de qualquer tela.",
+    'tour3Title': "Alimentação",
+    'tour3Body':
+        "Refeições e água do dia. Busque, fale ou tire uma foto; a base de alimentos funciona sem internet.",
+    'tour4Title': "Treino",
+    'tour4Body':
+        "Diga onde e como você treina. Cada sessão mostra quem a criou.",
+    'tour5Title': "Evolução",
+    'tour5Body':
+        "Pese-se e meça a cintura: o peso define as metas e a cintura mostra o IMC.",
+    'tour6Title': "Tudo sobre você",
+    'tour6Body':
+        "No perfil ficam o seu jeito de comer, a privacidade e este tour, para ver de novo.",
+    'learnMore': 'Saiba mais',
+    'bmiAboutTitle': 'Sobre o IMC',
+    'bmiAboutWhat':
+        'O IMC é o peso dividido pela altura ao quadrado. Serve para triagem: indica quando vale olhar com mais cuidado, mas não diz se você está saudável.',
+    'bmiAboutWaist':
+        'Só com o peso, o IMC não separa gordura de músculo. Junto com a cintura, mostra melhor onde está a gordura; por isso ele aparece depois da medida da cintura.',
+    'bmiAboutNotFor':
+        'Não vale para menores de 18 anos, gestantes e quem tem muita massa muscular.',
+    'bmiAboutSource':
+        'Faixas da OMS para adultos, ajustadas pela origem quando você informa. Comissão do Lancet sobre obesidade clínica (2025).',
     'weighQuestion': 'Quanto você pesa?',
     'weighLess': 'Menos 0,1 kg',
     'weighMore': 'Mais 0,1 kg',
@@ -992,8 +1060,7 @@ const _labels = <String, Map<String, String>>{
     'bodyInWeeks': 'in {n} weeks',
     'bodyWeekAverage': 'This week\'s average',
     'bmiNeedHeight': 'Add your height in the first questions to see your BMI.',
-    'bmiNeedWaist':
-        'Your BMI shows once you measure your waist. Weight alone does not tell fat from muscle; with the waist it shows better where fat is (Lancet 2025).',
+    'bmiNeedWaist': 'Your BMI shows once you measure your waist.',
     'bmiNeedWaistShort': 'Measure your waist to see your BMI',
     'bmiNeedHeightShort': 'Add your height to see your BMI',
     'weighReminder': 'Weekly reminder',
@@ -1008,8 +1075,76 @@ const _labels = <String, Map<String, String>>{
     'bmi_normal': 'Normal weight',
     'bmi_over': 'Overweight',
     'bmi_obese': 'Obesity',
-    'bmiNote':
-        'Weight ÷ height². WHO bands for adults. BMI is screening, not a diagnosis: with your waist it shows better where fat is (Lancet 2025). Not for under-18s, pregnancy or very muscular bodies.',
+    'bmiNoteShort': 'A screening, not a diagnosis.',
+    'guest_today_tag': "Today",
+    'guest_today_title': "Your whole day on one screen.",
+    'guest_today_body':
+        "Food, water and workout in one ring. You see at once what is missing.",
+    'guest_today_r1': "Breakfast logged",
+    'guest_today_r2': "1.2 of 2.1 L of water",
+    'guest_today_r3': "25 min workout done",
+    'guest_food_tag': "Food",
+    'guest_food_title': "Real food, from Brazil.",
+    'guest_food_body':
+        "Over 57 thousand foods from TACO and Open Food Facts, with real photos, working offline.",
+    'guest_food_r1': "Cooked white rice · 100 g",
+    'guest_food_r2': "Cooked pinto beans · 80 g",
+    'guest_food_r3': "Sautéed kale · 50 g",
+    'guest_food_total': "on the plate, added up at once",
+    'guest_training_tag': "Workouts",
+    'guest_training_title': "Workouts by people in the field.",
+    'guest_training_body':
+        "Nothing made by AI. Each session shows who made it and what it is for.",
+    'guest_training_place': "At home · beginner",
+    'guest_training_card': "Sample session",
+    'guest_training_source': "Author and source of each session in the app",
+    'guest_training_r1': "At home",
+    'guest_training_r2': "Outdoors",
+    'guest_training_r3': "At the gym",
+    'guest_you_tag': "Your way",
+    'guest_you_title': "The app fits you.",
+    'guest_you_body': "Answer only what you want. It all stays on your phone.",
+    'guest_you_chips':
+        "Your name and pronouns|Vegetarian|Vegan|Halal|Kosher|No pork|Ramadan fast|Lent|My own fast|BMI bands by origin|Prefer not to say",
+    'guest_trust_tag': "Trust",
+    'guest_trust_title': "Made to last.",
+    'guest_trust_body':
+        "Works offline, shows where every number comes from and keeps your data with you.",
+    'guest_trust_r1': "Works offline",
+    'guest_trust_r2': "Every number with its source",
+    'guest_trust_r3': "Export or delete your data",
+    'guest_trust_r4': "Portuguese, English and Spanish",
+    'tourNext': "Next",
+    'tourStart': "Start",
+    'tourSkip': "Skip",
+    'tourBack': "Back",
+    'tourReplay': "See the app tour",
+    'tour1Title': "This is your day",
+    'tour1Body':
+        "Your first steps and today’s workout live here. After your first entry, the day summary shows up.",
+    'tour2Title': "The + logs everything",
+    'tour2Body': "Meal, water, weight or workout: one tap, from any screen.",
+    'tour3Title': "Food",
+    'tour3Body':
+        "Today’s meals and water. Search, speak or take a photo; the food base works offline.",
+    'tour4Title': "Workouts",
+    'tour4Body':
+        "Tell where and how you train. Each session shows who made it.",
+    'tour5Title': "Progress",
+    'tour5Body':
+        "Weigh in and measure your waist: weight sets your goals and the waist unlocks BMI.",
+    'tour6Title': "All about you",
+    'tour6Body':
+        "Your eating style, privacy and this tour live in your profile.",
+    'learnMore': 'Learn more',
+    'bmiAboutTitle': 'About BMI',
+    'bmiAboutWhat':
+        'BMI is weight divided by height squared. It is a screening: it shows when a closer look is worth it, but it does not say whether you are healthy.',
+    'bmiAboutWaist':
+        'Weight alone does not tell fat from muscle. With your waist it shows better where fat is, so it appears after you measure your waist.',
+    'bmiAboutNotFor': 'Not for under-18s, pregnancy or very muscular bodies.',
+    'bmiAboutSource':
+        'WHO bands for adults, adjusted by origin when you share it. Lancet commission on clinical obesity (2025).',
     'weighQuestion': 'How much do you weigh?',
     'weighLess': 'Minus 0.1 kg',
     'weighMore': 'Plus 0.1 kg',
@@ -1563,8 +1698,7 @@ const _labels = <String, Map<String, String>>{
     'bodyWeekAverage': 'Media de esta semana',
     'bmiNeedHeight':
         'Indica tu altura en las primeras preguntas para ver el IMC.',
-    'bmiNeedWaist':
-        'El IMC aparece cuando midas la cintura. Solo con el peso no distingue grasa de músculo; con la cintura muestra mejor dónde está la grasa (Lancet 2025).',
+    'bmiNeedWaist': 'El IMC aparece cuando midas la cintura.',
     'bmiNeedWaistShort': 'Mide la cintura para ver el IMC',
     'bmiNeedHeightShort': 'Indica la altura para ver el IMC',
     'weighReminder': 'Recordatorio semanal',
@@ -1579,8 +1713,77 @@ const _labels = <String, Map<String, String>>{
     'bmi_normal': 'Peso normal',
     'bmi_over': 'Sobrepeso',
     'bmi_obese': 'Obesidad',
-    'bmiNote':
-        'Peso ÷ altura². Rangos de la OMS para adultos. El IMC es un cribado, no un diagnóstico: con la cintura muestra mejor dónde está la grasa (Lancet 2025). No vale para menores de 18, embarazo ni cuerpos muy musculosos.',
+    'bmiNoteShort': 'Un cribado, no un diagnóstico.',
+    'guest_today_tag': "Hoy",
+    'guest_today_title': "Todo tu día en una pantalla.",
+    'guest_today_body':
+        "Comida, agua y entrenamiento en un solo anillo. Ves al momento lo que falta.",
+    'guest_today_r1': "Desayuno registrado",
+    'guest_today_r2': "1,2 de 2,1 L de agua",
+    'guest_today_r3': "Entrenamiento de 25 min hecho",
+    'guest_food_tag': "Alimentación",
+    'guest_food_title': "Comida de verdad, de Brasil.",
+    'guest_food_body':
+        "Más de 57 mil alimentos de TACO y Open Food Facts, con fotos reales y sin internet.",
+    'guest_food_r1': "Arroz blanco cocido · 100 g",
+    'guest_food_r2': "Frijol pinto cocido · 80 g",
+    'guest_food_r3': "Col rehogada · 50 g",
+    'guest_food_total': "en el plato, sumado al momento",
+    'guest_training_tag': "Entrenamiento",
+    'guest_training_title': "Entrenamiento de quien sabe.",
+    'guest_training_body':
+        "Nada generado por IA. Cada sesión muestra quién la creó y para qué sirve.",
+    'guest_training_place': "En casa · principiante",
+    'guest_training_card': "Sesión de ejemplo",
+    'guest_training_source': "Autor y fuente de cada sesión en la app",
+    'guest_training_r1': "En casa",
+    'guest_training_r2': "Al aire libre",
+    'guest_training_r3': "En el gimnasio",
+    'guest_you_tag': "A tu manera",
+    'guest_you_title': "La app se adapta a ti.",
+    'guest_you_body': "Responde solo lo que quieras. Todo queda en tu móvil.",
+    'guest_you_chips':
+        "Tu nombre y pronombres|Vegetariano|Vegano|Halal|Kosher|Sin cerdo|Ayuno de Ramadán|Cuaresma|Mi horario de ayuno|Rangos de IMC por origen|Prefiero no decirlo",
+    'guest_trust_tag': "Confianza",
+    'guest_trust_title': "Hecha para durar.",
+    'guest_trust_body':
+        "Funciona sin internet, muestra de dónde viene cada número y deja tus datos contigo.",
+    'guest_trust_r1': "Funciona sin internet",
+    'guest_trust_r2': "Cada número con su fuente",
+    'guest_trust_r3': "Exporta o borra tus datos",
+    'guest_trust_r4': "Portugués, inglés y español",
+    'tourNext': "Siguiente",
+    'tourStart': "Empezar",
+    'tourSkip': "Saltar",
+    'tourBack': "Volver",
+    'tourReplay': "Ver el tour de la app",
+    'tour1Title': "Este es tu día",
+    'tour1Body':
+        "Aquí están los primeros pasos y el entrenamiento de hoy. Tras el primer registro aparece el resumen del día.",
+    'tour2Title': "El + lo registra todo",
+    'tour2Body':
+        "Comida, agua, peso o entrenamiento: un toque, desde cualquier pantalla.",
+    'tour3Title': "Alimentación",
+    'tour3Body':
+        "Comidas y agua del día. Busca, habla o haz una foto; la base de alimentos funciona sin internet.",
+    'tour4Title': "Entrenamiento",
+    'tour4Body': "Di dónde y cómo entrenas. Cada sesión muestra quién la creó.",
+    'tour5Title': "Evolución",
+    'tour5Body':
+        "Pésate y mide la cintura: el peso define las metas y la cintura muestra el IMC.",
+    'tour6Title': "Todo sobre ti",
+    'tour6Body':
+        "En el perfil están tu forma de comer, la privacidad y este tour.",
+    'learnMore': 'Saber más',
+    'bmiAboutTitle': 'Sobre el IMC',
+    'bmiAboutWhat':
+        'El IMC es el peso dividido por la altura al cuadrado. Es un cribado: indica cuándo vale la pena mirar con más cuidado, pero no dice si estás sano.',
+    'bmiAboutWaist':
+        'Solo con el peso no distingue grasa de músculo. Con la cintura muestra mejor dónde está la grasa; por eso aparece después de medir la cintura.',
+    'bmiAboutNotFor':
+        'No vale para menores de 18, embarazo ni cuerpos muy musculosos.',
+    'bmiAboutSource':
+        'Rangos de la OMS para adultos, ajustados por el origen cuando lo indicas. Comisión de The Lancet sobre obesidad clínica (2025).',
     'weighQuestion': '¿Cuánto pesas?',
     'weighLess': 'Menos 0,1 kg',
     'weighMore': 'Más 0,1 kg',

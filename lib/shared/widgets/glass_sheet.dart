@@ -339,7 +339,8 @@ Future<void> showTopMenu(
               ],
               child: Material(
                 type: MaterialType.transparency,
-                child: Padding(
+                // Scrolls on small phones with large text instead of overflowing.
+                child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

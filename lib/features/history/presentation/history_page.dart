@@ -1,3 +1,5 @@
+import 'package:trainforge/core/l10n/localized_context.dart';
+import 'package:trainforge/shared/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:trainforge/core/theme/trainforge_theme.dart';
@@ -203,8 +205,14 @@ class _HistoryPageState extends State<HistoryPage> {
                   now: widget.now(),
                 ),
                 HistoryTab.measures => const MeasuresHistoryView(),
-                HistoryTab.water => _water(context),
-                HistoryTab.energy => _energy(context),
+                HistoryTab.water => SkeletonFadeIn(
+                  key: ValueKey(food != null),
+                  child: _water(context),
+                ),
+                HistoryTab.energy => SkeletonFadeIn(
+                  key: ValueKey(food != null),
+                  child: _energy(context),
+                ),
                 HistoryTab.workouts => _workouts(context),
               },
             ),
@@ -250,9 +258,13 @@ class _HistoryPageState extends State<HistoryPage> {
         .replaceAll('{m}', _beforeName);
   }
 
-  Widget _loading() => const Padding(
-    padding: EdgeInsets.symmetric(vertical: 40),
-    child: Center(child: CircularProgressIndicator()),
+  Widget _loading() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 16),
+    child: SkeletonPage(
+      label: context.l10n.loadingDayRecords,
+      cards: 2,
+      title: false,
+    ),
   );
 
   Widget _water(BuildContext context) {
@@ -353,10 +365,7 @@ class _HistoryPageState extends State<HistoryPage> {
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
                 if (dayItems == null)
-                  const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Center(child: CircularProgressIndicator()),
-                  )
+                  SkeletonList(label: context.l10n.loadingRecords, rows: 2)
                 else if (water.isEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),

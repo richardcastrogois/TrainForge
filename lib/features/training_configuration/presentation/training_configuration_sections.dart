@@ -1,3 +1,4 @@
+import 'package:trainforge/shared/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
@@ -222,7 +223,7 @@ class TrainingConfigurationSections extends StatelessWidget {
                 onChanged: controller.search,
               ),
               if (controller.optionsLoading)
-                AppProgress(label: context.l10n.loadingQuery)
+                SkeletonList(label: context.l10n.loadingQuery, rows: 3)
               else if (controller.options.isEmpty &&
                   controller.optionsError == null)
                 Text(context.l10n.configNoResources),

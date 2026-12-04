@@ -1,3 +1,5 @@
+import 'package:trainforge/core/l10n/localized_context.dart';
+import 'package:trainforge/shared/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/motion/app_motion.dart';
@@ -345,7 +347,10 @@ class LegalDocumentPage extends StatelessWidget {
           return Center(child: Text(legalLabel(context, 'readError')));
         }
         if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: SkeletonText(label: context.l10n.loading, lines: 12),
+          );
         }
         return AppAppear(
           child: SelectionArea(

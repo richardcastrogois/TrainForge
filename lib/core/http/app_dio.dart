@@ -1,3 +1,4 @@
+import 'package:trainforge/core/log/dev_slow_load.dart';
 import 'package:dio/dio.dart';
 import 'package:trainforge/core/config/app_config.dart';
 import 'package:trainforge/core/log/app_logger.dart';
@@ -33,6 +34,7 @@ class AppDio {
       InterceptorsWrapper(
         onRequest: (options, handler) async {
           try {
+            if (options.method == 'GET') await devSlowLoad();
             if (baseUrl == null) AppConfig.validate();
             if (options.uri.origin != Uri.parse(dio.options.baseUrl).origin) {
               throw StateError('Unexpected API origin');

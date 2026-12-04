@@ -3,6 +3,8 @@ import 'package:trainforge/shared/widgets/quick_settings.dart';
 import 'package:trainforge/features/nutrition/presentation/energy_views.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/scoped_route.dart';
+import 'package:trainforge/core/l10n/localized_context.dart';
+import 'package:trainforge/shared/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/food_reference/presentation/food_labels.dart';
@@ -235,23 +237,25 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
           ],
           const SizedBox(height: 14),
           if (saved == null)
-            const Center(child: CircularProgressIndicator())
+            SkeletonList(label: context.l10n.loadingNutrition, rows: 4)
           else ...[
             for (final kind in kinds) ...[
-              _MealRow(
-                icon: _icons[kind]!,
-                name: l('meal_$kind'),
-                status: done[kind] == null
-                    ? [
-                        l('mealRecord'),
-                        ?mealEstimate(context, kind, energy, profile, kinds),
-                      ].join(' · ')
-                    : '${time(done[kind]!.at)}'
-                          '${done[kind]!.kcal == null ? '' : ' · ${done[kind]!.kcal!.round()} kcal'}',
-                done: done[kind] != null,
-                onTap: done[kind] == null
-                    ? () => record(kind)
-                    : widget.openDiary,
+              SkeletonFadeIn(
+                child: _MealRow(
+                  icon: _icons[kind]!,
+                  name: l('meal_$kind'),
+                  status: done[kind] == null
+                      ? [
+                          l('mealRecord'),
+                          ?mealEstimate(context, kind, energy, profile, kinds),
+                        ].join(' · ')
+                      : '${time(done[kind]!.at)}'
+                            '${done[kind]!.kcal == null ? '' : ' · ${done[kind]!.kcal!.round()} kcal'}',
+                  done: done[kind] != null,
+                  onTap: done[kind] == null
+                      ? () => record(kind)
+                      : widget.openDiary,
+                ),
               ),
               const SizedBox(height: 8),
             ],

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:trainforge/shared/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/shared/widgets/app_loading.dart';
@@ -228,7 +229,10 @@ class _ActivityPageState extends State<ActivityPage>
       ),
       if (widget.intro != '')
         Text(widget.intro ?? context.l10n.activitySessionIntro),
-      if (controller.loading) AppProgress(label: context.l10n.loadingRecords),
+      if (controller.loading)
+        value == null
+            ? SkeletonList(label: context.l10n.loadingRecords, rows: 3)
+            : AppProgress(label: context.l10n.loadingRecords),
       if (controller.feedback != null) feedback(),
       if (value != null && widget.header != null) widget.header!(value),
       if (value != null &&
@@ -476,7 +480,7 @@ class _ActivityPageState extends State<ActivityPage>
         ? feedRows()
         : [...detailHeader(detail), ...itemRows(detail)];
     if (controller.detailLoading) {
-      rows.insert(0, AppProgress(label: context.l10n.loadingDetail));
+      rows.insert(0, SkeletonList(label: context.l10n.loadingDetail, rows: 3));
     }
     return RefreshIndicator(
       // The spinner appears below the floating header.

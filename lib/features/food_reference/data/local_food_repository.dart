@@ -1,3 +1,4 @@
+import 'package:trainforge/core/log/dev_slow_load.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -72,6 +73,7 @@ class LocalFoodRepository
   }
 
   Future<Map<String, dynamic>> foodJson(String id, String version) async {
+    await devSlowLoad();
     final db = await open();
     final rows = await db.rawQuery(
       'SELECT f.*, s.name AS source_name, s.publisher, s.url, '
@@ -182,6 +184,7 @@ class LocalFoodRepository
     String? cursor,
     String? locale,
   ) async {
+    await devSlowLoad();
     if (locale != null && !foodNameLocales.contains(locale)) {
       throw const FormatException('Invalid content locale');
     }
@@ -197,9 +200,7 @@ class LocalFoodRepository
     // syntaxes. With " AND ", the standard syntax (the phone's SQLite) reads
     // AND as a word to find, so every name with two or more words found
     // nothing (the meal plan showed "Não encontrado no catálogo").
-    final search = tokens.isEmpty
-        ? ''
-        : tokens.map((t) => '"$t"*').join(' ');
+    final search = tokens.isEmpty ? '' : tokens.map((t) => '"$t"*').join(' ');
     final effectiveSource = source.isEmpty && search.isEmpty
         ? 'AL-TACO'
         : source;

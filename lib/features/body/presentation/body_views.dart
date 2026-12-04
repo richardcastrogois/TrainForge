@@ -20,6 +20,7 @@ import 'package:trainforge/features/history/presentation/month_widgets.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 import 'package:trainforge/shared/widgets/main_action.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
 
@@ -647,10 +648,9 @@ class _BodyPageState extends State<BodyPage> {
           ] else if (last != null) ...[
             const SizedBox(height: 12),
             _Panel(
-              child: Text(
-                l(profile?.heightCm == null ? 'bmiNeedHeight' : 'bmiNeedWaist'),
-                style: muted,
-              ),
+              child: profile?.heightCm == null
+                  ? Text(l('bmiNeedHeight'), style: muted)
+                  : _BmiShortNote(text: l('bmiNeedWaist')),
             ),
           ],
           // The origin question until answered; then it lives in ⚙️.
@@ -1077,14 +1077,60 @@ class _BmiBlock extends StatelessWidget {
             );
           },
         ),
-        Text(
-          l('bmiNote'),
-          style: TextStyle(fontSize: 11.5, color: context.tf.muted),
+        _BmiShortNote(text: l('bmiNoteShort')),
+      ],
+    );
+  }
+}
+
+/// One short line about the BMI with "Saiba mais", which opens the full
+/// explanation (what it is, who it does not fit, sources) in a sheet.
+class _BmiShortNote extends StatelessWidget {
+  final String text;
+  const _BmiShortNote({required this.text});
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(fontSize: 11.5, color: context.tf.muted),
+          ),
+        ),
+        TextButton(
+          style: TextButton.styleFrom(
+            visualDensity: VisualDensity.compact,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+          ),
+          onPressed: () => showBmiAbout(context),
+          child: Text(l('learnMore')),
         ),
       ],
     );
   }
 }
+
+/// The full BMI explanation, as notes (💡 / ⚠️ / 📚).
+Future<void> showBmiAbout(BuildContext context) => showQuickSettings(
+  context,
+  title: shellLabel(context, 'bmiAboutTitle'),
+  rows: (sheet) {
+    String l(String k) => shellLabel(sheet, k);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 10,
+      children: [
+        Text(l('bmiAboutWhat')),
+        InfoNote(kind: NoteKind.tip, body: l('bmiAboutWaist')),
+        InfoNote(kind: NoteKind.warning, body: l('bmiAboutNotFor')),
+        InfoNote(kind: NoteKind.source, body: l('bmiAboutSource')),
+      ],
+    );
+  },
+);
 
 /// A weight that counts to its value with one decimal.
 class _KgCount extends StatelessWidget {

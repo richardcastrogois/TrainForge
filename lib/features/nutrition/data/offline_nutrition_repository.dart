@@ -1,3 +1,4 @@
+import 'package:trainforge/core/log/dev_slow_load.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -160,6 +161,7 @@ class OfflineNutritionRepository extends ChangeNotifier
 
   @override
   Future<NutritionPageData> foods({String q = '', String? cursor}) async {
+    await devSlowLoad();
     final offset = cursor == null ? 0 : int.tryParse(cursor);
     if (offset == null || offset < 0) {
       throw const FormatException('Invalid cursor');
@@ -480,6 +482,7 @@ class OfflineNutritionRepository extends ChangeNotifier
 
   @override
   Future<Map<String, DiaryDay>> diaryDays(List<(String, String)> days) async {
+    await devSlowLoad();
     // One read of the diary; each entry's time is parsed once and sorted
     // into its local day once per time zone asked for.
     final entries = await store.resources('entry');
@@ -622,6 +625,7 @@ class OfflineNutritionRepository extends ChangeNotifier
 
   @override
   Future<ConfirmedMeal> meal(String id, {required String locale}) async {
+    await devSlowLoad();
     final value = await store.resource('meal', id);
     if (value == null) throw StateError('Meal unavailable');
     final entries = <Json>[];

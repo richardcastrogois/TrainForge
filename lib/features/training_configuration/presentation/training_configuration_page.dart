@@ -1,3 +1,4 @@
+import 'package:trainforge/shared/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
@@ -222,7 +223,11 @@ class _TrainingConfigurationPageState extends State<TrainingConfigurationPage>
                   subtitle: context.l10n.trainingConfigIntro,
                 ),
                 if (c.loading)
-                  AppProgress(label: context.l10n.loadingQuery)
+                  SkeletonPage(
+                    label: context.l10n.loadingQuery,
+                    cards: 2,
+                    title: false,
+                  )
                 else if (!c.ready)
                   FlowStatus(
                     title: context.l10n.queryUnavailable,

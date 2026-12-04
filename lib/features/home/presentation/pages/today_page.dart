@@ -135,17 +135,24 @@ class _TodayPageState extends State<TodayPage> with WidgetsBindingObserver {
           children: [
             // First use: three steps with a progress ring, then the
             // training card at its usual size (the step carries the button).
+            // The first card is what the app tour points at first.
             if (first)
-              FirstStepsCard(
-                answered:
-                    (answers?.places.isNotEmpty ?? false) &&
-                    answers?.confidence != null,
-                answer: () => completeAnswers(context, scope),
-                recordMeal: widget.openNutrition,
+              KeyedSubtree(
+                key: const ValueKey('tour-today'),
+                child: FirstStepsCard(
+                  answered:
+                      (answers?.places.isNotEmpty ?? false) &&
+                      answers?.confidence != null,
+                  answer: () => completeAnswers(context, scope),
+                  recordMeal: widget.openNutrition,
+                ),
               ),
-            TrainingHeroCard(
-              profile: answers,
-              completeAnswers: () => completeAnswers(context, scope),
+            KeyedSubtree(
+              key: ValueKey(first ? 'today-training' : 'tour-today'),
+              child: TrainingHeroCard(
+                profile: answers,
+                completeAnswers: () => completeAnswers(context, scope),
+              ),
             ),
             // Week strip and day numbers only once there is something recorded.
             if (hasRecords) ...[
@@ -179,10 +186,9 @@ class _TodayPageState extends State<TodayPage> with WidgetsBindingObserver {
                   context.l10n.yourDay,
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                 ),
-              if (controller.loading) ...[
-                AppMetricSkeleton(label: context.l10n.loadingDayData),
-                AppProgress(label: context.l10n.loadingDayRecords),
-              ] else if (controller.failed)
+              if (controller.loading)
+                AppMetricSkeleton(label: context.l10n.loadingDayData)
+              else if (controller.failed)
                 FigmaSection(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,

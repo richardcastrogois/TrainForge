@@ -11,6 +11,7 @@ import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
 import 'package:trainforge/shared/widgets/app_loading.dart';
 import 'package:trainforge/features/catalog/presentation/catalog_controller.dart';
+import 'package:trainforge/shared/widgets/spotlight_tour.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/features/body/presentation/weigh_icon.dart';
@@ -129,6 +130,29 @@ class _ProductShellState extends State<ProductShell>
     perfMark('shell:init');
     if (widget.pageBuilder == null) perfSpan('daily.load', daily.load);
     _googlePhoto();
+    if (widget.pageBuilder == null) _firstTour();
+  }
+
+  /// The spotlight tour of the main screen, once per account.
+  bool touring = false;
+  Future<void> _firstTour() async {
+    if (!await SpotlightTour.pending(accountId)) return;
+    // Let the first page and the opening settle before darkening it.
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    if (mounted) startTour();
+  }
+
+  void startTour() {
+    if (adding) closeAdd();
+    if (selected != TrainForgeDestination.today) {
+      select(TrainForgeDestination.today);
+    }
+    setState(() => touring = true);
+  }
+
+  void endTour() {
+    setState(() => touring = false);
+    SpotlightTour.markSeen(accountId);
   }
 
   /// Accounts that signed in before pictures were kept get the Google one
@@ -394,6 +418,7 @@ class _ProductShellState extends State<ProductShell>
       ),
       items: [
         TopMenuItem(Icons.tune, l('profileSettings'), openAccount),
+        TopMenuItem(Icons.explore_outlined, l('tourReplay'), startTour),
         TopMenuItem(Icons.logout, l('signOut'), widget.controller.logout),
       ],
     );
@@ -603,6 +628,13 @@ class _ProductShellState extends State<ProductShell>
                                 ),
                               ),
                             ),
+                            if (touring)
+                              Positioned.fill(
+                                child: SpotlightTour(
+                                  root: context,
+                                  onDone: endTour,
+                                ),
+                              ),
                           ],
                         ),
                       ),

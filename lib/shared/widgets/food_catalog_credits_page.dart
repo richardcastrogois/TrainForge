@@ -1,3 +1,4 @@
+import 'package:trainforge/shared/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -72,7 +73,10 @@ class _FoodCatalogCreditsPageState extends State<FoodCatalogCreditsPage> {
                       'Créditos no disponibles en esta instalación.',
                     ),
                   )
-                : const CircularProgressIndicator(),
+                : Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: SkeletonText(label: context.l10n.loading),
+                  ),
           );
         }
         final data = snapshot.data!;

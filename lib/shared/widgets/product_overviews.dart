@@ -1,9 +1,9 @@
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
-import 'package:trainforge/shared/widgets/app_loading.dart';
 import 'package:trainforge/features/home/presentation/pages/today_page.dart';
 import 'package:flutter/foundation.dart';
+import 'package:trainforge/shared/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/features/nutrition/presentation/daily_summary_controller.dart';
@@ -100,7 +100,11 @@ class DailyOverview extends StatelessWidget {
             // Only the first read shows progress: a reload after a tap
             // keeps the board in place (no jump or flash).
             if (controller.loading && controller.summary == null)
-              AppProgress(label: context.l10n.loadingDayRecords),
+              SkeletonPage(
+                label: context.l10n.loadingDayRecords,
+                cards: 2,
+                title: false,
+              ),
             if (controller.failed) ...[
               Text(state),
               OutlinedButton(

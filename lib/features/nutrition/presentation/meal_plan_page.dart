@@ -1,3 +1,5 @@
+import 'package:trainforge/core/l10n/localized_context.dart';
+import 'package:trainforge/shared/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/shared/widgets/info_note.dart';
 import 'package:trainforge/features/nutrition/presentation/food_thumb.dart';
@@ -281,21 +283,20 @@ class _MealPlanPageState extends State<MealPlanPage> {
                   const SizedBox(height: 12),
                 ],
                 if (loading)
-                  const Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Center(child: CircularProgressIndicator()),
-                  )
+                  SkeletonList(label: context.l10n.loadingNutrition, rows: 4)
                 else
                   for (final (i, r) in rows.indexed) ...[
-                    _FoodRow(
-                      icon: guiaGroupIcons[r.group]!,
-                      taco: r.food?.name ?? r.name,
-                      sourceId: r.food?.sourceId ?? 'AL-TACO',
-                      group: l('guiaGroup_${r.group.name}'),
-                      name: r.food?.displayNameFor(locale) ?? r.name,
-                      note: note(context, r),
-                      fit: FitChip(taco: r.name),
-                      onSwap: () => swap(i),
+                    SkeletonFadeIn(
+                      child: _FoodRow(
+                        icon: guiaGroupIcons[r.group]!,
+                        taco: r.food?.name ?? r.name,
+                        sourceId: r.food?.sourceId ?? 'AL-TACO',
+                        group: l('guiaGroup_${r.group.name}'),
+                        name: r.food?.displayNameFor(locale) ?? r.name,
+                        note: note(context, r),
+                        fit: FitChip(taco: r.name),
+                        onSwap: () => swap(i),
+                      ),
                     ),
                     const SizedBox(height: 8),
                   ],
@@ -569,10 +570,7 @@ class _SwapFoodPageState extends State<SwapFoodPage> {
           ),
           const SizedBox(height: 12),
           if (options == null)
-            const Padding(
-              padding: EdgeInsets.all(24),
-              child: Center(child: CircularProgressIndicator()),
-            )
+            SkeletonList(label: context.l10n.loadingFood, rows: 6)
           else if (options!.isEmpty) ...[
             InfoNote(kind: NoteKind.warning, body: l('planNotLoaded')),
             const SizedBox(height: 8),
