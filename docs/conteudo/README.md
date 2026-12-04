@@ -11,6 +11,8 @@ O TrainForge conserva origem, autoria, versão e direitos por uso. Pesquisa conc
 | Comparação de APIs, datasets e mídia | [Registro único de opções](opcoes-apis-exercicios.md) e [avaliação MoveKit](avaliacao-movekit-2026-10-29.md). |
 | Pesquisa de treinos comprovados por etapa (método de 20/11) | [Protocolo e andamento](pesquisa-treinos/README.md): etapa 1 (idosos), com buscas registradas e matriz de candidatos. |
 | Como integrar as mídias após receber o pacote | [Plano MoveKit para o Claude](plano-integracao-midias-movekit.md): inspeção primeiro, ajustes concretos depois, um exercício completo antes do lote. |
+| Como fazer os vídeos que faltarem no pacote, de graça e no mesmo visual (P59) | [Pesquisa de vídeos gratuitos](pesquisa-videos-exercicios-gratuitos.md). |
+| Alimentos por cultura, religião e origem; fotos de exemplo; visual por identidade (P1/P27) | [Pesquisa de inclusão cultural](pesquisa-inclusao-cultural-alimentacao.md). |
 | A prova original de uma rodada | [Acervo de pesquisa](evidencias/README.md), com ZIP, índice e consulta por caminho antigo. |
 | Uma instrução ou relato anterior à consolidação | [Memória documental e cronologia](../historico/README.md). |
 
