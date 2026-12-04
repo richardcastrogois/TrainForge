@@ -10,11 +10,12 @@ String? foodPhotoAsset(String tacoName, {String sourceId = 'AL-TACO'}) {
   if (sourceId != 'AL-TACO') return null;
   final parts = [for (final p in tacoName.split(',')) p.trim()];
   // A shared photo would mislead here (a glass of milk is not condensed
-  // milk): these keep the icon.
-  if (parts.length > 1 && _noShared.contains('${parts[0]}, ${parts[1]}')) {
-    return null;
-  }
-  for (var n = parts.length; n > 0; n--) {
+  // milk): these use only their own photo, or keep the icon.
+  final minParts =
+      parts.length > 1 && _noShared.contains('${parts[0]}, ${parts[1]}')
+      ? 2
+      : 1;
+  for (var n = parts.length; n >= minParts; n--) {
     final file = foodPhotoFiles[parts.take(n).join(', ')];
     if (file != null) return 'assets/food_photos/$file';
   }

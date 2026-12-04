@@ -176,6 +176,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg"
  },
  {
+  "food": "Arroz carreteiro",
+  "file": "arroz_com_carne.jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arroz_blanco_con_salsa_de_carne_molida.jpg"
+ },
+ {
   "food": "Atemóia",
   "file": "atemoia.jpg",
   "author": "Serge Melki from Indianapolis, USA",
@@ -296,6 +304,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:2024-04-02_Bananada,_01.jpg"
  },
  {
+  "food": "Barreado",
+  "file": "barreado_carne_cozida.jpg",
+  "author": "Missvain",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beef_stew_at_Swiss_Hotel_-_Sarah_Stierch.jpg"
+ },
+ {
   "food": "Batata",
   "file": "batata.jpg",
   "author": "benjgibbs",
@@ -326,6 +342,14 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:French_Fries.JPG"
+ },
+ {
+  "food": "Bebida isotônica",
+  "file": "bebida_isotonica.jpg",
+  "author": "Lucasdmitchell",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Korean_Low_Calorie_Gatorade_(Blue_Bolt_flavor).jpg"
  },
  {
   "food": "Bebida láctea",
@@ -488,6 +512,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Moqueca_de_peixe_e_camarao_(7519822014).jpg"
  },
  {
+  "food": "Cana, aguardente 1",
+  "file": "cachaca.jpg",
+  "author": "Simplus Menegati",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Cacha%C3%A7a_de_Ortigueira,_Paran%C3%A1.1.jpg"
+ },
+ {
   "food": "Cana, caldo de",
   "file": "sugarcane_juice.jpg",
   "author": "RamyaMBA",
@@ -566,6 +598,14 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Cashews_-_Massachusetts.jpg"
+ },
+ {
+  "food": "Castanha-do-Brasil",
+  "file": "castanha_do_brasil.jpg",
+  "author": "Jean Marconi from Brasil",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Brazil_nuts_with_testa.jpg"
  },
  {
   "food": "Catalonha",
@@ -704,6 +744,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Ciruelas_en_alm%C3%ADbar.JPG"
  },
  {
+  "food": "Cocada branca",
+  "file": "cocada_branca.jpg",
+  "author": "Tamorlan",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cocadas-_2011.JPG"
+ },
+ {
   "food": "Coco",
   "file": "coco.jpg",
   "author": "Adesolive",
@@ -840,6 +888,22 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cuscuz_paulista.jpg"
  },
  {
+  "food": "Cuxá, molho",
+  "file": "cuxa_vinagreira.jpg",
+  "author": "Zmu'az4Z",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Roselle_(zobo_leaves).jpg"
+ },
+ {
+  "food": "Dobradinha",
+  "file": "dobradinha_callos.jpg",
+  "author": "Juan Emilio Prades Bel",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Callos_de_ternera.jpg"
+ },
+ {
   "food": "Doce",
   "file": "doce.jpg",
   "author": "Kei Hendry from London, England",
@@ -960,6 +1024,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Black_eyed_peas_food.jpg"
  },
  {
+  "food": "Fermento em pó",
+  "file": "fermento_em_po.jpg",
+  "author": "DrRachT",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Levure_chimique_tunisienne.jpg"
+ },
+ {
   "food": "Figo",
   "file": "figo.jpg",
   "author": "Marie Clémence Feldman",
@@ -1046,6 +1118,14 @@
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:%D8%B3%D9%85%D8%B3%D9%85_%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%89_%D8%A3%D8%AD%D9%85%D8%B1.jpg"
+ },
+ {
+  "food": "Glicose de milho",
+  "file": "glicose_de_milho.jpg",
+  "author": "Malinaccier",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Corn_syrup.jpg"
  },
  {
   "food": "Goiaba",
@@ -1232,6 +1312,22 @@
   "page": "https://commons.wikimedia.org/wiki/File:Card,_food_(AM_1999.143.52.7-2).jpg"
  },
  {
+  "food": "Leite, condensado",
+  "file": "leite_condensado.jpg",
+  "author": "Krassotkin",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Homemade_condensed_milk.jpg"
+ },
+ {
+  "food": "Leite, de coco",
+  "file": "leite_de_coco.jpg",
+  "author": "Miansari66",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Coconut_Milk.JPG"
+ },
+ {
   "food": "Lentilha",
   "file": "lentilha.jpg",
   "author": "L Maule",
@@ -1406,6 +1502,14 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Breakfast_-_bread,_margarine_and_honey.jpg"
+ },
+ {
+  "food": "Maria mole",
+  "file": "maria_mole_coco.jpg",
+  "author": "Vegan Feast Catering",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegan_Toasted_Coconut_Marshmallows_(3601803445).jpg"
  },
  {
   "food": "Marmelada",
@@ -1976,6 +2080,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Parsley_bunches_-_Wellington,_New_Zealand.jpg"
  },
  {
+  "food": "Sarapatel",
+  "file": "sarapatel_sarrabulho.jpg",
+  "author": "Adriao",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Papas_de_sarrabulho_no_Porto.jpg"
+ },
+ {
   "food": "Sardinha",
   "file": "sardinha.jpg",
   "author": "Jos Dielis",
@@ -2190,6 +2302,14 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Vatap%C3%A1.jpg"
+ },
+ {
+  "food": "Virado à paulista",
+  "file": "virado_tutu.jpg",
+  "author": "Emerson Pardo",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tutu_%C3%A0_Mineira_(7080706387).jpg"
  },
  {
   "food": "Yakisoba",
