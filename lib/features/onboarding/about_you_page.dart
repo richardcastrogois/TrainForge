@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:trainforge/features/nutrition/domain/regional_foods.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/features/nutrition/presentation/energy_views.dart';
+import 'package:trainforge/features/body/presentation/body_figure.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/body.dart';
@@ -224,6 +226,18 @@ class AboutYouPage extends StatelessWidget {
         () => showBodyReferenceSheet(context),
       ),
       (
+        '🎨',
+        l('figureTitle'),
+        p?.figureBody == null
+            ? l('aboutNone')
+            : [
+                l('figureBody_${p!.figureBody}'),
+                if (p.figureHair != null) l('figureHair_${p.figureHair}'),
+                if (p.figureAge != null) l('figureAge_${p.figureAge}'),
+              ].join(' · '),
+        () => sheet(const FigurePicker()),
+      ),
+      (
         '🌍',
         l('aboutOrigin'),
         p?.origin == null ? l('aboutNone') : l('origin_${p!.origin}'),
@@ -237,6 +251,18 @@ class AboutYouPage extends StatelessWidget {
             : styles.map((s) => l('style_$s')).join(' · '),
         () => sheet(const EatingStyleCard()),
       ),
+      if (HomeFoodsCard.shown(context))
+        (
+          '🏠',
+          l('homeTitle'),
+          (p?.homeRegions ?? const <String>{}).isEmpty
+              ? l('aboutNone')
+              : [
+                  for (final r in brRegions)
+                    if (p!.homeRegions.contains(r)) l('region_$r'),
+                ].join(' · '),
+          () => sheet(const HomeFoodsCard()),
+        ),
       (
         '🌙',
         l('fastTitle'),

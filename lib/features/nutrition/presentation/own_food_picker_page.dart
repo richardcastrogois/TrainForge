@@ -8,6 +8,8 @@ import '../../food_reference/presentation/food_labels.dart';
 import '../../food_reference/presentation/food_page.dart';
 import '../domain/nutrition.dart';
 import 'nutrition_controller.dart';
+import 'food_thumb.dart';
+import '../data/own_food_photos.dart';
 import 'nutrition_feedback.dart';
 
 /// A selection only. Reuses private read/pagination state and never records intake.
@@ -35,6 +37,9 @@ class _OwnFoodPickerPageState extends State<OwnFoodPickerPage> {
   @override
   void initState() {
     super.initState();
+    OwnFoodPhotos.load().then((_) {
+      if (mounted) setState(() {});
+    });
     controller = NutritionController(
       repository: widget.repository,
       accountId: widget.accountId,
@@ -140,6 +145,7 @@ class _OwnFoodPickerPageState extends State<OwnFoodPickerPage> {
               ),
             for (final raw in controller.foods)
               FlowRecord(
+                leading: OwnFoodThumb(foodId: raw['id'] as String?),
                 title: asFood(raw).displayName,
                 subtitle: asFood(raw).localizedBasis(context),
                 onTap: () => choose(asFood(raw)),

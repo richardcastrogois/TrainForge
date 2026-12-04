@@ -16,6 +16,7 @@ import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/nutrition/presentation/eating_style_cards.dart';
 import 'package:trainforge/features/nutrition/presentation/hydration_card.dart';
 import 'package:trainforge/features/nutrition/presentation/meal_plan_page.dart';
+import 'package:trainforge/features/nutrition/presentation/nutrition_forms.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
 
@@ -211,6 +212,7 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
                 children: [
                   FastingCard(now: widget.now, expanded: true),
                   const EatingStyleCard(expanded: true),
+                  const HomeFoodsCard(),
                   QuickSettingRow(
                     emoji: '⚡',
                     tint: TrainForgeTheme.accent,
@@ -234,6 +236,17 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
           if (profile?.restrictAnswer == null) ...[
             const SizedBox(height: 10),
             const EatingStyleCard(),
+          ],
+          if (widget.diary != null) ...[
+            const SizedBox(height: 10),
+            OwnDishCard(
+              onTap: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => OwnFoodFormPage(repository: widget.diary!),
+                ),
+              ),
+            ),
           ],
           const SizedBox(height: 14),
           if (saved == null)

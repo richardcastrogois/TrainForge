@@ -47,6 +47,7 @@ flutter:
     - assets/food_catalog/
     - assets/food_photos/
     - assets/banners/
+    - assets/body_figure/
     - assets/legal/
     - assets/models/
     - assets/training/

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:trainforge/shared/widgets/quick_settings.dart';
+import 'package:trainforge/features/body/presentation/body_figure.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/measures.dart';
@@ -72,6 +73,10 @@ class BodySilhouette extends StatelessWidget {
   final MeasureSite? focus;
   final double maxHeight;
   final bool labels;
+
+  /// Draws the chosen example person (Sobre você) instead of the plain
+  /// silhouette; the tape lines follow that drawing.
+  final bool figure;
   const BodySilhouette({
     super.key,
     required this.reference,
@@ -80,12 +85,37 @@ class BodySilhouette extends StatelessWidget {
     this.focus,
     this.maxHeight = 250,
     this.labels = true,
+    this.figure = false,
   });
+
+  /// The figure's frame in the 280×250 box: taller than the box so the
+  /// drawing (7%–94% of the frame) fills it like the silhouette.
+  static const _figH = 262.0, _figTop = -14.0;
+  static const _figW = _figH * figureAspect;
+  static const _figLeft = 143 - .53 * _figW;
 
   @override
   Widget build(BuildContext context) {
     final male = reference == 'male';
-    final lines = _lines[male ? 'male' : 'female']!;
+    final look = figure ? FigureLook.of(context, reference: reference) : null;
+    // Every line in box coordinates: x1, x2, y.
+    final lines = look != null
+        ? {
+            for (final e in figureLines[look.body]!.entries)
+              e.key: (
+                _figLeft + e.value.$1 * _figW,
+                _figLeft + e.value.$2 * _figW,
+                _figTop + e.value.$3 * _figH,
+              ),
+          }
+        : {
+            for (final e in _lines[male ? 'male' : 'female']!.entries)
+              e.key: (
+                _bodyX + e.value.$1 * _bodyScale,
+                _bodyX + e.value.$2 * _bodyScale,
+                8 + e.value.$3 * _bodyScale,
+              ),
+          };
     final fill = _hex(context.tf.soft), stroke = _hex(context.tf.primary);
     final orange = _hex(TrainForgeTheme.highlight);
     final tape = StringBuffer();
@@ -94,8 +124,7 @@ class BodySilhouette extends StatelessWidget {
       final width = site == focus ? 4.5 : 2.6;
       final dim = focus != null && site != focus ? ' opacity="0.35"' : '';
       tape.write(
-        '<line x1="${_bodyX + x1 * _bodyScale}" y1="${8 + y * _bodyScale}" '
-        'x2="${_bodyX + x2 * _bodyScale}" y2="${8 + y * _bodyScale}" '
+        '<line x1="$x1" y1="$y" x2="$x2" y2="$y" '
         'stroke="$orange" stroke-width="$width" stroke-dasharray="4 3" '
         'stroke-linecap="round"$dim/>',
       );
@@ -103,11 +132,14 @@ class BodySilhouette extends StatelessWidget {
     final head = male
         ? '<circle cx="60" cy="20" r="14"/>'
         : '<path d="$_femaleHead"/>';
+    final body = look != null
+        ? ''
+        : '<g transform="translate($_bodyX,8) scale($_bodyScale)" '
+              'fill="$fill" stroke="$stroke" stroke-width="1.6">$head'
+              '<path d="${male ? _male : _female}"/></g>';
     final svg =
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 $_boxW $_boxH">'
-        '<g transform="translate($_bodyX,8) scale($_bodyScale)" fill="$fill" '
-        'stroke="$stroke" stroke-width="1.6">$head'
-        '<path d="${male ? _male : _female}"/></g>$tape</svg>';
+        '$body$tape</svg>';
     return LayoutBuilder(
       builder: (context, box) {
         final width = [
@@ -120,7 +152,16 @@ class BodySilhouette extends StatelessWidget {
             width: width,
             height: _boxH * k,
             child: Stack(
+              clipBehavior: Clip.none,
               children: [
+                if (look != null)
+                  Positioned(
+                    left: _figLeft * k,
+                    top: _figTop * k,
+                    width: _figW * k,
+                    height: _figH * k,
+                    child: BodyFigure(look: look),
+                  ),
                 Positioned.fill(
                   child: SvgPicture.string(svg, excludeFromSemantics: true),
                 ),
@@ -157,7 +198,7 @@ class BodySilhouette extends StatelessWidget {
       // arm labels end just before the arm.
       left: left ? 0 : _labelColumn * k,
       width: left ? (_bodyX + 14) * k : (_boxW - _labelColumn) * k,
-      top: (8 + y * _bodyScale + dy) * k,
+      top: (y + dy) * k,
       child: MediaQuery.withNoTextScaling(
         child: Text.rich(
           TextSpan(
@@ -519,6 +560,7 @@ class _MeasuresCardState extends State<MeasuresCard> {
                 if (latest[site] != null) site: _cm(context, latest[site]!.$2),
             },
             maxHeight: full ? 250 : 210,
+            figure: true,
           ),
           if (all.length >= 2)
             TextButton(
@@ -683,6 +725,7 @@ class _MeasureEditorState extends State<MeasureEditor> {
           values: filled,
           focus: focus,
           maxHeight: widget.sites.length > 2 ? 250 : 210,
+          figure: true,
         ),
         _actions(context, l, filled),
       ],

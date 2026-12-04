@@ -6,6 +6,7 @@ import 'package:trainforge/features/nutrition/domain/energy.dart';
 import 'package:trainforge/features/body/domain/body.dart';
 import 'package:trainforge/features/body/domain/measures.dart';
 import 'package:trainforge/features/nutrition/domain/eating_style.dart';
+import 'package:trainforge/features/nutrition/domain/regional_foods.dart';
 
 /// First-use answers that prepare the app. Every answer is optional and can be
 /// changed later. Kept encrypted on this device only (never sent to the API).
@@ -75,6 +76,19 @@ class OnboardingProfile {
   final String? mealSplit;
   final Map<String, int> mealPercents;
 
+  /// "Alimentos que eu evito": TACO names the person marked, for any
+  /// reason they keep to themselves (a quizila, an allergy, taste).
+  final Set<String> avoidFoods;
+
+  /// "Comidas de casa": Brazilian regions (`brRegions`) whose foods come
+  /// first in the swaps. Chosen by the person, never inferred.
+  final Set<String> homeRegions;
+
+  /// Who appears in the body examples (`figureBodies`, `figureHairs`,
+  /// `figureAges`, tone 0–9 of the Monk scale). Only the drawings change.
+  final String? figureBody, figureHair, figureAge;
+  final int? figureTone;
+
   const OnboardingProfile({
     this.gender,
     this.nickname,
@@ -103,7 +117,18 @@ class OnboardingProfile {
     this.activity,
     this.mealSplit,
     this.mealPercents = const {},
+    this.avoidFoods = const {},
+    this.homeRegions = const {},
+    this.figureBody,
+    this.figureHair,
+    this.figureAge,
+    this.figureTone,
   });
+
+  static const figureBodies = ['flat', 'bust'];
+  static const figureHairs = ['curto', 'medio', 'longo', 'cacheado', 'sem'];
+  static const figureAges = ['jovem', 'adulta', 'idosa'];
+  static const avoidMax = 60;
 
   /// "Você faz jejum?": a kind already chosen counts as yes.
   bool? get fastAnswer => fastKind != null ? true : fasts;
@@ -186,6 +211,12 @@ class OnboardingProfile {
     String? activity,
     String? mealSplit,
     Map<String, int>? mealPercents,
+    Set<String>? avoidFoods,
+    Set<String>? homeRegions,
+    String? figureBody,
+    String? figureHair,
+    String? figureAge,
+    int? figureTone,
     bool clearHeight = false,
     bool clearWeight = false,
   }) => OnboardingProfile(
@@ -218,6 +249,12 @@ class OnboardingProfile {
     activity: clearAbout ? null : activity ?? this.activity,
     mealSplit: clearAbout ? null : mealSplit ?? this.mealSplit,
     mealPercents: clearAbout ? const {} : mealPercents ?? this.mealPercents,
+    avoidFoods: clearAbout ? const {} : avoidFoods ?? this.avoidFoods,
+    homeRegions: clearAbout ? const {} : homeRegions ?? this.homeRegions,
+    figureBody: clearAbout ? null : figureBody ?? this.figureBody,
+    figureHair: clearAbout ? null : figureHair ?? this.figureHair,
+    figureAge: clearAbout ? null : figureAge ?? this.figureAge,
+    figureTone: clearAbout ? null : figureTone ?? this.figureTone,
   );
 
   Map<String, dynamic> toJson() => {
@@ -250,6 +287,12 @@ class OnboardingProfile {
     if (activity != null) 'activity': activity,
     if (mealSplit != null) 'mealSplit': mealSplit,
     if (mealPercents.isNotEmpty) 'mealPercents': mealPercents,
+    if (avoidFoods.isNotEmpty) 'avoidFoods': avoidFoods.toList()..sort(),
+    if (homeRegions.isNotEmpty) 'homeRegions': homeRegions.toList()..sort(),
+    if (figureBody != null) 'figureBody': figureBody,
+    if (figureHair != null) 'figureHair': figureHair,
+    if (figureAge != null) 'figureAge': figureAge,
+    if (figureTone != null) 'figureTone': figureTone,
   };
 
   /// Unknown or out-of-range values are dropped instead of trusted.
@@ -325,6 +368,24 @@ class OnboardingProfile {
               (e.value as int) <= 100)
             e.key as String: e.value as int,
       },
+      avoidFoods: {
+        for (final f in (j['avoidFoods'] as List? ?? const []).take(avoidMax))
+          if (f is String && f.trim().isNotEmpty && f.length <= 180) f,
+      },
+      homeRegions: {
+        for (final r in j['homeRegions'] as List? ?? const [])
+          if (brRegions.contains(r)) r as String,
+      },
+      figureBody: figureBodies.contains(j['figureBody'])
+          ? j['figureBody'] as String
+          : null,
+      figureHair: figureHairs.contains(j['figureHair'])
+          ? j['figureHair'] as String
+          : null,
+      figureAge: figureAges.contains(j['figureAge'])
+          ? j['figureAge'] as String
+          : null,
+      figureTone: range(j['figureTone'], 0, 9),
     );
   }
 }
@@ -540,6 +601,34 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
   Future<void> saveEatingStyle(Set<String> styles) => notifier!.save(
     accountId,
     (profile ?? const OnboardingProfile()).copyWith(eatingStyle: styles),
+  );
+
+  Future<void> saveAvoidFoods(Set<String> foods) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(
+      avoidFoods: foods.take(OnboardingProfile.avoidMax).toSet(),
+    ),
+  );
+
+  Future<void> saveHomeRegions(Set<String> regions) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(homeRegions: regions),
+  );
+
+  /// Who appears in the body examples; only the drawings change.
+  Future<void> saveFigure({
+    String? body,
+    String? hair,
+    String? age,
+    int? tone,
+  }) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(
+      figureBody: body,
+      figureHair: hair,
+      figureAge: age,
+      figureTone: tone,
+    ),
   );
 
   Future<void> saveFast(String kind, String from, String to) => notifier!.save(

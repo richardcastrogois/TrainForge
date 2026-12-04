@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "features/nutrition/presentation/nutrition_forms.dart": {
-    "mtime": 1796124833.0608778,
-    "seen": 1796126608.7711966,
-    "ast_hash": "57fc7364ea3b8d2a4d73cde392d469ab",
+    "mtime": 1796402772.1268833,
+    "seen": 1796413304.1157594,
+    "ast_hash": "b5658b1c61c9406eba00da786e2e30af",
     "semantic_hash": ""
   },
   "features/nutrition/presentation/nutrition_page.dart": {
@@ -300,10 +300,10 @@
     "semantic_hash": ""
   },
   "shared/widgets/flow_components.dart": {
-    "mtime": 1793159101.5038464,
-    "seen": 1793187588.4409957,
-    "ast_hash": "e8113fa021b06d1e2b633a2057c1ff52",
-    "semantic_hash": "e8113fa021b06d1e2b633a2057c1ff52"
+    "mtime": 1796402772.1278203,
+    "seen": 1796413304.1157594,
+    "ast_hash": "7670126881e57b8186aa1dcff3e352bf",
+    "semantic_hash": ""
   },
   "composition/app_dependencies.dart": {
     "mtime": 1794866987.9308753,
@@ -498,9 +498,9 @@
     "semantic_hash": "47c9e952ca6fe20cf8d98652648fccd5"
   },
   "features/nutrition/presentation/own_food_picker_page.dart": {
-    "mtime": 1795920305.9596643,
-    "seen": 1795921596.3538134,
-    "ast_hash": "80aef68a0889e4cdbf64395c86c2590b",
+    "mtime": 1796402783.2083194,
+    "seen": 1796413304.1157594,
+    "ast_hash": "d802791141d4b64319d74e5558d12bc0",
     "semantic_hash": ""
   },
   "features/catalog/domain/catalog_names.dart": {
@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "features/legal/legal_documents.dart": {
-    "mtime": 1796220116.9889092,
-    "seen": 1796220123.4555528,
-    "ast_hash": "e4f5fc7a348f73af9d9908b5d51e73ff",
+    "mtime": 1796401880.999341,
+    "seen": 1796413304.1157594,
+    "ast_hash": "fd60b0b6220efb1b4ab0a61dc61c4f48",
     "semantic_hash": ""
   },
   "features/legal/presentation/legal_labels.dart": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "features/onboarding/onboarding_profile.dart": {
-    "mtime": 1796176080.866636,
-    "seen": 1796180644.0187821,
-    "ast_hash": "22ce66a32e630dffbdb64dd100c58ca1",
+    "mtime": 1796402584.641685,
+    "seen": 1796413304.1157594,
+    "ast_hash": "39d36a647087644deffa90d442f2f7fb",
     "semantic_hash": ""
   },
   "features/onboarding/place_photos.dart": {
@@ -786,9 +786,9 @@
     "semantic_hash": ""
   },
   "shared/widgets/shell_labels.dart": {
-    "mtime": 1796251704.881608,
-    "seen": 1796251986.628011,
-    "ast_hash": "1a05578272814834941eaf35fd4e757f",
+    "mtime": 1796413099.315432,
+    "seen": 1796413304.1157594,
+    "ast_hash": "cac9d9643f09d94a7517791e8f758e78",
     "semantic_hash": ""
   },
   "shared/widgets/workouts_overview.dart": {
@@ -906,9 +906,9 @@
     "semantic_hash": ""
   },
   "features/body/presentation/measures_views.dart": {
-    "mtime": 1796216719.0801253,
-    "seen": 1796217539.1019976,
-    "ast_hash": "5e3a2cd60aece8278768ffc88d4934bd",
+    "mtime": 1796413084.9998271,
+    "seen": 1796413304.1157594,
+    "ast_hash": "1a03d17b8cae2179daad29908e92846f",
     "semantic_hash": ""
   },
   "features/nutrition/domain/guia_meals.dart": {
@@ -918,15 +918,15 @@
     "semantic_hash": ""
   },
   "features/nutrition/presentation/meal_plan_page.dart": {
-    "mtime": 1796251583.9339902,
-    "seen": 1796251986.628011,
-    "ast_hash": "cb8c225d31006d00854d6d03c11e663a",
+    "mtime": 1796402631.377404,
+    "seen": 1796413304.1157594,
+    "ast_hash": "54349f7fcbd6ad5518b6cf3f18f002d0",
     "semantic_hash": ""
   },
   "features/nutrition/presentation/meals_today_page.dart": {
-    "mtime": 1796251583.9458685,
-    "seen": 1796251986.628011,
-    "ast_hash": "f4952a22a0435b8ea61276e0188289a5",
+    "mtime": 1796402697.490058,
+    "seen": 1796413304.1157594,
+    "ast_hash": "d9815e9fe375e15e8b511dd89bb91d96",
     "semantic_hash": ""
   },
   "shared/widgets/ui_scale.dart": {
@@ -942,21 +942,21 @@
     "semantic_hash": ""
   },
   "features/nutrition/domain/eating_style.dart": {
-    "mtime": 1796125705.0807738,
-    "seen": 1796126608.7711966,
-    "ast_hash": "8f2caba1f496e324750eeb08104aa48e",
+    "mtime": 1796402486.880039,
+    "seen": 1796413304.1157594,
+    "ast_hash": "6d851e277d3d22eaac0ef849b726392b",
     "semantic_hash": ""
   },
   "features/nutrition/presentation/eating_style_cards.dart": {
-    "mtime": 1796175357.8954637,
-    "seen": 1796180644.016904,
-    "ast_hash": "615fafcce504ef1b5ea523bcc62aba44",
+    "mtime": 1796402701.4918504,
+    "seen": 1796413304.1157594,
+    "ast_hash": "ec25e43481ba2983ab5df0e72a438e10",
     "semantic_hash": ""
   },
   "features/onboarding/about_you_page.dart": {
-    "mtime": 1796180028.4272234,
-    "seen": 1796180644.0187821,
-    "ast_hash": "76854842cc0dcd8579b214d847e8753b",
+    "mtime": 1796413099.307403,
+    "seen": 1796413304.1157594,
+    "ast_hash": "b9c79bd95b846a4121fb9a1e890f7523",
     "semantic_hash": ""
   },
   "features/onboarding/body_reference_sheet.dart": {
@@ -1002,9 +1002,9 @@
     "semantic_hash": ""
   },
   "features/nutrition/presentation/food_thumb.dart": {
-    "mtime": 1796224948.9811695,
-    "seen": 1796225530.651398,
-    "ast_hash": "671ff7c4e275297fa163a680281e6ade",
+    "mtime": 1796402787.3355103,
+    "seen": 1796413304.1157594,
+    "ast_hash": "23b167f7b08759d1d9b7805b55f40484",
     "semantic_hash": ""
   },
   "features/nutrition/presentation/meal_ring.dart": {
@@ -1053,6 +1053,24 @@
     "mtime": 1796251882.334682,
     "seen": 1796251986.628011,
     "ast_hash": "9e0d3839318be3e360165221e0323be6",
+    "semantic_hash": ""
+  },
+  "features/body/presentation/body_figure.dart": {
+    "mtime": 1796413252.3084795,
+    "seen": 1796413304.1157594,
+    "ast_hash": "00543206fa17b697f75a6660d6ead892",
+    "semantic_hash": ""
+  },
+  "features/nutrition/data/own_food_photos.dart": {
+    "mtime": 1796402747.265451,
+    "seen": 1796413304.1157594,
+    "ast_hash": "0053c5259a6b21c134e67b9dabf92aa0",
+    "semantic_hash": ""
+  },
+  "features/nutrition/domain/regional_foods.dart": {
+    "mtime": 1796402553.7008274,
+    "seen": 1796413304.1157594,
+    "ast_hash": "9d7bc0d20c03829133277583d55eb284",
     "semantic_hash": ""
   }
 }

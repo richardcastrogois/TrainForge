@@ -6,7 +6,12 @@ import 'package:trainforge/shared/widgets/flow_components.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:dio/dio.dart';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:trainforge/shared/widgets/shell_labels.dart';
+import '../data/own_food_photos.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import '../domain/nutrition.dart';
 import '../domain/meals.dart';
@@ -577,7 +582,23 @@ class _OwnFoodFormPageState extends State<OwnFoodFormPage> {
   String? error;
   Json? pending;
   bool busy = false;
+
+  /// The dish's photo, taken or chosen by the person; kept only on the
+  /// phone ([OwnFoodPhotos]).
+  String? photo;
+
+  Future<void> pickPhoto(ImageSource source) async {
+    final image = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 800,
+      maxHeight: 800,
+      imageQuality: 80,
+    );
+    if (image != null && mounted) setState(() => photo = image.path);
+  }
+
   bool get dirty =>
+      photo != null ||
       name.text.isNotEmpty ||
       preparation.text.isNotEmpty ||
       basis.text.isNotEmpty ||
@@ -644,6 +665,14 @@ class _OwnFoodFormPageState extends State<OwnFoodFormPage> {
     });
     try {
       final result = await widget.repository.createFood(pending!, keyValue);
+      final id = result['id'];
+      if (photo != null && id is String) {
+        try {
+          await OwnFoodPhotos.save(id, photo!);
+        } catch (_) {
+          // The dish is saved; only its photo could not be kept.
+        }
+      }
       final offline = widget.repository;
       if (mounted && offline is OfflineNutritionRepository) {
         await inviteFoodContribution(context, offline, copyMealJson(pending!));
@@ -730,6 +759,13 @@ class _OwnFoodFormPageState extends State<OwnFoodFormPage> {
                     decoration: InputDecoration(
                       labelText: context.l10n.declaredPreparation,
                     ),
+                  ),
+                  OwnFoodPhotoPicker(
+                    path: photo,
+                    enabled: !locked,
+                    onCamera: () => pickPhoto(ImageSource.camera),
+                    onGallery: () => pickPhoto(ImageSource.gallery),
+                    onRemove: () => setState(() => photo = null),
                   ),
                   FlowSectionTitle(context.l10n.compositionBasis),
                   Text(context.l10n.basisNotice),
@@ -873,6 +909,81 @@ class _OwnFoodFormPageState extends State<OwnFoodFormPage> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The own dish's photo: take one or pick one; it stays on the phone.
+class OwnFoodPhotoPicker extends StatelessWidget {
+  final String? path;
+  final bool enabled;
+  final VoidCallback onCamera, onGallery, onRemove;
+  const OwnFoodPhotoPicker({
+    super.key,
+    required this.path,
+    required this.enabled,
+    required this.onCamera,
+    required this.onGallery,
+    required this.onRemove,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        spacing: 12,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              width: 72,
+              height: 72,
+              color: context.tf.soft,
+              child: path == null
+                  ? Icon(Icons.restaurant, color: context.tf.primary)
+                  : Image.file(File(path!), fit: BoxFit.cover),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 4,
+              children: [
+                Text(
+                  l('ownPhotoTitle'),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                Text(
+                  l('ownPhotoHint'),
+                  style: TextStyle(fontSize: 12, color: context.tf.muted),
+                ),
+                Wrap(
+                  spacing: 6,
+                  children: [
+                    TextButton.icon(
+                      onPressed: enabled ? onCamera : null,
+                      icon: const Icon(Icons.photo_camera_outlined),
+                      label: Text(l('ownPhotoCamera')),
+                    ),
+                    TextButton.icon(
+                      onPressed: enabled ? onGallery : null,
+                      icon: const Icon(Icons.photo_library_outlined),
+                      label: Text(l('ownPhotoGallery')),
+                    ),
+                    if (path != null)
+                      TextButton(
+                        onPressed: enabled ? onRemove : null,
+                        child: Text(l('ownPhotoRemove')),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

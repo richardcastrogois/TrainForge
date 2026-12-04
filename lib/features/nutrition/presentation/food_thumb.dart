@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:trainforge/features/nutrition/data/own_food_photos.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/nutrition/data/food_photo_index.dart';
 
@@ -65,6 +66,43 @@ class FoodThumb extends StatelessWidget {
         cacheHeight: px,
         excludeFromSemantics: true,
         errorBuilder: (_, _, _) => fallback,
+      ),
+    );
+  }
+}
+
+/// An own dish's picture: the photo the person took, or a plate icon.
+class OwnFoodThumb extends StatelessWidget {
+  final String? foodId;
+  final double size;
+  const OwnFoodThumb({super.key, required this.foodId, this.size = 48});
+
+  @override
+  Widget build(BuildContext context) {
+    final file = foodId == null ? null : OwnFoodPhotos.fileFor(foodId!);
+    final radius = BorderRadius.circular(size * .28);
+    if (file == null) {
+      return Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(color: context.tf.soft, borderRadius: radius),
+        child: Icon(
+          Icons.restaurant,
+          size: size * .45,
+          color: context.tf.primary,
+        ),
+      );
+    }
+    final px = (size * MediaQuery.devicePixelRatioOf(context)).round();
+    return ClipRRect(
+      borderRadius: radius,
+      child: Image.file(
+        file,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        cacheWidth: px,
+        excludeFromSemantics: true,
       ),
     );
   }

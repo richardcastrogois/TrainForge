@@ -56,11 +56,15 @@ class FlowSectionTitle extends StatelessWidget {
 class FlowRecord extends StatelessWidget {
   final String title, subtitle;
   final VoidCallback? onTap;
+
+  /// Optional picture at the start (a dish's own photo).
+  final Widget? leading;
   const FlowRecord({
     super.key,
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.leading,
   });
   @override
   Widget build(BuildContext context) => Padding(
@@ -79,6 +83,7 @@ class FlowRecord extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
+                  if (leading != null) ...[leading!, const SizedBox(width: 12)],
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

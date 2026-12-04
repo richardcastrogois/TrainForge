@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/nutrition/domain/eating_style.dart';
+import 'package:trainforge/features/nutrition/domain/regional_foods.dart';
+import 'package:trainforge/features/food_reference/domain/food_reference.dart';
+import 'package:trainforge/features/food_reference/presentation/food_page.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
 
@@ -12,6 +15,11 @@ const _styleIcons = {
   'kosher': '✅',
   'no_seafood': '🦐',
   'no_red_meat': '🥩',
+  'no_beef': '🐄',
+  'no_blood': '🩸',
+  'no_alcohol': '🍺',
+  'no_caffeine': '⚡',
+  'no_coffee_tea': '☕',
 };
 
 const _fastIcons = {'ramadan': '🌙', 'lent': '✝️', 'own': '⏱'};
@@ -67,6 +75,8 @@ class EatingStyleCard extends StatelessWidget {
               ],
             ),
             _Hint(l('styleNote')),
+            const Divider(height: 12),
+            const _AvoidFoods(),
           ] else
             _Hint(l('styleAskHint')),
         ],
@@ -305,9 +315,11 @@ class FitChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
-    final styles = OnboardingScope.maybeOf(context)?.profile?.eatingStyle;
-    if (styles == null || styles.isEmpty) return const SizedBox.shrink();
-    final worst = worstFit(styles, taco);
+    final profile = OnboardingScope.maybeOf(context)?.profile;
+    final styles = profile?.eatingStyle ?? const <String>{};
+    final avoid = profile?.avoidFoods ?? const <String>{};
+    if (styles.isEmpty && avoid.isEmpty) return const SizedBox.shrink();
+    final worst = worstFit(styles, taco, avoid: avoid);
     if (worst == null) return const SizedBox.shrink();
     final conflict = worst.$1 == Fit.conflict;
     return Container(
@@ -390,4 +402,196 @@ class _Card extends StatelessWidget {
     ),
     child: Padding(padding: const EdgeInsets.all(12), child: child),
   );
+}
+
+/// "De casa": the food is one of the person's home foods.
+class HomeFoodChip extends StatelessWidget {
+  final String label;
+  const HomeFoodChip({super.key, required this.label});
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(top: 3),
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    decoration: BoxDecoration(
+      color: context.tf.soft,
+      borderRadius: BorderRadius.circular(99),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        color: context.tf.primary,
+      ),
+    ),
+  );
+}
+
+/// "Alimentos que eu evito": any food, for a reason the person keeps
+/// (a quizila, an allergy, taste). It marks the plans and swaps the same
+/// way as the choices above, and is never asked to be explained.
+class _AvoidFoods extends StatelessWidget {
+  const _AvoidFoods();
+
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    final scope = OnboardingScope.maybeOf(context);
+    if (scope == null) return const SizedBox.shrink();
+    final avoid = scope.profile?.avoidFoods ?? const <String>{};
+    Future<void> add() async {
+      final picked = await Navigator.push<FoodReference>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const FoodPage(selectForConsumption: true),
+        ),
+      );
+      if (picked == null) return;
+      await scope.saveAvoidFoods({...avoid, picked.name});
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 6,
+      children: [
+        _Question('🚫 ${l('avoidTitle')}'),
+        _Hint(l('avoidHint')),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final f in avoid.toList()..sort())
+              InputChip(
+                label: Text(f, style: const TextStyle(fontSize: 12)),
+                onDeleted: () => scope.saveAvoidFoods({...avoid}..remove(f)),
+                deleteButtonTooltipMessage: l('avoidRemove'),
+              ),
+            if (avoid.length < OnboardingProfile.avoidMax)
+              ActionChip(
+                avatar: const Icon(Icons.add, size: 18),
+                label: Text(l('avoidAdd')),
+                onPressed: add,
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// "Comidas de casa": Brazilian regions whose foods come first in the
+/// swaps. Only for Brazilian Portuguese, since only Brazil has an official
+/// regional source in the app; anyone can register their own dish.
+class HomeFoodsCard extends StatelessWidget {
+  const HomeFoodsCard({super.key});
+
+  static bool shown(BuildContext context) {
+    final locale = Localizations.localeOf(context);
+    return locale.languageCode == 'pt' &&
+        (locale.countryCode == null || locale.countryCode == 'BR');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    final scope = OnboardingScope.maybeOf(context);
+    if (scope == null || !shown(context)) return const SizedBox.shrink();
+    final chosen = scope.profile?.homeRegions ?? const <String>{};
+    final preview = [
+      for (final r in brRegions)
+        if (chosen.contains(r)) l('homeFoods_$r'),
+    ];
+    return _Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 8,
+        children: [
+          _Question('🏠 ${l('homeAsk')}'),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final r in brRegions)
+                _Chip(
+                  label: l('region_$r'),
+                  on: chosen.contains(r),
+                  onTap: (on) => scope.saveHomeRegions({
+                    ...chosen.where((x) => x != r),
+                    if (on) r,
+                  }),
+                ),
+            ],
+          ),
+          _Hint(
+            preview.isEmpty
+                ? l('homeNone')
+                : l('homeFirst').replaceAll('{f}', preview.join('; ')),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Faltou um prato da sua casa?": opens the own-food form, with a photo
+/// the person takes, kept only on the phone.
+class OwnDishCard extends StatelessWidget {
+  final VoidCallback onTap;
+  const OwnDishCard({super.key, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    return Material(
+      color: context.tf.primary,
+      shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18)),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            spacing: 12,
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: context.tf.accent,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(
+                  Icons.photo_camera_outlined,
+                  color: TrainForgeTheme.primary,
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 2,
+                  children: [
+                    Text(
+                      l('ownDishTitle'),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        color: context.tf.onPrimary,
+                      ),
+                    ),
+                    Text(
+                      l('ownDishHint'),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: context.tf.onPrimary.withValues(alpha: .85),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, color: context.tf.onPrimary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

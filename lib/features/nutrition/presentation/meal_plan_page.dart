@@ -9,6 +9,9 @@ import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/food_reference/presentation/food_labels.dart';
 import 'package:trainforge/features/food_reference/presentation/food_page.dart';
 import 'package:trainforge/features/nutrition/domain/guia_meals.dart';
+import 'package:trainforge/features/nutrition/domain/eating_style.dart';
+import 'package:trainforge/features/nutrition/domain/regional_foods.dart';
+import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:trainforge/features/nutrition/presentation/eating_style_cards.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
@@ -492,17 +495,41 @@ class _SwapFoodPageState extends State<SwapFoodPage> {
   @override
   void initState() {
     super.initState();
-    load();
+    // Reads the profile scope, so it runs after the first frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) load();
+    });
   }
 
   Future<void> load() async {
+    final profile = OnboardingScope.maybeOf(context)?.profile;
+    final regions = profile?.homeRegions ?? const <String>{};
+    final styles = profile?.eatingStyle ?? const <String>{};
+    final avoid = profile?.avoidFoods ?? const <String>{};
+    // Home foods first, then the Guia's; foods that do not fit the
+    // person's choices go last (still there: nothing is hidden).
+    final seen = <String>{};
+    final names = [
+      for (final f in [
+        ...homeFoodsIn(regions, widget.group),
+        ...guiaFoodsIn(widget.group),
+      ])
+        if (seen.add(f.taco)) f.taco,
+    ];
+    bool fits(String taco) =>
+        worstFit(styles, taco, avoid: avoid)?.$1 != Fit.conflict;
+    names.sort((a, b) => (fits(a) ? 0 : 1) - (fits(b) ? 0 : 1));
     final found = await Future.wait([
-      for (final f in guiaFoodsIn(widget.group))
-        findTaco(widget.repository, f.taco),
+      for (final n in names) findTaco(widget.repository, n),
     ]);
     if (!mounted) return;
-    setState(() => options = [for (final f in found) ?f]);
+    setState(() {
+      home = regions;
+      options = [for (final f in found) ?f];
+    });
   }
+
+  Set<String> home = const {};
 
   Future<void> searchAll() async {
     final picked = await Navigator.push<FoodReference>(
@@ -600,6 +627,14 @@ class _SwapFoodPageState extends State<SwapFoodPage> {
                   title: Text(
                     food.displayNameFor(locale),
                     style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  subtitle: Wrap(
+                    spacing: 6,
+                    children: [
+                      if (isHomeFood(home, food.name))
+                        HomeFoodChip(label: l('homeFoodChip')),
+                      FitChip(taco: food.name),
+                    ],
                   ),
                   trailing: food.name == widget.current
                       ? Icon(Icons.check_circle, color: context.tf.primary)
