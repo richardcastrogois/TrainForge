@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "inputRevision": "a02c9408fd9f7045a0d7eee3baff4f32d315672600418e88279c785774d975c0",
+  "inputRevision": "9167510d94bec6f099fe098a6cd84c0bf276aa90cc7be9e361ab9b026a811480",
   "inputs": {
     "contracts/generated/catalog-m1.swagger.json": "7f59b699f1c4c032e0652c31f44fac9a8d3a77115639a24408725427e97b0339",
     "contracts/generated/swagger-v1.json": "437504d14c4210b1a385fc87132aaea0f0970e67545e077b6bca6866cda530fa",
@@ -81,7 +81,7 @@
     "lib/features/home/presentation/widgets/home_cards.dart": "3958885a719ad92a317c7ac6237bb45be79f3e28add00150af7b45ec83a7abb1",
     "lib/features/legal/legal_consent_store.dart": "33ea7c1eca83e0994cb3536f1d863c26ef38445b38b74ee7c3e4ee25aebcf361",
     "lib/features/legal/legal_controller.dart": "0103cbd52a19b51b803baee13cfb6648811c3df6e7ddcc0c2da919b3d60dde73",
-    "lib/features/legal/legal_documents.dart": "c82ad84f187e41cbf7d070b8ce5561de508dced4e4ca966644f1890635de0014",
+    "lib/features/legal/legal_documents.dart": "57c05b77e5638acc3ceda86f55d75e97e40256e7b0e7d101258a8de2d8e8c3da",
     "lib/features/legal/presentation/legal_labels.dart": "f7651123b89623d4da47b895b0d07e7e0d970583f32316233de784544fb03d52",
     "lib/features/legal/presentation/legal_pages.dart": "2db6ed23f17729146ab2f8565864e8871fb422e3cbf5c59636bed17ccf40b203",
     "lib/features/legal/presentation/staggered_entrance.dart": "a2877f7614af7d3613c6e75d6508f0f97604ca4973ddf1b7ceb8f2a142ead1e7",
