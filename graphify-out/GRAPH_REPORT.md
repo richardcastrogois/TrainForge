@@ -1,6 +1,6 @@
 # Mapa atual do TrainForge
 
-Verificado em 2026-12-05 UTC: **179 arquivos Dart, 7026 nós e 8642 arestas**.
+Verificado em 2026-12-05 UTC: **179 arquivos Dart, 7028 nós e 8645 arestas**.
 
 Extração AST incremental de `lib/`, sem rede, sem LLM e sem clustering novo. A limpeza documental não altera o código Dart, por isso pode produzir zero arquivos alterados.
 

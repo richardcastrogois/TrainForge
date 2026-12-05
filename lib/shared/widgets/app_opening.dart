@@ -105,21 +105,25 @@ class _AppOpeningState extends State<AppOpening> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    if (!active || done) return widget.child;
+    if (!active) return widget.child;
+    // The child keeps its place in this Stack after the opening ends:
+    // returning it bare would move it in the tree and rebuild the whole
+    // shell (state, tabs and the day's data) about 4 s after opening.
     return Stack(
       children: [
         widget.child,
-        Positioned.fill(
-          child: AnimatedBuilder(
-            animation: Listenable.merge([beat, pass, out]),
-            builder: (context, _) => _Overlay(
-              beat: beat.value,
-              pass: Curves.easeInOutCubic.transform(pass.value),
-              out: out.value,
-              label: widget.label,
+        if (!done)
+          Positioned.fill(
+            child: AnimatedBuilder(
+              animation: Listenable.merge([beat, pass, out]),
+              builder: (context, _) => _Overlay(
+                beat: beat.value,
+                pass: Curves.easeInOutCubic.transform(pass.value),
+                out: out.value,
+                label: widget.label,
+              ),
             ),
           ),
-        ),
       ],
     );
   }

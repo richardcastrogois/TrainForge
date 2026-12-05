@@ -2391,7 +2391,7 @@
     },
     {
       "id": "features_nutrition_domain_nutrition_dart",
-      "label": "../features/nutrition/domain/nutrition.dart",
+      "label": "features/nutrition/domain/nutrition.dart",
       "file_type": "code",
       "source_file": null,
       "source_location": null,
@@ -3254,122 +3254,10 @@
       "_origin": "ast"
     },
     {
-      "id": "app",
-      "label": "app.dart",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_trainforgeapp",
-      "label": "TrainForgeApp",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_trainforgeappstate",
-      "label": "_TrainForgeAppState",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_dependencies",
-      "label": "dependencies",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "appdependencies",
       "label": "AppDependencies?",
       "file_type": "code",
       "source_file": null,
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_language",
-      "label": "language",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_appearance",
-      "label": "appearance",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_authcontroller",
-      "label": "authController",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_nutritionrepository",
-      "label": "nutritionRepository",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_preferences",
-      "label": "preferences",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_initialthemeapplied",
-      "label": "initialThemeApplied",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_createstate",
-      "label": "createState",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_initstate",
-      "label": "initState",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_dispose",
-      "label": "dispose",
-      "file_type": "code",
-      "source_file": "app.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "app_build",
-      "label": "build",
-      "file_type": "code",
-      "source_file": "app.dart",
       "source_location": null,
       "_origin": "ast"
     },
@@ -3383,7 +3271,7 @@
     },
     {
       "id": "core_l10n_localized_context_dart",
-      "label": "../../core/l10n/localized_context.dart",
+      "label": "core/l10n/localized_context.dart",
       "file_type": "code",
       "source_file": null,
       "source_location": null,
@@ -3391,7 +3279,7 @@
     },
     {
       "id": "l10n_generated_app_localizations_dart",
-      "label": "../../l10n/generated/app_localizations.dart",
+      "label": "l10n/generated/app_localizations.dart",
       "file_type": "code",
       "source_file": null,
       "source_location": null,
@@ -37910,126 +37798,6 @@
       "_origin": "ast"
     },
     {
-      "id": "shared_widgets_glass_surface",
-      "label": "glass_surface.dart",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_glasssurface",
-      "label": "GlassSurface",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_liquidbutton",
-      "label": "LiquidButton",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_child",
-      "label": "child",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_borderradius",
-      "label": "borderRadius",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_tint",
-      "label": "tint",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_blur",
-      "label": "blur",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_shadows",
-      "label": "shadows",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_colouredglass",
-      "label": "colouredGlass",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_label",
-      "label": "label",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_icon",
-      "label": "icon",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_foreground",
-      "label": "foreground",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_onpressed",
-      "label": "onPressed",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_height",
-      "label": "height",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_glass_surface_build",
-      "label": "build",
-      "file_type": "code",
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "package_trainforge_features_activity_presentation_evolution_source_dart",
       "label": "package:trainforge/features/activity/presentation/evolution_source.dart",
       "file_type": "code",
@@ -43414,310 +43182,6 @@
       "_origin": "ast"
     },
     {
-      "id": "shared_widgets_figma_bottom_nav",
-      "label": "figma_bottom_nav.dart",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_trainforgedestination",
-      "label": "TrainForgeDestination",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_navaction",
-      "label": "NavAction",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_figmabottomnav",
-      "label": "FigmaBottomNav",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_tabicon",
-      "label": "_TabIcon",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_navfan",
-      "label": "NavFan",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_navfanstate",
-      "label": "_NavFanState",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_fanbutton",
-      "label": "_FanButton",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_asset",
-      "label": "asset",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_icon",
-      "label": "icon",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_label",
-      "label": "label",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_color",
-      "label": "color",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_ontap",
-      "label": "onTap",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_glyph",
-      "label": "glyph",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_selected",
-      "label": "selected",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_onselected",
-      "label": "onSelected",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_onadd",
-      "label": "onAdd",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_open",
-      "label": "open",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_addcentre",
-      "label": "addCentre",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_height",
-      "label": "height",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_bar",
-      "label": "_bar",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_slots",
-      "label": "slots",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_destination",
-      "label": "destination",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_actions",
-      "label": "actions",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_onclose",
-      "label": "onClose",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_group",
-      "label": "group",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_motion",
-      "label": "motion",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_action",
-      "label": "action",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_side",
-      "label": "side",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_localizedlabel",
-      "label": "localizedLabel",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_build",
-      "label": "build",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_glass",
-      "label": "_glass",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_tabs",
-      "label": "_tabs",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_addbutton",
-      "label": "_addButton",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_navicon",
-      "label": "navIcon",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_createstate",
-      "label": "createState",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_didupdatewidget",
-      "label": "didUpdateWidget",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_figma_bottom_nav_dispose",
-      "label": "dispose",
-      "file_type": "code",
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "shared_widgets_food_goal_sources_page",
       "label": "food_goal_sources_page.dart",
       "file_type": "code",
@@ -47470,38 +46934,6 @@
       "_origin": "ast"
     },
     {
-      "id": "shared_widgets_shader_warmup",
-      "label": "shader_warmup.dart",
-      "file_type": "code",
-      "source_file": "shared/widgets/shader_warmup.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_shader_warmup_shaderwarmup",
-      "label": "ShaderWarmup",
-      "file_type": "code",
-      "source_file": "shared/widgets/shader_warmup.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_shader_warmup_child",
-      "label": "child",
-      "file_type": "code",
-      "source_file": "shared/widgets/shader_warmup.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_shader_warmup_build",
-      "label": "build",
-      "file_type": "code",
-      "source_file": "shared/widgets/shader_warmup.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "features_activity_presentation_activity_page",
       "label": "activity_page.dart",
       "file_type": "code",
@@ -49286,178 +48718,10 @@
       "_origin": "ast"
     },
     {
-      "id": "shared_widgets_app_opening",
-      "label": "app_opening.dart",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_appopening",
-      "label": "AppOpening",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_appopeningstate",
-      "label": "_AppOpeningState",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_overlay",
-      "label": "_Overlay",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_child",
-      "label": "child",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_label",
-      "label": "label",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_shown",
-      "label": "shown",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_hold",
-      "label": "hold",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_active",
-      "label": "active",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_beat",
-      "label": "beat",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_pass",
-      "label": "pass",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_out",
-      "label": "out",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_drawn",
-      "label": "drawn",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_timer",
-      "label": "timer",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "double_beat_pass",
       "label": "double beat, pass,",
       "file_type": "code",
       "source_file": null,
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_createstate",
-      "label": "createState",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_initstate",
-      "label": "initState",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_next",
-      "label": "_next",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_dispose",
-      "label": "dispose",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_build",
-      "label": "build",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_stagger",
-      "label": "_stagger",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "shared_widgets_app_opening_blocks",
-      "label": "_blocks",
-      "file_type": "code",
-      "source_file": "shared/widgets/app_opening.dart",
       "source_location": null,
       "_origin": "ast"
     },
@@ -56322,6 +55586,758 @@
       "label": "text",
       "file_type": "code",
       "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app",
+      "label": "app.dart",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_trainforgeapp",
+      "label": "TrainForgeApp",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_trainforgeappstate",
+      "label": "_TrainForgeAppState",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_dependencies",
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_language",
+      "label": "language",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "localecontroller",
+      "label": "LocaleController?",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_appearance",
+      "label": "appearance",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_authcontroller",
+      "label": "authController",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_nutritionrepository",
+      "label": "nutritionRepository",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_preferences",
+      "label": "preferences",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_initialthemeapplied",
+      "label": "initialThemeApplied",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_createstate",
+      "label": "createState",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_initstate",
+      "label": "initState",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_dispose",
+      "label": "dispose",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "app_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "app.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "core_log_perf_trace_dart",
+      "label": "core/log/perf_trace.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening",
+      "label": "app_opening.dart",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_appopening",
+      "label": "AppOpening",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_appopeningstate",
+      "label": "_AppOpeningState",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_overlay",
+      "label": "_Overlay",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_child",
+      "label": "child",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_label",
+      "label": "label",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_shown",
+      "label": "shown",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_hold",
+      "label": "hold",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_active",
+      "label": "active",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_beat",
+      "label": "beat",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_pass",
+      "label": "pass",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_out",
+      "label": "out",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_drawn",
+      "label": "drawn",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_timer",
+      "label": "timer",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_createstate",
+      "label": "createState",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_initstate",
+      "label": "initState",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_next",
+      "label": "_next",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_dispose",
+      "label": "dispose",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_stagger",
+      "label": "_stagger",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_app_opening_blocks",
+      "label": "_blocks",
+      "file_type": "code",
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav",
+      "label": "figma_bottom_nav.dart",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_trainforgedestination",
+      "label": "TrainForgeDestination",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_navaction",
+      "label": "NavAction",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_figmabottomnav",
+      "label": "FigmaBottomNav",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_tabicon",
+      "label": "_TabIcon",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_navfan",
+      "label": "NavFan",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_navfanstate",
+      "label": "_NavFanState",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_fanbutton",
+      "label": "_FanButton",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_asset",
+      "label": "asset",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_icon",
+      "label": "icon",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_label",
+      "label": "label",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_color",
+      "label": "color",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_ontap",
+      "label": "onTap",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_glyph",
+      "label": "glyph",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_selected",
+      "label": "selected",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_onselected",
+      "label": "onSelected",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_onadd",
+      "label": "onAdd",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_open",
+      "label": "open",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_addcentre",
+      "label": "addCentre",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_height",
+      "label": "height",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_bar",
+      "label": "_bar",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_slots",
+      "label": "slots",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_destination",
+      "label": "destination",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_actions",
+      "label": "actions",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_onclose",
+      "label": "onClose",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_group",
+      "label": "group",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_motion",
+      "label": "motion",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_action",
+      "label": "action",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_side",
+      "label": "side",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_localizedlabel",
+      "label": "localizedLabel",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_glass",
+      "label": "_glass",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_tabs",
+      "label": "_tabs",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_addbutton",
+      "label": "_addButton",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_navicon",
+      "label": "navIcon",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_createstate",
+      "label": "createState",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_didupdatewidget",
+      "label": "didUpdateWidget",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_figma_bottom_nav_dispose",
+      "label": "dispose",
+      "file_type": "code",
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface",
+      "label": "glass_surface.dart",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_glasssurface",
+      "label": "GlassSurface",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_liquidbutton",
+      "label": "LiquidButton",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_child",
+      "label": "child",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_borderradius",
+      "label": "borderRadius",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_tint",
+      "label": "tint",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_blur",
+      "label": "blur",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_shadows",
+      "label": "shadows",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_colouredglass",
+      "label": "colouredGlass",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_label",
+      "label": "label",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_icon",
+      "label": "icon",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_foreground",
+      "label": "foreground",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_onpressed",
+      "label": "onPressed",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_height",
+      "label": "height",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_glass_surface_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_shader_warmup",
+      "label": "shader_warmup.dart",
+      "file_type": "code",
+      "source_file": "shared/widgets/shader_warmup.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_shader_warmup_shaderwarmup",
+      "label": "ShaderWarmup",
+      "file_type": "code",
+      "source_file": "shared/widgets/shader_warmup.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_shader_warmup_child",
+      "label": "child",
+      "file_type": "code",
+      "source_file": "shared/widgets/shader_warmup.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "shared_widgets_shader_warmup_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "shared/widgets/shader_warmup.dart",
       "source_location": null,
       "_origin": "ast"
     }
@@ -66159,6 +66175,18 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "app",
+      "target": "authcontroller"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "features/auth/presentation/pages/auth_page.dart",
       "source_location": null,
       "weight": 1.0,
@@ -73188,6 +73216,18 @@
       "target": "package_trainforge_features_home_presentation_pages_today_page_dart"
     },
     {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "app",
+      "target": "appearancecontroller"
+    },
+    {
       "relation": "imports",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -74612,149 +74652,6 @@
       "target": "nutrition_controller_dart"
     },
     {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_appearance"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_authcontroller"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_build"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_createstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_dependencies"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_dispose"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_initialthemeapplied"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_initstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_language"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_nutritionrepository"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_preferences"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_trainforgeapp"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "app_trainforgeappstate"
-    },
-    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -74778,18 +74675,6 @@
       "target": "core_l10n_locale_controller_dart"
     },
     {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "context": "variable_type",
-      "_origin": "ast",
-      "source": "app",
-      "target": "core_l10n_locale_controller_localecontroller"
-    },
-    {
       "relation": "imports",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -74799,52 +74684,6 @@
       "_origin": "ast",
       "source": "app",
       "target": "core_l10n_localized_context_dart"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "context": "variable_type",
-      "_origin": "ast",
-      "source": "app",
-      "target": "core_theme_appearance_controller_appearancecontroller"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "context": "variable_type",
-      "_origin": "ast",
-      "source": "app",
-      "target": "features_auth_presentation_auth_controller_authcontroller"
-    },
-    {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app",
-      "target": "l10n_generated_app_localizations_dart"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app_trainforgeappstate",
-      "target": "app_trainforgeapp"
     },
     {
       "relation": "imports",
@@ -74900,6 +74739,17 @@
       "_origin": "ast",
       "source": "shared_widgets_food_catalog_credits_page",
       "target": "core_l10n_localized_context_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "l10n_generated_app_localizations_dart"
     },
     {
       "relation": "imports",
@@ -92507,6 +92357,17 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "features_home_presentation_widgets_home_cards",
+      "target": "package_trainforge_shared_widgets_glass_surface_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/shader_warmup.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_shader_warmup",
       "target": "package_trainforge_shared_widgets_glass_surface_dart"
     },
     {
@@ -125770,6 +125631,17 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "package_liquid_glass_widgets_liquid_glass_widgets_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "main.dart",
       "source_location": null,
       "weight": 1.0,
@@ -126106,160 +125978,6 @@
       "_origin": "ast",
       "source": "shared_widgets_glass_sheet",
       "target": "required_list"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_blur"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_borderradius"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_build"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_child"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_colouredglass"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_foreground"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_glasssurface"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_height"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_icon"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_label"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_liquidbutton"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_onpressed"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_shadows"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/glass_surface.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_glass_surface",
-      "target": "shared_widgets_glass_surface_tint"
     },
     {
       "relation": "imports",
@@ -134258,424 +133976,6 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_action"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_actions"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_addbutton"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_addcentre"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_asset"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_bar"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_build"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_color"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_createstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_destination"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_didupdatewidget"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_dispose"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_fanbutton"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_figmabottomnav"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_glass"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_glyph"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_group"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_height"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_icon"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_label"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_localizedlabel"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_motion"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_navaction"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_navfan"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_navfanstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_navicon"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_onadd"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_onclose"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_onselected"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_ontap"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_open"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_selected"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_side"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_slots"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_tabicon"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_tabs"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav",
-      "target": "shared_widgets_figma_bottom_nav_trainforgedestination"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/figma_bottom_nav.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_figma_bottom_nav_navfanstate",
-      "target": "shared_widgets_figma_bottom_nav_navfan"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "shared/widgets/food_goal_sources_page.dart",
       "source_location": null,
       "weight": 1.0,
@@ -139922,39 +139222,6 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "shared/widgets/shader_warmup.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_shader_warmup",
-      "target": "shared_widgets_shader_warmup_build"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/shader_warmup.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_shader_warmup",
-      "target": "shared_widgets_shader_warmup_child"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/shader_warmup.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_shader_warmup",
-      "target": "shared_widgets_shader_warmup_shaderwarmup"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "features/activity/presentation/activity_page.dart",
       "source_location": null,
       "weight": 1.0,
@@ -142537,237 +141804,6 @@
       "_origin": "ast",
       "source": "shared_widgets_app_opening",
       "target": "package_trainforge_features_auth_presentation_widgets_entry_scene_dart"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_active"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_appopening"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_appopeningstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_beat"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_blocks"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_build"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_child"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_createstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_dispose"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_drawn"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_hold"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_initstate"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_label"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_next"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_out"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_overlay"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_pass"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_shown"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_stagger"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening",
-      "target": "shared_widgets_app_opening_timer"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "shared/widgets/app_opening.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "shared_widgets_app_opening_appopeningstate",
-      "target": "shared_widgets_app_opening_appopening"
     },
     {
       "relation": "imports",
@@ -152219,6 +151255,1019 @@
       "_origin": "ast",
       "source": "features_legal_legal_documents",
       "target": "features_legal_legal_documents_version"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_appearance"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_authcontroller"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_build"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_createstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_dependencies"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_dispose"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_initialthemeapplied"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_initstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_language"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_nutritionrepository"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_preferences"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_trainforgeapp"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "app_trainforgeappstate"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app",
+      "target": "core_log_perf_trace_dart"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "app",
+      "target": "localecontroller"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_trainforgeappstate",
+      "target": "app_trainforgeapp"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_active"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_appopening"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_appopeningstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_beat"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_blocks"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_build"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_child"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_createstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_dispose"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_drawn"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_hold"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_initstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_label"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_next"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_out"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_overlay"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_pass"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_shown"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_stagger"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening",
+      "target": "shared_widgets_app_opening_timer"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/app_opening.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_app_opening_appopeningstate",
+      "target": "shared_widgets_app_opening_appopening"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_action"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_actions"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_addbutton"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_addcentre"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_asset"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_bar"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_build"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_color"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_createstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_destination"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_didupdatewidget"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_dispose"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_fanbutton"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_figmabottomnav"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_glass"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_glyph"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_group"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_height"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_icon"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_label"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_localizedlabel"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_motion"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_navaction"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_navfan"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_navfanstate"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_navicon"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_onadd"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_onclose"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_onselected"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_ontap"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_open"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_selected"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_side"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_slots"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_tabicon"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_tabs"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav",
+      "target": "shared_widgets_figma_bottom_nav_trainforgedestination"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/figma_bottom_nav.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_figma_bottom_nav_navfanstate",
+      "target": "shared_widgets_figma_bottom_nav_navfan"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_blur"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_borderradius"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_build"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_child"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_colouredglass"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_foreground"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_glasssurface"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_height"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_icon"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_label"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_liquidbutton"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_onpressed"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_shadows"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/glass_surface.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_glass_surface",
+      "target": "shared_widgets_glass_surface_tint"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/shader_warmup.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_shader_warmup",
+      "target": "shared_widgets_shader_warmup_build"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/shader_warmup.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_shader_warmup",
+      "target": "shared_widgets_shader_warmup_child"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "shared/widgets/shader_warmup.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_widgets_shader_warmup",
+      "target": "shared_widgets_shader_warmup_shaderwarmup"
     }
   ],
   "hyperedges": [],

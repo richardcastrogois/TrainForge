@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:trainforge/shared/widgets/glass_surface.dart';
 
 /// Paints, almost invisibly in a corner, the effects the main screens use
 /// (background blur of the glass bar and header, rounded clips, gradients,
@@ -44,6 +45,28 @@ class ShaderWarmup extends StatelessWidget {
                     child: const SizedBox.expand(),
                   ),
                 ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      // The premium liquid glass (bar, header, buttons) has its own shader:
+      // after installing or updating, preparing it held the first frame of
+      // the main screen for about 2,4 s (Galaxy A34). Drawing it here does
+      // that while the session is still being confirmed.
+      const Positioned(
+        left: 24,
+        bottom: 0,
+        width: 24,
+        height: 24,
+        child: IgnorePointer(
+          child: ExcludeSemantics(
+            child: Opacity(
+              opacity: .01,
+              child: GlassSurface(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+                tint: Color(0x33ffffff),
+                child: SizedBox.expand(),
               ),
             ),
           ),

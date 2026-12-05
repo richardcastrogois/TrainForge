@@ -6,6 +6,8 @@ import 'composition/app_dependencies.dart';
 import 'composition/app_dependency_scope.dart';
 import 'composition/production_dependencies.dart';
 import 'package:flutter/services.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'core/log/perf_trace.dart';
 import 'core/theme/trainforge_theme.dart';
 import 'core/theme/appearance_controller.dart';
 import 'core/motion/app_motion.dart';
@@ -96,7 +98,20 @@ class _TrainForgeAppState extends State<TrainForgeApp> {
                         ? Brightness.light
                         : Brightness.dark,
                   ),
-                  child: child!,
+                  // Premium glass where the phone keeps up; a weaker or hot
+                  // phone first drops only the frost, then goes to standard.
+                  child: GlassAdaptiveScope(
+                    initialQuality: GlassQuality.premium,
+                    minQuality: GlassQuality.standard,
+                    frostStep: true,
+                    onDiagnostic: perfTraceOn
+                        ? (d) => perfMark(
+                            'glass ${d.from.name}->${d.to.name} '
+                            '${d.reason.name} p75=${d.p75Ms} p95=${d.p95Ms}',
+                          )
+                        : null,
+                    child: child!,
+                  ),
                 );
               },
               home: appearance.loaded && language.loaded
