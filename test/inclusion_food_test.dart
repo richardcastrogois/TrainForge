@@ -53,6 +53,20 @@ void main() {
     expect(nordeste.map((f) => f.taco), ['Cuscuz, de milho, cozido com sal']);
     expect(isHomeFood({'sul'}, 'Pinhão, cozido'), isTrue);
     expect(isHomeFood({'norte'}, 'Pinhão, cozido'), isFalse);
+    // A food of two regions appears once.
+    expect(
+      homeFoodsIn(
+        {'sudeste', 'sul'},
+        GuiaGroup.beans,
+      ).where((f) => f.taco == 'Feijão, preto, cozido').length,
+      1,
+    );
+    // Regional dishes still respect the person's practices.
+    expect(worstFit({'no_seafood'}, 'Camarão à baiana')!.$1, Fit.conflict);
+    expect(
+      worstFit({'no_beef'}, 'Carne, bovina, costela, assada')!.$1,
+      Fit.conflict,
+    );
   });
 
   test('profile keeps the new answers and drops unknown values', () {
@@ -63,16 +77,24 @@ void main() {
       'figureHair': 'cacheado',
       'figureAge': 'idosa',
       'figureTone': 7,
+      'figureLeg': 'protese',
+      'foodPack': 'europe',
       'eatingStyle': ['no_blood', 'unknown'],
     });
     expect(p.avoidFoods, {'Quiabo, cru'});
     expect(p.homeRegions, {'sul'});
     expect(p.eatingStyle, {'no_blood'});
     expect(OnboardingProfile.fromJson(p.toJson()).toJson(), p.toJson());
+    expect(p.figureLeg, 'protese');
+    expect(p.foodPack, 'europe');
     expect(OnboardingProfile.fromJson({'figureTone': 12}).figureTone, isNull);
+    expect(OnboardingProfile.fromJson({'foodPack': 'brazil'}).foodPack, isNull);
+    expect(OnboardingProfile.fromJson({'figureLeg': 'x'}).figureLeg, isNull);
     final cleared = p.copyWith(clearAbout: true);
     expect(cleared.avoidFoods, isEmpty);
     expect(cleared.homeRegions, isEmpty);
     expect(cleared.figureBody, isNull);
+    expect(cleared.figureLeg, isNull);
+    expect(cleared.foodPack, isNull);
   });
 }

@@ -101,7 +101,7 @@ class BodySilhouette extends StatelessWidget {
     // Every line in box coordinates: x1, x2, y.
     final lines = look != null
         ? {
-            for (final e in figureLines[look.body]!.entries)
+            for (final e in look.lines.entries)
               e.key: (
                 _figLeft + e.value.$1 * _figW,
                 _figLeft + e.value.$2 * _figW,

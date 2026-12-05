@@ -23,12 +23,13 @@ const monkTones = [
 /// independent: no option depends on another, none means a gender,
 /// ethnicity or religion. Only the drawings change, never a calculation.
 class FigureLook {
-  final String body, hair, age;
+  final String body, hair, age, leg;
   final int tone;
   const FigureLook({
     this.body = 'flat',
     this.hair = 'curto',
     this.age = 'adulta',
+    this.leg = 'duas',
     this.tone = 5,
   });
 
@@ -42,6 +43,7 @@ class FigureLook {
           ((reference ?? p?.bodyReference) == 'female' ? 'bust' : 'flat'),
       hair: p?.figureHair ?? 'curto',
       age: p?.figureAge ?? 'adulta',
+      leg: p?.figureLeg ?? 'duas',
       tone: p?.figureTone ?? 5,
     );
   }
@@ -62,7 +64,16 @@ class FigureLook {
     'sem': 'nohair',
   };
 
-  String get bodyLayer => body == 'bust' ? 'pose2' : 'pose';
+  /// A below-knee prosthesis on one leg, in its own drawing of each body.
+  String get bodyLayer =>
+      '${body == 'bust' ? 'pose2' : 'pose'}${leg == 'protese' ? '-prost' : ''}';
+
+  /// Tape lines of this body. With the prosthesis the calf is measured on
+  /// the other leg.
+  Map<MeasureSite, (double, double, double)> get lines => {
+    ...figureLines[body]!,
+    if (leg == 'protese' && body == 'bust') MeasureSite.calf: (.66, .82, .77),
+  };
   String get headLayer => (age == 'idosa' ? _old : _young)[hair] ?? 'short2';
   String get faceLayer =>
       const {'jovem': 'cute', 'adulta': 'smile', 'idosa': 'calm'}[age] ??
@@ -73,6 +84,8 @@ class FigureLook {
     for (final n in [
       'pose',
       'pose2',
+      'pose-prost',
+      'pose2-prost',
       ..._young.values,
       'grayshort',
       'graybun',
@@ -229,14 +242,20 @@ class FigurePicker extends StatelessWidget {
     String l(String k) => shellLabel(context, k);
     final scope = OnboardingScope.maybeOf(context);
     final look = FigureLook.of(context);
-    void save({String? body, String? hair, String? age, int? tone}) =>
-        scope?.saveFigure(
-          body: body ?? look.body,
-          hair: hair ?? look.hair,
-          age: age ?? look.age,
-          tone: tone ?? look.tone,
-        );
-    final (_, _, waistY) = figureLines[look.body]![MeasureSite.waist]!;
+    void save({
+      String? body,
+      String? hair,
+      String? age,
+      String? leg,
+      int? tone,
+    }) => scope?.saveFigure(
+      body: body ?? look.body,
+      hair: hair ?? look.hair,
+      age: age ?? look.age,
+      leg: leg ?? look.leg,
+      tone: tone ?? look.tone,
+    );
+    final (_, _, waistY) = look.lines[MeasureSite.waist]!;
     Widget title(String k) => Padding(
       padding: const EdgeInsets.only(top: 14, bottom: 6),
       child: Text(
@@ -396,6 +415,13 @@ class FigurePicker extends StatelessWidget {
           (id) => l('figureAge_$id'),
           look.age,
           (id) => save(age: id),
+        ),
+        title('figureLeg'),
+        options(
+          OnboardingProfile.figureLegs,
+          (id) => l('figureLeg_$id'),
+          look.leg,
+          (id) => save(leg: id),
         ),
         const SizedBox(height: 14),
         Text(

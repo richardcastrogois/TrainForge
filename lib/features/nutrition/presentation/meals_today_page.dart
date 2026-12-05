@@ -213,6 +213,7 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
                   FastingCard(now: widget.now, expanded: true),
                   const EatingStyleCard(expanded: true),
                   const HomeFoodsCard(),
+                  const FoodPackCard(),
                   QuickSettingRow(
                     emoji: '⚡',
                     tint: TrainForgeTheme.accent,

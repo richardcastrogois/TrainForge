@@ -2,8 +2,10 @@
 /// Brazilian region, so a person who marks a region sees those foods first
 /// in the swaps. The grouping follows the regional chapters of *Alimentos
 /// Regionais Brasileiros* (Ministério da Saúde, 2nd ed., 2015) and widely
-/// known regional dishes; it is a first curated version and should be
-/// reviewed item by item against the book before release.
+/// known regional dishes. Every name was checked against the 597 TACO
+/// items bundled in the app (04/12); the regional grouping still awaits
+/// the author's review, listed in
+/// docs/conteudo/pesquisa-inclusao-cultural-alimentacao.md.
 ///
 /// Only the order changes: nothing is hidden from anyone, and no region is
 /// ever inferred from the person's name, language or location.
@@ -27,6 +29,8 @@ const regionalFoods = <String, List<GuiaFood>>{
     GuiaFood(GuiaGroup.meatEggs, 'Tucunaré, filé, congelado, cru'),
     GuiaFood(GuiaGroup.meatEggs, 'Tacacá'),
     GuiaFood(GuiaGroup.vegetables, 'Tucupi, com pimenta-de-cheiro'),
+    GuiaFood(GuiaGroup.roots, 'Cará, cozido'),
+    GuiaFood(GuiaGroup.meatEggs, 'Dourada de água doce, fresca'),
   ],
   'nordeste': [
     GuiaFood(GuiaGroup.cereals, 'Cuscuz, de milho, cozido com sal'),
@@ -48,6 +52,10 @@ const regionalFoods = <String, List<GuiaFood>>{
     GuiaFood(GuiaGroup.meatEggs, 'Carne, bovina, seca, cozida'),
     GuiaFood(GuiaGroup.meatEggs, 'Acarajé'),
     GuiaFood(GuiaGroup.meatEggs, 'Vatapá'),
+    GuiaFood(GuiaGroup.meatEggs, 'Camarão à baiana'),
+    GuiaFood(GuiaGroup.meatEggs, 'Caranguejo, cozido'),
+    GuiaFood(GuiaGroup.meatEggs, 'Sarapatel'),
+    GuiaFood(GuiaGroup.nuts, 'Castanha-de-caju, torrada, salgada'),
   ],
   'centro_oeste': [
     GuiaFood(GuiaGroup.fruits, 'Pequi, cru'),
@@ -56,6 +64,7 @@ const regionalFoods = <String, List<GuiaFood>>{
     GuiaFood(GuiaGroup.roots, 'Mandioca, cozida'),
     GuiaFood(GuiaGroup.meatEggs, 'Pintado, grelhado'),
     GuiaFood(GuiaGroup.cereals, 'Pamonha, barra para cozimento, pré-cozida'),
+    GuiaFood(GuiaGroup.meatEggs, 'Dourada de água doce, fresca'),
   ],
   'sudeste': [
     GuiaFood(GuiaGroup.cereals, 'Pão, de queijo, assado'),
@@ -70,6 +79,10 @@ const regionalFoods = <String, List<GuiaFood>>{
     GuiaFood(GuiaGroup.fruits, 'Jabuticaba, crua'),
     GuiaFood(GuiaGroup.milk, 'Queijo, minas, frescal'),
     GuiaFood(GuiaGroup.meatEggs, 'Vaca atolada'),
+    GuiaFood(GuiaGroup.cereals, 'Cuscuz, paulista'),
+    GuiaFood(GuiaGroup.cereals, 'Farinha, de milho, amarela'),
+    GuiaFood(GuiaGroup.vegetables, 'Chuchu, cozido'),
+    GuiaFood(GuiaGroup.beans, 'Feijão, preto, cozido'),
   ],
   'sul': [
     GuiaFood(GuiaGroup.nuts, 'Pinhão, cozido'),
@@ -80,6 +93,9 @@ const regionalFoods = <String, List<GuiaFood>>{
     GuiaFood(GuiaGroup.meatEggs, 'Arroz carreteiro'),
     GuiaFood(GuiaGroup.meatEggs, 'Barreado'),
     GuiaFood(GuiaGroup.meatEggs, 'Carne, bovina, charque, cozido'),
+    GuiaFood(GuiaGroup.fruits, 'Pêssego, Aurora, cru'),
+    GuiaFood(GuiaGroup.beans, 'Feijão, preto, cozido'),
+    GuiaFood(GuiaGroup.meatEggs, 'Carne, bovina, costela, assada'),
   ],
 };
 

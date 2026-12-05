@@ -83,6 +83,18 @@ Recomendação: **não por identidade, sim por escolha**.
 - Nunca inferir origem ou religião a partir do que a pessoa come, do nome ou da foto.
 - Se algum dia esses dados forem para o servidor (sincronizar entre aparelhos), é preciso um consentimento próprio e o registro em `legal_consents`. Isso já está ligado à auditoria P37 (S12, S13 e S15).
 
+## Lista de comidas de casa para revisão (04/12)
+
+Fonte do código: `lib/features/nutrition/domain/regional_foods.dart`. Os 71 nomes foram conferidos com os 597 itens da TACO embutidos no app (`assets/food_catalog/catalog.sqlite.gz`, fonte `AL-TACO`): todos existem com o nome exato. O agrupamento por região segue os capítulos de *Alimentos Regionais Brasileiros* (Ministério da Saúde, 2ª ed., 2015) e pratos conhecidos de cada região. Os itens marcados "(novo)" entraram nesta rodada. Só a ordem muda nas trocas: nada some para ninguém. Falta a revisão do autor, item por item.
+
+| Região | Itens TACO |
+|---|---|
+| Norte | Açaí, polpa, congelada; Cupuaçu, cru; Tucumã, cru; Abiu, cru; Jambo, cru; Pupunha, cozida; Farinha, de mandioca, torrada; Mandioca, cozida; Castanha-do-Brasil, crua; Tucunaré, filé, congelado, cru; Tacacá; Tucupi, com pimenta-de-cheiro; Cará, cozido (novo); Dourada de água doce, fresca (novo) |
+| Nordeste | Cuscuz, de milho, cozido com sal; Tapioca, com manteiga; Mandioca, cozida; Inhame, cru; Feijão, fradinho, cozido; Baião de dois, arroz e feijão-de-corda; Caju, cru; Cajá, polpa, congelada; Umbu, cru; Ciriguela, crua; Graviola, crua; Pitanga, crua; Jaca, crua; Coco, cru; Maxixe, cru; Quibebe; Carne, bovina, seca, cozida; Acarajé; Vatapá; Camarão à baiana (novo); Caranguejo, cozido (novo); Sarapatel (novo); Castanha-de-caju, torrada, salgada (novo) |
+| Centro-Oeste | Pequi, cru; Macaúba, crua; Jurubeba, crua; Mandioca, cozida; Pintado, grelhado; Pamonha, barra para cozimento, pré-cozida; Dourada de água doce, fresca (novo) |
+| Sudeste | Pão, de queijo, assado; Milho, fubá, cru; Curau, milho verde; Feijão tropeiro mineiro; Virado à paulista; Couve, manteiga, refogada; Quiabo, cru; Jiló, cru; Taioba, crua; Jabuticaba, crua; Queijo, minas, frescal; Vaca atolada; Cuscuz, paulista (novo); Farinha, de milho, amarela (novo); Chuchu, cozido (novo); Feijão, preto, cozido (novo) |
+| Sul | Pinhão, cozido; Polenta, pré-cozida; Chá, mate, infusão 5%; Uva, Itália, crua; Nêspera, crua; Arroz carreteiro; Barreado; Carne, bovina, charque, cozido; Pêssego, Aurora, cru (novo); Feijão, preto, cozido (novo); Carne, bovina, costela, assada (novo) |
+
 ## Decisões do autor
 
 1. Aprovar a pergunta "Que comidas são de casa para você?" (regiões e cozinhas) no lugar de perguntar etnia ou religião.

@@ -533,6 +533,49 @@ class HomeFoodsCard extends StatelessWidget {
   }
 }
 
+/// Outside Brazilian Portuguese: which regional food pack the person
+/// would like. Chosen, never inferred; the packs are still being prepared,
+/// so it says where the download will appear and points to the own dish.
+class FoodPackCard extends StatelessWidget {
+  const FoodPackCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    final scope = OnboardingScope.maybeOf(context);
+    if (scope == null || HomeFoodsCard.shown(context)) {
+      return const SizedBox.shrink();
+    }
+    final chosen = scope.profile?.foodPack;
+    return _Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 8,
+        children: [
+          _Question('🌍 ${l('packAsk')}'),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final p in OnboardingProfile.foodPacks)
+                _Chip(
+                  label: l('pack_$p'),
+                  on: chosen == p,
+                  onTap: (_) => scope.saveFoodPack(p),
+                ),
+            ],
+          ),
+          _Hint(
+            chosen == null
+                ? l('packNone')
+                : l('packSoon').replaceAll('{p}', l('pack_$chosen')),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// "Faltou um prato da sua casa?": opens the own-food form, with a photo
 /// the person takes, kept only on the phone.
 class OwnDishCard extends StatelessWidget {

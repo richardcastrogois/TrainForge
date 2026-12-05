@@ -90,6 +90,30 @@ void main() {
     expect(layers(t), contains('grayshort.svg'));
   });
 
+  test('the prosthesis has its own drawing and moves the calf line', () {
+    const two = FigureLook(body: 'bust');
+    const prost = FigureLook(body: 'bust', leg: 'protese');
+    expect(prost.bodyLayer, 'pose2-prost');
+    expect(const FigureLook(leg: 'protese').bodyLayer, 'pose-prost');
+    expect(prost.lines[MeasureSite.calf], isNot(two.lines[MeasureSite.calf]));
+    expect(prost.lines[MeasureSite.waist], two.lines[MeasureSite.waist]);
+    // On the flat body the calf line is already on the other leg.
+    expect(
+      const FigureLook(leg: 'protese').lines[MeasureSite.calf],
+      const FigureLook().lines[MeasureSite.calf],
+    );
+  });
+
+  testWidgets('the picker saves the prosthetic leg on its own', (t) async {
+    final c = await pump(t, const FigurePicker());
+    await t.ensureVisible(find.text('Perna protética'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Perna protética'));
+    await t.pumpAndSettle();
+    expect(c.profile('a')!.figureLeg, 'protese');
+    expect(layers(t), contains('pose-prost.svg'));
+  });
+
   testWidgets('measures draw the chosen person; the reference picker '
       'keeps the plain silhouette', (t) async {
     await pump(

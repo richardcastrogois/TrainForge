@@ -84,9 +84,14 @@ class OnboardingProfile {
   /// first in the swaps. Chosen by the person, never inferred.
   final Set<String> homeRegions;
 
+  /// Outside Brazilian Portuguese: the food pack (`foodPacks`) the person
+  /// would like, chosen by them, never inferred from language or place.
+  final String? foodPack;
+
   /// Who appears in the body examples (`figureBodies`, `figureHairs`,
-  /// `figureAges`, tone 0–9 of the Monk scale). Only the drawings change.
-  final String? figureBody, figureHair, figureAge;
+  /// `figureAges`, `figureLegs`, tone 0–9 of the Monk scale). Only the
+  /// drawings change.
+  final String? figureBody, figureHair, figureAge, figureLeg;
   final int? figureTone;
 
   const OnboardingProfile({
@@ -119,15 +124,21 @@ class OnboardingProfile {
     this.mealPercents = const {},
     this.avoidFoods = const {},
     this.homeRegions = const {},
+    this.foodPack,
     this.figureBody,
     this.figureHair,
     this.figureAge,
+    this.figureLeg,
     this.figureTone,
   });
 
   static const figureBodies = ['flat', 'bust'];
   static const figureHairs = ['curto', 'medio', 'longo', 'cacheado', 'sem'];
   static const figureAges = ['jovem', 'adulta', 'idosa'];
+  static const figureLegs = ['duas', 'protese'];
+
+  /// The regional packs planned in docs/planejamento/melhoria-pacotes-regionais.md.
+  static const foodPacks = ['europe', 'usa', 'latam', 'asia', 'africa'];
   static const avoidMax = 60;
 
   /// "Você faz jejum?": a kind already chosen counts as yes.
@@ -213,9 +224,11 @@ class OnboardingProfile {
     Map<String, int>? mealPercents,
     Set<String>? avoidFoods,
     Set<String>? homeRegions,
+    String? foodPack,
     String? figureBody,
     String? figureHair,
     String? figureAge,
+    String? figureLeg,
     int? figureTone,
     bool clearHeight = false,
     bool clearWeight = false,
@@ -253,7 +266,9 @@ class OnboardingProfile {
     homeRegions: clearAbout ? const {} : homeRegions ?? this.homeRegions,
     figureBody: clearAbout ? null : figureBody ?? this.figureBody,
     figureHair: clearAbout ? null : figureHair ?? this.figureHair,
+    foodPack: clearAbout ? null : foodPack ?? this.foodPack,
     figureAge: clearAbout ? null : figureAge ?? this.figureAge,
+    figureLeg: clearAbout ? null : figureLeg ?? this.figureLeg,
     figureTone: clearAbout ? null : figureTone ?? this.figureTone,
   );
 
@@ -291,7 +306,9 @@ class OnboardingProfile {
     if (homeRegions.isNotEmpty) 'homeRegions': homeRegions.toList()..sort(),
     if (figureBody != null) 'figureBody': figureBody,
     if (figureHair != null) 'figureHair': figureHair,
+    if (foodPack != null) 'foodPack': foodPack,
     if (figureAge != null) 'figureAge': figureAge,
+    if (figureLeg != null) 'figureLeg': figureLeg,
     if (figureTone != null) 'figureTone': figureTone,
   };
 
@@ -384,6 +401,12 @@ class OnboardingProfile {
           : null,
       figureAge: figureAges.contains(j['figureAge'])
           ? j['figureAge'] as String
+          : null,
+      figureLeg: figureLegs.contains(j['figureLeg'])
+          ? j['figureLeg'] as String
+          : null,
+      foodPack: foodPacks.contains(j['foodPack'])
+          ? j['foodPack'] as String
           : null,
       figureTone: range(j['figureTone'], 0, 9),
     );
@@ -615,11 +638,17 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
     (profile ?? const OnboardingProfile()).copyWith(homeRegions: regions),
   );
 
+  Future<void> saveFoodPack(String pack) => notifier!.save(
+    accountId,
+    (profile ?? const OnboardingProfile()).copyWith(foodPack: pack),
+  );
+
   /// Who appears in the body examples; only the drawings change.
   Future<void> saveFigure({
     String? body,
     String? hair,
     String? age,
+    String? leg,
     int? tone,
   }) => notifier!.save(
     accountId,
@@ -627,6 +656,7 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
       figureBody: body,
       figureHair: hair,
       figureAge: age,
+      figureLeg: leg,
       figureTone: tone,
     ),
   );

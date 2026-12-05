@@ -52342,6 +52342,102 @@
       "_origin": "ast"
     },
     {
+      "id": "string_body_hair",
+      "label": "String body, hair,",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "static_iterable",
+      "label": "static Iterable",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "package_trainforge_features_body_presentation_body_figure_dart",
+      "label": "package:trainforge/features/body/presentation/body_figure.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "static_directory",
+      "label": "static Directory?",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "static_final_set",
+      "label": "static final Set",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "package_trainforge_features_nutrition_domain_regional_foods_dart",
+      "label": "package:trainforge/features/nutrition/domain/regional_foods.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "package_trainforge_features_nutrition_data_own_food_photos_dart",
+      "label": "package:trainforge/features/nutrition/data/own_food_photos.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "package_trainforge_features_nutrition_presentation_nutrition_forms_dart",
+      "label": "package:trainforge/features/nutrition/presentation/nutrition_forms.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "voidcallback_oncamera_ongallery",
+      "label": "VoidCallback onCamera, onGallery,",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "data_own_food_photos_dart",
+      "label": "../data/own_food_photos.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "food_thumb_dart",
+      "label": "food_thumb.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "string_figurebody_figurehair",
+      "label": "String? figureBody, figureHair,",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
       "id": "features_body_presentation_body_figure",
       "label": "body_figure.dart",
       "file_type": "code",
@@ -52406,16 +52502,16 @@
       "_origin": "ast"
     },
     {
-      "id": "features_body_presentation_body_figure_age",
-      "label": "age",
+      "id": "features_body_presentation_body_figure_leg",
+      "label": "leg",
       "file_type": "code",
       "source_file": "features/body/presentation/body_figure.dart",
       "source_location": null,
       "_origin": "ast"
     },
     {
-      "id": "string_body_hair",
-      "label": "String body, hair,",
+      "id": "string_body_hair_age",
+      "label": "String body, hair, age,",
       "file_type": "code",
       "source_file": null,
       "source_location": null,
@@ -52474,14 +52570,6 @@
       "label": "allAssets",
       "file_type": "code",
       "source_file": "features/body/presentation/body_figure.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "static_iterable",
-      "label": "static Iterable",
-      "file_type": "code",
-      "source_file": null,
       "source_location": null,
       "_origin": "ast"
     },
@@ -53246,150 +53334,6 @@
       "_origin": "ast"
     },
     {
-      "id": "package_trainforge_features_body_presentation_body_figure_dart",
-      "label": "package:trainforge/features/body/presentation/body_figure.dart",
-      "file_type": "code",
-      "source_file": null,
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents",
-      "label": "legal_documents.dart",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaldocument",
-      "label": "LegalDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaltexts",
-      "label": "LegalTexts",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legalappversion",
-      "label": "legalAppVersion",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legalpublicbase",
-      "label": "legalPublicBase",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_id",
-      "label": "id",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_version",
-      "label": "version",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_asset",
-      "label": "asset",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_titlekey",
-      "label": "titleKey",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_changeskey",
-      "label": "changesKey",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_publicurl",
-      "label": "publicUrl",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_termsdocument",
-      "label": "termsDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_privacydocument",
-      "label": "privacyDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaldocuments",
-      "label": "legalDocuments",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_healthconsentversion",
-      "label": "healthConsentVersion",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_sha",
-      "label": "_sha",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_text",
-      "label": "text",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "features_nutrition_data_own_food_photos",
       "label": "own_food_photos.dart",
       "file_type": "code",
@@ -53414,26 +53358,10 @@
       "_origin": "ast"
     },
     {
-      "id": "static_directory",
-      "label": "static Directory?",
-      "file_type": "code",
-      "source_file": null,
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "features_nutrition_data_own_food_photos_known",
       "label": "_known",
       "file_type": "code",
       "source_file": "features/nutrition/data/own_food_photos.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "static_final_set",
-      "label": "static final Set",
-      "file_type": "code",
-      "source_file": null,
       "source_location": null,
       "_origin": "ast"
     },
@@ -53878,6 +53806,14 @@
       "_origin": "ast"
     },
     {
+      "id": "features_nutrition_presentation_eating_style_cards_foodpackcard",
+      "label": "FoodPackCard",
+      "file_type": "code",
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
       "id": "features_nutrition_presentation_eating_style_cards_owndishcard",
       "label": "OwnDishCard",
       "file_type": "code",
@@ -54030,14 +53966,6 @@
       "_origin": "ast"
     },
     {
-      "id": "package_trainforge_features_nutrition_domain_regional_foods_dart",
-      "label": "package:trainforge/features/nutrition/domain/regional_foods.dart",
-      "file_type": "code",
-      "source_file": null,
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "features_nutrition_presentation_food_thumb",
       "label": "food_thumb.dart",
       "file_type": "code",
@@ -54146,14 +54074,6 @@
       "label": "build",
       "file_type": "code",
       "source_file": "features/nutrition/presentation/food_thumb.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "package_trainforge_features_nutrition_data_own_food_photos_dart",
-      "label": "package:trainforge/features/nutrition/data/own_food_photos.dart",
-      "file_type": "code",
-      "source_file": null,
       "source_location": null,
       "_origin": "ast"
     },
@@ -54718,14 +54638,6 @@
       "_origin": "ast"
     },
     {
-      "id": "package_trainforge_features_nutrition_presentation_nutrition_forms_dart",
-      "label": "package:trainforge/features/nutrition/presentation/nutrition_forms.dart",
-      "file_type": "code",
-      "source_file": null,
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "features_nutrition_presentation_nutrition_forms",
       "label": "nutrition_forms.dart",
       "file_type": "code",
@@ -55014,14 +54926,6 @@
       "_origin": "ast"
     },
     {
-      "id": "voidcallback_oncamera_ongallery",
-      "label": "VoidCallback onCamera, onGallery,",
-      "file_type": "code",
-      "source_file": null,
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "features_nutrition_presentation_nutrition_forms_rejected",
       "label": "_rejected",
       "file_type": "code",
@@ -55098,14 +55002,6 @@
       "label": "pickPhoto",
       "file_type": "code",
       "source_file": "features/nutrition/presentation/nutrition_forms.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "data_own_food_photos_dart",
-      "label": "../data/own_food_photos.dart",
-      "file_type": "code",
-      "source_file": null,
       "source_location": null,
       "_origin": "ast"
     },
@@ -55226,14 +55122,6 @@
       "label": "build",
       "file_type": "code",
       "source_file": "features/nutrition/presentation/own_food_picker_page.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "food_thumb_dart",
-      "label": "food_thumb.dart",
-      "file_type": "code",
-      "source_file": null,
       "source_location": null,
       "_origin": "ast"
     },
@@ -55638,16 +55526,24 @@
       "_origin": "ast"
     },
     {
-      "id": "features_onboarding_onboarding_profile_figureage",
-      "label": "figureAge",
+      "id": "features_onboarding_onboarding_profile_foodpack",
+      "label": "foodPack",
       "file_type": "code",
       "source_file": "features/onboarding/onboarding_profile.dart",
       "source_location": null,
       "_origin": "ast"
     },
     {
-      "id": "string_figurebody_figurehair",
-      "label": "String? figureBody, figureHair,",
+      "id": "features_onboarding_onboarding_profile_figureleg",
+      "label": "figureLeg",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "string_figurebody_figurehair_figureage",
+      "label": "String? figureBody, figureHair, figureAge,",
       "file_type": "code",
       "source_file": null,
       "source_location": null,
@@ -55680,6 +55576,22 @@
     {
       "id": "features_onboarding_onboarding_profile_figureages",
       "label": "figureAges",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_figurelegs",
+      "label": "figureLegs",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_onboarding_onboarding_profile_foodpacks",
+      "label": "foodPacks",
       "file_type": "code",
       "source_file": "features/onboarding/onboarding_profile.dart",
       "source_location": null,
@@ -56030,6 +55942,14 @@
       "_origin": "ast"
     },
     {
+      "id": "features_onboarding_onboarding_profile_savefoodpack",
+      "label": "saveFoodPack",
+      "file_type": "code",
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
       "id": "features_onboarding_onboarding_profile_savefigure",
       "label": "saveFigure",
       "file_type": "code",
@@ -56266,6 +56186,142 @@
       "label": "shellLabelsEverywhere",
       "file_type": "code",
       "source_file": "shared/widgets/shell_labels.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents",
+      "label": "legal_documents.dart",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaldocument",
+      "label": "LegalDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaltexts",
+      "label": "LegalTexts",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legalappversion",
+      "label": "legalAppVersion",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legalpublicbase",
+      "label": "legalPublicBase",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_id",
+      "label": "id",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_asset",
+      "label": "asset",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_titlekey",
+      "label": "titleKey",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_changeskey",
+      "label": "changesKey",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_publicurl",
+      "label": "publicUrl",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_termsdocument",
+      "label": "termsDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_privacydocument",
+      "label": "privacyDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaldocuments",
+      "label": "legalDocuments",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_healthconsentversion",
+      "label": "healthConsentVersion",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_sha",
+      "label": "_sha",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_text",
+      "label": "text",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
       "source_location": null,
       "_origin": "ast"
     }
@@ -61518,6 +61574,17 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "features_nutrition_presentation_eating_style_cards_fitchip",
+      "target": "statelesswidget"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards_foodpackcard",
       "target": "statelesswidget"
     },
     {
@@ -146648,15 +146715,173 @@
       "target": "shared_widgets_spotlight_tour_spotlighttour"
     },
     {
-      "relation": "defines",
+      "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "features/body/presentation/body_figure.dart",
       "source_location": null,
       "weight": 1.0,
+      "context": "variable_type",
       "_origin": "ast",
       "source": "features_body_presentation_body_figure",
-      "target": "features_body_presentation_body_figure_age"
+      "target": "static_iterable"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/measures_views.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_measures_views",
+      "target": "package_trainforge_features_body_presentation_body_figure_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/about_you_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_about_you_page",
+      "target": "package_trainforge_features_body_presentation_body_figure_dart"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/data/own_food_photos.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "features_nutrition_data_own_food_photos",
+      "target": "static_directory"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/data/own_food_photos.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "features_nutrition_data_own_food_photos",
+      "target": "static_final_set"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "package_trainforge_features_nutrition_domain_regional_foods_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meal_plan_page",
+      "target": "package_trainforge_features_nutrition_domain_regional_foods_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/about_you_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_about_you_page",
+      "target": "package_trainforge_features_nutrition_domain_regional_foods_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "package_trainforge_features_nutrition_domain_regional_foods_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/food_thumb.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_food_thumb",
+      "target": "package_trainforge_features_nutrition_data_own_food_photos_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/meals_today_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_meals_today_page",
+      "target": "package_trainforge_features_nutrition_presentation_nutrition_forms_dart"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/nutrition_forms.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_nutrition_forms",
+      "target": "voidcallback_oncamera_ongallery"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/nutrition_forms.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_nutrition_forms",
+      "target": "data_own_food_photos_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/own_food_picker_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_own_food_picker_page",
+      "target": "data_own_food_photos_dart"
+    },
+    {
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/own_food_picker_page.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_own_food_picker_page",
+      "target": "food_thumb_dart"
     },
     {
       "relation": "defines",
@@ -146887,6 +147112,17 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "features_body_presentation_body_figure",
+      "target": "features_body_presentation_body_figure_leg"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/body/presentation/body_figure.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_body_presentation_body_figure",
       "target": "features_body_presentation_body_figure_look"
     },
     {
@@ -147009,19 +147245,7 @@
       "context": "variable_type",
       "_origin": "ast",
       "source": "features_body_presentation_body_figure",
-      "target": "static_iterable"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/body_figure.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "context": "variable_type",
-      "_origin": "ast",
-      "source": "features_body_presentation_body_figure",
-      "target": "string_body_hair"
+      "target": "string_body_hair_age"
     },
     {
       "relation": "references",
@@ -147882,17 +148106,6 @@
       "target": "features_body_presentation_measures_views_whtrbar"
     },
     {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/body/presentation/measures_views.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_body_presentation_measures_views",
-      "target": "package_trainforge_features_body_presentation_body_figure_dart"
-    },
-    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -147924,193 +148137,6 @@
       "_origin": "ast",
       "source": "features_body_presentation_measures_views_measureshistoryviewstate",
       "target": "features_body_presentation_measures_views_measureshistoryview"
-    },
-    {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/about_you_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_about_you_page",
-      "target": "package_trainforge_features_body_presentation_body_figure_dart"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_asset"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_changeskey"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_healthconsentversion"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_id"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legalappversion"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaldocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaldocuments"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legalpublicbase"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaltexts"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_privacydocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_publicurl"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_sha"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_termsdocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_text"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_titlekey"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_version"
     },
     {
       "relation": "defines",
@@ -148188,30 +148214,6 @@
       "_origin": "ast",
       "source": "features_nutrition_data_own_food_photos",
       "target": "features_nutrition_data_own_food_photos_save"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/data/own_food_photos.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "context": "variable_type",
-      "_origin": "ast",
-      "source": "features_nutrition_data_own_food_photos",
-      "target": "static_directory"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/data/own_food_photos.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "context": "variable_type",
-      "_origin": "ast",
-      "source": "features_nutrition_data_own_food_photos",
-      "target": "static_final_set"
     },
     {
       "relation": "defines",
@@ -148750,6 +148752,17 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "features_nutrition_presentation_eating_style_cards",
+      "target": "features_nutrition_presentation_eating_style_cards_foodpackcard"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_nutrition_presentation_eating_style_cards",
       "target": "features_nutrition_presentation_eating_style_cards_hint"
     },
     {
@@ -148951,50 +148964,6 @@
       "target": "features_nutrition_presentation_eating_style_cards_yesno"
     },
     {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/eating_style_cards.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_eating_style_cards",
-      "target": "package_trainforge_features_nutrition_domain_regional_foods_dart"
-    },
-    {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meal_plan_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meal_plan_page",
-      "target": "package_trainforge_features_nutrition_domain_regional_foods_dart"
-    },
-    {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/about_you_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_about_you_page",
-      "target": "package_trainforge_features_nutrition_domain_regional_foods_dart"
-    },
-    {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
-      "target": "package_trainforge_features_nutrition_domain_regional_foods_dart"
-    },
-    {
       "relation": "defines",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -149136,17 +149105,6 @@
       "_origin": "ast",
       "source": "features_nutrition_presentation_food_thumb",
       "target": "features_nutrition_presentation_food_thumb_taconame"
-    },
-    {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/food_thumb.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_food_thumb",
-      "target": "package_trainforge_features_nutrition_data_own_food_photos_dart"
     },
     {
       "relation": "defines",
@@ -149919,17 +149877,6 @@
       "target": "features_nutrition_presentation_meals_today_page_title"
     },
     {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/meals_today_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_meals_today_page",
-      "target": "package_trainforge_features_nutrition_presentation_nutrition_forms_dart"
-    },
-    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -149939,17 +149886,6 @@
       "_origin": "ast",
       "source": "features_nutrition_presentation_meals_today_page_mealstodaypagestate",
       "target": "features_nutrition_presentation_meals_today_page_mealstodaypage"
-    },
-    {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/nutrition_forms.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_nutrition_forms",
-      "target": "data_own_food_photos_dart"
     },
     {
       "relation": "defines",
@@ -150453,18 +150389,6 @@
       "source_file": "features/nutrition/presentation/nutrition_forms.dart",
       "source_location": null,
       "weight": 1.0,
-      "context": "variable_type",
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_nutrition_forms",
-      "target": "voidcallback_oncamera_ongallery"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/nutrition_forms.dart",
-      "source_location": null,
-      "weight": 1.0,
       "_origin": "ast",
       "source": "features_nutrition_presentation_nutrition_forms_entryformpagestate",
       "target": "features_nutrition_presentation_nutrition_forms_entryformpage"
@@ -150479,17 +150403,6 @@
       "_origin": "ast",
       "source": "features_nutrition_presentation_nutrition_forms_ownfoodformpagestate",
       "target": "features_nutrition_presentation_nutrition_forms_ownfoodformpage"
-    },
-    {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/own_food_picker_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_own_food_picker_page",
-      "target": "data_own_food_photos_dart"
     },
     {
       "relation": "defines",
@@ -150644,17 +150557,6 @@
       "_origin": "ast",
       "source": "features_nutrition_presentation_own_food_picker_page",
       "target": "features_nutrition_presentation_own_food_picker_page_sessionchanges"
-    },
-    {
-      "relation": "imports",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/nutrition/presentation/own_food_picker_page.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_nutrition_presentation_own_food_picker_page",
-      "target": "food_thumb_dart"
     },
     {
       "relation": "references",
@@ -151160,17 +151062,6 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "features_onboarding_onboarding_profile",
-      "target": "features_onboarding_onboarding_profile_figureage"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/onboarding/onboarding_profile.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_onboarding_onboarding_profile",
       "target": "features_onboarding_onboarding_profile_figureages"
     },
     {
@@ -151204,6 +151095,28 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_figureleg"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_figurelegs"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
       "target": "features_onboarding_onboarding_profile_figuretone"
     },
     {
@@ -151227,6 +151140,28 @@
       "_origin": "ast",
       "source": "features_onboarding_onboarding_profile",
       "target": "features_onboarding_onboarding_profile_foodgoals"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_foodpack"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_foodpacks"
     },
     {
       "relation": "defines",
@@ -151688,6 +151623,17 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "features_onboarding_onboarding_profile",
+      "target": "features_onboarding_onboarding_profile_savefoodpack"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/onboarding/onboarding_profile.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_onboarding_onboarding_profile",
       "target": "features_onboarding_onboarding_profile_savehomeregions"
     },
     {
@@ -151887,7 +151833,7 @@
       "context": "variable_type",
       "_origin": "ast",
       "source": "features_onboarding_onboarding_profile",
-      "target": "string_figurebody_figurehair"
+      "target": "string_figurebody_figurehair_figureage"
     },
     {
       "relation": "implements",
@@ -152097,6 +152043,182 @@
       "_origin": "ast",
       "source": "shared_widgets_shell_labels",
       "target": "shared_widgets_shell_labels_shelllabelseverywhere"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_asset"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_changeskey"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_healthconsentversion"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_id"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legalappversion"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaldocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaldocuments"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legalpublicbase"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaltexts"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_privacydocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_publicurl"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_sha"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_termsdocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_text"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_titlekey"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_version"
     }
   ],
   "hyperedges": [],

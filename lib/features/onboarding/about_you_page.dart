@@ -263,6 +263,13 @@ class AboutYouPage extends StatelessWidget {
                 ].join(' · '),
           () => sheet(const HomeFoodsCard()),
         ),
+      if (!HomeFoodsCard.shown(context))
+        (
+          '🌍',
+          l('packTitle'),
+          p?.foodPack == null ? l('aboutNone') : l('pack_${p!.foodPack}'),
+          () => sheet(const FoodPackCard()),
+        ),
       (
         '🌙',
         l('fastTitle'),

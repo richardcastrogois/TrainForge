@@ -1,6 +1,6 @@
 # Referência técnica extraída do código
 
-> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `a4e9d5e55e728002`.
+> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `05084f4ddf16c2e8`.
 
 [Arquitetura explicada](../README.md) · [APIs](../diagramas/apis.md) · [Banco e colunas](../diagramas/banco.md) · [Backlog](../../execucao/v1/backlog.md)
 
@@ -123,7 +123,7 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | SwapFoodPage | FoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:538](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
 | SwapFoodPage | MealPlanPage | [lib/features/nutrition/presentation/meal_plan_page.dart:63](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
 | MealsTodayPage | MealPlanPage | [lib/features/nutrition/presentation/meals_today_page.dart:147](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
-| MealsTodayPage | OwnFoodFormPage | [lib/features/nutrition/presentation/meals_today_page.dart:246](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
+| MealsTodayPage | OwnFoodFormPage | [lib/features/nutrition/presentation/meals_today_page.dart:247](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
 | EntryFormPage | OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:562](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | OwnFoodFormPage | EntryFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:59](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | NutritionPage | BarcodeScannerPage | [lib/features/nutrition/presentation/nutrition_page.dart:229](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
