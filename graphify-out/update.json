@@ -1,12 +1,12 @@
 {
   "scope": "lib Dart AST only, no semantic extraction or clustering",
-  "dartFiles": 179,
-  "changedFiles": 1,
+  "dartFiles": 180,
+  "changedFiles": 0,
   "deletedFiles": 0,
-  "nodes": 7028,
-  "edges": 8645,
+  "nodes": 6837,
+  "edges": 8483,
   "llmTokens": 0,
   "networkCalls": 0,
-  "verifiedAtUtc": "2026-12-12T02:06:46.775430+00:00",
-  "backup": ".local/graphify-backup-20261212T020646775430Z"
+  "verifiedAtUtc": "2026-12-29T20:52:57.593252+00:00",
+  "backup": ".local/graphify-backup-20261229T205257593252Z"
 }

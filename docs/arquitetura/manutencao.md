@@ -65,4 +65,4 @@ Import não é trace; construtor não prova clique; rota compatível não prova 
 
 O catálogo gera Swagger somente a partir dos diretórios públicos, mantendo a recusa de rotas/DTOs privados. Testes Go com `-json` têm stdout separado de stderr: downloads de cache frio não são eventos JSON e nunca são publicados como evidência. O parser continua estrito.
 
-O SDK mínimo e a imagem de build foram atualizados paraGo 1.27.4, por digest oficial, após o achado [GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859) no primeiro CI pós-push. Não houve alteração de contrato HTTP, schema ou dados do produto.
+Em 29/12/2026 o SDK mínimo e a imagem passaram para Go 1.27.5 e `golang.org/x/net` 0.64.0: o `govulncheck` achou seis falhas alcançáveis no 1.27.4 e nenhuma depois. O verificador roda toda semana no CI. Antes, o SDK mínimo e a imagem de build foram atualizados para Go 1.27.4, por digest oficial, após o achado [GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859) no primeiro CI pós-push. Não houve alteração de contrato HTTP, schema ou dados do produto.

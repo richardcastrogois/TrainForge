@@ -1,6 +1,6 @@
 # TrainForge — instruções para agentes
 
-Estado documental: **18/11/2026**. Checkout ativo `C:/dev/TrainForge/trainforge`; o diretório pai não é este repositório. A solicitação atual do autor prevalece sobre snapshots históricos.
+Estado documental: **29/12/2026**. Checkout ativo `C:/dev/TrainForge/trainforge`; o diretório pai não é este repositório. A solicitação atual do autor prevalece sobre snapshots históricos.
 
 ## Primeiro contexto
 
@@ -8,19 +8,17 @@ Ler `docs/README.md`, `docs/execucao/v1/handoff.md`, `docs/execucao/v1/escopo.md
 
 ## Estado e prioridade
 
-Pedido mais recente do autor: finalizar a frente de alimentação SEM depender do Claude e SEM gerar APK agora. Claude ainda edita inicialização/intro/logo/splash e testes; preservar e NÃO commitar suas alterações. Build/testes integrados Android ficam para quando a outra frente terminar. Validar dados/Go/SQL/testes automatizados alimentares agora; se commitar, isolar somente os paths/hunks próprios e os derivados correspondentes.
+O estado atual, as pendências (P1, P2…) e o próximo passo ficam no [handoff](docs/execucao/v1/handoff.md); todo pedido do autor para depois entra na tabela na mesma hora. Ele abre com três listas: onde estamos, o que falta fazer e o que falta validar no celular.
 
-Pedido do autor em18/11: ao concluir CADA etapa alimentar, atualizar `docs/execucao/v1/food-offline-progress.json` e o ponto atual do handoff antes de iniciar a próxima. Registrar evidência/comando e limites; não deixar o estado só na conversa.
+App 0.5.29+59 publicado; API na Vercel (cada push em `main` publica sozinho) e banco no Neon, com migrações aplicadas à mão (17 de 19 em 29/12/2026; ver P73). Desenho novo de tela só depois de esboço aprovado pelo autor. Antes de commitar, procurar o que pesa ou trava no celular.
 
-Prioridade desta rodada: alimentação offline ampla, autorizada, em implementação. Ler o checkpoint exato em `docs/execucao/v1/handoff.md` antes de qualquer pesquisa/rebuild: downloads TACO/USDA/OFF já existem, recuperação do catálogo está avançada e não deve recomeçar do zero. Flutter358 completos,16 dirigidos após correção final e análise0 passaram; SQL descartável e ativação local13→16/38tabelas aprovados, com30tabelas preexistentes inalteradas. Catálogo6702350 em finish/gzip (PID53824); APK0.5.0+30 e importação global ainda pendentes. O autor pediu conservar o ponto exato após limites e concentrar o trabalho em finalizar, sem novos refinamentos. Os números abaixo descrevem o checkpoint funcional anterior.
+SDK mínimo Go **1.27.5**, conferido em 29/12/2026 com `govulncheck` (roda toda semana no CI). Helpers preferem `.tools/go-1.27.5/`; os anteriores foram preservados. JSON de testes Go usa stdout separado de stderr; não ignorar linhas inválidas para esconder falhas de evidência.
 
-SDK mínimo Go **1.27.4**, conferido em17/11 após o achado GO-2026-6859 no CI. Helpers preferem `.tools/go-1.27.4/`; o SDK anterior foi preservado. JSON de testes Go usa stdout separado de stderr; não ignorar linhas inválidas para esconder falhas de evidência.
-
-Flutter Android/iOS; API Go0.10.0/38 operações; catálogo 0.2.0; núcleo schema 13/30 tabelas, catálogo schema 2/4 tabelas. pgx/SQL  e Goose, sem ORM atual. Catálogo é a primeira extração delimitada; não reescrever os demais domínios sem decidir ownership/transações/operação. O backend Fastify anterior não faz mais parte do projeto.
+Flutter Android/iOS; API Go 0.11.0, 53 operações; catálogo 0.2.0; núcleo com 19 migrações e 39 tabelas, catálogo schema 2/4 tabelas. pgx/SQL e Goose, sem ORM atual. Catálogo é a primeira extração delimitada; não reescrever os demais domínios sem decidir ownership/transações/operação. O backend Fastify anterior não faz mais parte do projeto.
 
 Execução017/023 tem motor, eventos/idempotência SQL, quatro rotas privadas e uma superfície na aba Atividade. Continua doing, com015/016 bloqueadas por conteúdo:73 metadados/439 ativos excluídos/zero programa-instrução-dose-mídia liberados para prática. Não inventar rotina, adequação clínica, tradução editorial ou histórico para fechar critérios. Intenção incerta no Flutter é somente em memória; não anunciar offline durável.
 
-O incremento funcional anterior passou337 Flutter/análise0, Go/vet,138 Python e SQL3 testes+23 subtestes descartáveis. APK debug0.4.7+29 gerado/conferido, não instalado/publicado. A limpeza documental não repetiu aceite humano. Estado atual exige observar processos/aparelho; antes dela8082/18083/15432 estavam parados.
+Última validação completa (29/12/2026): 620 testes Flutter, análise sem avisos, testes Go, suítes SQL em PostgreSQL 17 descartável e 226 testes Python. APK e celular não foram refeitos nessa rodada.
 
 ## Preservação e operação
 

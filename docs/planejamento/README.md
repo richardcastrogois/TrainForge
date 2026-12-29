@@ -9,6 +9,10 @@ A [visão R01–R18](visao-produto.md) preserva o produto pretendido: treino, mo
 - [Melhoria: desvincular o login do projeto Bootcamp](melhoria-identidade-google.md): projeto Google, identificador do app e domínios antigos; junto com os pacotes.
 - [Melhoria: pacotes regionais que se somam](melhoria-pacotes-regionais.md): 6 pacotes extras no GitHub Releases, banco só com o Brasil; próxima execução após a feira.
 - [Plano do incremento de lançamento](plano-incremento-lancamento.md) e [checklist com passo a passo](checklist-incremento-lancamento.md): Play Store, testes/CI/estresse, repositório privado, anúncios, treino e MoveKit, separando o que o Claude inicia sozinho do que depende do autor.
+- [Auditoria de segurança e conformidade](auditoria-seguranca-conformidade.md): 45 itens com evidência, perguntas para o advogado e fontes de jejum.
+- [Publicar na Google Play](publicacao-play-store.md): bloqueios, declarações e ordem.
+- [Operação, custos, avisos e widgets](operacao-custos-e-avisos.md): Redis, webhooks, hospedagem, backup, lembretes, widget e MiroFish.
+- [Política de Privacidade 1.1](politica-1.1-rascunho.md): rascunho, não ativo.
 - [Método de pesquisa de treinos](metodo-pesquisa-treinos.md): programas comprovados, com autor humano identificado e revisão CREF; sem treino gerado por IA.
 - [Pesquisa: registrar refeição por voz e por foto](pesquisa-registro-voz-e-foto.md): transcrição e extração locais e gratuitas, foto/OCR no aparelho, sempre com confirmação; pesquisa ainda não executada.
 - [Melhoria: APK simples e didático](melhoria-apk-simplificado.md): inventário, decisão do que ocultar ou tirar e registro do que ficou fora, sem perder código.

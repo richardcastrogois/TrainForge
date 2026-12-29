@@ -1,6 +1,6 @@
 # Referência técnica extraída do código
 
-> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `a2c47351691d1068`.
+> Gerado de código e registros versionados por `tools/gerar_documentacao.py`. Não editar este arquivo à mão. Revisão das entradas: `751fe18919a447ac`.
 
 [Arquitetura explicada](../README.md) · [APIs](../diagramas/apis.md) · [Banco e colunas](../diagramas/banco.md) · [Backlog](../../execucao/v1/backlog.md)
 
@@ -8,7 +8,7 @@ Este inventário lê padrões estáticos de Dart, Go, SQL e Swagger. Não execut
 
 | Entrada | Quantidade detectada |
 | --- | --- |
-| Arquivos Dart | 179 |
+| Arquivos Dart | 180 |
 | Telas/widgets | 54 |
 | Literais HTTP Flutter | 35 |
 | Arquivos Go de produção | 101 |
@@ -27,23 +27,23 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | ActivityPage | [lib/features/activity/presentation/activity_page.dart:13](../../../lib/features/activity/presentation/activity_page.dart) |
 | AuthPage | [lib/features/auth/presentation/pages/auth_page.dart:21](../../../lib/features/auth/presentation/pages/auth_page.dart) |
 | GuestPage | [lib/features/auth/presentation/pages/guest_page.dart:18](../../../lib/features/auth/presentation/pages/guest_page.dart) |
-| BodyPage | [lib/features/body/presentation/body_views.dart:588](../../../lib/features/body/presentation/body_views.dart) |
-| MeasureComparePage | [lib/features/body/presentation/measures_views.dart:1106](../../../lib/features/body/presentation/measures_views.dart) |
-| MeasureDayPage | [lib/features/body/presentation/measures_views.dart:1461](../../../lib/features/body/presentation/measures_views.dart) |
+| BodyPage | [lib/features/body/presentation/body_views.dart:591](../../../lib/features/body/presentation/body_views.dart) |
+| MeasureComparePage | [lib/features/body/presentation/measures_views.dart:1125](../../../lib/features/body/presentation/measures_views.dart) |
+| MeasureDayPage | [lib/features/body/presentation/measures_views.dart:1480](../../../lib/features/body/presentation/measures_views.dart) |
 | CatalogDetailPage | [lib/features/catalog/presentation/catalog_detail_page.dart:65](../../../lib/features/catalog/presentation/catalog_detail_page.dart) |
 | CatalogPage | [lib/features/catalog/presentation/catalog_page.dart:15](../../../lib/features/catalog/presentation/catalog_page.dart) |
 | BarcodeScannerPage | [lib/features/food_reference/presentation/barcode_scanner_page.dart:7](../../../lib/features/food_reference/presentation/barcode_scanner_page.dart) |
 | CatalogToolsPage | [lib/features/food_reference/presentation/catalog_tools_page.dart:35](../../../lib/features/food_reference/presentation/catalog_tools_page.dart) |
 | FoodDetailPage | [lib/features/food_reference/presentation/food_detail_page.dart:10](../../../lib/features/food_reference/presentation/food_detail_page.dart) |
 | FoodPage | [lib/features/food_reference/presentation/food_page.dart:17](../../../lib/features/food_reference/presentation/food_page.dart) |
-| HistoryPage | [lib/features/history/presentation/history_page.dart:58](../../../lib/features/history/presentation/history_page.dart) |
-| TodayPage | [lib/features/home/presentation/pages/today_page.dart:16](../../../lib/features/home/presentation/pages/today_page.dart) |
+| HistoryPage | [lib/features/history/presentation/history_page.dart:59](../../../lib/features/history/presentation/history_page.dart) |
+| TodayPage | [lib/features/home/presentation/pages/today_page.dart:17](../../../lib/features/home/presentation/pages/today_page.dart) |
 | LegalConsentPage | [lib/features/legal/presentation/legal_pages.dart:12](../../../lib/features/legal/presentation/legal_pages.dart) |
 | HealthConsentPage | [lib/features/legal/presentation/legal_pages.dart:126](../../../lib/features/legal/presentation/legal_pages.dart) |
 | LegalSettingsPage | [lib/features/legal/presentation/legal_pages.dart:213](../../../lib/features/legal/presentation/legal_pages.dart) |
 | LegalDocumentPage | [lib/features/legal/presentation/legal_pages.dart:332](../../../lib/features/legal/presentation/legal_pages.dart) |
-| EnergyPage | [lib/features/nutrition/presentation/energy_views.dart:176](../../../lib/features/nutrition/presentation/energy_views.dart) |
-| EnergyQuestionsPage | [lib/features/nutrition/presentation/energy_views.dart:411](../../../lib/features/nutrition/presentation/energy_views.dart) |
+| EnergyPage | [lib/features/nutrition/presentation/energy_views.dart:185](../../../lib/features/nutrition/presentation/energy_views.dart) |
+| EnergyQuestionsPage | [lib/features/nutrition/presentation/energy_views.dart:422](../../../lib/features/nutrition/presentation/energy_views.dart) |
 | EntryDetailPage | [lib/features/nutrition/presentation/entry_detail_page.dart:15](../../../lib/features/nutrition/presentation/entry_detail_page.dart) |
 | FoodContributionPage | [lib/features/nutrition/presentation/food_contribution_page.dart:60](../../../lib/features/nutrition/presentation/food_contribution_page.dart) |
 | FoodContributionsPage | [lib/features/nutrition/presentation/food_contribution_page.dart:179](../../../lib/features/nutrition/presentation/food_contribution_page.dart) |
@@ -52,27 +52,27 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | MealDraftPage | [lib/features/nutrition/presentation/meal_draft_page.dart:26](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
 | MealMetadataPage | [lib/features/nutrition/presentation/meal_metadata_page.dart:10](../../../lib/features/nutrition/presentation/meal_metadata_page.dart) |
 | MealPlanPage | [lib/features/nutrition/presentation/meal_plan_page.dart:50](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
-| SwapFoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:477](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
+| SwapFoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:480](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
 | MealsTodayPage | [lib/features/nutrition/presentation/meals_today_page.dart:48](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
 | EntryFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:49](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
-| OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:559](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
+| OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:562](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | NutritionPage | [lib/features/nutrition/presentation/nutrition_page.dart:34](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
 | OwnFoodPickerPage | [lib/features/nutrition/presentation/own_food_picker_page.dart:16](../../../lib/features/nutrition/presentation/own_food_picker_page.dart) |
-| VoiceMealPage | [lib/features/nutrition/presentation/voice_meal_page.dart:137](../../../lib/features/nutrition/presentation/voice_meal_page.dart) |
-| AboutYouPage | [lib/features/onboarding/about_you_page.dart:183](../../../lib/features/onboarding/about_you_page.dart) |
-| OnboardingPage | [lib/features/onboarding/onboarding_page.dart:188](../../../lib/features/onboarding/onboarding_page.dart) |
-| PrivacyPage | [lib/features/privacy/presentation/privacy_page.dart:11](../../../lib/features/privacy/presentation/privacy_page.dart) |
-| TrainingConfigurationPage | [lib/features/training_configuration/presentation/training_configuration_page.dart:36](../../../lib/features/training_configuration/presentation/training_configuration_page.dart) |
+| VoiceMealPage | [lib/features/nutrition/presentation/voice_meal_page.dart:170](../../../lib/features/nutrition/presentation/voice_meal_page.dart) |
+| AboutYouPage | [lib/features/onboarding/about_you_page.dart:186](../../../lib/features/onboarding/about_you_page.dart) |
+| OnboardingPage | [lib/features/onboarding/onboarding_page.dart:194](../../../lib/features/onboarding/onboarding_page.dart) |
+| PrivacyPage | [lib/features/privacy/presentation/privacy_page.dart:16](../../../lib/features/privacy/presentation/privacy_page.dart) |
+| TrainingConfigurationPage | [lib/features/training_configuration/presentation/training_configuration_page.dart:42](../../../lib/features/training_configuration/presentation/training_configuration_page.dart) |
 | TrainingLibraryPage | [lib/features/training_library/presentation/training_library_page.dart:79](../../../lib/features/training_library/presentation/training_library_page.dart) |
 | TrainingSessionPage | [lib/features/training_library/presentation/training_library_page.dart:244](../../../lib/features/training_library/presentation/training_library_page.dart) |
 | AccountPage | [lib/shared/widgets/account_page.dart:23](../../../lib/shared/widgets/account_page.dart) |
-| AuthGate | [lib/shared/widgets/auth_gate.dart:18](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | [lib/shared/widgets/auth_gate.dart:19](../../../lib/shared/widgets/auth_gate.dart) |
 | ContentSourcesPage | [lib/shared/widgets/content_sources_page.dart:13](../../../lib/shared/widgets/content_sources_page.dart) |
 | EvaluationGuidePage | [lib/shared/widgets/evaluation_guide_page.dart:11](../../../lib/shared/widgets/evaluation_guide_page.dart) |
 | FoodCatalogCreditsPage | [lib/shared/widgets/food_catalog_credits_page.dart:11](../../../lib/shared/widgets/food_catalog_credits_page.dart) |
 | FoodGoalSourcesPage | [lib/shared/widgets/food_goal_sources_page.dart:11](../../../lib/shared/widgets/food_goal_sources_page.dart) |
 | FoodPhotoCreditsPage | [lib/shared/widgets/food_photo_credits_page.dart:35](../../../lib/shared/widgets/food_photo_credits_page.dart) |
-| EvolutionPage | [lib/shared/widgets/product_overviews.dart:133](../../../lib/shared/widgets/product_overviews.dart) |
+| EvolutionPage | [lib/shared/widgets/product_overviews.dart:131](../../../lib/shared/widgets/product_overviews.dart) |
 | ProductShell | [lib/shared/widgets/product_shell.dart:39](../../../lib/shared/widgets/product_shell.dart) |
 | SkeletonPage | [lib/shared/widgets/skeleton.dart:219](../../../lib/shared/widgets/skeleton.dart) |
 | StartupPage | [lib/shared/widgets/startup_page.dart:6](../../../lib/shared/widgets/startup_page.dart) |
@@ -86,13 +86,13 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | AuthPage | AuthGate | [lib/features/auth/presentation/pages/auth_page.dart:107](../../../lib/features/auth/presentation/pages/auth_page.dart) |
 | GuestPage | CatalogPage | [lib/features/auth/presentation/pages/guest_page.dart:179](../../../lib/features/auth/presentation/pages/guest_page.dart) |
 | GuestPage | FoodPage | [lib/features/auth/presentation/pages/guest_page.dart:187](../../../lib/features/auth/presentation/pages/guest_page.dart) |
-| MeasureComparePage | MeasureDayPage | [lib/features/body/presentation/measures_views.dart:1350](../../../lib/features/body/presentation/measures_views.dart) |
-| MeasureDayPage | MeasureComparePage | [lib/features/body/presentation/measures_views.dart:567](../../../lib/features/body/presentation/measures_views.dart) |
+| MeasureComparePage | MeasureDayPage | [lib/features/body/presentation/measures_views.dart:1369](../../../lib/features/body/presentation/measures_views.dart) |
+| MeasureDayPage | MeasureComparePage | [lib/features/body/presentation/measures_views.dart:568](../../../lib/features/body/presentation/measures_views.dart) |
 | CatalogPage | CatalogDetailPage | [lib/features/catalog/presentation/catalog_page.dart:355](../../../lib/features/catalog/presentation/catalog_page.dart) |
 | FoodPage | CatalogToolsPage | [lib/features/food_reference/presentation/food_page.dart:145](../../../lib/features/food_reference/presentation/food_page.dart) |
 | FoodPage | FoodDetailPage | [lib/features/food_reference/presentation/food_page.dart:79](../../../lib/features/food_reference/presentation/food_page.dart) |
-| HistoryPage | SkeletonPage | [lib/features/history/presentation/history_page.dart:263](../../../lib/features/history/presentation/history_page.dart) |
-| TodayPage | OnboardingPage | [lib/features/home/presentation/pages/today_page.dart:78](../../../lib/features/home/presentation/pages/today_page.dart) |
+| HistoryPage | SkeletonPage | [lib/features/history/presentation/history_page.dart:261](../../../lib/features/history/presentation/history_page.dart) |
+| TodayPage | OnboardingPage | [lib/features/home/presentation/pages/today_page.dart:79](../../../lib/features/home/presentation/pages/today_page.dart) |
 | LegalConsentPage | HealthConsentPage | [lib/features/legal/presentation/legal_pages.dart:129](../../../lib/features/legal/presentation/legal_pages.dart) |
 | LegalConsentPage | LegalSettingsPage | [lib/features/legal/presentation/legal_pages.dart:216](../../../lib/features/legal/presentation/legal_pages.dart) |
 | LegalConsentPage | LegalDocumentPage | [lib/features/legal/presentation/legal_pages.dart:335](../../../lib/features/legal/presentation/legal_pages.dart) |
@@ -105,8 +105,8 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | LegalDocumentPage | LegalConsentPage | [lib/features/legal/presentation/legal_pages.dart:16](../../../lib/features/legal/presentation/legal_pages.dart) |
 | LegalDocumentPage | HealthConsentPage | [lib/features/legal/presentation/legal_pages.dart:129](../../../lib/features/legal/presentation/legal_pages.dart) |
 | LegalDocumentPage | LegalSettingsPage | [lib/features/legal/presentation/legal_pages.dart:216](../../../lib/features/legal/presentation/legal_pages.dart) |
-| EnergyPage | EnergyQuestionsPage | [lib/features/nutrition/presentation/energy_views.dart:92](../../../lib/features/nutrition/presentation/energy_views.dart) |
-| EnergyQuestionsPage | EnergyPage | [lib/features/nutrition/presentation/energy_views.dart:96](../../../lib/features/nutrition/presentation/energy_views.dart) |
+| EnergyPage | EnergyQuestionsPage | [lib/features/nutrition/presentation/energy_views.dart:99](../../../lib/features/nutrition/presentation/energy_views.dart) |
+| EnergyQuestionsPage | EnergyPage | [lib/features/nutrition/presentation/energy_views.dart:106](../../../lib/features/nutrition/presentation/energy_views.dart) |
 | EntryDetailPage | EntryFormPage | [lib/features/nutrition/presentation/entry_detail_page.dart:76](../../../lib/features/nutrition/presentation/entry_detail_page.dart) |
 | FoodContributionPage | FoodContributionsPage | [lib/features/nutrition/presentation/food_contribution_page.dart:181](../../../lib/features/nutrition/presentation/food_contribution_page.dart) |
 | FoodContributionsPage | FoodContributionPage | [lib/features/nutrition/presentation/food_contribution_page.dart:55](../../../lib/features/nutrition/presentation/food_contribution_page.dart) |
@@ -115,42 +115,42 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | MealDiaryPage | EntryDetailPage | [lib/features/nutrition/presentation/meal_diary_page.dart:148](../../../lib/features/nutrition/presentation/meal_diary_page.dart) |
 | MealDiaryPage | MealDetailPage | [lib/features/nutrition/presentation/meal_diary_page.dart:162](../../../lib/features/nutrition/presentation/meal_diary_page.dart) |
 | MealDiaryPage | MealDraftPage | [lib/features/nutrition/presentation/meal_diary_page.dart:110](../../../lib/features/nutrition/presentation/meal_diary_page.dart) |
-| MealDraftPage | FoodPage | [lib/features/nutrition/presentation/meal_draft_page.dart:186](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
-| MealDraftPage | EntryFormPage | [lib/features/nutrition/presentation/meal_draft_page.dart:196](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
-| MealDraftPage | OwnFoodPickerPage | [lib/features/nutrition/presentation/meal_draft_page.dart:180](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
-| MealPlanPage | FoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:538](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
+| MealDraftPage | FoodPage | [lib/features/nutrition/presentation/meal_draft_page.dart:187](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
+| MealDraftPage | EntryFormPage | [lib/features/nutrition/presentation/meal_draft_page.dart:197](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
+| MealDraftPage | OwnFoodPickerPage | [lib/features/nutrition/presentation/meal_draft_page.dart:181](../../../lib/features/nutrition/presentation/meal_draft_page.dart) |
+| MealPlanPage | FoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:541](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
 | MealPlanPage | SwapFoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:191](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
-| SwapFoodPage | FoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:538](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
+| SwapFoodPage | FoodPage | [lib/features/nutrition/presentation/meal_plan_page.dart:541](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
 | SwapFoodPage | MealPlanPage | [lib/features/nutrition/presentation/meal_plan_page.dart:63](../../../lib/features/nutrition/presentation/meal_plan_page.dart) |
 | MealsTodayPage | MealPlanPage | [lib/features/nutrition/presentation/meals_today_page.dart:147](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
-| MealsTodayPage | OwnFoodFormPage | [lib/features/nutrition/presentation/meals_today_page.dart:247](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
-| EntryFormPage | OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:562](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
+| MealsTodayPage | OwnFoodFormPage | [lib/features/nutrition/presentation/meals_today_page.dart:249](../../../lib/features/nutrition/presentation/meals_today_page.dart) |
+| EntryFormPage | OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:565](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
 | OwnFoodFormPage | EntryFormPage | [lib/features/nutrition/presentation/nutrition_forms.dart:59](../../../lib/features/nutrition/presentation/nutrition_forms.dart) |
-| NutritionPage | BarcodeScannerPage | [lib/features/nutrition/presentation/nutrition_page.dart:229](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
-| NutritionPage | FoodPage | [lib/features/nutrition/presentation/nutrition_page.dart:220](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
-| NutritionPage | EntryDetailPage | [lib/features/nutrition/presentation/nutrition_page.dart:206](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
-| NutritionPage | FoodContributionsPage | [lib/features/nutrition/presentation/nutrition_page.dart:661](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
-| NutritionPage | MealDiaryPage | [lib/features/nutrition/presentation/nutrition_page.dart:483](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
-| NutritionPage | EntryFormPage | [lib/features/nutrition/presentation/nutrition_page.dart:194](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
-| NutritionPage | OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_page.dart:268](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
-| NutritionPage | VoiceMealPage | [lib/features/nutrition/presentation/nutrition_page.dart:463](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
+| NutritionPage | BarcodeScannerPage | [lib/features/nutrition/presentation/nutrition_page.dart:241](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
+| NutritionPage | FoodPage | [lib/features/nutrition/presentation/nutrition_page.dart:232](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
+| NutritionPage | EntryDetailPage | [lib/features/nutrition/presentation/nutrition_page.dart:218](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
+| NutritionPage | FoodContributionsPage | [lib/features/nutrition/presentation/nutrition_page.dart:677](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
+| NutritionPage | MealDiaryPage | [lib/features/nutrition/presentation/nutrition_page.dart:499](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
+| NutritionPage | EntryFormPage | [lib/features/nutrition/presentation/nutrition_page.dart:202](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
+| NutritionPage | OwnFoodFormPage | [lib/features/nutrition/presentation/nutrition_page.dart:280](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
+| NutritionPage | VoiceMealPage | [lib/features/nutrition/presentation/nutrition_page.dart:479](../../../lib/features/nutrition/presentation/nutrition_page.dart) |
 | OwnFoodPickerPage | FoodPage | [lib/features/nutrition/presentation/own_food_picker_page.dart:84](../../../lib/features/nutrition/presentation/own_food_picker_page.dart) |
-| PrivacyPage | ContentSourcesPage | [lib/features/privacy/presentation/privacy_page.dart:81](../../../lib/features/privacy/presentation/privacy_page.dart) |
-| TrainingConfigurationPage | SkeletonPage | [lib/features/training_configuration/presentation/training_configuration_page.dart:226](../../../lib/features/training_configuration/presentation/training_configuration_page.dart) |
+| PrivacyPage | ContentSourcesPage | [lib/features/privacy/presentation/privacy_page.dart:86](../../../lib/features/privacy/presentation/privacy_page.dart) |
+| TrainingConfigurationPage | SkeletonPage | [lib/features/training_configuration/presentation/training_configuration_page.dart:233](../../../lib/features/training_configuration/presentation/training_configuration_page.dart) |
 | TrainingLibraryPage | TrainingSessionPage | [lib/features/training_library/presentation/training_library_page.dart:226](../../../lib/features/training_library/presentation/training_library_page.dart) |
 | TrainingSessionPage | TrainingLibraryPage | [lib/features/training_library/presentation/training_library_page.dart:84](../../../lib/features/training_library/presentation/training_library_page.dart) |
-| AccountPage | LanguagePage | [lib/shared/widgets/account_page.dart:213](../../../lib/shared/widgets/account_page.dart) |
-| AccountPage | AppearancePage | [lib/shared/widgets/account_page.dart:201](../../../lib/shared/widgets/account_page.dart) |
-| AccountPage | LegalSettingsPage | [lib/shared/widgets/account_page.dart:245](../../../lib/shared/widgets/account_page.dart) |
-| AccountPage | AboutYouPage | [lib/shared/widgets/account_page.dart:181](../../../lib/shared/widgets/account_page.dart) |
+| AccountPage | LanguagePage | [lib/shared/widgets/account_page.dart:211](../../../lib/shared/widgets/account_page.dart) |
+| AccountPage | AppearancePage | [lib/shared/widgets/account_page.dart:199](../../../lib/shared/widgets/account_page.dart) |
+| AccountPage | LegalSettingsPage | [lib/shared/widgets/account_page.dart:243](../../../lib/shared/widgets/account_page.dart) |
+| AccountPage | AboutYouPage | [lib/shared/widgets/account_page.dart:179](../../../lib/shared/widgets/account_page.dart) |
 | AccountPage | PrivacyPage | [lib/shared/widgets/account_page.dart:38](../../../lib/shared/widgets/account_page.dart) |
-| AccountPage | ContentSourcesPage | [lib/shared/widgets/account_page.dart:262](../../../lib/shared/widgets/account_page.dart) |
-| AuthGate | AuthPage | [lib/shared/widgets/auth_gate.dart:90](../../../lib/shared/widgets/auth_gate.dart) |
-| AuthGate | LegalConsentPage | [lib/shared/widgets/auth_gate.dart:108](../../../lib/shared/widgets/auth_gate.dart) |
-| AuthGate | HealthConsentPage | [lib/shared/widgets/auth_gate.dart:116](../../../lib/shared/widgets/auth_gate.dart) |
-| AuthGate | OnboardingPage | [lib/shared/widgets/auth_gate.dart:136](../../../lib/shared/widgets/auth_gate.dart) |
-| AuthGate | ProductShell | [lib/shared/widgets/auth_gate.dart:155](../../../lib/shared/widgets/auth_gate.dart) |
-| AuthGate | StartupPage | [lib/shared/widgets/auth_gate.dart:83](../../../lib/shared/widgets/auth_gate.dart) |
+| AccountPage | ContentSourcesPage | [lib/shared/widgets/account_page.dart:260](../../../lib/shared/widgets/account_page.dart) |
+| AuthGate | AuthPage | [lib/shared/widgets/auth_gate.dart:108](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | LegalConsentPage | [lib/shared/widgets/auth_gate.dart:126](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | HealthConsentPage | [lib/shared/widgets/auth_gate.dart:134](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | OnboardingPage | [lib/shared/widgets/auth_gate.dart:160](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | ProductShell | [lib/shared/widgets/auth_gate.dart:179](../../../lib/shared/widgets/auth_gate.dart) |
+| AuthGate | StartupPage | [lib/shared/widgets/auth_gate.dart:101](../../../lib/shared/widgets/auth_gate.dart) |
 | ContentSourcesPage | CatalogPage | [lib/shared/widgets/content_sources_page.dart:37](../../../lib/shared/widgets/content_sources_page.dart) |
 | ContentSourcesPage | FoodPage | [lib/shared/widgets/content_sources_page.dart:44](../../../lib/shared/widgets/content_sources_page.dart) |
 | ContentSourcesPage | NutritionPage | [lib/shared/widgets/content_sources_page.dart:75](../../../lib/shared/widgets/content_sources_page.dart) |
@@ -159,9 +159,9 @@ Uma referência de construtor não demonstra clique ou condição de navegação
 | ContentSourcesPage | FoodPhotoCreditsPage | [lib/shared/widgets/content_sources_page.dart:58](../../../lib/shared/widgets/content_sources_page.dart) |
 | EvaluationGuidePage | CatalogPage | [lib/shared/widgets/evaluation_guide_page.dart:119](../../../lib/shared/widgets/evaluation_guide_page.dart) |
 | EvaluationGuidePage | FoodPage | [lib/shared/widgets/evaluation_guide_page.dart:127](../../../lib/shared/widgets/evaluation_guide_page.dart) |
-| EvolutionPage | ActivityPage | [lib/shared/widgets/product_overviews.dart:182](../../../lib/shared/widgets/product_overviews.dart) |
-| EvolutionPage | TodayPage | [lib/shared/widgets/product_overviews.dart:67](../../../lib/shared/widgets/product_overviews.dart) |
-| EvolutionPage | SkeletonPage | [lib/shared/widgets/product_overviews.dart:103](../../../lib/shared/widgets/product_overviews.dart) |
+| EvolutionPage | ActivityPage | [lib/shared/widgets/product_overviews.dart:180](../../../lib/shared/widgets/product_overviews.dart) |
+| EvolutionPage | TodayPage | [lib/shared/widgets/product_overviews.dart:65](../../../lib/shared/widgets/product_overviews.dart) |
+| EvolutionPage | SkeletonPage | [lib/shared/widgets/product_overviews.dart:101](../../../lib/shared/widgets/product_overviews.dart) |
 | ProductShell | CatalogPage | [lib/shared/widgets/product_shell.dart:247](../../../lib/shared/widgets/product_shell.dart) |
 | ProductShell | MealDraftPage | [lib/shared/widgets/product_shell.dart:218](../../../lib/shared/widgets/product_shell.dart) |
 | ProductShell | NutritionPage | [lib/shared/widgets/product_shell.dart:191](../../../lib/shared/widgets/product_shell.dart) |
@@ -174,13 +174,13 @@ Método e caminho compatíveis não garantem DTO, resposta ou autenticação. Ex
 
 | Chamada Flutter | Chaves literais | Registro Go compatível | Fonte Flutter |
 | --- | --- | --- | --- |
-| `GET /api/v1/me/activity` | não detectadas | [services/api/internal/activity/handler.go:27](../../../services/api/internal/activity/handler.go) | [lib/features/activity/data/activity_repository.dart:69](../../../lib/features/activity/data/activity_repository.dart) |
-| `GET /api/v1/me/activity-sessions/${Uri.encodeComponent(id)}` | não detectadas | [services/api/internal/activity/handler.go:28](../../../services/api/internal/activity/handler.go) | [lib/features/activity/data/activity_repository.dart:78](../../../lib/features/activity/data/activity_repository.dart) |
-| `POST /api/v1/me/activity-sessions` | não detectadas | [services/api/internal/activity/handler.go:29](../../../services/api/internal/activity/handler.go) | [lib/features/activity/data/activity_repository.dart:91](../../../lib/features/activity/data/activity_repository.dart) |
-| `POST /api/v1/me/activity-sessions/${Uri.encodeComponent(sessionId)}/commands` | não detectadas | [services/api/internal/activity/handler.go:30](../../../services/api/internal/activity/handler.go) | [lib/features/activity/data/activity_repository.dart:115](../../../lib/features/activity/data/activity_repository.dart) |
-| `POST /api/v1/auth/google` | idToken, publicAuth | [services/api/internal/auth/handler.go:27](../../../services/api/internal/auth/handler.go) | [lib/features/auth/data/auth_api.dart:10](../../../lib/features/auth/data/auth_api.dart) |
-| `GET /api/v1/me` | não detectadas | [services/api/internal/auth/handler.go:30](../../../services/api/internal/auth/handler.go) | [lib/features/auth/data/auth_api.dart:19](../../../lib/features/auth/data/auth_api.dart) |
-| `POST /api/v1/auth/logout` | publicAuth, refreshToken | [services/api/internal/auth/handler.go:29](../../../services/api/internal/auth/handler.go) | [lib/features/auth/data/auth_api.dart:24](../../../lib/features/auth/data/auth_api.dart) |
+| `GET /api/v1/me/activity` | não detectadas | [services/api/internal/activity/handler.go:27](../../../services/api/internal/activity/handler.go) | [lib/features/activity/data/activity_repository.dart:77](../../../lib/features/activity/data/activity_repository.dart) |
+| `GET /api/v1/me/activity-sessions/${Uri.encodeComponent(id)}` | não detectadas | [services/api/internal/activity/handler.go:28](../../../services/api/internal/activity/handler.go) | [lib/features/activity/data/activity_repository.dart:86](../../../lib/features/activity/data/activity_repository.dart) |
+| `POST /api/v1/me/activity-sessions` | não detectadas | [services/api/internal/activity/handler.go:29](../../../services/api/internal/activity/handler.go) | [lib/features/activity/data/activity_repository.dart:99](../../../lib/features/activity/data/activity_repository.dart) |
+| `POST /api/v1/me/activity-sessions/${Uri.encodeComponent(sessionId)}/commands` | não detectadas | [services/api/internal/activity/handler.go:30](../../../services/api/internal/activity/handler.go) | [lib/features/activity/data/activity_repository.dart:123](../../../lib/features/activity/data/activity_repository.dart) |
+| `POST /api/v1/auth/google` | idToken, publicAuth | [services/api/internal/auth/handler.go:28](../../../services/api/internal/auth/handler.go) | [lib/features/auth/data/auth_api.dart:10](../../../lib/features/auth/data/auth_api.dart) |
+| `GET /api/v1/me` | não detectadas | [services/api/internal/auth/handler.go:31](../../../services/api/internal/auth/handler.go) | [lib/features/auth/data/auth_api.dart:19](../../../lib/features/auth/data/auth_api.dart) |
+| `POST /api/v1/auth/logout` | publicAuth, refreshToken | [services/api/internal/auth/handler.go:30](../../../services/api/internal/auth/handler.go) | [lib/features/auth/data/auth_api.dart:24](../../../lib/features/auth/data/auth_api.dart) |
 | `GET /api/v1/catalog/${filters.kind}` | não detectadas | não resolvido estaticamente | [lib/features/catalog/data/catalog_repository.dart:24](../../../lib/features/catalog/data/catalog_repository.dart) |
 | `GET /api/v1/catalog/filters` | não detectadas | [services/api/internal/catalog/handler.go:16](../../../services/api/internal/catalog/handler.go) | [lib/features/catalog/data/catalog_repository.dart:36](../../../lib/features/catalog/data/catalog_repository.dart) |
 | `GET /api/v1/catalog/$kind/${Uri.encodeComponent(entry.id)}` | mode, versionId | não resolvido estaticamente | [lib/features/catalog/data/catalog_repository.dart:45](../../../lib/features/catalog/data/catalog_repository.dart) |
@@ -189,7 +189,7 @@ Método e caminho compatíveis não garantem DTO, resposta ou autenticação. Ex
 | `GET /api/v1/foods/${Uri.encodeComponent(food.id)}` | versionId | [services/api/internal/nutrition/handler.go:18](../../../services/api/internal/nutrition/handler.go) | [lib/features/food_reference/data/food_repository.dart:36](../../../lib/features/food_reference/data/food_repository.dart) |
 | `GET /api/v1/foods` | cursor, limit, locale, namesVersion, q, sourceId | [services/api/internal/nutrition/handler.go:19](../../../services/api/internal/nutrition/handler.go) | [lib/features/food_reference/data/food_repository.dart:56](../../../lib/features/food_reference/data/food_repository.dart) |
 | `GET /api/v1/foods/${Uri.encodeComponent(food.id)}` | locale, versionId | [services/api/internal/nutrition/handler.go:18](../../../services/api/internal/nutrition/handler.go) | [lib/features/food_reference/data/food_repository.dart:102](../../../lib/features/food_reference/data/food_repository.dart) |
-| `POST /api/v1/me/legal-consents` | items | [services/api/internal/legal/handler.go:26](../../../services/api/internal/legal/handler.go) | [lib/features/legal/legal_controller.dart:268](../../../lib/features/legal/legal_controller.dart) |
+| `POST /api/v1/me/legal-consents` | items | [services/api/internal/legal/handler.go:26](../../../services/api/internal/legal/handler.go) | [lib/features/legal/legal_controller.dart:373](../../../lib/features/legal/legal_controller.dart) |
 | `GET /api/v1/me/foods` | não detectadas | [services/api/internal/nutrition/entries_handler.go:31](../../../services/api/internal/nutrition/entries_handler.go) | [lib/features/nutrition/data/nutrition_repository.dart:48](../../../lib/features/nutrition/data/nutrition_repository.dart) |
 | `POST /api/v1/me/foods` | não detectadas | [services/api/internal/nutrition/entries_handler.go:30](../../../services/api/internal/nutrition/entries_handler.go) | [lib/features/nutrition/data/nutrition_repository.dart:56](../../../lib/features/nutrition/data/nutrition_repository.dart) |
 | `GET /api/v1/me/food-entries` | não detectadas | [services/api/internal/nutrition/entries_handler.go:33](../../../services/api/internal/nutrition/entries_handler.go) | [lib/features/nutrition/data/nutrition_repository.dart:63](../../../lib/features/nutrition/data/nutrition_repository.dart) |
@@ -200,11 +200,11 @@ Método e caminho compatíveis não garantem DTO, resposta ou autenticação. Ex
 | `GET /api/v1/me/meal-diary` | não detectadas | [services/api/internal/nutrition/entries_handler.go:39](../../../services/api/internal/nutrition/entries_handler.go) | [lib/features/nutrition/data/nutrition_repository.dart:176](../../../lib/features/nutrition/data/nutrition_repository.dart) |
 | `GET /api/v1/me/meals/$id` | não detectadas | [services/api/internal/nutrition/entries_handler.go:40](../../../services/api/internal/nutrition/entries_handler.go) | [lib/features/nutrition/data/nutrition_repository.dart:202](../../../lib/features/nutrition/data/nutrition_repository.dart) |
 | `DELETE /api/v1/me/food-contributions/${Uri.encodeComponent(remoteId)}` | não detectadas | [services/api/internal/nutrition/contributions_handler.go:20](../../../services/api/internal/nutrition/contributions_handler.go) | [lib/features/nutrition/data/nutrition_sync.dart:20](../../../lib/features/nutrition/data/nutrition_sync.dart) |
-| `POST /api/v1/me/nutrition/sync` | code, contract, operations, remote_id, state, sync_state | [services/api/internal/nutrition/sync_handler.go:17](../../../services/api/internal/nutrition/sync_handler.go) | [lib/features/nutrition/data/nutrition_sync.dart:184](../../../lib/features/nutrition/data/nutrition_sync.dart) |
-| `GET /api/v1/me/nutrition/changes` | cursor, limit | [services/api/internal/nutrition/sync_handler.go:16](../../../services/api/internal/nutrition/sync_handler.go) | [lib/features/nutrition/data/nutrition_sync.dart:438](../../../lib/features/nutrition/data/nutrition_sync.dart) |
-| `POST /api/v1/me/food-contributions` | state | [services/api/internal/nutrition/contributions_handler.go:17](../../../services/api/internal/nutrition/contributions_handler.go) | [lib/features/nutrition/data/nutrition_sync.dart:576](../../../lib/features/nutrition/data/nutrition_sync.dart) |
-| `POST /api/v1/me/food-contributions/${Uri.encodeComponent(row[` | state | não resolvido estaticamente | [lib/features/nutrition/data/nutrition_sync.dart:618](../../../lib/features/nutrition/data/nutrition_sync.dart) |
-| `GET /api/v1/me/food-contributions/${Uri.encodeComponent(row[` | cancelled | não resolvido estaticamente | [lib/features/nutrition/data/nutrition_sync.dart:647](../../../lib/features/nutrition/data/nutrition_sync.dart) |
+| `POST /api/v1/me/nutrition/sync` | code, contract, operations, remote_id, state, sync_state | [services/api/internal/nutrition/sync_handler.go:17](../../../services/api/internal/nutrition/sync_handler.go) | [lib/features/nutrition/data/nutrition_sync.dart:197](../../../lib/features/nutrition/data/nutrition_sync.dart) |
+| `GET /api/v1/me/nutrition/changes` | cursor, limit | [services/api/internal/nutrition/sync_handler.go:16](../../../services/api/internal/nutrition/sync_handler.go) | [lib/features/nutrition/data/nutrition_sync.dart:577](../../../lib/features/nutrition/data/nutrition_sync.dart) |
+| `POST /api/v1/me/food-contributions` | code, state | [services/api/internal/nutrition/contributions_handler.go:17](../../../services/api/internal/nutrition/contributions_handler.go) | [lib/features/nutrition/data/nutrition_sync.dart:723](../../../lib/features/nutrition/data/nutrition_sync.dart) |
+| `POST /api/v1/me/food-contributions/${Uri.encodeComponent(row[` | state | não resolvido estaticamente | [lib/features/nutrition/data/nutrition_sync.dart:779](../../../lib/features/nutrition/data/nutrition_sync.dart) |
+| `GET /api/v1/me/food-contributions/${Uri.encodeComponent(row[` | cancelled | não resolvido estaticamente | [lib/features/nutrition/data/nutrition_sync.dart:812](../../../lib/features/nutrition/data/nutrition_sync.dart) |
 | `GET /api/v1/privacy` | publicAuth | [services/api/internal/privacy/handler.go:28](../../../services/api/internal/privacy/handler.go) | [lib/features/privacy/data/privacy_repository.dart:27](../../../lib/features/privacy/data/privacy_repository.dart) |
 | `GET /api/v1/me/export` | cursor, limit, section | [services/api/internal/privacy/handler.go:29](../../../services/api/internal/privacy/handler.go) | [lib/features/privacy/data/privacy_repository.dart:36](../../../lib/features/privacy/data/privacy_repository.dart) |
 | `POST /api/v1/me/deletion-intent` | confirmation | [services/api/internal/privacy/handler.go:30](../../../services/api/internal/privacy/handler.go) | [lib/features/privacy/data/privacy_repository.dart:50](../../../lib/features/privacy/data/privacy_repository.dart) |
@@ -245,7 +245,7 @@ Imports indicam dependência de código; não são chamadas HTTP nem traces.
 | internal/platform/config | nenhum import interno detectado |
 | internal/platform/httpapi | nenhum import interno detectado |
 | internal/platform/postgres | nenhum import interno detectado |
-| internal/privacy | internal/auth, internal/platform/httpapi |
+| internal/privacy | internal/auth, internal/platform/httpapi, internal/platform/postgres |
 | internal/publiccatalog | internal/nutrition, internal/platform/httpapi |
 | internal/swaggerdocs | nenhum import interno detectado |
 | internal/trainingconfig | internal/auth, internal/platform/httpapi |
@@ -262,17 +262,17 @@ Anotação, registro de rota e operação Swagger são evidências diferentes. T
 | `GET /api/v1/me/activity-sessions/{id}` | id path string true "Session UUID" | Success 200 {object} Detail; Failure 400,401,404,429,503 {object} httpapi.Problem | sim | [services/api/internal/activity/handler.go:262](../../../services/api/internal/activity/handler.go) |
 | `POST /api/v1/me/activity-sessions` | Idempotency-Key header string true "UUID retained by the durable activity event"; body body StartRequest true "Owned occurrence only; no prescription or owner supplied by client" | Success 201 {object} MutationResult; Success 200 {object} MutationResult; Failure 400,401,404,409,413,415,429,503 {object} httpapi.Problem | sim | [services/api/internal/activity/handler.go:288](../../../services/api/internal/activity/handler.go) |
 | `POST /api/v1/me/activity-sessions/{id}/commands` | id path string true "Session UUID"; Idempotency-Key header string true "Command UUID stable across retries"; body body CommandInput true "Expected revision and explicit action; no client timestamp" | Success 200 {object} MutationResult; Failure 400,401,404,409,413,415,429,503 {object} httpapi.Problem | sim | [services/api/internal/activity/handler.go:318](../../../services/api/internal/activity/handler.go) |
-| `POST /api/v1/auth/google` | body body GoogleRequest true "Google ID token" | Success 200 {object} Session; Failure 400,401,413,415,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/auth/handler.go:103](../../../services/api/internal/auth/handler.go) |
-| `POST /api/v1/auth/refresh` | body body RefreshRequest true "Single-use refresh token" | Success 200 {object} Session; Failure 400,401,413,415,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/auth/handler.go:129](../../../services/api/internal/auth/handler.go) |
-| `POST /api/v1/auth/logout` | body body RefreshRequest true "Refresh token of the device" | Success 204; Failure 400,413,415,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/auth/handler.go:154](../../../services/api/internal/auth/handler.go) |
-| `GET /api/v1/me` |  | Success 200 {object} User; Failure 401,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/auth/handler.go:178](../../../services/api/internal/auth/handler.go) |
+| `POST /api/v1/auth/google` | body body GoogleRequest true "Google ID token" | Success 200 {object} Session; Failure 400,401,413,415,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/auth/handler.go:108](../../../services/api/internal/auth/handler.go) |
+| `POST /api/v1/auth/refresh` | body body RefreshRequest true "Single-use refresh token" | Success 200 {object} Session; Failure 400,401,413,415,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/auth/handler.go:134](../../../services/api/internal/auth/handler.go) |
+| `POST /api/v1/auth/logout` | body body RefreshRequest true "Refresh token of the device" | Success 204; Failure 400,413,415,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/auth/handler.go:159](../../../services/api/internal/auth/handler.go) |
+| `GET /api/v1/me` |  | Success 200 {object} User; Failure 401,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/auth/handler.go:183](../../../services/api/internal/auth/handler.go) |
 | `GET /api/v1/catalog/programs` | mode query string false "consultation (default) or practice; unknown requirements never imply eligibility" Enums(consultation,practice); q query string false "Literal title substring, maximum 100 UTF-8 bytes"; environment query string false "Exact source environment; unknown values do not match"; population query string false "Exact source population"; modality query string false "Exact source modality"; equipment query string false "Exact source equipment name"; category query string false "Exact source category"; limit query int false "Page size" minimum(1) maximum(50) default(20); cursor query string false "Opaque cursor bound to the filters and page size" | Success 200 {object} CatalogPage; Success 304; Failure 400,503 {object} httpapi.Problem | sim | [services/api/internal/catalog/handler.go:101](../../../services/api/internal/catalog/handler.go) |
 | `GET /api/v1/catalog/programs/{id}` | id path string true "Editorial asset ID"; versionId query string false "Exact SHA-256 version; latest by default"; mode query string false "consultation or practice" Enums(consultation,practice) | Success 200 {object} CatalogItem; Success 304; Failure 400,404,503 {object} httpapi.Problem | sim | [services/api/internal/catalog/handler.go:116](../../../services/api/internal/catalog/handler.go) |
 | `GET /api/v1/catalog/movements` | mode query string false "consultation or practice" Enums(consultation,practice); q query string false "Literal title substring"; environment query string false "Exact source environment"; population query string false "Exact source population"; modality query string false "Exact source modality"; equipment query string false "Exact source equipment name"; category query string false "Exact source category"; limit query int false "Page size" minimum(1) maximum(50) default(20); cursor query string false "Opaque cursor bound to filters" | Success 200 {object} CatalogPage; Success 304; Failure 400,503 {object} httpapi.Problem | sim | [services/api/internal/catalog/handler.go:137](../../../services/api/internal/catalog/handler.go) |
 | `GET /api/v1/catalog/movements/{id}` | id path string true "Editorial movement ID"; versionId query string false "Exact SHA-256 version"; mode query string false "consultation or practice" Enums(consultation,practice) | Success 200 {object} CatalogItem; Success 304; Failure 400,404,503 {object} httpapi.Problem | sim | [services/api/internal/catalog/handler.go:152](../../../services/api/internal/catalog/handler.go) |
 | `GET /api/v1/catalog/filters` |  | Success 200 {object} CatalogFacets; Success 304; Failure 400,503 {object} httpapi.Problem | sim | [services/api/internal/catalog/handler.go:164](../../../services/api/internal/catalog/handler.go) |
-| `GET /api/v1/me/legal-consents` |  | Success 200 {object} Current; Failure 401,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/legal/handler.go:79](../../../services/api/internal/legal/handler.go) |
-| `POST /api/v1/me/legal-consents` | body body RecordRequest true "One to three decisions" | Success 200 {object} Current; Failure 400,401,413,415,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/legal/handler.go:98](../../../services/api/internal/legal/handler.go) |
+| `GET /api/v1/me/legal-consents` |  | Success 200 {object} Current; Failure 401,409,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/legal/handler.go:84](../../../services/api/internal/legal/handler.go) |
+| `POST /api/v1/me/legal-consents` | body body RecordRequest true "One to three decisions" | Success 200 {object} Current; Failure 400,401,409,413,415,426,429,503 {object} httpapi.Problem | sim | [services/api/internal/legal/handler.go:103](../../../services/api/internal/legal/handler.go) |
 | `POST /api/v1/me/food-contributions` | body body ContributionInput true "Explicit CC0 consent and food fields; no meal or account payload" | Success 201 {object} Contribution; Failure 400 {object} map[string]string; Failure 401 {object} map[string]string; Failure 409 {object} map[string]string | sim | [services/api/internal/nutrition/contributions_handler.go:45](../../../services/api/internal/nutrition/contributions_handler.go) |
 | `GET /api/v1/me/food-contributions` | cursor query string false "Account-bound cursor"; limit query int false "Page size 1-100" | Success 200 {object} ContributionPage | sim | [services/api/internal/nutrition/contributions_handler.go:66](../../../services/api/internal/nutrition/contributions_handler.go) |
 | `GET /api/v1/me/food-contributions/{id}` | id path string true "Contribution UUID" | Success 200 {object} Contribution | sim | [services/api/internal/nutrition/contributions_handler.go:97](../../../services/api/internal/nutrition/contributions_handler.go) |
@@ -318,10 +318,10 @@ Anotação, registro de rota e operação Swagger são evidências diferentes. T
 | `GET /api/v1/me/activity-sessions/{id}` | [services/api/internal/activity/handler.go:28](../../../services/api/internal/activity/handler.go) |
 | `POST /api/v1/me/activity-sessions` | [services/api/internal/activity/handler.go:29](../../../services/api/internal/activity/handler.go) |
 | `POST /api/v1/me/activity-sessions/{id}/commands` | [services/api/internal/activity/handler.go:30](../../../services/api/internal/activity/handler.go) |
-| `POST /api/v1/auth/google` | [services/api/internal/auth/handler.go:27](../../../services/api/internal/auth/handler.go) |
-| `POST /api/v1/auth/refresh` | [services/api/internal/auth/handler.go:28](../../../services/api/internal/auth/handler.go) |
-| `POST /api/v1/auth/logout` | [services/api/internal/auth/handler.go:29](../../../services/api/internal/auth/handler.go) |
-| `GET /api/v1/me` | [services/api/internal/auth/handler.go:30](../../../services/api/internal/auth/handler.go) |
+| `POST /api/v1/auth/google` | [services/api/internal/auth/handler.go:28](../../../services/api/internal/auth/handler.go) |
+| `POST /api/v1/auth/refresh` | [services/api/internal/auth/handler.go:29](../../../services/api/internal/auth/handler.go) |
+| `POST /api/v1/auth/logout` | [services/api/internal/auth/handler.go:30](../../../services/api/internal/auth/handler.go) |
+| `GET /api/v1/me` | [services/api/internal/auth/handler.go:31](../../../services/api/internal/auth/handler.go) |
 | `GET /api/v1/catalog/filters` | [services/api/internal/catalog/handler.go:16](../../../services/api/internal/catalog/handler.go) |
 | `GET /api/v1/catalog/programs` | [services/api/internal/catalog/handler.go:17](../../../services/api/internal/catalog/handler.go) |
 | `GET /api/v1/catalog/programs/{id}` | [services/api/internal/catalog/handler.go:18](../../../services/api/internal/catalog/handler.go) |
@@ -420,8 +420,8 @@ Anotação, registro de rota e operação Swagger são evidências diferentes. T
 | `GET /api/v1/me/food-summary` | não detectado | [{"type": "string", "description": "YYYY-MM-DD", "name": "date", "in": "query", "required": true}, {"type": "string", "description": "IANA name, UTC or fixed offset", "name": "timezone", "in": "query", "required": true}] | {"200": {"description": "OK", "schema": {"$ref": "#/definitions/nutrition.NutritionTotals"}}, "400": {"description": "Bad Request", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "401": {"description": "Unauthorized", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "429": {"description": "Too Many Requests", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "503": {"description": "Service Unavailable", "schema": {"$ref": "#/definitions/httpapi.Problem"}}} | [contracts/generated/swagger-v1.json:1](../../../contracts/generated/swagger-v1.json) |
 | `GET /api/v1/me/foods` | não detectado | [{"type": "string", "description": "Literal name, maximum 100 characters", "name": "q", "in": "query"}, {"type": "integer", "description": "1..20; default 10", "name": "limit", "in": "query"}, {"type": "string", "description": "Account and filter-bound cursor", "name": "cursor", "in": "query"}] | {"200": {"description": "OK", "schema": {"$ref": "#/definitions/nutrition.NutritionPage"}}, "400": {"description": "Bad Request", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "401": {"description": "Unauthorized", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "429": {"description": "Too Many Requests", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "503": {"description": "Service Unavailable", "schema": {"$ref": "#/definitions/httpapi.Problem"}}} | [contracts/generated/swagger-v1.json:1](../../../contracts/generated/swagger-v1.json) |
 | `POST /api/v1/me/foods` | não detectado | [{"type": "string", "description": "UUID, stable across retries; 24-hour retention", "name": "Idempotency-Key", "in": "header", "required": true}, {"description": "Private declaration, nullable basis and nutrient values", "name": "body", "in": "body", "required": true, "schema": {"$ref": "#/definitions/nutrition.OwnFoodInput"}}] | {"201": {"description": "Created", "schema": {"$ref": "#/definitions/nutrition.FoodDetail"}}, "400": {"description": "Bad Request", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "401": {"description": "Unauthorized", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "409": {"description": "Conflict", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "413": {"description": "Request Entity Too Large", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "415": {"description": "Unsupported Media Type", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "429": {"description": "Too Many Requests", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "503": {"description": "Service Unavailable", "schema": {"$ref": "#/definitions/httpapi.Problem"}}} | [contracts/generated/swagger-v1.json:1](../../../contracts/generated/swagger-v1.json) |
-| `GET /api/v1/me/legal-consents` | não detectado | [] | {"200": {"description": "OK", "schema": {"$ref": "#/definitions/legal.Current"}}, "401": {"description": "Unauthorized", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "426": {"description": "Upgrade Required", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "429": {"description": "Too Many Requests", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "503": {"description": "Service Unavailable", "schema": {"$ref": "#/definitions/httpapi.Problem"}}} | [contracts/generated/swagger-v1.json:1](../../../contracts/generated/swagger-v1.json) |
-| `POST /api/v1/me/legal-consents` | não detectado | [{"description": "One to three decisions", "name": "body", "in": "body", "required": true, "schema": {"$ref": "#/definitions/legal.RecordRequest"}}] | {"200": {"description": "OK", "schema": {"$ref": "#/definitions/legal.Current"}}, "400": {"description": "Bad Request", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "401": {"description": "Unauthorized", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "413": {"description": "Request Entity Too Large", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "415": {"description": "Unsupported Media Type", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "426": {"description": "Upgrade Required", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "429": {"description": "Too Many Requests", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "503": {"description": "Service Unavailable", "schema": {"$ref": "#/definitions/httpapi.Problem"}}} | [contracts/generated/swagger-v1.json:1](../../../contracts/generated/swagger-v1.json) |
+| `GET /api/v1/me/legal-consents` | não detectado | [] | {"200": {"description": "OK", "schema": {"$ref": "#/definitions/legal.Current"}}, "401": {"description": "Unauthorized", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "409": {"description": "Conflict", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "426": {"description": "Upgrade Required", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "429": {"description": "Too Many Requests", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "503": {"description": "Service Unavailable", "schema": {"$ref": "#/definitions/httpapi.Problem"}}} | [contracts/generated/swagger-v1.json:1](../../../contracts/generated/swagger-v1.json) |
+| `POST /api/v1/me/legal-consents` | não detectado | [{"description": "One to three decisions", "name": "body", "in": "body", "required": true, "schema": {"$ref": "#/definitions/legal.RecordRequest"}}] | {"200": {"description": "OK", "schema": {"$ref": "#/definitions/legal.Current"}}, "400": {"description": "Bad Request", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "401": {"description": "Unauthorized", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "409": {"description": "Conflict", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "413": {"description": "Request Entity Too Large", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "415": {"description": "Unsupported Media Type", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "426": {"description": "Upgrade Required", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "429": {"description": "Too Many Requests", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "503": {"description": "Service Unavailable", "schema": {"$ref": "#/definitions/httpapi.Problem"}}} | [contracts/generated/swagger-v1.json:1](../../../contracts/generated/swagger-v1.json) |
 | `GET /api/v1/me/meal-diary` | não detectado | [{"type": "string", "description": "YYYY-MM-DD", "name": "date", "in": "query", "required": true}, {"type": "string", "description": "UTC, IANA or offset; no server timezone default", "name": "timezone", "in": "query", "required": true}, {"type": "string", "description": "pt-BR,pt-PT,en,es; optional reviewed display names", "name": "locale", "in": "query"}] | {"200": {"description": "OK", "schema": {"$ref": "#/definitions/nutrition.MealDayResponse"}}, "400": {"description": "Bad Request", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "401": {"description": "Unauthorized", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "409": {"description": "Conflict", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "429": {"description": "Too Many Requests", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "503": {"description": "Service Unavailable", "schema": {"$ref": "#/definitions/httpapi.Problem"}}} | [contracts/generated/swagger-v1.json:1](../../../contracts/generated/swagger-v1.json) |
 | `POST /api/v1/me/meals` | não detectado | [{"type": "string", "description": "UUID stable across retries; 24-hour retention", "name": "Idempotency-Key", "in": "header", "required": true}, {"description": "reviewed=true; quantities/versions/times per item; max64KiB; microsecond timestamp precision", "name": "body", "in": "body", "required": true, "schema": {"$ref": "#/definitions/nutrition.NewMealCommand"}}] | {"201": {"description": "Created", "schema": {"$ref": "#/definitions/nutrition.ConfirmedMeal"}}, "400": {"description": "Bad Request", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "401": {"description": "Unauthorized", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "404": {"description": "Not Found", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "409": {"description": "Conflict", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "413": {"description": "Request Entity Too Large", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "415": {"description": "Unsupported Media Type", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "429": {"description": "Too Many Requests", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "503": {"description": "Service Unavailable", "schema": {"$ref": "#/definitions/httpapi.Problem"}}} | [contracts/generated/swagger-v1.json:1](../../../contracts/generated/swagger-v1.json) |
 | `GET /api/v1/me/meals/{id}` | não detectado | [{"type": "string", "description": "Meal UUID; another owner returns404", "name": "id", "in": "path", "required": true}, {"type": "string", "description": "pt-BR,pt-PT,en,es; display only", "name": "locale", "in": "query"}] | {"200": {"description": "OK", "schema": {"$ref": "#/definitions/nutrition.ConfirmedMeal"}}, "400": {"description": "Bad Request", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "401": {"description": "Unauthorized", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "404": {"description": "Not Found", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "409": {"description": "Conflict", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "429": {"description": "Too Many Requests", "schema": {"$ref": "#/definitions/httpapi.Problem"}}, "503": {"description": "Service Unavailable", "schema": {"$ref": "#/definitions/httpapi.Problem"}}} | [contracts/generated/swagger-v1.json:1](../../../contracts/generated/swagger-v1.json) |

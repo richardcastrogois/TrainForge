@@ -1,6 +1,6 @@
 # Arquitetura do TrainForge
 
-O TrainForge tem um aplicativo **Flutter para Android/iOS**, uma **API Go** e um **catálogo Go separado**, com PostgreSQL e papéis próprios. SDK mínimo: **Go 1.27.4**, com patch de segurança conferido em17/11/2026. O núcleo reúne autenticação, privacidade, configuração, alimentação e execução; o catálogo fornece referências públicas. Estado do código em **18/11/2026**; implantação local conservada até a ativação descrita no handoff.
+O TrainForge tem um aplicativo **Flutter para Android/iOS**, uma **API Go** e um **catálogo Go separado**, com PostgreSQL e papéis próprios. SDK mínimo: **Go 1.27.5**, com patch de segurança conferido em 29/12/2026. O núcleo reúne autenticação, privacidade, configuração, alimentação e execução; o catálogo fornece referências públicas. Estado do código em **18/11/2026**; implantação local conservada até a ativação descrita no handoff.
 
 ![Quem conversa com quem](diagramas/02-arquitetura.svg)
 

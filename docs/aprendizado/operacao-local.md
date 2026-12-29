@@ -150,4 +150,4 @@ Os helpers e seus testes são a fonte do comportamento descrito. A documentaçã
 
 ## SDK Go deste checkpoint
 
-O mínimo atual é **Go 1.27.4**. Os helpers preferem o SDK privado em`.tools/go-1.27.4/`; o SDK 1.27.3 anterior foi preservado e não foi trocado globalmente no Windows. `go.mod` e o build Docker também exigem o patch. A alteração veio de um achado confirmado no CI, não de uma reinstalação para abrir o projeto.
+O mínimo atual é **Go 1.27.5** (29/12/2026, por falhas de segurança achadas pelo `govulncheck`). Os helpers preferem o SDK privado em `.tools/go-1.27.5/`; os anteriores foram preservados e nada foi trocado globalmente no Windows. `go.mod` e o build Docker também exigem o patch. A alteração veio de um achado confirmado no CI, não de uma reinstalação para abrir o projeto.
