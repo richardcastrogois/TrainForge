@@ -1,6 +1,18 @@
 # Referências visuais e apresentação
 
-O desenho atual parte do [arquivo Figma TrainForge](https://www.figma.com/design/bX6YjBBLIJgoo2MtiFLntl) e da [fonte de interface/validação](../execucao/v1/validacao-e-entrega.md#interface-e-figma). Esta pasta conserva o estudo visual e sua evolução; os SVGs antigos usam dados demonstrativos. A última leitura registrada em 23/10 identificou a página `0:1`, “01 · Produto interativo · v0.5”, com 401 quadros de topo/398 móveis, incluindo variantes. Esta limpeza não fez nova leitura do arquivo vivo.
+O desenho atual parte do [arquivo Figma TrainForge](https://www.figma.com/design/bX6YjBBLIJgoo2MtiFLntl) e da [fonte de interface/validação](../execucao/v1/validacao-e-entrega.md#interface-e-figma). Esta pasta conserva o estudo visual e sua evolução; os SVGs antigos usam dados demonstrativos. Em 29/12/2026 a página `0:1` passou a ser “01 · App atual”: 19 telas do app em camadas editáveis, 18 telas de esboço aguardando escolha e a coleção de variáveis “TrainForge · App” com as cores do tema claro. As 410 telas antigas (v0.3 a v0.5) estão na página “Arquivo · Telas antigas”, com os mesmos identificadores, então os links da apresentação continuam valendo.
+
+## Atualizar o Figma a partir do app
+
+As telas não são fotos: o app é redesenhado como SVG, com textos, caixas, ícones e fotos separados, e dados inventados. Sombras e o efeito de vidro ficam de fora, e os números dos eixos dos gráficos entram como imagem.
+
+```powershell
+python tools/telas_figma.py catalogo <pasta>/catalog.sqlite
+flutter test test/figma_export_test.dart --dart-define=TF_FIGMA_OUT=<pasta> --dart-define=TF_FIGMA_CATALOG=<pasta>/catalog.sqlite
+python tools/telas_figma.py telas <pasta>
+```
+
+Os arquivos de `<pasta>/pronto` são arrastados para o Figma ou enviados pelo conector. Salvar uma versão do arquivo antes. O plano gratuito aceita três páginas.
 
 ## Abrir as imagens preservadas
 
