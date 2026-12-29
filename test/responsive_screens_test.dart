@@ -130,7 +130,11 @@ void main() {
       const OnboardingProfile(),
     ),
     'meal plan': (
-      MealPlanPage(kind: 'lunch', record: (_, _) async {}, repository: _NoFoods()),
+      MealPlanPage(
+        kind: 'lunch',
+        record: (_, _) async {},
+        repository: _NoFoods(),
+      ),
       const OnboardingProfile(),
     ),
   };

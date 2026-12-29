@@ -457,32 +457,61 @@ class MonthBarChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    return LayoutBuilder(
-      builder: (context, box) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapDown: onDay == null
-            ? null
-            : (d) {
-                final w = box.maxWidth / days;
-                onDay!((d.localPosition.dx / w).floor().clamp(0, days - 1) + 1);
-              },
-        child: TweenAnimationBuilder<double>(
-          key: ValueKey(Object.hashAll([days, ...values.keys])),
-          tween: Tween(begin: still ? 1 : 0, end: 1),
-          duration: const Duration(milliseconds: 900),
-          curve: Curves.easeOutCubic,
-          builder: (context, t, _) => CustomPaint(
-            size: Size(box.maxWidth, 140),
-            painter: _BarPainter(
-              values: values,
-              days: days,
-              goal: goal,
-              color: color,
-              hit: hit,
-              selected: selected,
-              progress: t,
-              muted: context.tf.muted,
-              soft: context.tf.soft,
+    final day = selected;
+    String read(int? n) => n == null
+        ? shellLabel(context, 'chartPickDay')
+        : shellLabel(context, 'chartDay')
+              .replaceAll('{n}', '$n')
+              .replaceAll(
+                '{v}',
+                values[n] == null
+                    ? shellLabel(context, 'historyDayEmpty')
+                    : '${values[n]!.round()}',
+              );
+    final next = day == null ? 1 : (day < days ? day + 1 : null);
+    final previous = day == null ? days : (day > 1 ? day - 1 : null);
+    // A day is about 9 px wide: with a screen reader or a switch, the chart
+    // is a slider that goes one day at a time and says its value.
+    return Semantics(
+      container: true,
+      slider: onDay != null,
+      excludeSemantics: true,
+      value: read(day),
+      increasedValue: onDay == null || next == null ? null : read(next),
+      decreasedValue: onDay == null || previous == null ? null : read(previous),
+      onIncrease: onDay == null || next == null ? null : () => onDay!(next),
+      onDecrease: onDay == null || previous == null
+          ? null
+          : () => onDay!(previous),
+      child: LayoutBuilder(
+        builder: (context, box) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapDown: onDay == null
+              ? null
+              : (d) {
+                  final w = box.maxWidth / days;
+                  onDay!(
+                    (d.localPosition.dx / w).floor().clamp(0, days - 1) + 1,
+                  );
+                },
+          child: TweenAnimationBuilder<double>(
+            key: ValueKey(Object.hashAll([days, ...values.keys])),
+            tween: Tween(begin: still ? 1 : 0, end: 1),
+            duration: const Duration(milliseconds: 900),
+            curve: Curves.easeOutCubic,
+            builder: (context, t, _) => CustomPaint(
+              size: Size(box.maxWidth, 140),
+              painter: _BarPainter(
+                values: values,
+                days: days,
+                goal: goal,
+                color: color,
+                hit: hit,
+                selected: selected,
+                progress: t,
+                muted: context.tf.muted,
+                soft: context.tf.soft,
+              ),
             ),
           ),
         ),
@@ -638,6 +667,10 @@ class MonthCalendar extends StatelessWidget {
                           ),
                           child: FittedBox(
                             child: Text(
+                              // The colour says it to the eyes only.
+                              semanticsLabel: on
+                                  ? '$n, ${shellLabel(context, 'calendarTrained')}'
+                                  : null,
                               '$n',
                               style: TextStyle(
                                 fontSize: 11,

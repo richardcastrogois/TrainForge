@@ -79,8 +79,9 @@ class _MealDraftPageState extends State<MealDraftPage> {
       accountId: widget.accountId,
       currentAccountId: widget.currentAccountId,
       occurredAt: widget.initialWhen ?? DateTime.now(),
+      title: widget.initialTitle ?? '',
     );
-    if (widget.initialTitle != null) title.text = widget.initialTitle!;
+    title.text = controller.title;
     widget.sessionChanges.addListener(accountChanged);
     if (widget.initialFoods.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) => addPlanned());
@@ -372,7 +373,9 @@ class _MealDraftPageState extends State<MealDraftPage> {
   Widget _plate(BuildContext context) {
     String l(String k) => shellLabel(context, k);
     final items = controller.items;
-    final slot = l('meal_${mealSlotAt(controller.when)}');
+    // The picked meal keeps its name, whatever the time ("Almoço" at 16:00).
+    final slot =
+        widget.initialTitle ?? l('meal_${mealSlotAt(controller.when)}');
     final kcal = total('energy_kcal', 'kcal');
     final number = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toLanguageTag(),

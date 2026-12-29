@@ -152,10 +152,8 @@ class AccountPage extends StatelessWidget {
                           title: context.l10n.accountData,
                           subtitle: context.l10n.identityHint,
                           asset: 'user',
-                          onTap: () => openEvaluationGuide(
-                            context,
-                            EvaluationTopic.profile,
-                          ),
+                          // Its promise: identity, export and deletion.
+                          onTap: () => privacy(context),
                         ),
                         SizedBox(height: 12),
                         FigmaActionCard(

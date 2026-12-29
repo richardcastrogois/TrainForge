@@ -26,7 +26,6 @@ class LegalDocument {
     this.titleKey, [
     this.changesKey = const [],
   ]);
-  String get publicUrl => legalPublicBase + asset.split('/').last;
 }
 
 const termsDocument = LegalDocument(

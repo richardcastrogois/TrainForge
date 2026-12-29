@@ -51,7 +51,33 @@ class AuthController extends ChangeNotifier {
   AuthController(
     this.repository, {
     this.restoreTimeout = const Duration(seconds: 10),
-  });
+  }) {
+    if (repository case final LateSessionEnd source) {
+      source.onSessionEnded = _sessionEnded;
+    }
+  }
+
+  /// The refusal may come during another action: it is applied after it.
+  String? _endedAccountId;
+
+  void _sessionEnded(String accountId) {
+    if (_disposed) return;
+    _endedAccountId = accountId;
+    if (!busy) {
+      _applyEnd();
+      notifyListeners();
+    }
+  }
+
+  void _applyEnd() {
+    if (_endedAccountId != null && profile?.id == _endedAccountId) {
+      profile = null;
+      feedback = AuthFeedback.sessionExpired;
+      failedAction = AuthAction.login;
+    }
+    _endedAccountId = null;
+  }
+
   AuthProfile? profile;
   bool busy = false;
 
@@ -97,6 +123,7 @@ class AuthController extends ChangeNotifier {
           profile = restored?.id == _erasedAccountId ? null : restored;
         case AuthAction.login:
           final signedIn = await repository.signIn();
+          _endedAccountId = null; // it was about the session before this one
           profile = signedIn.id == _erasedAccountId ? null : signedIn;
         case AuthAction.logout:
           await repository.logout();
@@ -157,6 +184,7 @@ class AuthController extends ChangeNotifier {
     } finally {
       busy = false;
       running = null;
+      _applyEnd();
       if (!_disposed) notifyListeners();
     }
   }

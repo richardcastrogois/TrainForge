@@ -152,28 +152,41 @@ class NutritionSync {
   Future<void> run() async {
     store.check();
     final db = await store.open();
+    await _settleDeletes(db);
     // Serialize pending operations to preserve revision dependencies. Read state
     // after each confirmation so newly assigned IDs can enter the next envelope.
-    for (var sent = 0; sent < 100; sent++) {
+    // A record that cannot go now is held with everything later about it; the
+    // independent ones behind it still go.
+    final held = <(Object?, Object?)>{};
+    // Held records do not use up the 100 sends of a run.
+    for (var sent = 0; sent < 100;) {
       store.check();
       final rows = await db.query(
         'outbox',
         where:
             "state IN ('pending','sending','pending_catalog','dependency_pending')",
         orderBy: 'rowid',
-        limit: 1,
       );
-      if (rows.isEmpty) break;
-      final row = rows.single;
+      final row = rows
+          .where((r) => !held.contains((r['entity'], r['local_id'])))
+          .firstOrNull;
+      if (row == null) break;
       final entity = row['entity'] as String;
       if (entity == 'contribution') {
-        await _contribution(db, row);
+        sent++;
+        if (!await _contribution(db, row)) {
+          held.add((entity, row['local_id']));
+        }
         continue;
       }
       final wire = row['wire'] == null
           ? await _wire(db, row)
           : object(jsonDecode(row['wire'] as String));
-      if (wire == null) break;
+      if (wire == null) {
+        held.add((entity, row['local_id']));
+        continue;
+      }
+      sent++;
       await db.update(
         'outbox',
         {'wire': jsonEncode(wire), 'state': 'sending'},
@@ -208,7 +221,10 @@ class NutritionSync {
       }.contains(status)) {
         throw const FormatException('Invalid synchronization state');
       }
-      if (status == 'confirmed' && (entity == 'entry' || entity == 'meal')) {
+      // A delete sends only the revision: there is no calculation to compare.
+      if (status == 'confirmed' &&
+          (entity == 'entry' || entity == 'meal') &&
+          !(row['kind'] as String).endsWith('.delete')) {
         final local = row['snapshot'] is String
             ? object(jsonDecode(row['snapshot'] as String))
             : await store.resource(entity, row['local_id'] as String);
@@ -289,6 +305,13 @@ class NutritionSync {
               );
             }
           }
+          // What stayed only on the phone is replaced by what the server took.
+          await tx.update(
+            'outbox',
+            {'state': 'cancelled'},
+            where: "entity=? AND local_id=? AND state='kept'",
+            whereArgs: [entity, localId],
+          );
           final others =
               Sqflite.firstIntValue(
                 await tx.rawQuery(
@@ -360,12 +383,106 @@ class NutritionSync {
           }
         }
       });
-      if (status != 'confirmed') break;
+      if (status != 'confirmed') held.add((entity, row['local_id']));
     }
     await _pull(db);
     await _media(db);
     await _contributionStatuses(db);
   }
+
+  /// Versions up to 0.5.29 marked every confirmed delete as a conflict. The
+  /// server had already deleted the record, so there is nothing to review.
+  Future<void> _settleDeletes(Database db) async {
+    final rows = await db.query(
+      'outbox',
+      where: "state='conflict' AND code='calculation_mismatch' AND kind LIKE ?",
+      whereArgs: ['%.delete'],
+    );
+    for (final row in rows) {
+      final entity = row['entity'] as String, id = row['local_id'] as String;
+      await store.transaction((tx) async {
+        final saved = await tx.query(
+          'conflicts',
+          where: 'entity=? AND id=?',
+          whereArgs: [entity, id],
+        );
+        if (saved.isEmpty) return;
+        final value = object(jsonDecode(saved.single['value'] as String));
+        if (value['deletedAt'] == null) return;
+        await tx.update(
+          'outbox',
+          {'state': 'confirmed', 'code': null},
+          where: 'operation_id=?',
+          whereArgs: [row['operation_id']],
+        );
+        await tx.delete(
+          'conflicts',
+          where: 'entity=? AND id=?',
+          whereArgs: [entity, id],
+        );
+        final remoteId = entity == 'meal'
+            ? object(value['meal'])['id'] as String
+            : value['id'] as String;
+        await _ingest(tx, entity, remoteId, value, true);
+      });
+    }
+  }
+
+  /// Gives up sending a refused record: it stays in the diary of this phone
+  /// and out of the account. Its operations become 'kept': no longer waiting,
+  /// and [_ingest] never puts the server's version over them.
+  Future<void> keepOnPhone(String operationId) async {
+    await store.transaction((tx) async {
+      if (await _resolveMedia(tx, operationId, 'kept')) return;
+      final rows = await tx.query(
+        'outbox',
+        where: "operation_id=? AND state='invalid'",
+        whereArgs: [operationId],
+      );
+      if (rows.length != 1) throw StateError('Refused operation unavailable');
+      final row = rows.single;
+      await tx.update(
+        'outbox',
+        {'state': 'kept'},
+        where:
+            "entity=? AND local_id=? AND state NOT IN ('confirmed','cancelled')",
+        whereArgs: [row['entity'], row['local_id']],
+      );
+      // What was eaten of a food that stays here also stays here.
+      if (row['entity'] == 'food') {
+        await tx.update(
+          'outbox',
+          {'state': 'kept'},
+          where: "state='pending' AND wire IS NULL AND body LIKE ?",
+          whereArgs: ['%"own:${row['local_id']}"%'],
+        );
+      }
+    });
+  }
+
+  /// Queues again an operation the server refused; it keeps its identity, so
+  /// a copy that did arrive is not duplicated.
+  Future<void> retryRefused(String operationId) =>
+      store.transaction((tx) async {
+        if (await _resolveMedia(tx, operationId, 'pending')) return;
+        final changed = await tx.update(
+          'outbox',
+          {'state': 'pending', 'code': null},
+          where: "operation_id=? AND state='invalid'",
+          whereArgs: [operationId],
+        );
+        if (changed != 1) throw StateError('Refused operation unavailable');
+      });
+
+  /// A refused label photo is reviewed like a refused record.
+  Future<bool> _resolveMedia(Transaction tx, String id, String state) async =>
+      await tx.update(
+        'contribution_media',
+        {'state': state},
+        where: "id=? AND state='refused'",
+        whereArgs: [id],
+      ) ==
+      1;
 
   Future<Json?> _wire(Database db, Map<String, Object?> row) async {
     final entity = row['entity'] as String;
@@ -378,6 +495,22 @@ class NutritionSync {
       whereArgs: [entity, local],
     );
     final body = object(jsonDecode(row['body'] as String));
+    // What depends on a record kept only on this phone stays with it.
+    Future<void> keepWith(String entity, String localId) async {
+      final kept = await db.query(
+        'outbox',
+        where: "entity=? AND local_id=? AND kind=? AND state='kept'",
+        whereArgs: [entity, localId, '$entity.create'],
+      );
+      if (kept.isEmpty) return;
+      await db.update(
+        'outbox',
+        {'state': 'kept'},
+        where: 'operation_id=?',
+        whereArgs: [row['operation_id']],
+      );
+    }
+
     Future<bool> food(Json b) async {
       final id = b['foodId'] as String?;
       if (id == null || !id.startsWith('own:')) return true;
@@ -386,7 +519,10 @@ class NutritionSync {
         where: 'entity=? AND local_id=?',
         whereArgs: ['food', id],
       );
-      if (mapped.isEmpty) return false;
+      if (mapped.isEmpty) {
+        await keepWith('food', id.substring(4));
+        return false;
+      }
       final values = await db.query(
         'resources',
         where: 'entity=? AND id=?',
@@ -414,7 +550,10 @@ class NutritionSync {
         where: 'entity=? AND local_id=? AND kind=?',
         whereArgs: [entity, row['local_id'], '$entity.create'],
       );
-      if (create.isNotEmpty) return null;
+      if (create.isNotEmpty) {
+        await keepWith(entity, row['local_id'] as String);
+        return null;
+      }
     }
     return {
       'operationId': row['operation_id'],
@@ -564,7 +703,13 @@ class NutritionSync {
     };
   }
 
-  Future<void> _contribution(Database db, Map<String, Object?> row) async {
+  /// Whether the server took this request but refused its content: trying the
+  /// same again by itself changes nothing.
+  static bool _refused(DioException error) =>
+      const {400, 409, 413, 415, 422}.contains(error.response?.statusCode);
+
+  /// False when the server refused it: the rest of the queue still goes.
+  Future<bool> _contribution(Database db, Map<String, Object?> row) async {
     final body = object(jsonDecode(row['body'] as String));
     await db.update(
       'outbox',
@@ -573,11 +718,24 @@ class NutritionSync {
       whereArgs: [row['operation_id']],
     );
     store.check();
-    final response = await dio.post(
-      '/api/v1/me/food-contributions',
-      data: body,
-      options: options,
-    );
+    final Response<dynamic> response;
+    try {
+      response = await dio.post(
+        '/api/v1/me/food-contributions',
+        data: body,
+        options: options,
+      );
+    } on DioException catch (error) {
+      if (!_refused(error)) rethrow;
+      store.check();
+      await db.update(
+        'outbox',
+        {'state': 'invalid', 'code': 'contribution_refused'},
+        where: 'operation_id=?',
+        whereArgs: [row['operation_id']],
+      );
+      return false;
+    }
     store.check();
     final result = object(response.data);
     if (result['id'] is! String ||
@@ -605,6 +763,7 @@ class NutritionSync {
         whereArgs: [row['operation_id']],
       );
     });
+    return true;
   }
 
   Future<void> _media(Database db) async {
@@ -615,22 +774,28 @@ class NutritionSync {
     );
     for (final row in rows) {
       store.check();
-      await dio.post(
-        '/api/v1/me/food-contributions/${Uri.encodeComponent(row['remote_id'] as String)}/media',
-        data: Stream<List<int>>.value(row['content'] as List<int>),
-        options: Options(
-          headers: {
-            'X-TrainForge-Account': store.accountId,
-            'Idempotency-Key': row['id'],
-            'Content-Length': (row['content'] as List<int>).length,
-          },
-          contentType: row['mime'] as String,
-        ),
-      );
+      var state = 'confirmed';
+      try {
+        await dio.post(
+          '/api/v1/me/food-contributions/${Uri.encodeComponent(row['remote_id'] as String)}/media',
+          data: Stream<List<int>>.value(row['content'] as List<int>),
+          options: Options(
+            headers: {
+              'X-TrainForge-Account': store.accountId,
+              'Idempotency-Key': row['id'],
+              'Content-Length': (row['content'] as List<int>).length,
+            },
+            contentType: row['mime'] as String,
+          ),
+        );
+      } on DioException catch (error) {
+        if (!_refused(error)) rethrow;
+        state = 'refused';
+      }
       store.check();
       await db.update(
         'contribution_media',
-        {'state': 'confirmed'},
+        {'state': state},
         where: 'id=?',
         whereArgs: [row['id']],
       );

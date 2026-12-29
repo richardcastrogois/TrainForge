@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +7,7 @@ import 'package:trainforge/features/auth/data/auth_api.dart';
 import 'package:trainforge/features/auth/data/auth_repository.dart';
 import 'package:trainforge/features/auth/data/auth_storage.dart';
 import 'package:trainforge/features/auth/domain/auth_profile.dart';
+import 'package:trainforge/features/auth/presentation/auth_controller.dart';
 
 class MemoryStorage extends AuthStorage {
   String? token = 'access-secret';
@@ -38,9 +40,26 @@ class MemoryStorage extends AuthStorage {
 
 class FailingApi extends AuthApi {
   final DioException failure;
-  FailingApi(this.failure);
+  final void Function()? before;
+  FailingApi(this.failure, {this.before});
   @override
-  Future<Map<String, dynamic>> getMe() async => throw failure;
+  Future<Map<String, dynamic>> getMe() async {
+    before?.call();
+    throw failure;
+  }
+}
+
+/// A network that accepts the call and never answers.
+class SilentApi extends AuthApi {
+  @override
+  Future<Map<String, dynamic>> getMe() => Completer<Never>().future;
+}
+
+/// The refusal that arrives after the app gave up waiting.
+class LateApi extends AuthApi {
+  final answer = Completer<Map<String, dynamic>>();
+  @override
+  Future<Map<String, dynamic>> getMe() => answer.future;
 }
 
 class SuccessfulApi extends AuthApi {
@@ -72,6 +91,24 @@ class ResponseAdapter implements HttpClientAdapter {
 
   @override
   void close({bool force = false}) {}
+}
+
+class _EndingRepository implements SessionRepository, LateSessionEnd {
+  static const _profile = AuthProfile(id: 'a', name: '', email: '');
+  @override
+  void Function(String accountId)? onSessionEnded;
+  @override
+  Future<AuthProfile?> restoreSession() async => _profile;
+  @override
+  Future<AuthProfile> signIn() async => _profile;
+  @override
+  Future<void> logout() async {
+    onSessionEnded!('a');
+    throw DioException.connectionError(
+      requestOptions: RequestOptions(),
+      reason: 'offline',
+    );
+  }
 }
 
 void main() {
@@ -175,10 +212,112 @@ void main() {
           ),
         ),
       );
-      expect(await revoked.restoreSession(), isNull);
+      // Said aloud (session expired) instead of a silent "never signed in".
+      await expectLater(
+        revoked.restoreSession(),
+        throwsA(
+          isA<DioException>().having(
+            (e) => e.response?.statusCode,
+            'status',
+            401,
+          ),
+        ),
+      );
       expect(storage.cachedProfile, isNull);
     },
   );
+  test('a session renewed just before a failure still opens offline', () async {
+    final storage = MemoryStorage()
+      ..cachedProfile = const AuthProfile(
+        id: 'fixture-account',
+        name: 'Fixture',
+        email: 'fixture@example.invalid',
+      );
+    final request = RequestOptions(path: '/me');
+    final repository = AuthRepository(
+      storage: storage,
+      accountErased: (_) async => false,
+      accountLocked: (_) async => false,
+      api: FailingApi(
+        DioException(
+          requestOptions: request,
+          type: DioExceptionType.badResponse,
+          response: Response(requestOptions: request, statusCode: 503),
+        ),
+        before: () => storage.token = 'renewed-access',
+      ),
+    );
+    expect((await repository.restoreSession())?.id, 'fixture-account');
+  });
+  testWidgets('a server that never answers opens the profile on the phone', (
+    t,
+  ) async {
+    final controller = AuthController(
+      AuthRepository(
+        storage: MemoryStorage()
+          ..cachedProfile = const AuthProfile(
+            id: 'fixture-account',
+            name: 'Fixture',
+            email: 'fixture@example.invalid',
+          ),
+        accountErased: (_) async => false,
+        accountLocked: (_) async => false,
+        api: SilentApi(),
+      ),
+    );
+    final done = controller.restore();
+    await t.pump(const Duration(seconds: 11));
+    await done;
+    expect(controller.profile?.id, 'fixture-account');
+    expect(controller.feedback, isNull);
+  });
+  testWidgets('a refusal after the wait ends the session on screen', (t) async {
+    for (final signedInAgain in [false, true]) {
+      final api = LateApi();
+      final storage = MemoryStorage()
+        ..cachedProfile = const AuthProfile(
+          id: 'fixture-account',
+          name: 'Fixture',
+          email: 'fixture@example.invalid',
+        );
+      final controller = AuthController(
+        AuthRepository(
+          storage: storage,
+          accountErased: (_) async => false,
+          accountLocked: (_) async => false,
+          api: api,
+        ),
+      );
+      final done = controller.restore();
+      await t.pump(const Duration(seconds: 7));
+      await done;
+      expect(controller.profile, isNotNull);
+      if (signedInAgain) storage.token = 'new-access';
+      final request = RequestOptions(path: '/me');
+      api.answer.completeError(
+        DioException(
+          requestOptions: request,
+          type: DioExceptionType.badResponse,
+          response: Response(requestOptions: request, statusCode: 401),
+        ),
+      );
+      await t.pump();
+      expect(controller.profile == null, !signedInAgain);
+      expect(
+        controller.feedback,
+        signedInAgain ? null : AuthFeedback.sessionExpired,
+      );
+    }
+  });
+  test('a refusal during another action is applied after it', () async {
+    final repository = _EndingRepository();
+    final controller = AuthController(repository);
+    await controller.restore();
+    expect(controller.profile, isNotNull);
+    await controller.logout(); // fails, and the session ends meanwhile
+    expect(controller.profile, isNull);
+    expect(controller.feedback, AuthFeedback.sessionExpired);
+  });
   test(
     'an erasure tombstone prevents offline reopening with cached credentials',
     () async {

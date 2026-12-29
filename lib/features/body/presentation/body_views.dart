@@ -18,6 +18,7 @@ import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/features/history/presentation/history_page.dart';
 import 'package:trainforge/features/history/presentation/month_widgets.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
+import 'package:trainforge/features/nutrition/domain/energy.dart' show isAdult;
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/info_note.dart';
@@ -126,6 +127,7 @@ class _WeighInSheetState extends State<_WeighInSheet> {
       button: true,
       label: label,
       excludeSemantics: true,
+      onTap: () => nudge(by),
       child: Material(
         color: context.tf.soft,
         shape: const CircleBorder(),
@@ -449,11 +451,12 @@ class BodyCard extends StatelessWidget {
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                            _Chip(
-                              l(
-                                'bmi_${BmiBand.of(index, profile?.origin).name}',
+                            if (!underAdult(profile, now))
+                              _Chip(
+                                l(
+                                  'bmi_${BmiBand.of(index, profile?.origin).name}',
+                                ),
                               ),
-                            ),
                           ],
                         ),
                       ],
@@ -592,6 +595,10 @@ class BodyPage extends StatefulWidget {
   State<BodyPage> createState() => _BodyPageState();
 }
 
+/// Adult bands (BMI) do not apply under 19.
+bool underAdult(OnboardingProfile? p, DateTime now) =>
+    p?.birthYear != null && !isAdult(p!.birthYear!, now);
+
 class _BodyPageState extends State<BodyPage> {
   late final Month current = Month.of(widget.now());
   late Month month = current;
@@ -636,7 +643,10 @@ class _BodyPageState extends State<BodyPage> {
               onAdd: () => showWeighIn(context),
             ),
           ),
-          if (index != null) ...[
+          if (index != null && underAdult(profile, widget.now())) ...[
+            const SizedBox(height: 12),
+            InfoNote(kind: NoteKind.warning, body: l('bmiUnder19')),
+          ] else if (index != null) ...[
             const SizedBox(height: 12),
             _Panel(
               child: _BmiBlock(
@@ -661,7 +671,7 @@ class _BodyPageState extends State<BodyPage> {
           const SizedBox(height: 12),
           const MeasuresCard(),
           const SizedBox(height: 12),
-          Text(l('bodySourceNote'), style: muted),
+          InfoNote(kind: NoteKind.source, body: l('bodySourceNote')),
         ],
       ),
     );
@@ -879,15 +889,17 @@ class _WeighRow extends StatelessWidget {
                     final messenger = ScaffoldMessenger.maybeOf(context);
                     final text = l('historyWeightDeleted');
                     final undo = l('historyUndo');
+                    final still = MediaQuery.accessibleNavigationOf(context);
                     await scope.deleteWeighIn(w.day);
                     messenger?.hideCurrentSnackBar();
                     messenger?.showSnackBar(
                       SnackBar(
                         content: Text(text),
                         behavior: SnackBarBehavior.floating,
-                        duration: const Duration(seconds: 3),
-                        // Disappears by itself even with the action.
-                        persist: false,
+                        duration: const Duration(seconds: 6),
+                        // Disappears by itself even with the action, but
+                        // waits for whoever uses a screen reader.
+                        persist: still,
                         action: SnackBarAction(
                           label: undo,
                           onPressed: () => scope.saveWeighIn(w),
@@ -1406,7 +1418,7 @@ class _OriginCardState extends State<_OriginCard> {
               l('originTitle'),
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
-            Text(l('originHint'), style: muted),
+            InfoNote(kind: NoteKind.source, body: l('originHint')),
             Row(
               spacing: 8,
               children: [
@@ -1446,7 +1458,7 @@ class _OriginCardState extends State<_OriginCard> {
               l('originTitle'),
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
-            Text(l('originHint'), style: muted),
+            InfoNote(kind: NoteKind.source, body: l('originHint')),
             Wrap(
               spacing: 6,
               runSpacing: 6,
@@ -1471,7 +1483,7 @@ class _OriginCardState extends State<_OriginCard> {
                   ),
               ],
             ),
-            Text(l('originNote'), style: muted),
+            InfoNote(kind: NoteKind.source, body: l('originNote')),
           ],
         ),
       ),
@@ -1492,6 +1504,7 @@ class CardAddButton extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
+      onTap: onTap,
       child: Material(
         color: context.tf.primary,
         shape: const CircleBorder(),
@@ -1545,7 +1558,7 @@ class _Chip extends StatelessWidget {
       style: TextStyle(
         fontSize: 11.5,
         fontWeight: FontWeight.w800,
-        color: orange ? const Color(0xffb4520f) : context.tf.primary,
+        color: orange ? context.tf.warningInk : context.tf.primary,
       ),
     ),
   );

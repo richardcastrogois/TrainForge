@@ -27,6 +27,12 @@ abstract interface class SessionRepository {
   Future<void> logout();
 }
 
+/// A session that opened with the profile kept on the phone and was refused by
+/// the server afterwards.
+abstract interface class LateSessionEnd {
+  set onSessionEnded(void Function(String accountId)? callback);
+}
+
 enum SessionFailure { cancelled, configuration }
 
 class SessionException implements Exception {

@@ -317,6 +317,12 @@ class OnboardingProfile {
     int? range(Object? v, int min, int max) =>
         v is int && v >= min && v <= max ? v : null;
     final gender = j['gender'];
+    // Up to 0.5.29, naming a fast saved these hours without asking, and
+    // 18:00 is before sunset in much of Brazil: ask for the hours instead.
+    final assumedFast =
+        j['fastKind'] != 'own' &&
+        j['fastFrom'] == '04:40' &&
+        j['fastTo'] == '18:00';
     final confidence = j['confidence'];
     return OnboardingProfile(
       gender: genders.contains(gender) ? gender as String : null,
@@ -363,10 +369,10 @@ class OnboardingProfile {
       fastKind: fastKinds.contains(j['fastKind'])
           ? j['fastKind'] as String
           : null,
-      fastFrom: minutesOf(j['fastFrom'] as String?) == null
+      fastFrom: assumedFast || minutesOf(j['fastFrom'] as String?) == null
           ? null
           : j['fastFrom'] as String,
-      fastTo: minutesOf(j['fastTo'] as String?) == null
+      fastTo: assumedFast || minutesOf(j['fastTo'] as String?) == null
           ? null
           : j['fastTo'] as String,
       fasts: j['fasts'] is bool ? j['fasts'] as bool : null,
@@ -426,15 +432,13 @@ class SecureOnboardingStore implements OnboardingStore {
 
   @override
   Future<OnboardingProfile?> read(String accountId) async {
+    // Unreadable is an error, never "no answers": answering again would
+    // write over the weigh-ins and measurements that are still there.
     final raw = await _storage.read(key: _prefix + accountId);
     if (raw == null) return null;
-    try {
-      return OnboardingProfile.fromJson(
-        Map<String, dynamic>.from(jsonDecode(raw) as Map),
-      );
-    } catch (_) {
-      return null;
-    }
+    return OnboardingProfile.fromJson(
+      Map<String, dynamic>.from(jsonDecode(raw) as Map),
+    );
   }
 
   @override
@@ -466,6 +470,14 @@ class OnboardingController extends ChangeNotifier {
   final OnboardingStore store;
   final Map<String, OnboardingProfile?> _profiles = {};
   final Set<String> _loading = {};
+  final Set<String> _unreadable = {};
+  final Set<String> _unsaved = {};
+
+  /// The answers exist but could not be read: nothing is written over them.
+  bool unreadable(String accountId) => _unreadable.contains(accountId);
+
+  /// The last change is only in memory; saving again tries once more.
+  bool unsaved(String accountId) => _unsaved.contains(accountId);
   OnboardingController({OnboardingStore? store})
     : store = store ?? defaultStore();
 
@@ -474,25 +486,36 @@ class OnboardingController extends ChangeNotifier {
 
   Future<void> load(String accountId) async {
     if (loaded(accountId) || !_loading.add(accountId)) return;
-    OnboardingProfile? value;
+    _unreadable.remove(accountId);
     try {
-      value = await store.read(accountId);
+      _profiles[accountId] = await store.read(accountId);
     } catch (_) {
-      // Unreadable storage: ask again rather than block the app.
+      _unreadable.add(accountId);
     }
     _loading.remove(accountId);
-    _profiles[accountId] = value;
+    notifyListeners();
+  }
+
+  /// The person chose to go on without the answers of this phone: from here
+  /// on, what they answer replaces what could not be read.
+  void startOver(String accountId) {
+    _unreadable.remove(accountId);
+    _profiles[accountId] = null;
     notifyListeners();
   }
 
   Future<void> save(String accountId, OnboardingProfile profile) async {
     _profiles[accountId] = profile;
     notifyListeners();
+    var failed = false;
     try {
       await store.write(accountId, profile);
     } catch (_) {
-      // Kept in memory for this session; asked again next time if not saved.
+      failed = true; // said on screen (ProfileSaveNotice)
     }
+    if (failed == unsaved(accountId)) return;
+    failed ? _unsaved.add(accountId) : _unsaved.remove(accountId);
+    notifyListeners();
   }
 
   /// "Redo the first questions": forget the answers on this device.
@@ -661,14 +684,16 @@ class OnboardingScope extends InheritedNotifier<OnboardingController> {
     ),
   );
 
-  Future<void> saveFast(String kind, String from, String to) => notifier!.save(
-    accountId,
-    (profile ?? const OnboardingProfile()).copyWith(
-      fastKind: kind,
-      fastFrom: from,
-      fastTo: to,
-    ),
-  );
+  /// The kind of fasting and, when picked, its hours: never a default hour.
+  Future<void> saveFast(String kind, {String? from, String? to}) =>
+      notifier!.save(
+        accountId,
+        (profile ?? const OnboardingProfile()).copyWith(
+          fastKind: kind,
+          fastFrom: from,
+          fastTo: to,
+        ),
+      );
 
   Future<void> clearFast() => notifier!.save(
     accountId,

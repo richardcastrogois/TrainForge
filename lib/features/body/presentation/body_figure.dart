@@ -4,6 +4,7 @@ import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/measures.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 
 /// Monk Skin Tone scale, lightest to darkest (CC BY 4.0, Google).
 const monkTones = [
@@ -376,6 +377,7 @@ class FigurePicker extends StatelessWidget {
                 selected: i == look.tone,
                 label: l('figureToneN').replaceAll('{n}', '${i + 1}'),
                 excludeSemantics: true,
+                onTap: () => save(tone: i),
                 child: InkResponse(
                   onTap: () => save(tone: i),
                   radius: 24,
@@ -424,10 +426,7 @@ class FigurePicker extends StatelessWidget {
           (id) => save(leg: id),
         ),
         const SizedBox(height: 14),
-        Text(
-          l('figureCredit'),
-          style: TextStyle(fontSize: 12, color: context.tf.muted),
-        ),
+        InfoNote(kind: NoteKind.source, body: l('figureCredit')),
       ],
     );
   }

@@ -59,6 +59,7 @@ class _MainActionState extends State<MainAction>
       enabled: enabled,
       label: widget.label,
       excludeSemantics: true,
+      onTap: widget.onPressed,
       child: Opacity(
         opacity: enabled ? 1 : .5,
         child: Material(

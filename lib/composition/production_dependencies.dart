@@ -24,12 +24,14 @@ AppDependencies productionDependencies() {
             GoActivityRepository(
               accountId: accountId,
               currentAccountId: currentAccountId,
+              writeAllowed: () => HealthConsentRegistry.granted(accountId),
             ),
     createTrainingConfigurationRepository:
         ({required accountId, required currentAccountId}) =>
             GoTrainingConfigurationRepository(
               accountId: accountId,
               currentAccountId: currentAccountId,
+              writeAllowed: () => HealthConsentRegistry.granted(accountId),
             ),
     createSessionRepository: () => AuthRepository(),
     createCatalogRepository: () => GoCatalogRepository(),

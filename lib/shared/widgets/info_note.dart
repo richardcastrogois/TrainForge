@@ -33,7 +33,7 @@ class InfoNote extends StatelessWidget {
         '⚠️',
         l('noteWarning'),
         TrainForgeTheme.highlight.withValues(alpha: .14),
-        const Color(0xffb4520f),
+        context.tf.warningInk,
       ),
       NoteKind.source => ('📚', l('noteSource'), null, context.tf.muted),
     };

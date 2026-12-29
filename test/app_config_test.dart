@@ -70,7 +70,7 @@ void main() {
         'https://example.invalid/api/v1',
         'file:///local/path',
         'relative',
-      'https://',
+        'https://',
       ]) {
         expect(
           () => AppConfig.validateEndpoint(

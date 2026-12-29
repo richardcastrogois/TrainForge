@@ -8,7 +8,7 @@ class TrainForgeColors extends ThemeExtension<TrainForgeColors> {
     'background': Color(0xfff6f6f1),
     'surface': Colors.white,
     'ink': Color(0xff142f2c),
-    'muted': Color(0xff64736e),
+    'muted': Color(0xff586662),
     'cardMuted': Color(0xff506258),
     'primary': Color(0xff215e52),
     'onPrimary': Colors.white,
@@ -21,6 +21,7 @@ class TrainForgeColors extends ThemeExtension<TrainForgeColors> {
     'outline': Color(0xff9aaba2),
     'navSurface': Color(0xffe8f0e8),
     'navBorder': Color(0xffc5d9cf),
+    'warningInk': Color(0xff96420a),
   });
   // Author-selected Grafite e lima. Neutral surfaces carry hierarchy; lime marks actions.
   // 70/20/10 is a visual direction, not a measured pixel quota.
@@ -41,6 +42,7 @@ class TrainForgeColors extends ThemeExtension<TrainForgeColors> {
     'outline': Color(0xff869173),
     'navSurface': Color(0xff242823),
     'navBorder': Color(0xff687260),
+    'warningInk': Color(0xffffb27a),
   });
   Color get background => values['background']!;
   Color get surface => values['surface']!;
@@ -58,6 +60,9 @@ class TrainForgeColors extends ThemeExtension<TrainForgeColors> {
   Color get outline => values['outline']!;
   Color get navSurface => values['navSurface']!;
   Color get navBorder => values['navBorder']!;
+
+  /// Orange for words and small icons: the brand orange is too light to read.
+  Color get warningInk => values['warningInk']!;
   @override
   TrainForgeColors copyWith({Map<String, Color>? colors}) =>
       TrainForgeColors({...values, ...?colors});

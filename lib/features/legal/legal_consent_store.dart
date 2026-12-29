@@ -10,6 +10,9 @@ abstract class LegalConsentStore {
   Future<void> write(String key, Map<String, dynamic>? value);
 }
 
+/// The records kept on the phone for one account (see LegalController).
+const accountConsentKeys = ['accepted', 'health', 'pending'];
+
 class SecureLegalConsentStore implements LegalConsentStore {
   static const _storage = FlutterSecureStorage(
     aOptions: AndroidOptions(resetOnError: false),

@@ -282,35 +282,11 @@ abstract class AppLocalizations {
   /// **'Continue with Google'**
   String get signInGoogle;
 
-  /// No description provided for @noAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t have an account yet?'**
-  String get noAccount;
-
-  /// No description provided for @createGoogle.
-  ///
-  /// In en, this message translates to:
-  /// **'Create an account with Google'**
-  String get createGoogle;
-
-  /// No description provided for @googleOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'This version uses Google sign-in. Email and Apple sign-in are not available yet.'**
-  String get googleOnly;
-
   /// No description provided for @firstAccess.
   ///
   /// In en, this message translates to:
   /// **'First access and setup'**
   String get firstAccess;
-
-  /// No description provided for @exploreFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Explore before signing in'**
-  String get exploreFirst;
 
   /// No description provided for @publicCatalog.
   ///
@@ -420,12 +396,6 @@ abstract class AppLocalizations {
   /// **'Google identity, export and deletion'**
   String get identityHint;
 
-  /// No description provided for @goalsRoutine.
-  ///
-  /// In en, this message translates to:
-  /// **'Goals and routine'**
-  String get goalsRoutine;
-
   /// No description provided for @equipmentDays.
   ///
   /// In en, this message translates to:
@@ -453,7 +423,7 @@ abstract class AppLocalizations {
   /// No description provided for @devicesHint.
   ///
   /// In en, this message translates to:
-  /// **'Health Connect, location and camera'**
+  /// **'When the app uses the camera and the microphone'**
   String get devicesHint;
 
   /// No description provided for @privacyHint.
@@ -588,30 +558,6 @@ abstract class AppLocalizations {
   /// **'Good to see you, {name}!'**
   String moveWithName(String name);
 
-  /// No description provided for @dailyRhythm.
-  ///
-  /// In en, this message translates to:
-  /// **'Your pace, every day'**
-  String get dailyRhythm;
-
-  /// No description provided for @strongerDaily.
-  ///
-  /// In en, this message translates to:
-  /// **'A LITTLE STRONGER, EVERY DAY'**
-  String get strongerDaily;
-
-  /// No description provided for @nextMovement.
-  ///
-  /// In en, this message translates to:
-  /// **'Your next movement'**
-  String get nextMovement;
-
-  /// No description provided for @libraryReadOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Reference library. Guided practice is not available yet.'**
-  String get libraryReadOnly;
-
   /// No description provided for @yourWeek.
   ///
   /// In en, this message translates to:
@@ -660,23 +606,11 @@ abstract class AppLocalizations {
   /// **'Try updating again'**
   String get retryUpdate;
 
-  /// No description provided for @energyNoSubtotal.
-  ///
-  /// In en, this message translates to:
-  /// **'energy without a confirmed single subtotal'**
-  String get energyNoSubtotal;
-
   /// No description provided for @energySourceMethod.
   ///
   /// In en, this message translates to:
   /// **'kcal · one source method'**
   String get energySourceMethod;
-
-  /// No description provided for @activityUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'activity not available yet'**
-  String get activityUnavailable;
 
   /// No description provided for @summaryLimit.
   ///
@@ -732,18 +666,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No confirmed intake for this day} =1{1 confirmed intake for this day · view source} other{{count} confirmed intakes for this day · view sources}}'**
   String confirmedDayCount(int count);
 
-  /// No description provided for @whatToday.
-  ///
-  /// In en, this message translates to:
-  /// **'What would you like today?'**
-  String get whatToday;
-
-  /// No description provided for @exploreActivities.
-  ///
-  /// In en, this message translates to:
-  /// **'Walk, run, explore another activity'**
-  String get exploreActivities;
-
   /// No description provided for @updateDay.
   ///
   /// In en, this message translates to:
@@ -756,119 +678,11 @@ abstract class AppLocalizations {
   /// **'View intake for {date}'**
   String viewFoodDay(String date);
 
-  /// No description provided for @findMovement.
-  ///
-  /// In en, this message translates to:
-  /// **'Find your movement.'**
-  String get findMovement;
-
-  /// No description provided for @atYourPace.
-  ///
-  /// In en, this message translates to:
-  /// **'With guidance, at your pace.'**
-  String get atYourPace;
-
-  /// No description provided for @searchUpper.
-  ///
-  /// In en, this message translates to:
-  /// **'SEARCH'**
-  String get searchUpper;
-
-  /// No description provided for @movementSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Movement, activity or source'**
-  String get movementSearchHint;
-
-  /// No description provided for @loadingPrograms.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading available programs'**
-  String get loadingPrograms;
-
-  /// No description provided for @programsUnconfirmed.
-  ///
-  /// In en, this message translates to:
-  /// **'Programs could not be loaded. Availability was not confirmed.'**
-  String get programsUnconfirmed;
-
-  /// No description provided for @programsUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Programs not available yet'**
-  String get programsUnavailable;
-
-  /// No description provided for @browsePrograms.
-  ///
-  /// In en, this message translates to:
-  /// **'Browse programs'**
-  String get browsePrograms;
-
-  /// No description provided for @noPracticeProgram.
-  ///
-  /// In en, this message translates to:
-  /// **'No program has been approved for practice. Browse the available references.'**
-  String get noPracticeProgram;
-
-  /// No description provided for @viewRequirements.
-  ///
-  /// In en, this message translates to:
-  /// **'View sources, requirements and availability'**
-  String get viewRequirements;
-
-  /// No description provided for @exploreModalities.
-  ///
-  /// In en, this message translates to:
-  /// **'Explore activities'**
-  String get exploreModalities;
-
-  /// No description provided for @referenceLibrary.
-  ///
-  /// In en, this message translates to:
-  /// **'Reference library · read only'**
-  String get referenceLibrary;
-
-  /// No description provided for @createMyPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Create my plan'**
-  String get createMyPlan;
-
-  /// No description provided for @organizeWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose exercises and organize the week'**
-  String get organizeWeek;
-
   /// No description provided for @compositionUnavailable.
   ///
   /// In en, this message translates to:
   /// **'Composition unavailable'**
   String get compositionUnavailable;
-
-  /// No description provided for @helpStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Help me get started'**
-  String get helpStart;
-
-  /// No description provided for @audiencesEnvironments.
-  ///
-  /// In en, this message translates to:
-  /// **'Home, park, gym, older adults and caregivers'**
-  String get audiencesEnvironments;
-
-  /// No description provided for @eatSimply.
-  ///
-  /// In en, this message translates to:
-  /// **'Eating well, made simple.'**
-  String get eatSimply;
-
-  /// No description provided for @foodDiaryUpper.
-  ///
-  /// In en, this message translates to:
-  /// **'FOOD DIARY'**
-  String get foodDiaryUpper;
 
   /// No description provided for @loadingQuery.
   ///
@@ -888,191 +702,11 @@ abstract class AppLocalizations {
   /// **'View subtotals for each source method.'**
   String get sourceSubtotals;
 
-  /// No description provided for @recordedEnergy.
-  ///
-  /// In en, this message translates to:
-  /// **'RECORDED ENERGY'**
-  String get recordedEnergy;
-
-  /// No description provided for @energyMethodSubtotal.
-  ///
-  /// In en, this message translates to:
-  /// **'kcal · subtotal for one source method'**
-  String get energyMethodSubtotal;
-
   /// No description provided for @updateDayRecords.
   ///
   /// In en, this message translates to:
   /// **'Refresh day records'**
   String get updateDayRecords;
-
-  /// No description provided for @myRecords.
-  ///
-  /// In en, this message translates to:
-  /// **'My records'**
-  String get myRecords;
-
-  /// No description provided for @addFood.
-  ///
-  /// In en, this message translates to:
-  /// **'Add food'**
-  String get addFood;
-
-  /// No description provided for @hydration.
-  ///
-  /// In en, this message translates to:
-  /// **'Hydration'**
-  String get hydration;
-
-  /// No description provided for @waterUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Water tracking is not available yet'**
-  String get waterUnavailable;
-
-  /// No description provided for @waterNotImplemented.
-  ///
-  /// In en, this message translates to:
-  /// **'Water tracking is not implemented yet. No quantity was filled automatically.'**
-  String get waterNotImplemented;
-
-  /// No description provided for @planLearn.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan and learn'**
-  String get planLearn;
-
-  /// No description provided for @foodGuidanceUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Food guidance is not approved yet'**
-  String get foodGuidanceUnavailable;
-
-  /// No description provided for @planningLearning.
-  ///
-  /// In en, this message translates to:
-  /// **'Planning and learning'**
-  String get planningLearning;
-
-  /// No description provided for @foodPlansUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Meal plans and guidance are not available yet. Sources and their nutrients can still be browsed through the diary.'**
-  String get foodPlansUnavailable;
-
-  /// No description provided for @outdoorsCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'Outdoors counts too.'**
-  String get outdoorsCounts;
-
-  /// No description provided for @activityIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Walk, run or record your activity.'**
-  String get activityIntro;
-
-  /// No description provided for @routeUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Routes are not available yet. No location is being collected.'**
-  String get routeUnavailable;
-
-  /// No description provided for @noWalkKm.
-  ///
-  /// In en, this message translates to:
-  /// **'km · no walking record'**
-  String get noWalkKm;
-
-  /// No description provided for @noActivityMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'activity minutes unavailable'**
-  String get noActivityMinutes;
-
-  /// No description provided for @startActivity.
-  ///
-  /// In en, this message translates to:
-  /// **'Start activity'**
-  String get startActivity;
-
-  /// No description provided for @quickRecord.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick entry'**
-  String get quickRecord;
-
-  /// No description provided for @quickUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Manual and image entries are not available yet'**
-  String get quickUnavailable;
-
-  /// No description provided for @myDevices.
-  ///
-  /// In en, this message translates to:
-  /// **'My devices'**
-  String get myDevices;
-
-  /// No description provided for @permissionsSync.
-  ///
-  /// In en, this message translates to:
-  /// **'Permissions, sources and sync'**
-  String get permissionsSync;
-
-  /// No description provided for @yourProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'Look at your progress.'**
-  String get yourProgress;
-
-  /// No description provided for @historyWithSource.
-  ///
-  /// In en, this message translates to:
-  /// **'YOUR HISTORY, WITH SOURCES'**
-  String get historyWithSource;
-
-  /// No description provided for @chartUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Activity progress is not available yet. The chart will appear when records and calculations are implemented.'**
-  String get chartUnavailable;
-
-  /// No description provided for @workoutsUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'workouts not available yet'**
-  String get workoutsUnavailable;
-
-  /// No description provided for @walkingKmUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'walking km unavailable'**
-  String get walkingKmUnavailable;
-
-  /// No description provided for @eachRecordCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'Every record counts'**
-  String get eachRecordCounts;
-
-  /// No description provided for @historyCorrect.
-  ///
-  /// In en, this message translates to:
-  /// **'View history and correct an intake'**
-  String get historyCorrect;
-
-  /// No description provided for @measurementsGoals.
-  ///
-  /// In en, this message translates to:
-  /// **'Measurements and goals'**
-  String get measurementsGoals;
-
-  /// No description provided for @configurationUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Setup not available yet'**
-  String get configurationUnavailable;
 
   /// No description provided for @searchResults.
   ///
@@ -1271,12 +905,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Composition basis unknown'**
   String get basisUnknown;
-
-  /// No description provided for @sourceBasis.
-  ///
-  /// In en, this message translates to:
-  /// **'Source basis: {quantity} {unit}'**
-  String sourceBasis(String quantity, String unit);
 
   /// No description provided for @perQuantity.
   ///
@@ -1883,12 +1511,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calculated values appear after you confirm consumption.'**
   String get calculationOnSave;
-
-  /// No description provided for @originPreparation.
-  ///
-  /// In en, this message translates to:
-  /// **'Source and preparation'**
-  String get originPreparation;
 
   /// No description provided for @sourceVersion.
   ///
@@ -2850,18 +2472,6 @@ abstract class AppLocalizations {
   /// **'The movement library and food composition can be browsed now. Sign in with Google for your private intake records.'**
   String get exploreWithoutSetupHint;
 
-  /// No description provided for @setupNotAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Setup not available yet'**
-  String get setupNotAvailable;
-
-  /// No description provided for @setupNotAvailableHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Areas, goals, environments, experience, routine and review are not saved in this version. None of these choices was inferred from the Google account. There is no simulated mandatory setup to unlock navigation.'**
-  String get setupNotAvailableHint;
-
   /// No description provided for @scopeCaregivers.
   ///
   /// In en, this message translates to:
@@ -2889,7 +2499,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionsDevicesHint.
   ///
   /// In en, this message translates to:
-  /// **'GPS, sensors, Health Connect and camera are not integrated. This screen does not request permissions or collect location, images or device data. Image and OCR entries are not available either.'**
+  /// **'The camera is only used when you ask for it: to read a barcode, recognize a food or keep a photo of a dish. The microphone, only when you record by voice. The app does not use location, sensors or a watch.'**
   String get permissionsDevicesHint;
 
   /// No description provided for @historyProgress.
@@ -2901,7 +2511,7 @@ abstract class AppLocalizations {
   /// No description provided for @historyProgressHint.
   ///
   /// In en, this message translates to:
-  /// **'Charts, activity periods, measurements and goals require their own records and calculations. Missing implementation does not mean zero activity. Confirmed intake history remains available through the Diary.'**
+  /// **'Weight, measurements, water and food have a monthly history in Progress. Workout history only shows once there are recorded sessions; its absence does not mean you did not work out.'**
   String get historyProgressHint;
 
   /// No description provided for @googleIdentity.
@@ -2913,7 +2523,7 @@ abstract class AppLocalizations {
   /// No description provided for @googleIdentityHint.
   ///
   /// In en, this message translates to:
-  /// **'Name and email are confirmed at sign-in. Editing them in TrainForge is not available yet. Connection confirmation, sign-out, export and deletion have their own actions in the profile.'**
+  /// **'Name and e-mail come from your Google account and are not edited here. How the app calls you can be changed in About you.'**
   String get googleIdentityHint;
 
   /// No description provided for @devicePreferences.
@@ -2925,7 +2535,7 @@ abstract class AppLocalizations {
   /// No description provided for @devicePreferencesHint.
   ///
   /// In en, this message translates to:
-  /// **'Light, dark, follow device and language are available in preferences. These choices stay on this device and are separate from the account. Units, measurements and goals do not have saved editing yet. Foods preserve source names, bases and units until reviewed translations are available.'**
+  /// **'Theme, language, weight, measurements and personal answers stay only on this phone. To take a copy, use Privacy and data → Download my data.'**
   String get devicePreferencesHint;
 
   /// No description provided for @whatToTest.
@@ -2991,7 +2601,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportProblemHint.
   ///
   /// In en, this message translates to:
-  /// **'Note the screen, action and expected result for evaluation. Hide email, personal data and records before sharing screenshots. In-app feedback submission is not implemented yet.'**
+  /// **'Write to the e-mail in the Privacy Policy, telling the screen, what you did and what you expected. Before sending a screenshot, hide your e-mail and personal records.'**
   String get reportProblemHint;
 
   /// No description provided for @evaluationConditions.
@@ -3003,7 +2613,7 @@ abstract class AppLocalizations {
   /// No description provided for @evaluationConditionsHint.
   ///
   /// In en, this message translates to:
-  /// **'The effective data policy comes from the API under Privacy and data. Production terms and a support channel still need to be defined; this text does not replace those documents. There is no prescription, food recognition by photo or automatic target.'**
+  /// **'The app does not replace a doctor, dietitian or fitness professional. Water, protein and energy targets are calculations with a cited source, made from what you told us. Photo recognition is a suggestion: check it before recording.'**
   String get evaluationConditionsHint;
 
   /// No description provided for @browseLibrary.
@@ -3546,12 +3156,6 @@ abstract class AppLocalizations {
   /// **'Check your history before recording again. The meal may have been confirmed or changed; this draft will not be resent as a new record.'**
   String get mealConflictNotice;
 
-  /// No description provided for @mealItemPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Draft — not recorded yet'**
-  String get mealItemPending;
-
   /// No description provided for @mealDraftLimit.
   ///
   /// In en, this message translates to:
@@ -4031,30 +3635,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More options'**
   String get moreOptions;
-
-  /// No description provided for @guestTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Explore TrainForge'**
-  String get guestTitle;
-
-  /// No description provided for @guestHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Browse the exercise library and foods. To save workouts and meals, continue with Google.'**
-  String get guestHint;
-
-  /// No description provided for @guestLibraryHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Movements with instructions and sources.'**
-  String get guestLibraryHint;
-
-  /// No description provided for @guestFoodHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Nutrients per portion, without logging intake.'**
-  String get guestFoodHint;
 
   /// No description provided for @brandTraining.
   ///

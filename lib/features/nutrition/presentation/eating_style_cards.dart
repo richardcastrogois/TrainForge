@@ -5,6 +5,7 @@ import 'package:trainforge/features/nutrition/domain/regional_foods.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/food_reference/presentation/food_page.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
 
 const _styleIcons = {
@@ -107,7 +108,7 @@ class FastingCard extends StatelessWidget {
     final p = scope.profile;
     final kind = p?.fastKind;
     final answer = p?.fastAnswer;
-    final from = p?.fastFrom ?? '04:40', to = p?.fastTo ?? '18:00';
+    final from = p?.fastFrom, to = p?.fastTo;
     final active = fastingAt(kind, from, to, now());
     if (answer == false && !expanded) {
       return _Answered(
@@ -117,23 +118,27 @@ class FastingCard extends StatelessWidget {
       );
     }
     Future<void> pick(bool start) async {
-      final current = minutesOf(start ? from : to) ?? 0;
+      final current = minutesOf(start ? from : to);
       final t = await showTimePicker(
         context: context,
-        initialTime: TimeOfDay(hour: current ~/ 60, minute: current % 60),
+        helpText: l(start ? 'fastFrom' : 'fastTo'),
+        initialTime: current == null
+            ? TimeOfDay.now()
+            : TimeOfDay(hour: current ~/ 60, minute: current % 60),
       );
       if (t == null) return;
       final text =
           '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
       await scope.saveFast(
         kind ?? 'own',
-        start ? text : from,
-        start ? to : text,
+        from: start ? text : null,
+        to: start ? null : text,
       );
     }
 
-    String fmt(String hhmm) {
-      final m = minutesOf(hhmm) ?? 0;
+    String fmt(String? hhmm) {
+      final m = minutesOf(hhmm);
+      if (m == null) return l('fastPick');
       return MaterialLocalizations.of(context).formatTimeOfDay(
         TimeOfDay(hour: m ~/ 60, minute: m % 60),
         alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
@@ -166,12 +171,15 @@ class FastingCard extends StatelessWidget {
                   _Chip(
                     label: '${_fastIcons[k]} ${l('fast_$k')}',
                     on: kind == k,
-                    onTap: (on) =>
-                        on ? scope.saveFast(k, from, to) : scope.clearFast(),
+                    onTap: (on) => on ? scope.saveFast(k) : scope.clearFast(),
                   ),
               ],
             ),
-            if (kind != null)
+            if (kind == 'lent')
+              InfoNote(kind: NoteKind.source, body: l('fastLentNote')),
+            if (kind == 'ramadan')
+              InfoNote(kind: NoteKind.tip, body: l('fastRamadanNote')),
+            if (kind != null && fastHasHours(kind))
               Row(
                 spacing: 8,
                 children: [
@@ -189,7 +197,8 @@ class FastingCard extends StatelessWidget {
                   ),
                 ],
               ),
-            _Hint(l('fastNote')),
+            if (kind == null || fastHasHours(kind)) _Hint(l('fastNote')),
+            InfoNote(kind: NoteKind.warning, body: l('fastCare')),
           ] else
             _Hint(l('fastAskHint')),
         ],
@@ -311,7 +320,11 @@ class _Answered extends StatelessWidget {
 /// when it fits or nothing was chosen.
 class FitChip extends StatelessWidget {
   final String taco;
-  const FitChip({super.key, required this.taco});
+
+  /// Only TACO names say what a food is made of; any other source shows
+  /// "sem informação" for the person's choices.
+  final bool known;
+  const FitChip({super.key, required this.taco, this.known = true});
   @override
   Widget build(BuildContext context) {
     String l(String k) => shellLabel(context, k);
@@ -319,7 +332,7 @@ class FitChip extends StatelessWidget {
     final styles = profile?.eatingStyle ?? const <String>{};
     final avoid = profile?.avoidFoods ?? const <String>{};
     if (styles.isEmpty && avoid.isEmpty) return const SizedBox.shrink();
-    final worst = worstFit(styles, taco, avoid: avoid);
+    final worst = worstFit(styles, taco, avoid: avoid, known: known);
     if (worst == null) return const SizedBox.shrink();
     final conflict = worst.$1 == Fit.conflict;
     return Container(
@@ -339,7 +352,7 @@ class FitChip extends StatelessWidget {
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w700,
-          color: conflict ? const Color(0xffb4520f) : context.tf.muted,
+          color: conflict ? context.tf.warningInk : context.tf.muted,
         ),
       ),
     );

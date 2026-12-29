@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/nutrition/domain/exact_nutrition.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
+import 'package:trainforge/features/nutrition/presentation/meal_controllers.dart';
 import 'package:trainforge/features/nutrition/presentation/meal_draft_page.dart';
 import 'package:trainforge/l10n/generated/app_localizations.dart';
 import 'food_reference_test.dart' show fixtureFood;
@@ -110,6 +111,57 @@ void main() {
       await top();
       expect(find.text('109'), findsOneWidget);
       expect(t.takeException(), isNull);
+    },
+  );
+
+  test(
+    'the picked meal is saved with its name and time, on every food',
+    () async {
+      final repository = FixtureMeals();
+      final food = FoodReference.fromJson({
+        ...fixtureFood(sourceId),
+        'basis': {'quantity': '100', 'unit': 'g'},
+      });
+      final controller = MealDraftController(
+        repository: repository,
+        accountId: 'a',
+        currentAccountId: () => 'a',
+        occurredAt: DateTime(2026, 11, 28, 20),
+        title: 'Almoço',
+      );
+      addTearDown(controller.dispose);
+      expect(controller.dirty, isFalse, reason: 'a picked name is no draft');
+      controller.add(food, {
+        'foodId': food.id,
+        'foodVersion': food.versionId,
+        'quantity': '100',
+        'unit': 'g',
+        'preparation': '',
+        'quantityEvidence': 'estimated',
+        'revision': 0,
+        'occurredAt': DateTime(2026, 11, 28, 20).toUtc().toIso8601String(),
+        'timezone': '-03:00',
+      });
+      final yesterday = DateTime(2026, 11, 27, 12);
+      controller.setWhen(yesterday);
+      // Added or changed after the plate's time was picked, with another one.
+      final late = {
+        ...controller.items.single.input,
+        'occurredAt': DateTime(2026, 11, 29, 8).toUtc().toIso8601String(),
+      };
+      controller
+        ..replace(0, food, late)
+        ..add(food, late)
+        ..setReviewed(true);
+      await controller.submit();
+      final sent = repository.writes.single;
+      expect(sent['title'], 'Almoço');
+      final at = yesterday.toUtc().toIso8601String();
+      expect(sent['occurredAt'], at);
+      expect((sent['items'] as List).map((i) => (i as Map)['occurredAt']), [
+        at,
+        at,
+      ]);
     },
   );
 }

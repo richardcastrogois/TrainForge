@@ -20,6 +20,8 @@ const _labels = <String, Map<String, String>>{
     'next': 'Continuar',
     'finish': 'Começar',
     'skip': 'Pular',
+    'bodyExample':
+        'O número cinza é só um exemplo. Arraste até o seu ou toque nele se já for o certo.',
     'step': 'Passo {n} de {t}',
     'genderTitle': 'Como você se identifica?',
     'genderHint': 'Opcional. Ajuda a deixar o app com a sua cara.',
@@ -71,6 +73,8 @@ const _labels = <String, Map<String, String>>{
     'next': 'Continue',
     'finish': 'Start',
     'skip': 'Skip',
+    'bodyExample':
+        'The grey number is only an example. Drag to yours, or tap it if it is already right.',
     'step': 'Step {n} of {t}',
     'genderTitle': 'How do you identify?',
     'genderHint': 'Optional. It helps make the app feel like yours.',
@@ -121,6 +125,8 @@ const _labels = <String, Map<String, String>>{
     'next': 'Continuar',
     'finish': 'Empezar',
     'skip': 'Omitir',
+    'bodyExample':
+        'El número gris es solo un ejemplo. Arrastra hasta el tuyo o tócalo si ya es el correcto.',
     'step': 'Paso {n} de {t}',
     'genderTitle': '¿Cómo te identificas?',
     'genderHint': 'Opcional. Ayuda a que la app se parezca a ti.',
@@ -212,6 +218,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
   ];
   int index = 0;
   late int height = answers.heightCm ?? 165, weight = answers.weightKg ?? 70;
+
+  /// The ruler starts on an example: it only counts as an answer once the
+  /// person moves it or taps the number.
+  late bool heightMine = answers.heightCm != null,
+      weightMine = answers.weightKg != null;
   late final nickname = TextEditingController(text: answers.nickname ?? '');
 
   @override
@@ -231,8 +242,12 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   void go(int delta) {
     if (step == 'identity') answers = withName(answers);
-    if (step == 'height') answers = answers.copyWith(heightCm: height);
-    if (step == 'weight') answers = answers.copyWith(weightKg: weight);
+    if (step == 'height' && heightMine) {
+      answers = answers.copyWith(heightCm: height);
+    }
+    if (step == 'weight' && weightMine) {
+      answers = answers.copyWith(weightKg: weight);
+    }
     if (delta > 0 && last) {
       widget.onDone(answers.copyWith(completedAt: DateTime.now()));
       return;
@@ -283,7 +298,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                                     ),
                                     decoration: BoxDecoration(
                                       color: i <= index
-                                          ? TrainForgeTheme.primary
+                                          ? context.tf.primary
                                           : context.tf.muted.withValues(
                                               alpha: .25,
                                             ),
@@ -412,7 +427,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
       ],
     ),
     'height' => _Centered(
-      header: _title(l('heightTitle'), l('bodyHint')),
+      header: _title(
+        l('heightTitle'),
+        l(heightMine ? 'bodyHint' : 'bodyExample'),
+      ),
       child: _Ruler(
         value: height,
         min: 100,
@@ -421,11 +439,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
         color: TrainForgeTheme.primary.withValues(alpha: .06),
         less: l('less'),
         more: l('more'),
-        onChanged: (v) => setState(() => height = v),
+        example: !heightMine,
+        onChanged: (v) => setState(() {
+          height = v;
+          heightMine = true;
+        }),
       ),
     ),
     'weight' => _Centered(
-      header: _title(l('weightTitle'), l('bodyHint')),
+      header: _title(
+        l('weightTitle'),
+        l(weightMine ? 'bodyHint' : 'bodyExample'),
+      ),
       child: _Ruler(
         value: weight,
         min: 30,
@@ -434,7 +459,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
         color: TrainForgeTheme.primary.withValues(alpha: .06),
         less: l('less'),
         more: l('more'),
-        onChanged: (v) => setState(() => weight = v),
+        example: !weightMine,
+        onChanged: (v) => setState(() {
+          weight = v;
+          weightMine = true;
+        }),
       ),
     ),
     'places' => _Centered(
@@ -540,6 +569,7 @@ class _PlaceTile extends StatelessWidget {
       button: true,
       selected: selected,
       label: '$title. $hint',
+      onTap: onTap,
       child: AnimatedScale(
         scale: selected ? 1.0 : .95,
         duration: Duration(milliseconds: reduced ? 0 : 180),
@@ -729,7 +759,7 @@ class _LevelMeter extends StatelessWidget {
               height: i <= level ? 24.0 + i * 18 : 16,
               decoration: BoxDecoration(
                 color: i <= level
-                    ? TrainForgeTheme.primary
+                    ? context.tf.primary
                     : context.tf.muted.withValues(alpha: .2),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -759,7 +789,7 @@ class _LevelOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final reduced = AppMotion.reduced(context);
     final ms = Duration(milliseconds: reduced ? 0 : 280);
-    final fg = selected ? Colors.white : TrainForgeTheme.ink;
+    final fg = selected ? Colors.white : context.tf.ink;
     final card = Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Semantics(
@@ -904,8 +934,12 @@ class _Ruler extends StatefulWidget {
     required this.color,
     required this.less,
     required this.more,
+    required this.example,
     required this.onChanged,
   });
+
+  /// The number is a starting point, not yet the person's.
+  final bool example;
   @override
   State<_Ruler> createState() => _RulerState();
 }
@@ -1019,28 +1053,37 @@ class _RulerState extends State<_Ruler> {
               // push the − / + around as the value changed.
               Expanded(
                 child: ExcludeSemantics(
-                  child: ValueListenableBuilder<int>(
-                    valueListenable: shown,
-                    builder: (context, value, _) => FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text.rich(
-                        TextSpan(
-                          text: '$value',
-                          style: const TextStyle(
-                            fontSize: 64,
-                            fontWeight: FontWeight.w700,
-                            color: TrainForgeTheme.ink,
-                            fontFeatures: [FontFeature.tabularFigures()],
-                          ),
-                          children: [
-                            TextSpan(
-                              text: ' ${widget.unit}',
-                              style: const TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w500,
-                              ),
+                  // Tapping the number says "yes, this is mine".
+                  child: GestureDetector(
+                    onTap: () => widget.onChanged(widget.value),
+                    child: ValueListenableBuilder<int>(
+                      valueListenable: shown,
+                      builder: (context, value, _) => FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text.rich(
+                          TextSpan(
+                            text: '$value',
+                            style: TextStyle(
+                              fontSize: 64,
+                              fontWeight: FontWeight.w700,
+                              // Grey while it is only an example.
+                              color: widget.example
+                                  ? context.tf.muted
+                                  : context.tf.ink,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
                             ),
-                          ],
+                            children: [
+                              TextSpan(
+                                text: ' ${widget.unit}',
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -1099,7 +1142,7 @@ class _RulerState extends State<_Ruler> {
                                   Container(
                                     width: 2,
                                     height: major ? 34 : (v % 5 == 0 ? 24 : 14),
-                                    color: TrainForgeTheme.ink.withValues(
+                                    color: context.tf.ink.withValues(
                                       alpha: major ? .9 : .45,
                                     ),
                                   ),
@@ -1110,9 +1153,9 @@ class _RulerState extends State<_Ruler> {
                                         maxWidth: 40,
                                         child: Text(
                                           '$v',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 13,
-                                            color: TrainForgeTheme.ink,
+                                            color: context.tf.ink,
                                           ),
                                         ),
                                       ),

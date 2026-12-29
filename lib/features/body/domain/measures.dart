@@ -167,13 +167,17 @@ double? navyBodyFat({
 /// The equations' standard error (percentage points), shown with the value.
 const navyError = 3.5;
 
-/// Waist-to-height bands (NICE NG246, 2025).
+/// Waist-to-height bands (NICE NG246, 2025). Healthy starts at 0,4: under
+/// it the app names no band, never "healthy".
 enum WaistHeightBand {
+  below,
   healthy,
   increased,
   high;
 
-  static WaistHeightBand of(double ratio) => ratio < .5
+  static WaistHeightBand of(double ratio) => ratio < .4
+      ? below
+      : ratio < .5
       ? healthy
       : ratio < .6
       ? increased

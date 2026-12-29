@@ -13,6 +13,24 @@ class OfflineSyncPanel extends StatelessWidget {
     required this.repository,
     required this.reload,
   });
+
+  /// Runs one choice of the review, closes it and reads the diary again.
+  Future<void> _resolve(
+    BuildContext context,
+    Future<void> Function() action,
+  ) async {
+    try {
+      await action();
+      if (context.mounted) Navigator.pop(context);
+      await reload();
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(foodOfflineLabel(context, 'syncFailure'))),
+      );
+    }
+  }
+
   Future<void> conflicts(BuildContext context) async {
     final values = await repository.conflicts();
     if (!context.mounted) return;
@@ -35,7 +53,38 @@ class OfflineSyncPanel extends StatelessWidget {
                     '${object(value['body'])['name'] ?? object(value['body'])['title'] ?? ''} '
                     '${object(value['body'])['quantity'] ?? ''} ${object(value['body'])['unit'] ?? ''}',
                   ),
-                  Text(foodOfflineLabel(context, 'reviewRequired')),
+                  Text(
+                    foodOfflineLabel(
+                      context,
+                      value['entity'] == 'media'
+                          ? 'photoRefused'
+                          : value['state'] == 'invalid'
+                          ? 'refused'
+                          : 'reviewRequired',
+                    ),
+                  ),
+                  if (value['state'] == 'invalid') ...[
+                    const SizedBox(height: 8),
+                    FilledButton(
+                      onPressed: () => _resolve(
+                        context,
+                        () => repository.retryRefused(
+                          value['operation_id'] as String,
+                        ),
+                      ),
+                      child: Text(foodOfflineLabel(context, 'retrySend')),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton(
+                      onPressed: () => _resolve(
+                        context,
+                        () => repository.keepOnPhone(
+                          value['operation_id'] as String,
+                        ),
+                      ),
+                      child: Text(foodOfflineLabel(context, 'keepOnPhone')),
+                    ),
+                  ],
                   if (value['server'] is Map)
                     Text(
                       '${foodOfflineLabel(context, 'onServer')}: '
@@ -44,25 +93,12 @@ class OfflineSyncPanel extends StatelessWidget {
                     ),
                   if (value['state'] == 'conflict' && value['server'] is Map)
                     OutlinedButton(
-                      onPressed: () async {
-                        try {
-                          await repository.acceptServer(
-                            value['operation_id'] as String,
-                          );
-                          if (context.mounted) Navigator.pop(context);
-                          await reload();
-                        } catch (_) {
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  foodOfflineLabel(context, 'syncFailure'),
-                                ),
-                              ),
-                            );
-                          }
-                        }
-                      },
+                      onPressed: () => _resolve(
+                        context,
+                        () => repository.acceptServer(
+                          value['operation_id'] as String,
+                        ),
+                      ),
                       child: Text(foodOfflineLabel(context, 'serverVersion')),
                     ),
                   if (value['state'] == 'conflict' &&
@@ -70,25 +106,12 @@ class OfflineSyncPanel extends StatelessWidget {
                       object(value['server'])['deletedAt'] == null &&
                       const {'entry', 'meal'}.contains(value['entity']))
                     OutlinedButton(
-                      onPressed: () async {
-                        try {
-                          await repository.keepLocal(
-                            value['operation_id'] as String,
-                          );
-                          if (context.mounted) Navigator.pop(context);
-                          await reload();
-                        } catch (_) {
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  foodOfflineLabel(context, 'syncFailure'),
-                                ),
-                              ),
-                            );
-                          }
-                        }
-                      },
+                      onPressed: () => _resolve(
+                        context,
+                        () => repository.keepLocal(
+                          value['operation_id'] as String,
+                        ),
+                      ),
                       child: Text(foodOfflineLabel(context, 'keepLocal')),
                     ),
                 ],

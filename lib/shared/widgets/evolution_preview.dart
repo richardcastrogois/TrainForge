@@ -370,7 +370,10 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
                             final fill =
                                 (share * 4).floorToDouble().clamp(0.0, 4.0) / 4;
                             return Semantics(
-                              label: context.displayDate(day),
+                              // The green says it to the eyes only.
+                              label: scores == null
+                                  ? context.displayDate(day)
+                                  : '${context.displayDate(day)}, ${(fill * 100).round()}% ${shellLabel(context, 'calendarGoals')}',
                               selected: today,
                               excludeSemantics: true,
                               child: Container(

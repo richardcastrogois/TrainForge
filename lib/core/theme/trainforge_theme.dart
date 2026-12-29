@@ -6,7 +6,7 @@ export 'trainforge_colors.dart';
 
 abstract final class TrainForgeTheme {
   static const background = Color(0xfff6f6f1), surface = Colors.white;
-  static const ink = Color(0xff142f2c), muted = Color(0xff64736e);
+  static const ink = Color(0xff142f2c), muted = Color(0xff586662);
   static const primary = Color(0xff215e52), accent = Color(0xffd8eb90);
   static const nutrition = Color(0xfff5e3d5), soft = Color(0xffe8eee3);
 

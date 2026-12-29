@@ -9,6 +9,8 @@ String legalLabel(BuildContext context, String key) {
 
 const _labels = <String, Map<String, String>>{
   'pt': {
+    'healthTraining':
+        'Para guardar sua configuração de treino na conta, o app precisa da sua autorização.',
     'beforeStart': 'Antes de começar',
     'beforeStartBody':
         'Para usar sua conta no TrainForge, leia e aceite os documentos abaixo.',
@@ -53,6 +55,8 @@ const _labels = <String, Map<String, String>>{
     'decline': 'Não aceito, sair da conta',
   },
   'en': {
+    'healthTraining':
+        'To keep your training setup in your account, the app needs your permission.',
     'beforeStart': 'Before you start',
     'beforeStartBody':
         'To use TrainForge, read and accept the documents below.',
@@ -95,6 +99,8 @@ const _labels = <String, Map<String, String>>{
     'decline': "I don't accept, sign out",
   },
   'es': {
+    'healthTraining':
+        'Para guardar tu configuración de entrenamiento en la cuenta, la app necesita tu autorización.',
     'beforeStart': 'Antes de empezar',
     'beforeStartBody':
         'Para usar TrainForge, lee y acepta los documentos siguientes.',

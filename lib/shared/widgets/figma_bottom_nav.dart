@@ -163,6 +163,7 @@ class FigmaBottomNav extends StatelessWidget {
     label: shellLabel(context, open ? 'close' : 'add'),
     button: true,
     excludeSemantics: true,
+    onTap: onAdd,
     child: Tooltip(
       message: shellLabel(context, 'add'),
       triggerMode: TooltipTriggerMode.manual,
@@ -391,6 +392,7 @@ class _FanButton extends StatelessWidget {
     button: true,
     label: action.label,
     excludeSemantics: true,
+    onTap: action.onTap,
     child: Tooltip(
       message: action.label,
       child: GestureDetector(

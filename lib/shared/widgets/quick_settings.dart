@@ -17,6 +17,7 @@ class SettingsGearButton extends StatelessWidget {
         button: true,
         label: label,
         excludeSemantics: true,
+        onTap: onPressed,
         child: Material(
           color: context.tf.soft,
           shape: const CircleBorder(),

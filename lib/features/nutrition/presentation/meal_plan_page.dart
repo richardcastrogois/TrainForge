@@ -297,7 +297,10 @@ class _MealPlanPageState extends State<MealPlanPage> {
                         group: l('guiaGroup_${r.group.name}'),
                         name: r.food?.displayNameFor(locale) ?? r.name,
                         note: note(context, r),
-                        fit: FitChip(taco: r.name),
+                        fit: FitChip(
+                          taco: r.name,
+                          known: (r.food?.sourceId ?? 'AL-TACO') == 'AL-TACO',
+                        ),
                         onSwap: () => swap(i),
                       ),
                     ),
@@ -463,8 +466,8 @@ class _FoodRow extends StatelessWidget {
             icon: const Icon(Icons.swap_horiz, size: 18),
             label: Text(shellLabel(context, 'planSwap')),
             style: TextButton.styleFrom(
-              foregroundColor: TrainForgeTheme.highlight,
-              minimumSize: const Size(48, 44),
+              foregroundColor: context.tf.warningInk,
+              minimumSize: const Size(48, 48),
             ),
           ),
         ],
@@ -633,7 +636,10 @@ class _SwapFoodPageState extends State<SwapFoodPage> {
                     children: [
                       if (isHomeFood(home, food.name))
                         HomeFoodChip(label: l('homeFoodChip')),
-                      FitChip(taco: food.name),
+                      FitChip(
+                        taco: food.name,
+                        known: food.sourceId == 'AL-TACO',
+                      ),
                     ],
                   ),
                   trailing: food.name == widget.current

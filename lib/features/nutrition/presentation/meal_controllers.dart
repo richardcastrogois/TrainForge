@@ -102,11 +102,17 @@ class MealDraftController extends ChangeNotifier {
     required this.accountId,
     required this.currentAccountId,
     required DateTime occurredAt,
+    String title = '',
     this.retryWindow = const Duration(hours: 24),
   }) : _when = occurredAt,
-       _initialWhen = occurredAt;
+       _initialWhen = occurredAt,
+       _title = title,
+       _initialTitle = title;
   bool _disposed = false, _invalidated = false;
-  String _title = '';
+  String _title;
+
+  /// The meal picked before ("Almoço"): saved with it, not a pending change.
+  final String _initialTitle;
   DateTime _when;
   final DateTime _initialWhen;
   final List<MealDraftItem> _items = [];
@@ -121,7 +127,7 @@ class MealDraftController extends ChangeNotifier {
   bool get uncertain => _pending != null;
   bool get locked => busy || uncertain || confirmed != null;
   bool get dirty =>
-      _title.isNotEmpty ||
+      _title != _initialTitle ||
       _items.isNotEmpty ||
       !_when.isAtSameMomentAs(_initialWhen);
   String get title => _title;
@@ -155,9 +161,20 @@ class MealDraftController extends ChangeNotifier {
     _changed();
   }
 
+  MealDraftItem _onPlate(FoodReference food, Json input) =>
+      MealDraftItem(food, {
+        ...input,
+        'occurredAt': _when.toUtc().toIso8601String(),
+        'timezone': offsetZone(_when),
+      });
+
+  /// The plate's time is the time of everything on it.
   void setWhen(DateTime value) {
     if (!active || locked) return;
     _when = value;
+    for (final (i, item) in _items.indexed) {
+      _items[i] = _onPlate(item.food, item.input);
+    }
     reviewed = false;
     error = null;
     _changed();
@@ -174,7 +191,7 @@ class MealDraftController extends ChangeNotifier {
     if (_items.length >= 32 || !_validItem(food, input)) {
       throw const FormatException('Invalid prepared meal item');
     }
-    _items.add(MealDraftItem(food, input));
+    _items.add(_onPlate(food, input));
     reviewed = false;
     error = null;
     _changed();
@@ -187,7 +204,7 @@ class MealDraftController extends ChangeNotifier {
     if (!_validItem(food, input)) {
       throw const FormatException('Invalid prepared meal item');
     }
-    _items[index] = MealDraftItem(food, input);
+    _items[index] = _onPlate(food, input);
     reviewed = false;
     error = null;
     _changed();

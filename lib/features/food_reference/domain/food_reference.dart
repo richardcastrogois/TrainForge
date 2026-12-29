@@ -149,11 +149,6 @@ class FoodReference {
   String get basisLabel => basisQuantity == null || basisUnit == null
       ? 'Base de composição desconhecida'
       : 'Base da fonte: $basisQuantity $basisUnit';
-  String get languageLabel => switch (locale) {
-    'fr' => 'Francês',
-    'en' => 'Inglês',
-    _ => locale,
-  };
 }
 
 /// A documented amount of this exact food/preparation, never a universal spoon.

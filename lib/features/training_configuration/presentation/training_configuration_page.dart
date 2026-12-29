@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
 import 'package:trainforge/features/auth/presentation/auth_controller.dart';
+import 'package:trainforge/features/legal/presentation/legal_pages.dart'
+    show allowHealthData;
+import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart'
     show offsetZone;
 import 'package:trainforge/shared/widgets/app_loading.dart';
@@ -23,11 +26,14 @@ void openTrainingConfiguration(
   Navigator.push<void>(
     context,
     MaterialPageRoute(
-      builder: (_) => TrainingConfigurationPage(
-        accountId: id,
-        currentAccountId: () => auth.profile?.id,
-        sessionChanges: auth,
-        repository: repository,
+      builder: (_) => withProfileScopes(
+        context,
+        TrainingConfigurationPage(
+          accountId: id,
+          currentAccountId: () => auth.profile?.id,
+          sessionChanges: auth,
+          repository: repository,
+        ),
       ),
     ),
   );
@@ -148,6 +154,7 @@ class _TrainingConfigurationPageState extends State<TrainingConfigurationPage>
       : 0;
   Future<void> save() async {
     FocusManager.instance.primaryFocus?.unfocus();
+    if (!await allowHealthData(context) || !mounted) return;
     final ok = await controller.save();
     if (!mounted) return;
     if (ok) {

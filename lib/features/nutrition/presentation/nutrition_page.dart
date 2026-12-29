@@ -186,12 +186,24 @@ class _NutritionPageState extends State<NutritionPage>
     super.dispose();
   }
 
+  /// Another day on screen: the food goes to that day, at the current time.
+  DateTime? get _whenOnScreen {
+    final now = DateTime.now(), day = controller.date;
+    return DateUtils.isSameDay(now, day)
+        ? null
+        : DateTime(day.year, day.month, day.day, now.hour, now.minute);
+  }
+
   Future<void> record(FoodReference food) async {
     if (!active) return;
     final result = await Navigator.push<Json>(
       context,
       MaterialPageRoute(
-        builder: (_) => EntryFormPage(food: food, repository: repository),
+        builder: (_) => EntryFormPage(
+          food: food,
+          repository: repository,
+          initialWhen: _whenOnScreen,
+        ),
       ),
     );
     if (!active) return;
@@ -407,7 +419,11 @@ class _NutritionPageState extends State<NutritionPage>
     final result = await Navigator.push<Json>(
       context,
       MaterialPageRoute(
-        builder: (_) => EntryFormPage(food: food, repository: repository),
+        builder: (_) => EntryFormPage(
+          food: food,
+          repository: repository,
+          initialWhen: _whenOnScreen,
+        ),
       ),
     );
     if (active) await controller.load();

@@ -3,8 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
 import 'package:trainforge/core/http/app_dio.dart';
 import 'package:trainforge/features/auth/data/auth_storage.dart';
-import 'package:trainforge/features/nutrition/data/nutrition_local_store.dart';
 import '../domain/privacy.dart';
+import 'device_data.dart';
 
 Map<String, dynamic> _decodeExport(String raw) =>
     Map<String, dynamic>.from(jsonDecode(raw) as Map);
@@ -21,7 +21,7 @@ class GoPrivacyRepository implements PrivacyRepository {
     Future<void> Function(String accountId)? eraseLocalData,
   }) : dio = dio ?? AppDio.instance,
        storage = storage ?? AuthStorage(),
-       eraseLocalData = eraseLocalData ?? NutritionLocalStore.eraseAccount;
+       eraseLocalData = eraseLocalData ?? eraseDeviceData;
   @override
   Future<PrivacyPolicy> policy() async {
     final r = await dio.get(
@@ -90,7 +90,7 @@ class GoPrivacyRepository implements PrivacyRepository {
   Future<void> finishCleanup() async {
     final accountId = _cleanupAccountId;
     if (accountId != null) {
-      // eraseAccount persists an erasure tombstone before removing the DB/key.
+      // eraseDeviceData persists an erasure tombstone before removing the DB/key.
       // Failed file cleanup remains retryable and never restores account access.
       await eraseLocalData(accountId);
       _cleanupAccountId = null;

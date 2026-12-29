@@ -52,7 +52,11 @@ class SpotlightTour extends StatefulWidget {
     TourStep(TourTarget(ValueKey('profile-avatar')), 'tour6Title', 'tour6Body'),
   ];
 
-  static const _storage = FlutterSecureStorage();
+  // The vault is shared with the session and the diary key: the default would
+  // erase all of it when a write fails.
+  static const _storage = FlutterSecureStorage(
+    aOptions: AndroidOptions(resetOnError: false),
+  );
   static String _key(String accountId) => 'tf.tour.v1.$accountId';
 
   /// Whether this account still has to see the tour. Any storage failure
@@ -64,6 +68,10 @@ class SpotlightTour extends StatefulWidget {
       return false;
     }
   }
+
+  /// Account erased on this phone.
+  static Future<void> forget(String accountId) =>
+      _storage.delete(key: _key(accountId));
 
   static Future<void> markSeen(String accountId) async {
     try {

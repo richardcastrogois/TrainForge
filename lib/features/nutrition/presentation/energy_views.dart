@@ -24,13 +24,15 @@ double? currentWeight(OnboardingProfile? p) {
 
 /// The day's energy for the person on screen, or null while something is
 /// missing (see [missingForEnergy]).
-DayEnergy? energyOf(OnboardingProfile? p, DateTime now) => dayEnergy(
-  body: p?.bodyReference,
-  age: ageFrom(p?.birthYear, now),
-  heightCm: p?.heightCm,
-  weightKg: currentWeight(p),
-  activity: p?.activity,
-);
+DayEnergy? energyOf(OnboardingProfile? p, DateTime now) => _young(p, now)
+    ? null
+    : dayEnergy(
+        body: p?.bodyReference,
+        age: ageFrom(p?.birthYear, now),
+        heightCm: p?.heightCm,
+        weightKg: currentWeight(p),
+        activity: p?.activity,
+      );
 
 /// Label keys of what the equation still needs, in asking order.
 List<String> missingForEnergy(OnboardingProfile? p) => [
@@ -83,15 +85,23 @@ String? mealEstimate(
             .replaceAll('{b}', _kcal(context, hi));
 }
 
+bool _young(OnboardingProfile? p, DateTime now) =>
+    p?.birthYear != null && !isAdult(p!.birthYear!, now);
+
 /// Opens Energia do dia; the first time, the questions come first.
 Future<void> openEnergy(BuildContext context) async {
   final p = OnboardingScope.maybeOf(context)?.profile;
-  if (p?.birthYear == null || p?.activity == null) {
+  if (p?.birthYear == null ||
+      p?.activity == null ||
+      _young(p, DateTime.now())) {
     final done = await pushWithProfile<bool>(
       context,
       const EnergyQuestionsPage(steps: ['year', 'activity', 'split']),
     );
     if (done != true || !context.mounted) return;
+    if (_young(OnboardingScope.maybeOf(context)?.profile, DateTime.now())) {
+      return;
+    }
   }
   await pushWithProfile<void>(context, const EnergyPage());
 }
@@ -108,8 +118,7 @@ class EnergyCard extends StatelessWidget {
     String l(String k) => shellLabel(context, k);
     final p = OnboardingScope.maybeOf(context)?.profile;
     final day = energyOf(p, now());
-    final age = ageFrom(p?.birthYear, now());
-    final young = age != null && age < adultAge;
+    final young = _young(p, now());
     final kinds = planKinds(p);
     final shares = sharesOf(p, kinds);
     return Material(
@@ -287,6 +296,8 @@ class EnergyPage extends StatelessWidget {
                 ? l('energySource')
                 : '${l('energySource')} ${l('splitNote')}',
           ),
+          const SizedBox(height: 8),
+          InfoNote(kind: NoteKind.warning, body: l('energyCare')),
         ],
       ),
     );
@@ -429,7 +440,7 @@ class _EnergyQuestionsPageState extends State<EnergyQuestionsPage> {
       : sharePercents(mealShares(kinds));
   int step = 0;
   late final wheel = FixedExtentScrollController(
-    initialItem: (thisYear - adultAge) - year,
+    initialItem: (thisYear - youngestAge) - year,
   );
 
   @override
@@ -439,7 +450,11 @@ class _EnergyQuestionsPageState extends State<EnergyQuestionsPage> {
   }
 
   String get current => widget.steps[step];
-  bool get last => step == widget.steps.length - 1;
+  bool get young => !isAdult(year, DateTime.now());
+
+  /// Under 19 there is no equation to ask activity or a split for.
+  bool get last =>
+      step == widget.steps.length - 1 || current == 'year' && young;
 
   Future<void> next() async {
     if (current == 'activity' && activity == null) return;
@@ -451,7 +466,7 @@ class _EnergyQuestionsPageState extends State<EnergyQuestionsPage> {
     if (widget.steps.contains('year') || widget.steps.contains('activity')) {
       await scope.saveEnergy(year, activity ?? start?.activity ?? 'inactive');
     }
-    if (widget.steps.contains('split')) {
+    if (widget.steps.contains('split') && !young) {
       await scope.saveMealSplit(split, split == 'custom' ? percents : null);
     }
     if (mounted) Navigator.pop(context, true);
@@ -528,7 +543,7 @@ class _EnergyQuestionsPageState extends State<EnergyQuestionsPage> {
 
   Widget _yearWheel(BuildContext context) {
     String l(String k) => shellLabel(context, k);
-    final first = thisYear - adultAge;
+    final first = thisYear - youngestAge;
     return Column(
       children: [
         Container(
@@ -579,11 +594,9 @@ class _EnergyQuestionsPageState extends State<EnergyQuestionsPage> {
           ),
         ),
         const SizedBox(height: 8),
-        Text(
-          l('energyYearHint'),
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 12.5, color: context.tf.muted),
-        ),
+        young
+            ? InfoNote(kind: NoteKind.warning, body: l('energyUnder19'))
+            : InfoNote(kind: NoteKind.tip, body: l('energyYearHint')),
       ],
     );
   }
@@ -628,10 +641,7 @@ class _EnergyQuestionsPageState extends State<EnergyQuestionsPage> {
                 ],
               ),
             ),
-        Text(
-          l('splitNote'),
-          style: TextStyle(fontSize: 12, color: context.tf.muted),
-        ),
+        InfoNote(kind: NoteKind.source, body: l('splitNote')),
       ],
     );
   }

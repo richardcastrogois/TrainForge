@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:trainforge/core/motion/app_motion.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
@@ -97,9 +98,14 @@ class _FoodBoardState extends State<FoodBoard>
   /// The goal on screen, for the "+" shortcut.
   FoodGoal? _goal;
 
+  /// "+ Refeição" before there is a goal: the goal is asked first and the
+  /// meals open once, right after it.
+  bool _mealWaiting = false;
+
   void _mealShortcut() {
     final goal = _goal;
-    if (goal != null && mounted) _openMealsToday(goal);
+    if (!mounted) return;
+    goal == null ? _mealWaiting = true : _openMealsToday(goal);
   }
 
   /// The diary changed somewhere else (the history): the day reads again.
@@ -175,8 +181,15 @@ class _FoodBoardState extends State<FoodBoard>
         onChoose: scope == null
             ? null
             : (picked) async {
+                final openMeals = _mealWaiting;
+                _mealWaiting = false;
+                // One thing at a time: the water table is asked on the next
+                // visit when the person came to record a meal.
+                if (openMeals) _askedReference = true;
                 await scope.saveFoodGoal(picked.id);
-                if (mounted) setState(() => choosing = false);
+                if (!mounted) return;
+                setState(() => choosing = false);
+                if (openMeals) await _openMealsToday(picked);
               },
       );
     }
@@ -538,6 +551,7 @@ class _DayCard extends StatelessWidget {
                     '${meals.length} ${l('mealsOf')} ${goal.meals} '
                     '${l('foodMeals')}',
                 excludeSemantics: true,
+                onTap: openMeals,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   // The ring opens "Refeições de hoje".
@@ -701,6 +715,7 @@ class _WaterCard extends StatelessWidget {
             label: '${l('foodWaterTitle')}: ${water ?? 0} / $waterGoal ml',
             button: onWaterHistory != null,
             excludeSemantics: true,
+            onTap: onWaterHistory,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               // The bottle opens the water history.
@@ -798,17 +813,17 @@ class _GoalPill extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 15, color: const Color(0xffb4520f)),
+        Icon(icon, size: 15, color: context.tf.warningInk),
         const SizedBox(width: 5),
         Flexible(
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w800,
-                color: Color(0xffb4520f),
+                color: context.tf.warningInk,
               ),
             ),
           ),
@@ -970,9 +985,15 @@ class _WaterButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const ink = Color(0xff1c4f83);
+    // The label is dark blue: the button stays light in the dark theme too.
     final volume = ml >= 1000 && ml % 1000 == 0 ? '${ml ~/ 1000} L' : '$ml ml';
     return Material(
-      color: _waterSoft.withValues(alpha: .55),
+      color: Color.alphaBlend(
+        _waterSoft.withValues(alpha: .55),
+        Theme.of(context).brightness == Brightness.dark
+            ? _waterSoft
+            : context.tf.surface,
+      ),
       shape: RoundedSuperellipseBorder(
         borderRadius: BorderRadius.circular(14),
         side: BorderSide(color: _waterBlue.withValues(alpha: .25)),
@@ -987,6 +1008,7 @@ class _WaterButton extends StatelessWidget {
               button: true,
               label: '$label, $volume',
               excludeSemantics: true,
+              onTap: onTap,
               child: InkWell(onTap: onTap),
             ),
           ),
@@ -1030,14 +1052,11 @@ class _WaterButton extends StatelessWidget {
                 button: true,
                 label: editLabel,
                 excludeSemantics: true,
+                onTap: onEdit,
                 child: InkWell(
                   onTap: onEdit,
                   child: const Center(
-                    child: Icon(
-                      Icons.edit_outlined,
-                      size: 17,
-                      color: TrainForgeTheme.highlight,
-                    ),
+                    child: Icon(Icons.edit_outlined, size: 17, color: ink),
                   ),
                 ),
               ),
@@ -1183,7 +1202,9 @@ class _GoalPickerState extends State<_GoalPicker> {
     _visible = TickerMode.valuesOf(context).enabled;
     if (_started) return;
     _started = true;
-    if (!(MediaQuery.maybeDisableAnimationsOf(context) ?? false)) {
+    // Never turns by itself under a screen reader: the card would change
+    // while it is being read.
+    if (!AppMotion.reduced(context)) {
       turn = Timer.periodic(const Duration(milliseconds: 3400), (_) {
         if (!pages.hasClients || !_visible) return;
         pages.animateToPage(
@@ -1701,6 +1722,7 @@ class _Way extends StatelessWidget {
     button: true,
     label: label,
     excludeSemantics: true,
+    onTap: onTap,
     child: Material(
       color: context.tf.surface,
       shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(16)),

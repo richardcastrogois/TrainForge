@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/body/domain/body.dart';
+import 'package:trainforge/features/body/presentation/body_views.dart'
+    show underAdult;
 import 'package:trainforge/features/legal/legal_controller.dart';
 import 'package:trainforge/features/nutrition/domain/energy.dart';
 import 'package:trainforge/features/nutrition/presentation/energy_views.dart';
@@ -63,6 +65,22 @@ void main() {
     expect(e(age: 19), isNotNull);
   });
 
+  test('only a birth year that is surely 19 counts as adult', () {
+    final january = DateTime(2026, 1, 10);
+    OnboardingProfile born(int year) => OnboardingProfile(
+      birthYear: year,
+      bodyReference: 'female',
+      heightCm: 165,
+      activity: 'inactive',
+      weighIns: [WeighIn(january, 60)],
+    );
+    // Born in December 2007: "19" by the year, still 18.
+    expect(energyOf(born(2007), january), isNull);
+    expect(underAdult(born(2007), january), isTrue);
+    expect(energyOf(born(2006), january), isNotNull);
+    expect(underAdult(born(2006), january), isFalse);
+  });
+
   test('PAT split: smaller meals 15–20%, main meals 30–40%', () {
     expect(mealRange('breakfast', 2020), (300, 400));
     expect(mealRange('afternoonSnack', 2020), (300, 400));
@@ -109,7 +127,7 @@ void main() {
     expect(custom['lunch'], closeTo(.45, 1e-9));
     // Own split: one number per meal; PAT: the range.
     expect(mealTarget('dinner', 2020, light, pat: false), (400, 400));
-    expect(mealTarget('dinner', 2020, pat, pat: true), (610, 810));
+    expect(mealTarget('dinner', 2020, pat, pat: true), (580, 770));
   });
 
   testWidgets('card opens Energia do dia; the gear changes the split', (
@@ -149,7 +167,7 @@ void main() {
     expect(find.text('cerca de 2.020 kcal'), findsOneWidget);
     await t.tap(find.byType(EnergyCard));
     await t.pumpAndSettle();
-    expect(find.textContaining('Padrão (PAT)'), findsOneWidget);
+    expect(find.textContaining('Padrão'), findsOneWidget);
     // The ready ways live behind the gear, not on the page.
     expect(find.text('Jantar leve'), findsNothing);
     await t.tap(find.byTooltip('Ajustes desta tela'));

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/food_reference/presentation/food_labels.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 
 import 'food_offline_labels.dart';
 
@@ -31,9 +32,20 @@ class _VoiceListenDialogState extends State<_VoiceListenDialog> {
   String? problem;
   bool closed = false;
 
+  /// The recognizer is the phone's and may send the voice to the internet:
+  /// said before listening, the first time in each run of the app.
+  static bool _told = false;
+  bool listening = _told;
+
   @override
   void initState() {
     super.initState();
+    if (listening) unawaited(start());
+  }
+
+  void begin() {
+    _told = true;
+    setState(() => listening = true);
     unawaited(start());
   }
 
@@ -101,10 +113,26 @@ class _VoiceListenDialogState extends State<_VoiceListenDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     icon: Icon(problem == null ? Icons.mic : Icons.mic_off),
-    title: Text(foodOfflineLabel(context, problem ?? 'voiceListening')),
-    content: Text(
-      heard.isEmpty ? foodOfflineLabel(context, 'voiceExample') : heard,
-      key: const Key('voice-heard'),
+    title: Text(
+      foodOfflineLabel(
+        context,
+        problem ?? (listening ? 'voiceListening' : 'voice'),
+      ),
+    ),
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 12,
+      children: [
+        Text(
+          heard.isEmpty ? foodOfflineLabel(context, 'voiceExample') : heard,
+          key: const Key('voice-heard'),
+        ),
+        if (!listening)
+          InfoNote(
+            kind: NoteKind.warning,
+            body: foodOfflineLabel(context, 'voiceNotice'),
+          ),
+      ],
     ),
     actions: [
       TextButton(
@@ -114,7 +142,12 @@ class _VoiceListenDialogState extends State<_VoiceListenDialog> {
         },
         child: Text(foodOfflineLabel(context, 'voiceCancel')),
       ),
-      if (problem == null)
+      if (!listening)
+        FilledButton(
+          onPressed: begin,
+          child: Text(foodOfflineLabel(context, 'voiceStart')),
+        )
+      else if (problem == null)
         FilledButton(
           onPressed: () async {
             await speech.stop();

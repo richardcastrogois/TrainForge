@@ -476,3 +476,69 @@ class _Tag extends StatelessWidget {
     );
   }
 }
+
+/// Terms and Privacy Policy as cards, also for who has not signed in yet.
+class LegalDocumentLinks extends StatefulWidget {
+  const LegalDocumentLinks({super.key});
+  @override
+  State<LegalDocumentLinks> createState() => _LegalDocumentLinksState();
+}
+
+class _LegalDocumentLinksState extends State<LegalDocumentLinks> {
+  final controller = LegalController();
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 8,
+    children: [
+      for (final document in legalDocuments)
+        _DocumentLink(document: document, controller: controller),
+    ],
+  );
+}
+
+/// Training goes to the account only with the health-data permission. Asks
+/// for it when it is missing; false when the person says no.
+Future<bool> allowHealthData(BuildContext context) async {
+  final legal = LegalScope.maybeOf(context);
+  final account = legal?.activeAccount;
+  if (legal == null || account == null) return true;
+  if (legal.healthGranted(account) == true) return true;
+  String l(String k) => legalLabel(context, k);
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      scrollable: true,
+      title: Text(l('healthTitle')),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
+        children: [
+          Text(l('healthTraining')),
+          Text(l('healthCheck')),
+          Text(l('healthHint')),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialog, false),
+          child: Text(l('notNow')),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(dialog, true),
+          child: Text(l('grant')),
+        ),
+      ],
+    ),
+  );
+  if (yes != true) return false;
+  await legal.decideHealth(account, granted: true);
+  return true;
+}

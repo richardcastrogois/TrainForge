@@ -66,6 +66,11 @@ abstract interface class DiaryChanges {
   Listenable get diaryChanged;
 }
 
+/// Tells an empty day apart from a diary that was never used.
+abstract interface class DiaryHistory {
+  Future<bool> hasRecords();
+}
+
 /// One day of the diary: its entries (newest first) and its totals, shaped
 /// like [NutritionRepository.summary].
 class DiaryDay {
@@ -163,7 +168,3 @@ FoodReference asFood(Json value) => FoodReference.fromJson(value);
 
 String displayLabel(Object? value) =>
     (value as String).replaceAll(RegExp(r'\s+'), ' ').trim();
-String localTimestamp(String raw) {
-  final d = DateTime.parse(raw).toLocal();
-  return "${localDay(d)} às ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')} (${offsetZone(d)})";
-}

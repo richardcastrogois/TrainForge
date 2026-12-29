@@ -15,6 +15,9 @@ class DailySummaryController extends ChangeNotifier {
   }) : now = now ?? DateTime.now;
   Json? summary;
   String? day, zone;
+
+  /// Something was recorded some day: an empty today is not a first use.
+  bool usedBefore = false;
   bool loading = false, failed = false, _disposed = false;
   int _generation = 0;
 
@@ -34,6 +37,18 @@ class DailySummaryController extends ChangeNotifier {
           generation != _generation ||
           currentAccountId() != accountId) {
         return;
+      }
+      final diary = repository;
+      if (!usedBefore) {
+        final used =
+            value['entries'] != 0 ||
+            diary is DiaryHistory && await (diary as DiaryHistory).hasRecords();
+        if (_disposed ||
+            generation != _generation ||
+            currentAccountId() != accountId) {
+          return;
+        }
+        usedBefore = used;
       }
       summary = value;
     } catch (_) {

@@ -110,20 +110,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get signInGoogle => 'Continuar con Google';
 
   @override
-  String get noAccount => '¿Aún no tienes cuenta?';
-
-  @override
-  String get createGoogle => 'Crear una cuenta con Google';
-
-  @override
-  String get googleOnly =>
-      'Esta versión usa el acceso con Google. El correo y Apple aún no están disponibles.';
-
-  @override
   String get firstAccess => 'Primer acceso y configuración';
-
-  @override
-  String get exploreFirst => 'Explorar antes de entrar';
 
   @override
   String get publicCatalog => 'Consultar la biblioteca sin entrar';
@@ -180,9 +167,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get identityHint => 'Identidad de Google, exportación y eliminación';
 
   @override
-  String get goalsRoutine => 'Objetivos y rutina';
-
-  @override
   String get equipmentDays => 'Equipo, días y actividades';
 
   @override
@@ -195,7 +179,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get devicesPermissions => 'Dispositivos y permisos';
 
   @override
-  String get devicesHint => 'Health Connect, ubicación y cámara';
+  String get devicesHint => 'Cuándo la app usa la cámara y el micrófono';
 
   @override
   String get privacyHint => 'Exportación, eliminación y política vigente';
@@ -281,19 +265,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get dailyRhythm => 'Tu ritmo, cada día';
-
-  @override
-  String get strongerDaily => 'UN POCO MÁS FUERTE, CADA DÍA';
-
-  @override
-  String get nextMovement => 'Tu próximo movimiento';
-
-  @override
-  String get libraryReadOnly =>
-      'Biblioteca de consulta. La práctica guiada aún no está disponible.';
-
-  @override
   String get yourWeek => 'Tu semana';
 
   @override
@@ -319,13 +290,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get retryUpdate => 'Volver a actualizar';
 
   @override
-  String get energyNoSubtotal => 'energía sin un subtotal único confirmado';
-
-  @override
   String get energySourceMethod => 'kcal · un método de la fuente';
-
-  @override
-  String get activityUnavailable => 'actividad aún no disponible';
 
   @override
   String get summaryLimit =>
@@ -379,12 +344,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get whatToday => '¿Qué te apetece hoy?';
-
-  @override
-  String get exploreActivities => 'Caminar, correr, explorar otra actividad';
-
-  @override
   String get updateDay => 'Actualizar el día';
 
   @override
@@ -393,64 +352,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get findMovement => 'Encuentra tu movimiento.';
-
-  @override
-  String get atYourPace => 'Con orientación, a tu ritmo.';
-
-  @override
-  String get searchUpper => 'BUSCAR';
-
-  @override
-  String get movementSearchHint => 'Movimiento, actividad o fuente';
-
-  @override
-  String get loadingPrograms => 'Consultando programas disponibles';
-
-  @override
-  String get programsUnconfirmed =>
-      'No se pudieron consultar los programas. No se confirmó la disponibilidad.';
-
-  @override
-  String get programsUnavailable => 'Programas aún no disponibles';
-
-  @override
-  String get browsePrograms => 'Consultar programas';
-
-  @override
-  String get noPracticeProgram =>
-      'No hay programas autorizados para practicar. Consulta las referencias disponibles.';
-
-  @override
-  String get viewRequirements => 'Ver origen, requisitos y disponibilidad';
-
-  @override
-  String get exploreModalities => 'Explorar actividades';
-
-  @override
-  String get referenceLibrary => 'Biblioteca de referencia · solo consulta';
-
-  @override
-  String get createMyPlan => 'Crear mi plan';
-
-  @override
-  String get organizeWeek => 'Elegir ejercicios y organizar la semana';
-
-  @override
   String get compositionUnavailable => 'Composición no disponible';
-
-  @override
-  String get helpStart => 'Ayúdame a empezar';
-
-  @override
-  String get audiencesEnvironments =>
-      'Casa, parque, gimnasio, personas mayores y cuidadores';
-
-  @override
-  String get eatSimply => 'Comer bien, sin complicaciones.';
-
-  @override
-  String get foodDiaryUpper => 'DIARIO ALIMENTARIO';
 
   @override
   String get loadingQuery => 'Consultando…';
@@ -463,104 +365,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Consulta los subtotales por método de la fuente.';
 
   @override
-  String get recordedEnergy => 'ENERGÍA REGISTRADA';
-
-  @override
-  String get energyMethodSubtotal =>
-      'kcal · subtotal de un método de la fuente';
-
-  @override
   String get updateDayRecords => 'Actualizar registros del día';
-
-  @override
-  String get myRecords => 'Mis registros';
-
-  @override
-  String get addFood => 'Añadir alimento';
-
-  @override
-  String get hydration => 'Hidratación';
-
-  @override
-  String get waterUnavailable => 'Registro de agua aún no disponible';
-
-  @override
-  String get waterNotImplemented =>
-      'El registro de agua aún no está implementado. No se ha rellenado ninguna cantidad automáticamente.';
-
-  @override
-  String get planLearn => 'Planificar y aprender';
-
-  @override
-  String get foodGuidanceUnavailable =>
-      'Contenido alimentario aún no autorizado';
-
-  @override
-  String get planningLearning => 'Planificación y aprendizaje';
-
-  @override
-  String get foodPlansUnavailable =>
-      'Los planes alimentarios y las orientaciones aún no están disponibles. Las fuentes y sus nutrientes se pueden consultar desde el diario.';
-
-  @override
-  String get outdoorsCounts => 'Salir también cuenta.';
-
-  @override
-  String get activityIntro => 'Camina, corre o registra tu actividad.';
-
-  @override
-  String get routeUnavailable =>
-      'La ruta aún no está disponible. No se está recopilando tu ubicación.';
-
-  @override
-  String get noWalkKm => 'km · sin registro de caminata';
-
-  @override
-  String get noActivityMinutes => 'minutos de actividad no disponibles';
-
-  @override
-  String get startActivity => 'Comenzar actividad';
-
-  @override
-  String get quickRecord => 'Registro rápido';
-
-  @override
-  String get quickUnavailable =>
-      'Registros manuales y por imagen aún no disponibles';
-
-  @override
-  String get myDevices => 'Mis dispositivos';
-
-  @override
-  String get permissionsSync => 'Permisos, origen y sincronización';
-
-  @override
-  String get yourProgress => 'Mira lo que has construido.';
-
-  @override
-  String get historyWithSource => 'TU HISTORIAL, CON ORIGEN';
-
-  @override
-  String get chartUnavailable =>
-      'La evolución de actividad aún no está disponible. El gráfico aparecerá cuando haya registros y cálculos implementados.';
-
-  @override
-  String get workoutsUnavailable => 'entrenamientos aún no disponibles';
-
-  @override
-  String get walkingKmUnavailable => 'km de caminata no disponibles';
-
-  @override
-  String get eachRecordCounts => 'Cada registro cuenta';
-
-  @override
-  String get historyCorrect => 'Ver historial y corregir un consumo';
-
-  @override
-  String get measurementsGoals => 'Medidas y objetivos';
-
-  @override
-  String get configurationUnavailable => 'Configuración aún no disponible';
 
   @override
   String get searchResults => 'Resultados de búsqueda';
@@ -677,11 +482,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get basisUnknown => 'Base de composición desconocida';
-
-  @override
-  String sourceBasis(String quantity, String unit) {
-    return 'Base de la fuente: $quantity $unit';
-  }
 
   @override
   String perQuantity(String quantity, String unit) {
@@ -1021,9 +821,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get calculationOnSave =>
       'Verás los valores calculados tras confirmar el consumo.';
-
-  @override
-  String get originPreparation => 'Origen y preparación';
 
   @override
   String get sourceVersion => 'Fuente y versión';
@@ -1566,13 +1363,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ya puedes consultar la biblioteca de movimientos y la composición de alimentos. Entra con Google para tus registros privados de alimentación.';
 
   @override
-  String get setupNotAvailable => 'Configuración aún no disponible';
-
-  @override
-  String get setupNotAvailableHint =>
-      'Áreas, objetivos, entornos, experiencia, rutina y revisión aún no se guardan en esta versión. Ninguna elección se ha inferido de la cuenta Google. No hay una configuración obligatoria simulada para acceder a la navegación.';
-
-  @override
   String get scopeCaregivers =>
       'Casa, parques y gimnasio siguen en el alcance, al igual que personas mayores y cuidadores. El foco es que los cuidadores entrenen para sí mismos durante las pausas de trabajo. La biblioteca no determina adecuación clínica ni elegibilidad.';
 
@@ -1588,28 +1378,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsDevicesHint =>
-      'GPS, sensores, Health Connect y cámara no están integrados. Esta pantalla no solicita permisos ni recoge ubicación, imágenes ni datos de dispositivos. El registro por imagen y OCR tampoco están disponibles.';
+      'La cámara se usa solo cuando lo pides: para leer un código de barras, reconocer un alimento o guardar la foto de un plato. El micrófono, solo al registrar por voz. La app no usa ubicación, sensores ni reloj.';
 
   @override
   String get historyProgress => 'Historial y evolución';
 
   @override
   String get historyProgressHint =>
-      'Gráficos, períodos de actividad, medidas y objetivos requieren registros y cálculos propios. La falta de implementación no significa actividad cero. El historial alimentario confirmado sigue accesible en el Diario.';
+      'Peso, medidas, agua y alimentación tienen historial por mes en Evolución. El historial de entrenamiento solo aparece cuando hay sesiones registradas; su ausencia no significa que no entrenaste.';
 
   @override
   String get googleIdentity => 'Identidad de Google';
 
   @override
   String get googleIdentityHint =>
-      'El nombre y correo son los confirmados al entrar. Su edición en TrainForge aún no está disponible. La confirmación de conexión, cierre de sesión, exportación y eliminación tienen acciones propias en el perfil.';
+      'El nombre y el correo vienen de tu cuenta de Google y no se editan aquí. Cómo te llama la app se cambia en Sobre ti.';
 
   @override
   String get devicePreferences => 'Preferencias del dispositivo';
 
   @override
   String get devicePreferencesHint =>
-      'Claro, oscuro, seguir dispositivo e idioma están disponibles en preferencias. Estas elecciones se guardan en este dispositivo y están separadas de la cuenta. Unidades, medidas y objetivos aún no tienen edición persistida. Los alimentos conservan nombres, bases y unidades de la fuente hasta disponer de traducciones revisadas.';
+      'Tema, idioma, peso, medidas y respuestas personales quedan solo en este teléfono. Para llevar una copia, usa Privacidad y datos → Descargar mis datos.';
 
   @override
   String get whatToTest => 'Lo que ya puedes probar';
@@ -1649,14 +1439,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportProblemHint =>
-      'Anota la pantalla, la acción y el resultado esperado para la evaluación. Oculta correo, datos personales y registros antes de compartir capturas. El envío de comentarios desde la aplicación aún no está implementado.';
+      'Escribe al correo que está en la Política de Privacidad, contando la pantalla, qué hiciste y qué esperabas. Antes de enviar una captura, oculta tu correo y tus registros personales.';
 
   @override
   String get evaluationConditions => 'Condiciones de esta evaluación';
 
   @override
   String get evaluationConditionsHint =>
-      'La política de datos vigente viene de la API en Privacidad y datos. Faltan por definir las condiciones de producción y el canal de soporte; este texto no sustituye esos documentos. No hay prescripción, reconocimiento de alimentos por foto ni objetivos automáticos.';
+      'La app no sustituye a un médico, nutricionista o profesional del ejercicio. Las metas de agua, proteína y energía son cálculos con fuente citada, hechos con lo que indicaste. El reconocimiento por foto es una sugerencia: revísalo antes de registrar.';
 
   @override
   String get browseLibrary => 'Consultar biblioteca';
@@ -1960,9 +1750,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Revise el historial antes de registrar de nuevo. La comida puede haberse confirmado o modificado; este borrador no se reenviará como un registro nuevo.';
 
   @override
-  String get mealItemPending => 'Borrador — aún no registrado';
-
-  @override
   String get mealDraftLimit => 'Puede registrar hasta 32 alimentos a la vez.';
 
   @override
@@ -2239,19 +2026,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get moreOptions => 'Más opciones';
-
-  @override
-  String get guestTitle => 'Explora TrainForge';
-
-  @override
-  String get guestHint =>
-      'Consulta la biblioteca de ejercicios y los alimentos. Para guardar entrenamientos y comidas, continúa con Google.';
-
-  @override
-  String get guestLibraryHint => 'Movimientos con instrucciones y fuentes.';
-
-  @override
-  String get guestFoodHint => 'Nutrientes por porción, sin registrar consumo.';
 
   @override
   String get brandTraining => 'Entrenamiento';

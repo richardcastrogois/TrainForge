@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
+import 'package:trainforge/features/home/presentation/widgets/first_steps_card.dart';
 import 'package:trainforge/features/home/presentation/pages/today_page.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:trainforge/features/nutrition/presentation/daily_summary_controller.dart';
@@ -18,6 +19,14 @@ class TodayData extends FakeNutrition {
     if (failure != null) throw failure!;
     return pending == null ? data : pending!.future;
   }
+}
+
+/// A diary with an empty day, used before or not.
+class UsedDiary extends TodayData implements DiaryHistory {
+  final bool used;
+  UsedDiary(this.used);
+  @override
+  Future<bool> hasRecords() async => used;
 }
 
 void main() {
@@ -151,5 +160,43 @@ void main() {
     await t.pumpAndSettle();
     expect(repo.calls, 2);
     expect(c.day, '2026-10-24');
+  });
+
+  testWidgets('an empty day is not a first use for who already recorded', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(800, 2400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    for (final (used, steps) in [
+      (false, findsOneWidget),
+      (true, findsNothing),
+    ]) {
+      final c = DailySummaryController(
+        repository: UsedDiary(used)
+          ..data = {'entries': 0, 'complete': true, 'nutrients': []},
+        accountId: 'fixture',
+        currentAccountId: () => 'fixture',
+      );
+      addTearDown(c.dispose);
+      await c.load();
+      await t.pumpWidget(
+        MaterialApp(
+          theme: TrainForgeTheme.light,
+          home: Scaffold(
+            body: TodayPage(
+              key: ValueKey(used),
+              controller: c,
+              name: '',
+              openNutrition: () {},
+              openCatalog: () {},
+              openActivity: () {},
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.byType(FirstStepsCard), steps, reason: 'used: $used');
+    }
   });
 }

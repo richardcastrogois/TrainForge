@@ -1,6 +1,18 @@
 import 'dart:io';
 
+import 'package:path/path.dart' as paths;
 import 'package:path_provider/path_provider.dart';
+
+/// The camera and the gallery leave a copy of the picked photo in the app's
+/// cache: once the photo is kept in its own folder, that copy goes.
+Future<void> discardPickedCopy(String path) async {
+  try {
+    final cache = (await getTemporaryDirectory()).path;
+    if (paths.isWithin(cache, path)) await File(path).delete();
+  } catch (_) {
+    // The system clears the cache by itself; nothing depends on this.
+  }
+}
 
 /// Photos of the person's own dishes. They stay only on this phone (in the
 /// app's documents folder): never synced, uploaded or shared. Removing the
@@ -49,5 +61,28 @@ class OwnFoodPhotos {
     final name = fileName(foodId);
     await File(sourcePath).copy('${dir.path}/$name');
     _known.add(name);
+    await discardPickedCopy(sourcePath);
+  }
+
+  /// Account erased on this phone: the photos of its foods go too.
+  static Future<void> forget(Iterable<String> foodIds) async {
+    await load();
+    await _delete(foodIds.map(fileName).toList());
+  }
+
+  /// Erases every photo except the ones of [foodIds].
+  static Future<void> keepOnly(Iterable<String> foodIds) async {
+    await load();
+    await _delete(_known.difference({...foodIds.map(fileName)}).toList());
+  }
+
+  static Future<void> _delete(List<String> names) async {
+    final dir = _dir;
+    if (dir == null) return;
+    for (final name in names) {
+      final file = File('${dir.path}/$name');
+      if (await file.exists()) await file.delete();
+      _known.remove(name);
+    }
   }
 }

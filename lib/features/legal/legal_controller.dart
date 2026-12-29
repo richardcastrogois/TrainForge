@@ -80,18 +80,26 @@ class LegalController extends ChangeNotifier {
     }
   }
 
+  /// The signed-in account: a queue is only sent with its owner's session.
+  String? _active;
+  String? get activeAccount => _active;
+  final _flushing = <String, Future<bool>>{};
+
   bool accountLoaded(String accountId) => _accepted.containsKey(accountId);
 
   /// Loads local decisions, then recovers missing ones from the server
   /// (reinstall or another phone) and sends anything still queued.
   Future<void> loadAccount(String accountId) async {
+    _active = accountId;
     if (accountLoaded(accountId) || !_loading.add(accountId)) return;
     try {
       await _ensureSha();
       var accepted = await _read('accepted.$accountId');
       var health = await _read('health.$accountId');
       if (_termsMissing(accepted) || health == null) {
-        final remote = await _remote();
+        final remote = await _remote(accountId);
+        // The session changed while waiting: nothing of it belongs here.
+        if (_active != accountId) return;
         if (_termsMissing(accepted) && remote != null) {
           final fromServer = _termsFromServer(remote);
           if (!_termsMissing(fromServer)) {
@@ -109,21 +117,85 @@ class LegalController extends ChangeNotifier {
           await _write('health.$accountId', health);
         }
       }
+      final queue = await _queue(accountId);
+      // Only one of the two could be saved when the person decided. The dates
+      // cannot tell which is newer (clocks change): the withdrawal stands.
+      final queued = queue
+          .where((item) => item['document'] == 'health_data')
+          .lastOrNull;
+      if (queued != null && health?['decision'] != queued['decision']) {
+        if (health == null || queued['decision'] == 'revoked') {
+          health = {
+            'decision': queued['decision'],
+            'version': queued['version'],
+            'at': queued['clientRecordedAt'],
+          };
+          await _write('health.$accountId', health);
+        } else {
+          queue.remove(queued);
+          await _write('pending.$accountId', {'items': queue});
+        }
+      }
       _accepted[accountId] = accepted;
       _health[accountId] = health;
+      // Only the decision was saved: it goes back to the queue.
+      final lost = [
+        for (final item in [
+          if (accepted?['sent'] == false) ..._termsItems(accepted!),
+          if (health?['sent'] == false) _healthItem(health!),
+        ])
+          if (!queue.any((q) => _same(q, item))) item,
+      ];
+      if (lost.isNotEmpty) await _enqueue(accountId, lost);
       HealthConsentRegistry.set(accountId, health?['decision'] == 'granted');
     } finally {
       _loading.remove(accountId);
-      _accepted.putIfAbsent(accountId, () => null);
+      if (_active == accountId) _accepted.putIfAbsent(accountId, () => null);
       notifyListeners();
     }
     unawaited(flush(accountId));
   }
 
-  Future<Map<String, Map<String, dynamic>>?> _remote() async {
+  static bool _same(Map<String, dynamic> a, Map<String, dynamic> b) => const [
+    'document',
+    'version',
+    'documentSha',
+    'decision',
+    'clientRecordedAt',
+  ].every((key) => a[key] == b[key]);
+
+  /// What goes to the server for a saved acceptance. Without the bundled text
+  /// there is no proof to send.
+  List<Map<String, dynamic>> _termsItems(Map<String, dynamic> accepted) => [
+    for (final d in legalDocuments)
+      if (_entry(accepted, d.id) case final entry? when entry['sha'] != null)
+        {
+          'document': d.id,
+          'version': entry['version'],
+          'documentSha': entry['sha'],
+          'decision': 'accepted',
+          'appVersion': entry['appVersion'],
+          'locale': entry['locale'],
+          'clientRecordedAt': entry['at'],
+        },
+  ];
+
+  Map<String, dynamic> _healthItem(Map<String, dynamic> health) => {
+    'document': 'health_data',
+    'version': health['version'],
+    'decision': health['decision'],
+    'appVersion': health['appVersion'],
+    'locale': health['locale'],
+    'clientRecordedAt': health['at'],
+  };
+
+  Future<Map<String, Map<String, dynamic>>?> _remote(String accountId) async {
     try {
       final response = await dio
-          .get('/api/v1/me/legal-consents')
+          .get(
+            '/api/v1/me/legal-consents',
+            options: Options(headers: {'X-TrainForge-Account': accountId}),
+          )
           .timeout(serverTimeout);
       final items = (response.data as Map)['items'] as List;
       return {
@@ -182,7 +254,7 @@ class LegalController extends ChangeNotifier {
     try {
       await _ensureSha();
       final at = now().toUtc().toIso8601String();
-      final next = <String, dynamic>{'adultOrGuardian': true};
+      final next = <String, dynamic>{'adultOrGuardian': true, 'sent': false};
       for (final d in legalDocuments) {
         next[d.id] = {
           'version': d.version,
@@ -194,19 +266,7 @@ class LegalController extends ChangeNotifier {
       }
       _accepted[accountId] = next;
       await _write('accepted.$accountId', next);
-      await _enqueue(accountId, [
-        for (final d in legalDocuments)
-          if (currentSha[d.id] != null)
-            {
-              'document': d.id,
-              'version': d.version,
-              'documentSha': currentSha[d.id],
-              'decision': 'accepted',
-              'appVersion': legalAppVersion,
-              'locale': locale(),
-              'clientRecordedAt': at,
-            },
-      ]);
+      await _enqueue(accountId, _termsItems(next));
     } finally {
       busy = false;
       notifyListeners();
@@ -221,52 +281,98 @@ class LegalController extends ChangeNotifier {
     return value == null ? null : value['decision'] == 'granted';
   }
 
-  String? healthAt(String accountId) => _health[accountId]?['at'] as String?;
-
   Future<void> decideHealth(String accountId, {required bool granted}) async {
     final at = now().toUtc().toIso8601String();
     final value = {
       'decision': granted ? 'granted' : 'revoked',
       'version': healthConsentVersion,
       'at': at,
+      'appVersion': legalAppVersion,
+      'locale': locale(),
+      'sent': false,
     };
     _health[accountId] = value;
     HealthConsentRegistry.set(accountId, granted);
     notifyListeners();
     await _write('health.$accountId', value);
-    await _enqueue(accountId, [
-      {
-        'document': 'health_data',
-        'version': healthConsentVersion,
-        'decision': value['decision'],
-        'appVersion': legalAppVersion,
-        'locale': locale(),
-        'clientRecordedAt': at,
-      },
-    ]);
+    await _enqueue(accountId, [_healthItem(value)]);
     unawaited(flush(accountId));
+  }
+
+  /// The decisions waiting to be sent: what an earlier run could not send
+  /// stays in front.
+  Future<List<Map<String, dynamic>>> _queue(String accountId) async {
+    final memory = _pendingMemory[accountId];
+    if (memory != null) return memory;
+    final stored = (await _read('pending.$accountId'))?['items'];
+    return _pendingMemory.putIfAbsent(
+      accountId,
+      () => [
+        for (final item in stored is List ? stored : const [])
+          if (item is Map) Map<String, dynamic>.from(item),
+      ],
+    );
   }
 
   Future<void> _enqueue(
     String accountId,
     List<Map<String, dynamic>> items,
   ) async {
-    final memory = _pendingMemory.putIfAbsent(accountId, () => []);
-    memory.addAll(items);
-    await _write('pending.$accountId', {'items': memory});
+    final queue = await _queue(accountId);
+    queue.addAll(items);
+    await _write('pending.$accountId', {'items': queue});
   }
 
-  /// Sends queued decisions; failures keep them for the next opening.
+  /// The server confirmed [items]: the decisions they came from no longer need
+  /// to be sent again if the queue is lost.
+  Future<void> _delivered(
+    String accountId,
+    List<Map<String, dynamic>> items,
+  ) async {
+    Future<void> mark(
+      String key,
+      Map<String, Map<String, dynamic>?> decisions,
+      List<Map<String, dynamic>> Function(Map<String, dynamic>) toItems,
+    ) async {
+      final value = decisions[accountId];
+      if (value?['sent'] != false ||
+          !toItems(value!).every((i) => items.any((s) => _same(s, i)))) {
+        return;
+      }
+      decisions[accountId] = {...value, 'sent': true};
+      await _write('$key.$accountId', decisions[accountId]);
+    }
+
+    await mark('accepted', _accepted, _termsItems);
+    await mark('health', _health, (value) => [_healthItem(value)]);
+  }
+
+  /// Sends queued decisions; failures keep them for the next opening. One
+  /// send at a time, so an old decision never lands after a newer one, and
+  /// never with another account's session.
   Future<bool> flush(String accountId) async {
+    while (_flushing[accountId] != null) {
+      await _flushing[accountId];
+    }
+    final task = _flush(accountId);
+    _flushing[accountId] = task;
     try {
-      final stored = await _read('pending.$accountId');
-      final memory = _pendingMemory[accountId] ?? const [];
-      final items = List<Object?>.of(
-        memory.isNotEmpty ? memory : ((stored?['items'] as List?) ?? const []),
-      );
+      return await task;
+    } finally {
+      _flushing.remove(accountId);
+    }
+  }
+
+  Future<bool> _flush(String accountId) async {
+    try {
+      final queue = await _queue(accountId);
+      final items = List.of(queue);
+      if (items.isEmpty) return true;
       for (var i = 0; i < items.length; i += 3) {
+        if (_active != null && _active != accountId) return false;
         await dio.post(
           '/api/v1/me/legal-consents',
+          options: Options(headers: {'X-TrainForge-Account': accountId}),
           data: {
             'items': items.sublist(
               i,
@@ -276,16 +382,12 @@ class LegalController extends ChangeNotifier {
         );
       }
       // Decisions added while sending stay queued for the next flush.
-      final left = (_pendingMemory[accountId] ?? [])
-          .skip(memory.isNotEmpty ? items.length : 0)
-          .toList();
-      if (left.isEmpty) {
-        _pendingMemory.remove(accountId);
-        await _write('pending.$accountId', null);
-      } else {
-        _pendingMemory[accountId] = left;
-        await _write('pending.$accountId', {'items': left});
-      }
+      queue.removeRange(0, items.length);
+      await _write(
+        'pending.$accountId',
+        queue.isEmpty ? null : {'items': queue},
+      );
+      await _delivered(accountId, items);
       return true;
     } catch (_) {
       return false;

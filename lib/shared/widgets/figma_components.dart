@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:trainforge/shared/widgets/quick_settings.dart';
 import 'package:trainforge/features/auth/data/profile_photos.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
-import 'package:trainforge/core/motion/app_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
@@ -136,6 +135,7 @@ class PageTitle extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
+      onTap: onHistory,
       child: Material(
         color: context.tf.soft,
         shape: const CircleBorder(),
@@ -159,6 +159,7 @@ class PageTitle extends StatelessWidget {
     button: true,
     label: label,
     excludeSemantics: true,
+    onTap: onHistory,
     child: Material(
       color: context.tf.soft,
       shape: const StadiumBorder(),
@@ -272,71 +273,6 @@ class FigmaActionCard extends StatelessWidget {
     ),
   );
 }
-
-class FigmaMetric extends StatelessWidget {
-  final String value, label;
-  final Color? color;
-  const FigmaMetric({
-    super.key,
-    required this.value,
-    required this.label,
-    required this.color,
-  });
-  @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      color: color ?? context.tf.surface,
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 24,
-            height: 1.35,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        SizedBox(height: 3),
-        Text(label, style: TextStyle(fontSize: 11, height: 1.35)),
-      ],
-    ),
-  );
-}
-
-/// Preserve the visual affordance while explaining the real, unimplemented capability.
-Future<void> showAvailability(
-  BuildContext context,
-  String title,
-  String message,
-) => showModalBottomSheet<void>(
-  context: context,
-  sheetAnimationStyle: AppMotion.style(context),
-  isScrollControlled: true,
-  builder: (context) => SafeArea(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(title, style: Theme.of(context).textTheme.headlineSmall),
-          SizedBox(height: 12),
-          Text(message),
-          SizedBox(height: 20),
-          FilledButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.understood),
-          ),
-        ],
-      ),
-    ),
-  ),
-);
 
 class FigmaHeader extends StatelessWidget {
   final String? name;

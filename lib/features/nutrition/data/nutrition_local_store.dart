@@ -152,10 +152,11 @@ class NutritionLocalStore {
     );
   }
 
+  static const _erasedPrefix = 'trainforge.nutrition.erased.';
+
   static Future<bool> isErased(String accountId) async =>
       _erasedAccounts.contains(accountId) ||
-      await _secure.read(key: 'trainforge.nutrition.erased.$accountId') ==
-          'true';
+      await _secure.read(key: '$_erasedPrefix$accountId') != null;
 
   bool get locked => _lockedAccounts.contains(accountId);
   static Future<bool> isLocked(String accountId) async =>
@@ -177,15 +178,26 @@ class NutritionLocalStore {
 
   /// The tombstone is written before deleting files or keys and survives process
   /// death. It blocks cached offline login even before token cleanup finishes.
-  static Future<void> eraseAccount(String accountId) async {
+  static Future<void> markErased(String accountId) async {
     if (!RegExp(r'^[a-f0-9-]{36}$').hasMatch(accountId)) {
       throw const FormatException('Invalid account');
     }
-    await _secure.write(
-      key: 'trainforge.nutrition.erased.$accountId',
-      value: 'true',
-    );
+    await _secure.write(key: '$_erasedPrefix$accountId', value: 'true');
     _erasedAccounts.add(accountId);
+  }
+
+  /// The mark stays for good; "done" says there is nothing left to erase.
+  static Future<void> erasureDone(String accountId) =>
+      _secure.write(key: '$_erasedPrefix$accountId', value: 'done');
+
+  static Future<List<String>> pendingErasures() async => [
+    for (final entry in (await _secure.readAll()).entries)
+      if (entry.key.startsWith(_erasedPrefix) && entry.value == 'true')
+        entry.key.substring(_erasedPrefix.length),
+  ];
+
+  static Future<void> eraseAccount(String accountId) async {
+    await markErased(accountId);
     for (final opening
         in _pendingOpens[accountId]?.toList() ?? <Future<Database>>[]) {
       try {
@@ -197,13 +209,91 @@ class NutritionLocalStore {
     for (final db in handles) {
       if (db.isOpen) await db.close();
     }
-    final directory = await getApplicationSupportDirectory();
-    final path = paths.join(directory.path, 'nutrition-$accountId.sqlite');
+    final path = await _databasePath(accountId);
     for (final suffix in ['', '-wal', '-shm', '-journal']) {
       final file = File('$path$suffix');
       if (await file.exists()) await file.delete();
     }
     await _secure.delete(key: 'trainforge.nutrition.key.$accountId');
+  }
+
+  static Future<String> _databasePath(String accountId) async => paths.join(
+    (await getApplicationSupportDirectory()).path,
+    'nutrition-$accountId.sqlite',
+  );
+
+  /// The accounts with a diary file on this phone.
+  static Future<List<String>> accountsOnPhone() async {
+    final directory = await getApplicationSupportDirectory();
+    if (!await directory.exists()) return const [];
+    return [
+      await for (final file in directory.list())
+        if (RegExp(
+              r'^nutrition-([a-f0-9-]{36})\.sqlite$',
+            ).firstMatch(paths.basename(file.path))
+            case final match?)
+          match[1]!,
+    ];
+  }
+
+  /// Reads an account's diary from outside its repository. Opens it if this
+  /// run has not done it yet. Without the file there is nothing; a file whose
+  /// key is gone cannot be read, which is not the same.
+  static Future<List<Map<String, Object?>>> _rows(
+    String accountId, {
+    List<String>? columns,
+    String? where,
+  }) async {
+    final open = _handles[accountId]?.where((db) => db.isOpen).firstOrNull;
+    Database? opened;
+    try {
+      if (open == null) {
+        final path = await _databasePath(accountId);
+        if (!await File(path).exists()) return const [];
+        final key = await _secure.read(
+          key: 'trainforge.nutrition.key.$accountId',
+        );
+        if (key == null) throw StateError('Private database key unavailable');
+        opened = await cipher.openDatabase(
+          path,
+          password: key,
+          readOnly: true,
+          singleInstance: false,
+        );
+      }
+      return await (open ?? opened!).query(
+        'resources',
+        columns: columns,
+        where: where,
+      );
+    } finally {
+      await opened?.close();
+    }
+  }
+
+  /// The personal foods of an account, to find their photos.
+  static Future<List<String>> personalFoodIds(String accountId) async => [
+    for (final row in await _rows(
+      accountId,
+      columns: ['id', 'remote_id'],
+      where: "entity='food'",
+    )) ...[
+      row['id'] as String,
+      if (row['remote_id'] is String) row['remote_id'] as String,
+    ],
+  ];
+
+  /// The whole diary of the account on this phone, by kind, saying what has
+  /// already reached the account.
+  static Future<Json> exportDiary(String accountId) async {
+    final result = <String, List<Json>>{};
+    for (final row in await _rows(accountId, where: 'deleted=0')) {
+      (result[row['entity'] as String] ??= []).add({
+        ...object(jsonDecode(row['value'] as String)),
+        'inAccount': row['sync_state'] == 'confirmed',
+      });
+    }
+    return result;
   }
 
   Future<List<Json>> resources(String entity) async {

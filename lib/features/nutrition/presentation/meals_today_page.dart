@@ -151,6 +151,8 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
             record: (foods, quantities) async {
               Navigator.pop(planContext);
               await open(title: title, foods: foods, quantities: quantities);
+              // The plan closed before the plate: read the day again now.
+              if (mounted) await load();
             },
           ),
         ),
@@ -286,7 +288,7 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
               for (final s in others) ...[
                 _MealRow(
                   icon: Icons.restaurant_menu,
-                  name: s.title,
+                  name: s.title.isEmpty ? context.l10n.mealUnnamed : s.title,
                   status:
                       '${time(s.at)}'
                       '${s.kcal == null ? '' : ' · ${s.kcal!.round()} kcal'}',

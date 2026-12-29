@@ -7,11 +7,17 @@ class GoTrainingConfigurationRepository
   final String accountId;
   final String? Function() currentAccountId;
   final Dio dio;
+
+  /// Whether the person allows training data in the account (health-data
+  /// consent). Without it nothing about training leaves the phone.
+  final bool Function() writeAllowed;
   GoTrainingConfigurationRepository({
     required this.accountId,
     required this.currentAccountId,
+    this.writeAllowed = _always,
     Dio? dio,
   }) : dio = dio ?? AppDio.instance;
+  static bool _always() => true;
   void check() {
     if (currentAccountId() != accountId) throw StateError('Account changed');
   }
@@ -24,6 +30,9 @@ class GoTrainingConfigurationRepository
     String? key,
   }) async {
     check();
+    if (method != 'GET' && !writeAllowed()) {
+      throw const TrainingFailure('health_consent_required');
+    }
     try {
       final result = await dio.request(
         path,

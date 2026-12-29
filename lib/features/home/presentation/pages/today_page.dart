@@ -2,6 +2,7 @@ import 'package:trainforge/features/home/presentation/widgets/first_steps_card.d
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:trainforge/features/nutrition/presentation/daily_summary_controller.dart';
@@ -110,6 +111,7 @@ class _TodayPageState extends State<TodayPage> with WidgetsBindingObserver {
         _known = _known || snapshot != null || controller.failed;
         _showDay =
             (count ?? 0) > 0 ||
+            controller.usedBefore ||
             energy != null ||
             controller.failed ||
             (snapshot != null && !complete);
@@ -217,7 +219,10 @@ class _TodayPageState extends State<TodayPage> with WidgetsBindingObserver {
                 // Only numbers that exist; no "—" or "unavailable" boxes.
                 if (energy != null)
                   _Metric(
-                    value: energy,
+                    // The diary keeps the exact value of the source.
+                    value: NumberFormat.decimalPattern(
+                      context.l10n.localeName,
+                    ).format(double.parse(energy.replaceAll(',', '.')).round()),
                     label: context.l10n.energySourceMethod,
                     color: context.tf.nutrition,
                     onTap: widget.openNutrition,
@@ -347,6 +352,7 @@ class _Week extends StatelessWidget {
                   button: true,
                   selected: selected,
                   excludeSemantics: true,
+                  onTap: () => onSelected!(day),
                   child: SizedBox(
                     width: 48,
                     child: Material(

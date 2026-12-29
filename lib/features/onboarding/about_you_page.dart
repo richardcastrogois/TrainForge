@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:trainforge/features/nutrition/domain/eating_style.dart'
+    show fastHasHours;
 import 'package:trainforge/features/nutrition/domain/regional_foods.dart';
 import 'package:flutter/material.dart';
 import 'package:trainforge/features/nutrition/presentation/energy_views.dart';
@@ -13,6 +15,7 @@ import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 
 /// A speech bubble whose name changes by itself ("Oi, Rafa!"), with a few
 /// dots floating around; still when motion is reduced.
@@ -275,7 +278,13 @@ class AboutYouPage extends StatelessWidget {
         l('fastTitle'),
         p?.fastKind == null
             ? l('aboutNone')
-            : '${l('fast_${p!.fastKind}')} · ${p.fastFrom ?? ''}–${p.fastTo ?? ''}',
+            : [
+                l('fast_${p!.fastKind}'),
+                if (fastHasHours(p.fastKind!) &&
+                    p.fastFrom != null &&
+                    p.fastTo != null)
+                  '${p.fastFrom}–${p.fastTo}',
+              ].join(' · '),
         () => sheet(const FastingCard()),
       ),
       if (bodyAllowed(context))
@@ -360,9 +369,7 @@ class AboutYouPage extends StatelessWidget {
                     );
                     if (yes == true) await scope.clearAbout();
                   },
-            style: TextButton.styleFrom(
-              foregroundColor: const Color(0xffb4520f),
-            ),
+            style: TextButton.styleFrom(foregroundColor: context.tf.warningInk),
             child: Text(l('aboutClear')),
           ),
         ],
@@ -453,7 +460,7 @@ class _OriginPicker extends StatelessWidget {
           l('originTitle'),
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
         ),
-        Text(l('originHint'), style: TextStyle(color: context.tf.muted)),
+        InfoNote(kind: NoteKind.source, body: l('originHint')),
         Wrap(
           spacing: 6,
           runSpacing: 6,
@@ -477,7 +484,7 @@ class _OriginPicker extends StatelessWidget {
               ),
           ],
         ),
-        Text(l('originNote'), style: TextStyle(color: context.tf.muted)),
+        InfoNote(kind: NoteKind.source, body: l('originNote')),
       ],
     );
   }

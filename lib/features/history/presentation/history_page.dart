@@ -17,6 +17,7 @@ import 'package:trainforge/features/nutrition/presentation/hydration_card.dart'
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 
 /// Opens the history with the same answers in scope (routes sit above the
 /// signed-in tree).
@@ -218,10 +219,7 @@ class _HistoryPageState extends State<HistoryPage> {
             ),
           ),
           const SizedBox(height: 12),
-          Text(
-            l('historyRule'),
-            style: TextStyle(fontSize: 12, color: context.tf.muted),
-          ),
+          InfoNote(kind: NoteKind.source, body: l('historyRule')),
         ],
       ),
     );
@@ -459,9 +457,10 @@ class _HistoryPageState extends State<HistoryPage> {
           shellLabel(context, 'historyWaterDeleted').replaceAll('{ml}', '$ml'),
         ),
         behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 3),
-        // Disappears by itself even with the action.
-        persist: false,
+        duration: const Duration(seconds: 6),
+        // Disappears by itself even with the action, but waits for whoever
+        // uses a screen reader.
+        persist: MediaQuery.accessibleNavigationOf(context),
         action: SnackBarAction(
           label: shellLabel(context, 'historyUndo'),
           onPressed: () async {
@@ -542,10 +541,7 @@ class _HistoryPageState extends State<HistoryPage> {
                   onDay: selectDay,
                 ),
               const SizedBox(height: 6),
-              Text(
-                l('historyKcalNote'),
-                style: TextStyle(fontSize: 11.5, color: context.tf.muted),
-              ),
+              InfoNote(kind: NoteKind.tip, body: l('historyKcalNote')),
             ],
           ),
         ),

@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'package:archive/archive_io.dart';
 import 'package:crypto/crypto.dart' as hashes;
 import 'package:cryptography/cryptography.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as paths;
 import 'package:path_provider/path_provider.dart';
@@ -209,7 +210,27 @@ class CatalogInstaller {
       singleInstance: false,
     );
     _activeManifest = manifest;
+    await removeOtherCatalogs(dir, destination.path);
     return _database!;
+  }
+
+  /// A replaced catalog (about 100 MB) is not kept: it can be installed
+  /// again from the app or its signed package. Best effort: a file in use
+  /// goes at the next change.
+  @visibleForTesting
+  static Future<void> removeOtherCatalogs(Directory dir, String keep) async {
+    await for (final file in dir.list()) {
+      if (file is! File ||
+          !RegExp(
+            r'^[a-f0-9]{64}\.sqlite$',
+          ).hasMatch(paths.basename(file.path)) ||
+          paths.equals(file.path, keep)) {
+        continue;
+      }
+      try {
+        await file.delete();
+      } catch (_) {}
+    }
   }
 
   Future<void> _activate(Directory dir, String envelope) async {
@@ -318,6 +339,7 @@ class CatalogInstaller {
       _activeManifest = null;
       _opening = null;
       if (previous != null) await previous.close();
+      await removeOtherCatalogs(dir, destination.path);
     } finally {
       input.close();
       if (temporary != null && await temporary.exists()) {

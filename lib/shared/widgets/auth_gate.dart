@@ -12,6 +12,7 @@ import 'package:trainforge/features/auth/presentation/pages/auth_page.dart';
 import 'product_shell.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
 import 'package:trainforge/features/legal/presentation/legal_pages.dart';
+import 'package:trainforge/features/privacy/data/device_data.dart';
 import 'package:trainforge/features/onboarding/onboarding_page.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 
@@ -47,8 +48,24 @@ class _AuthGateState extends State<AuthGate> {
         );
     accountId = controller.profile?.id;
     controller.addListener(accountChanged);
+    onboarding.addListener(saveChecked);
     perfMark('auth:restore');
-    controller.restore();
+    // Then, an erasure the app was closed in the middle of, if there is one.
+    controller.restore().whenComplete(resumeErasures).ignore();
+  }
+
+  bool _unsaved = false;
+
+  /// Says once when a change of the profile could not be kept on the phone.
+  void saveChecked() {
+    final id = accountId;
+    final unsaved = id != null && onboarding.unsaved(id);
+    if (unsaved == _unsaved) return;
+    _unsaved = unsaved;
+    if (!unsaved || !mounted) return;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(content: Text(shellLabel(context, 'profileUnsaved'))),
+    );
   }
 
   void accountChanged() {
@@ -66,6 +83,7 @@ class _AuthGateState extends State<AuthGate> {
   @override
   void dispose() {
     controller.removeListener(accountChanged);
+    onboarding.removeListener(saveChecked);
     if (widget.controller == null) controller.dispose();
     if (widget.legal == null) legal.dispose();
     if (widget.onboarding == null) onboarding.dispose();
@@ -119,6 +137,12 @@ class _AuthGateState extends State<AuthGate> {
           accountId: profile.id,
         );
       }
+      if (onboarding.unreadable(profile.id)) {
+        return _UnreadableProfile(
+          retry: () => onboarding.load(profile.id),
+          startOver: () => onboarding.startOver(profile.id),
+        );
+      }
       // First questions: once per account on this device, all optional.
       if (!onboarding.loaded(profile.id)) {
         final id = profile.id;
@@ -162,4 +186,41 @@ class _AuthGateState extends State<AuthGate> {
       );
     },
   );
+}
+
+/// The answers exist but the phone could not read them. Never shown as a
+/// first use: answering again would write over weigh-ins and measurements.
+class _UnreadableProfile extends StatelessWidget {
+  final VoidCallback retry, startOver;
+  const _UnreadableProfile({required this.retry, required this.startOver});
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 16,
+              children: [
+                Text(
+                  l('profileUnreadable'),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                Text(l('profileUnreadableBody'), textAlign: TextAlign.center),
+                FilledButton(onPressed: retry, child: Text(context.l10n.retry)),
+                TextButton(
+                  onPressed: startOver,
+                  child: Text(l('profileStartOver')),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:trainforge/features/nutrition/data/own_food_photos.dart'
+    show discardPickedCopy;
 
 /// Profile picture per account, kept only on this device.
 ///
@@ -61,6 +63,7 @@ class ProfilePhotos extends ChangeNotifier {
     final stamp = DateTime.now().millisecondsSinceEpoch;
     final target = '${folder.path}/$accountId-$stamp.jpg';
     await File(source).copy(target);
+    await discardPickedCopy(source);
     final old = _customPaths[accountId];
     _customPaths[accountId] = target;
     notifyListeners();

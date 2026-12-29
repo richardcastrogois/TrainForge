@@ -19,8 +19,6 @@ import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/features/history/presentation/history_page.dart';
 
-const tfBlue = Color(0xffc9eaf7), tfYellow = Color(0xfff8eba5);
-
 class DailyOverview extends StatelessWidget {
   final DailySummaryController controller;
   final String name;

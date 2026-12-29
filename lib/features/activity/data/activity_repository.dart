@@ -6,12 +6,17 @@ class GoActivityRepository implements ActivityRepository {
   final String accountId;
   final String? Function() currentAccountId;
   final Dio dio;
+
+  /// See GoTrainingConfigurationRepository.writeAllowed.
+  final bool Function() writeAllowed;
   GoActivityRepository({
     required this.accountId,
     required this.currentAccountId,
+    this.writeAllowed = _always,
     Dio? dio,
   }) : dio = dio ?? AppDio.instance;
 
+  static bool _always() => true;
   void _check() {
     if (currentAccountId() != accountId) {
       throw const ActivityFailure('activity_account_changed');
@@ -27,6 +32,9 @@ class GoActivityRepository implements ActivityRepository {
   }) async {
     _check();
     final mutation = method == 'POST';
+    if (mutation && !writeAllowed()) {
+      throw const ActivityFailure('health_consent_required');
+    }
     try {
       final response = await dio.request<dynamic>(
         path,

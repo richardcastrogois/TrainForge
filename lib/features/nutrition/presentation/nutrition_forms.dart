@@ -490,21 +490,24 @@ class _EntryFormPageState extends State<EntryFormPage> {
                     ],
                   ),
                 ),
-                SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: locked ? null : pickDate,
-                  child: Text(
-                    '${context.displayDate(when)} · ${context.displayTime(when)} · ${offsetZone(when)}',
+                // On a plate, the time is the plate's.
+                if (!widget.prepareForMeal) ...[
+                  SizedBox(height: 12),
+                  OutlinedButton(
+                    onPressed: locked ? null : pickDate,
+                    child: Text(
+                      '${context.displayDate(when)} · ${context.displayTime(when)} · ${offsetZone(when)}',
+                    ),
                   ),
-                ),
-                Text(
-                  context.l10n.deviceDateConfirmed,
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.35,
-                    color: context.tf.muted,
+                  Text(
+                    context.l10n.deviceDateConfirmed,
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.35,
+                      color: context.tf.muted,
+                    ),
                   ),
-                ),
+                ],
                 SizedBox(height: 12),
                 Text(
                   widget.prepareForMeal

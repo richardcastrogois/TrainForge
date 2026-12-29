@@ -3,10 +3,15 @@ import 'package:trainforge/core/l10n/localized_context.dart';
 import 'privacy_feedback.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/app_loading.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:trainforge/composition/app_dependency_scope.dart';
 import 'privacy_controller.dart';
+import 'package:trainforge/shared/widgets/shell_labels.dart';
+import '../data/device_data.dart';
+import 'package:trainforge/features/legal/presentation/legal_pages.dart'
+    show LegalDocumentLinks;
 
 class PrivacyPage extends StatefulWidget {
   final bool authenticated;
@@ -125,11 +130,20 @@ class _PrivacyPageState extends State<PrivacyPage> {
                   ),
                   const SizedBox(height: 12),
                   Text(context.l10n.policyOriginalNotice),
-                  if (policy == null && !controller.busy)
+                  if (widget.authenticated &&
+                      widget.currentAccountId?.call() != null) ...[
+                    const SizedBox(height: 12),
+                    _DeviceData(accountId: widget.currentAccountId!()!),
+                    const SizedBox(height: 12),
+                  ],
+                  if (policy == null && !controller.busy) ...[
                     FilledButton(
                       onPressed: controller.loadPolicy,
                       child: Text(context.l10n.retryPolicy),
                     ),
+                    const SizedBox(height: 12),
+                    if (!widget.authenticated) const LegalDocumentLinks(),
+                  ],
                   if (policy != null) ...[
                     FigmaSection(
                       child: Column(
@@ -161,6 +175,8 @@ class _PrivacyPageState extends State<PrivacyPage> {
                     if (!widget.authenticated) ...[
                       const SizedBox(height: 20),
                       Text(context.l10n.signInPrivacy),
+                      const SizedBox(height: 12),
+                      const LegalDocumentLinks(),
                     ] else ...[
                       const Divider(height: 32),
                       Text(
@@ -354,3 +370,57 @@ String sectionLabel(BuildContext context, String section) => switch (section) {
   'mealVersions' => context.l10n.privacySectionMealVersions,
   _ => section,
 };
+
+/// What is only on this phone (weight, measurements, dish photos) and the
+/// diary, saved as one file where the person chooses. Works offline.
+class _DeviceData extends StatefulWidget {
+  final String accountId;
+  const _DeviceData({required this.accountId});
+  @override
+  State<_DeviceData> createState() => _DeviceDataState();
+}
+
+class _DeviceDataState extends State<_DeviceData> {
+  bool busy = false;
+
+  Future<void> save() async {
+    setState(() => busy = true);
+    var message = 'deviceDataSaved';
+    try {
+      final saved = await FilePicker.saveFile(
+        fileName: 'trainforge-meus-dados.zip',
+        mimeType: 'application/zip',
+        bytes: await packDeviceData(widget.accountId),
+      );
+      if (saved == null) message = '';
+    } catch (_) {
+      message = 'deviceDataFailed';
+    }
+    if (!mounted) return;
+    setState(() => busy = false);
+    if (message.isEmpty) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(shellLabel(context, message))));
+  }
+
+  @override
+  Widget build(BuildContext context) => FigmaSection(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 10,
+      children: [
+        Text(
+          shellLabel(context, 'deviceDataTitle'),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        Text(shellLabel(context, 'deviceDataBody')),
+        FilledButton.icon(
+          onPressed: busy ? null : save,
+          icon: const Icon(Icons.download_outlined),
+          label: Text(shellLabel(context, 'deviceDataSave')),
+        ),
+      ],
+    ),
+  );
+}

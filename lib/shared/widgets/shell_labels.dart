@@ -21,7 +21,7 @@ const _labels = <String, Map<String, String>>{
     'foodGoalSourceNote':
         'Os números vêm de referências científicas, listadas em Ajustes › Fontes e transparência.',
     'foodGoalCareNote':
-        'Gestante, menor de 18 anos ou com alguma doença: combine estas metas com um profissional de saúde.',
+        "Gestante, menor de 18 anos, com doença nos rins ou outra doença, ou com histórico de transtorno alimentar: combine estas metas com um profissional de saúde.",
     'noteTip': 'Dica',
     'noteWarning': 'Atenção',
     'noteSource': 'Fonte',
@@ -82,7 +82,7 @@ const _labels = <String, Map<String, String>>{
     'energyMore': "Mais",
     'mealEstimateOne': "cerca de {a} kcal",
     'quickEnergyTitle': "Ajustes da energia",
-    'split_pat': "Padrão (PAT)",
+    'split_pat': "Padrão",
     'splitHow_pat': "Almoço e jantar maiores",
     'split_breakfast': "Café reforçado",
     'splitHow_breakfast': "Mais cedo, menos à noite",
@@ -93,13 +93,11 @@ const _labels = <String, Map<String, String>>{
     'split_custom': "Do meu jeito",
     'splitHow_custom': "Você ajusta com − e +",
     'splitNote':
-        "Só o padrão segue o PAT, a regra do governo para as refeições de quem trabalha (Programa de Alimentação do Trabalhador). Os jeitos prontos e o seu ajuste são escolhas suas, sem fonte de saúde.",
+        "O padrão segue as faixas que o PAT (Programa de Alimentação do Trabalhador) usava até 2021, em uma norma já revogada, ajustadas para somar o dia. Os jeitos prontos e o seu ajuste são escolhas suas, sem fonte de saúde.",
     'energyTitle': "Energia do dia",
     'energyValue': "cerca de {k} kcal",
     'energyMargin': "margem de ± {e} kcal · para manter o peso · NASEM 2023",
     'energyAsk': "Quanto comer em cada refeição?",
-    'energyAskHint':
-        "Com o ano de nascimento e quanto você se movimenta, o app calcula a energia do dia e uma faixa para cada refeição.",
     'energyMissing': "Falta: {x}.",
     'energyNeedTable': "tabela do corpo",
     'energyNeedHeight': "altura",
@@ -107,17 +105,28 @@ const _labels = <String, Map<String, String>>{
     'energyNeedYear': "ano de nascimento",
     'energyNeedActivity': "nível de atividade",
     'energyUnder19':
-        "As contas para menores de 19 anos são outras; aqui aparece só o que você já comeu.",
-    'energySheetHint':
-        "A conta usa a tabela do corpo, altura, peso, idade e atividade. O resultado é a energia para manter o peso, não uma dieta.",
+        "As contas para menores de 19 anos são outras. Como o app só sabe o ano em que você nasceu, a sua aparece no ano em que você faz 20.",
+    'energyCare':
+        "Esta conta não serve para quem está grávida, amamentando ou com alguma doença. Nesses casos, fale com um profissional de saúde.",
+    'deviceDataTitle': "Dados deste celular",
+    'deviceDataBody':
+        "Peso, medidas, respostas pessoais e fotos dos seus pratos ficam só aqui: não vão para a conta nem para outro celular. Baixe uma cópia antes de trocar de aparelho ou desinstalar o app.",
+    'deviceDataSave': "Baixar meus dados",
+    'deviceDataSaved':
+        "Cópia salva. Guarde em um lugar seguro: ela tem dados de saúde.",
+    'deviceDataFailed': "Não consegui salvar a cópia. Tente de novo.",
+    'profileUnreadable': "Não consegui abrir suas respostas",
+    'profileUnreadableBody':
+        "Peso, medidas e respostas continuam guardados neste celular, mas o cofre do aparelho não respondeu. Tente de novo ou reinicie o celular.",
+    'profileStartOver': "Começar de novo e apagar o que havia",
+    'profileUnsaved':
+        "Não consegui salvar neste celular. A mudança vale até você fechar o app; tente salvar de novo.",
     'energyPickTable': "Escolher a tabela do corpo",
     'energyNeedBody':
         "Falta altura ou peso: informe em Perfil → Refazer perguntas iniciais ou registre o peso no botão +.",
     'energyYear': "Ano de nascimento",
     'energyYearHint': "Só para a idade na conta. Fica só neste celular.",
-    'energyYearError': "Digite o ano com 4 números, por exemplo 1990.",
     'energyActivity': "Quanto você se movimenta?",
-    'energyActivityError': "Escolha quanto você se movimenta.",
     'activity_inactive': "O básico do dia",
     'activityHow_inactive':
         "Só o movimento que a rotina pede para viver de forma independente.",
@@ -132,11 +141,12 @@ const _labels = <String, Map<String, String>>{
         "Além da rotina, esforço vigoroso no trabalho ou no lazer.",
     'energySave': "Salvar",
     'energySource':
-        "Energia do dia: equações para adultos da NASEM (Dietary Reference Intakes for Energy, 2023, Tabela S-3). Faixa por refeição: PAT (Programa de Alimentação do Trabalhador, do governo federal), Portaria Interministerial nº 5/1999, art. 5º: 15–20% do dia no café e nos lanches, 30–40% no almoço e no jantar.",
+        "Energia do dia: equações para adultos da NASEM (Dietary Reference Intakes for Energy, 2023, Tabela S-3). Divisão por refeição: faixas da Portaria Interministerial nº 5/1999 (PAT), revogada em 2021 pela Portaria MTP nº 672, art. 156: 15–20% no café e nos lanches, 30–40% no almoço e no jantar, ajustadas para somar 100%.",
     'mealEstimate': "cerca de {a}–{b} kcal",
     'aboutEnergy': "Energia do dia",
     'source_energy': "Energia do dia (adultos, 19 anos ou mais)",
-    'source_mealSplit': "Faixa de energia por refeição",
+    'source_mealSplit':
+        "Faixa de energia por refeição (referência histórica: norma revogada em 2021)",
     'styleTitle': "Seu jeito de comer",
     'styleAsk': "Tem algo que você não come?",
     'styleAll': "Como de tudo",
@@ -150,7 +160,6 @@ const _labels = <String, Map<String, String>>{
     'fastNone': "Sem jejum",
     'fastAskHint':
         "Se marcar Sim, você escolhe Ramadã, Quaresma ou o seu horário.",
-    'styleActive': "{n} ativos",
     'styleNote':
         "Marque o que você não come. No plano, o alimento que não combina aparece avisado; se a tabela não disser, aparece \"sem informação\".",
     'style_no_pork': "Sem porco",
@@ -238,6 +247,13 @@ const _labels = <String, Map<String, String>>{
     'fastTo': "Até",
     'fastNote':
         "Você escolhe o horário. Nesse período o app não cobra refeições nem água.",
+    'fastPick': "escolher",
+    'fastRamadanNote':
+        "Use o horário da sua mesquita ou comunidade. O amanhecer e o pôr do sol mudam a cada dia e em cada cidade; o app não calcula.",
+    'fastLentNote':
+        "Na Igreja Católica, a regra é por dias, não por horas: jejum e abstinência de carne na Quarta-feira de Cinzas e na Sexta-feira Santa; abstinência de carne às sextas-feiras, com adaptações de cada país (Código de Direito Canônico, cân. 1249–1253). Siga a orientação da sua comunidade.",
+    'fastCare':
+        "Diabetes, gravidez, remédio com horário ou histórico de transtorno alimentar: fale com um profissional de saúde antes de jejuar.",
     'originTitle': "🌍 Quer um resultado mais certo para a sua origem?",
     'originHint':
         "Em algumas origens o risco começa com IMC 23, não 25 (NICE 2025). É opcional e só muda as faixas do IMC.",
@@ -296,7 +312,6 @@ const _labels = <String, Map<String, String>>{
     'measuresAdd': "+ medir",
     'measuresLast': "último {v} ({d})",
     'measuresSince': "{d} desde {date}",
-    'measuresBodyChip': "Silhueta: {b}",
     'measuresSources': "Fontes",
     'measuresTapHint':
         "Toque numa caixa para medir. A linha laranja mostra onde passar a fita.",
@@ -327,14 +342,12 @@ const _labels = <String, Map<String, String>>{
     'body_male': 'Masculina',
     'measuresBasic': 'Básico',
     'measuresFull': 'Completo',
-    'measuresEmpty':
-        'Meça com uma fita para ver onde o corpo muda, além do peso.',
-    'measuresNow': 'Medir agora',
     'measuresCompare': 'Comparar medidas',
     'measuresSource':
         'Pontos: ISAK. Cintura ÷ altura: NICE 2025. Cintura ÷ quadril: OMS 2008. Pescoço, peito, braço, coxa e panturrilha não têm faixa oficial: o app mostra só a evolução.',
     'whtr': 'Cintura ÷ altura',
     'whtr_healthy': 'saudável',
+    'whtr_below': "abaixo da faixa de referência",
     'whtr_increased': 'aumentado',
     'whtr_high': 'alto',
     'whtrNeedHeight':
@@ -366,13 +379,7 @@ const _labels = <String, Map<String, String>>{
         'Em pé, peso nas duas pernas. Fita na coxa direita, logo abaixo da dobra do bumbum.',
     'siteHow_calf':
         'Em pé, peso nas duas pernas. Fita na parte mais grossa da panturrilha direita.',
-    'measureStep': '{n} de {t}',
-    'measureTips':
-        'Mesma fita, lado direito, de manhã e antes de treinar. Meça duas vezes e anote a média.',
     'measureInvalid': 'Use um valor entre 10 e 250 cm.',
-    'measureNext': 'Próxima',
-    'measureSave': 'Salvar medidas',
-    'measureSkip': 'Pular este ponto',
     'compareTitle': 'Comparar medidas',
     'compareWeight': 'Peso',
     'compareRead':
@@ -403,7 +410,6 @@ const _labels = <String, Map<String, String>>{
     'guiaGroup_meatEggs': 'Carnes e ovos',
     'guiaGroup_drinks': 'Bebidas',
     'foodHowLog': 'Como quer registrar?',
-    'mealsTodayHint': '{n} de {t} · na ordem que for melhor para você',
     'mealRecord': 'Registrar',
     'mealsOther': 'Também registrado hoje',
     'mealsLoose': '{n} itens soltos',
@@ -411,23 +417,16 @@ const _labels = <String, Map<String, String>>{
     'mealsFlexible': 'Pulou ou mudou a ordem? Tudo bem, nada fica bloqueado.',
     'historyButton': 'Histórico',
     'today': 'Hoje',
-    'workouts': 'Treinos',
     'food': 'Alimentação',
+    'workouts': 'Treinos',
     'evolution': 'Evolução',
     'add': 'Adicionar',
-    'addTitle': 'Registrar',
     'addWorkout': 'Treino',
     'addMeal': 'Refeição',
-    'addVoice': 'Falar o que comi',
-    'addPhoto': 'Foto do prato',
     'addWater': 'Água',
     'close': 'Fechar',
     'profileSettings': 'Perfil e ajustes',
-    'profileSettingsHint': 'Idioma, aparência, treino e perguntas iniciais',
-    'privacyTerms': 'Privacidade e termos',
-    'privacyTermsHint': 'Seus dados, consentimentos e documentos',
     'help': 'Ajuda',
-    'helpHint': 'Como usar o TrainForge',
     'signOut': 'Sair da conta',
     'workoutsTitle': 'Treinos',
     'workoutsIntro': 'Escolha onde e como você quer treinar.',
@@ -448,24 +447,17 @@ const _labels = <String, Map<String, String>>{
     'goal_recompor': 'Recompor o corpo',
     'goal_desempenho': 'Render mais no treino',
     'goal_saude': 'Comer melhor',
-    'foodGoalTitle': 'Sua meta do dia',
     'foodGoalChange': 'Ajustar',
     'foodProtein': 'Proteína',
     'foodEnergy': 'Energia',
     'foodEnergyToday': 'kcal hoje',
     'foodNeedWeight': 'informe seu peso',
     'foodMeals': 'refeições',
-    'foodWater': 'água',
-    'foodRecord': 'Registrar refeição',
     'foodTalk': 'Falar',
     'foodPhoto': 'Foto',
     'foodSearch': 'Buscar',
     'mealsToday': 'Refeições de hoje',
     'mealsOf': 'de',
-    'mealsEmpty': 'Cada refeição registrada aparece aqui com horário e kcal.',
-    'mealsNext': 'Próxima por volta das',
-    'mealsNow': 'Hora da próxima refeição',
-    'mealsEvery': 'a cada 3–4 h ao longo do dia',
     'meal_breakfast': 'Café da manhã',
     'meal_morningSnack': 'Lanche da manhã',
     'meal_lunch': 'Almoço',
@@ -478,8 +470,6 @@ const _labels = <String, Map<String, String>>{
     'weighRecord': 'Registrar peso',
     'weighDue': 'Hora de se pesar',
     'bodyInWeek': 'na semana',
-    'bodyInWeeks': 'em {n} semanas',
-    'bodyWeekAverage': 'Média desta semana',
     'bmiNeedHeight':
         'Informe sua altura nas primeiras perguntas para ver o IMC.',
     'bmiNeedWaist': 'O IMC aparece quando você medir a cintura.',
@@ -487,10 +477,6 @@ const _labels = <String, Map<String, String>>{
     'bmiNeedHeightShort': 'Informe a altura para ver o IMC',
     'weighReminder': 'Lembrete semanal',
     'weighReminderHint': 'Avisa aqui quando fizer 7 dias sem pesar',
-    'bodyWeeks': 'Semanas',
-    'bodyWeekOf': 'Semana de {d}',
-    'bodyCount': '{n} registros',
-    'bodyCountOne': '1 registro',
     'bodySourceNote':
         'O peso fica só neste aparelho. O último peso também atualiza a meta de proteína da Alimentação.',
     'bmi_under': 'Abaixo do peso',
@@ -498,12 +484,14 @@ const _labels = <String, Map<String, String>>{
     'bmi_over': 'Sobrepeso',
     'bmi_obese': 'Obesidade',
     'bmiNoteShort': 'Uma triagem, não um diagnóstico.',
+    'bmiUnder19':
+        "Para menores de 19 anos, as faixas do IMC são outras e dependem da idade. Como o app só sabe o ano em que você nasceu, a sua aparece no ano em que você faz 20.",
     'guest_today_tag': "Hoje",
     'guest_today_title': "O seu dia inteiro numa tela.",
     'guest_today_body':
         "Comida, água e treino num anel só. Você vê na hora o que falta.",
     'guest_today_r1': "Café da manhã registrado",
-    'guest_today_r2': "1,2 de 2,1 L de água",
+    'guest_today_r2': "1,2 de 2,0 L de água",
     'guest_today_r3': "Treino de 25 min feito",
     'guest_food_tag': "Alimentação",
     'guest_food_title': "Comida de verdade, do Brasil.",
@@ -516,10 +504,10 @@ const _labels = <String, Map<String, String>>{
     'guest_training_tag': "Treino",
     'guest_training_title': "Treino de quem é da área.",
     'guest_training_body':
-        "Nada gerado por IA. Cada sessão mostra quem a criou e para que serve.",
+        "Exercícios de fontes profissionais, sempre citadas. Cada sessão mostra de onde veio e para que serve.",
     'guest_training_place': "Em casa · iniciante",
     'guest_training_card': "Sessão de exemplo",
-    'guest_training_source': "Autor e fonte de cada sessão no app",
+    'guest_training_source': "A fonte de cada sessão no app",
     'guest_training_r1': "Em casa",
     'guest_training_r2': "Ao ar livre",
     'guest_training_r3': "Na academia",
@@ -565,7 +553,7 @@ const _labels = <String, Map<String, String>>{
     'bmiAboutWaist':
         'Só com o peso, o IMC não separa gordura de músculo. Junto com a cintura, mostra melhor onde está a gordura; por isso ele aparece depois da medida da cintura.',
     'bmiAboutNotFor':
-        'Não vale para menores de 18 anos, gestantes e quem tem muita massa muscular.',
+        "Não vale para menores de 19 anos, gestantes e quem tem muita massa muscular.",
     'bmiAboutSource':
         'Faixas da OMS para adultos, ajustadas pela origem quando você informa. Comissão do Lancet sobre obesidade clínica (2025).',
     'weighQuestion': 'Quanto você pesa?',
@@ -587,7 +575,6 @@ const _labels = <String, Map<String, String>>{
     'monthPrevious': 'Mês anterior',
     'monthNext': 'Próximo mês',
     'historyTitle': 'Histórico',
-    'historyOpen': 'Histórico',
     'historyTab_weight': 'Peso',
     'historyTab_water': 'Água',
     'historyTab_energy': 'Energia',
@@ -597,6 +584,10 @@ const _labels = <String, Map<String, String>>{
     'historyOf': 'de {n}',
     'historyEmpty': 'Nada registrado neste mês.',
     'historyDayEmpty': 'Nada registrado neste dia.',
+    'chartDay': "Dia {n}: {v}",
+    'chartPickDay': "Escolha um dia",
+    'calendarTrained': "treinou",
+    'calendarGoals': "das metas do dia",
     'historyWaterAverage': 'Média por dia',
     'historyGoalDays': 'Dias na meta',
     'historyWaterLegend':
@@ -648,9 +639,7 @@ const _labels = <String, Map<String, String>>{
         'No prato, − e + mudam meia medida caseira da fonte do alimento ou 10 g/ml quando ele não tem medida caseira. O nome da refeição vem do horário (café da manhã até 10 h, almoço de 12 h a 15 h, jantar de 18 h a 22 h).',
     'foodGoalSwipe': 'Deslize para comparar. Dá para mudar depois.',
     'foodCancel': 'Cancelar',
-    'foodDayPreview': 'Como fica o seu dia',
     'foodMealsTitle': 'Refeições',
-    'foodPerDay': 'por dia',
     'foodWaterTitle': 'Água',
     'foodChoose': 'Escolher',
     'foodGlass': '+ Copo',
@@ -693,7 +682,7 @@ const _labels = <String, Map<String, String>>{
         'Proteína de "Comer melhor" (1,2 g/kg/dia, diretrizes dos EUA 2025–2030)',
     'source_timing': 'Número de refeições e intervalo de 3–4 h entre elas',
     'source_water':
-        'Água: 2,0 L/dia mulheres e 2,5 L/dia homens no total; cerca de 20% vem da comida, então 1,6 L e 2,0 L para beber (meio-termo de 1,8 L para outro gênero)',
+        "Água: 2,0 L/dia mulheres e 2,5 L/dia homens no total; cerca de 20% vem da comida, então 1,6 L e 2,0 L para beber (meio-termo de 1,8 L para quem não sabe qual tabela usar). Vale para clima e atividade moderados",
     'sourcesFoodRules': 'Regras do próprio app (não vêm de fonte)',
     'sourcesRuleMeal':
         'Comida registrada com até 1 hora de diferença conta como uma refeição.',
@@ -704,7 +693,7 @@ const _labels = <String, Map<String, String>>{
     'sourcesRuleDrops':
         'O copo vale 200 ml e a garrafa 500 ml até você informar quanto cabe na sua.',
     'sourcesRuleEnergy':
-        'Ainda não há meta de energia (kcal): ela exige idade e nível de atividade, que o app não pergunta.',
+        "A energia do dia só aparece depois que você informa idade, altura, peso e nível de atividade. Ela estima o que mantém o peso; não é uma dieta.",
     'evolutionStreak': 'sequência',
     'evolutionDays': '{n} dias',
     'evolutionDaysOne': '1 dia',
@@ -712,10 +701,8 @@ const _labels = <String, Map<String, String>>{
     'evolutionSets': 'séries',
     'evolutionEnergy': 'kcal do dia',
     'evolutionWater': 'água do dia',
-    'firstQuestion': 'Vamos começar seu primeiro treino?',
     'start': 'Começar',
     'answerFirst': 'Responder 2 perguntas',
-    'foodEmpty': 'Nenhuma refeição registrada hoje.',
     'photoTitle': 'Foto do perfil',
     'photoHint': 'Usa a foto do Google ou escolha outra',
     'photoGallery': 'Escolher da galeria',
@@ -731,7 +718,7 @@ const _labels = <String, Map<String, String>>{
     'foodGoalSourceNote':
         'The numbers come from scientific references, listed in Settings › Sources and transparency.',
     'foodGoalCareNote':
-        'Pregnant, under 18 or with a health condition: agree these targets with a health professional.',
+        "Pregnant, under 18, with kidney disease or another condition, or a history of an eating disorder: agree these targets with a health professional.",
     'noteTip': 'Tip',
     'noteWarning': 'Heads up',
     'noteSource': 'Source',
@@ -792,7 +779,7 @@ const _labels = <String, Map<String, String>>{
     'energyMore': "More",
     'mealEstimateOne': "about {a} kcal",
     'quickEnergyTitle': "Energy settings",
-    'split_pat': "Standard (PAT)",
+    'split_pat': "Standard",
     'splitHow_pat': "Bigger lunch and dinner",
     'split_breakfast': "Big breakfast",
     'splitHow_breakfast': "More early, less at night",
@@ -803,13 +790,11 @@ const _labels = <String, Map<String, String>>{
     'split_custom': "My own way",
     'splitHow_custom': "You adjust with − and +",
     'splitNote':
-        "Only the standard follows the PAT, the Brazilian government rule for workers' meals (Programa de Alimentação do Trabalhador). The ready ways and your own split are your choice, with no health source.",
+        "The standard follows the ranges Brazil's PAT (a workers' food programme) used until 2021, in a rule since revoked, scaled to add up to the day. The ready ways and your own split are your choice, with no health source.",
     'energyTitle': "Energy for the day",
     'energyValue': "about {k} kcal",
     'energyMargin': "margin ± {e} kcal · to keep your weight · NASEM 2023",
     'energyAsk': "How much to eat at each meal?",
-    'energyAskHint':
-        "With your birth year and how much you move, the app works out the day's energy and a range for each meal.",
     'energyMissing': "Missing: {x}.",
     'energyNeedTable': "body table",
     'energyNeedHeight': "height",
@@ -817,17 +802,28 @@ const _labels = <String, Map<String, String>>{
     'energyNeedYear': "birth year",
     'energyNeedActivity': "activity level",
     'energyUnder19':
-        "Under 19 the equations are different; here you only see what you ate.",
-    'energySheetHint':
-        "It uses the body table, height, weight, age and activity. The result is the energy to keep your weight, not a diet.",
+        "Under 19 the equations are different. The app only knows your birth year, so yours shows in the year you turn 20.",
+    'energyCare':
+        "This number does not apply during pregnancy or breastfeeding, or with a health condition. In those cases, talk to a health professional.",
+    'deviceDataTitle': "Data on this phone",
+    'deviceDataBody':
+        "Weight, measurements, personal answers and photos of your dishes stay only here: they do not go to the account or to another phone. Download a copy before changing phones or uninstalling the app.",
+    'deviceDataSave': "Download my data",
+    'deviceDataSaved':
+        "Copy saved. Keep it somewhere safe: it has health data.",
+    'deviceDataFailed': "Could not save the copy. Try again.",
+    'profileUnreadable': "Could not open your answers",
+    'profileUnreadableBody':
+        "Your weight, measurements and answers are still on this phone, but its secure storage did not respond. Try again or restart the phone.",
+    'profileStartOver': "Start over and erase what was there",
+    'profileUnsaved':
+        "Could not save on this phone. The change lasts until you close the app; try saving again.",
     'energyPickTable': "Pick the body table",
     'energyNeedBody':
         "Height or weight is missing: add it in Profile → Redo the first questions or record your weight with the + button.",
     'energyYear': "Birth year",
     'energyYearHint': "Only for your age in the equation. Stays on this phone.",
-    'energyYearError': "Type the year with 4 digits, for example 1990.",
     'energyActivity': "How much do you move?",
-    'energyActivityError': "Pick how much you move.",
     'activity_inactive': "Daily basics",
     'activityHow_inactive':
         "Only the movement daily life needs to live independently.",
@@ -842,11 +838,12 @@ const _labels = <String, Map<String, String>>{
         "Beyond daily life, vigorous effort at work or for leisure.",
     'energySave': "Save",
     'energySource':
-        "Energy for the day: NASEM adult equations (Dietary Reference Intakes for Energy, 2023, Table S-3). Range per meal: Brazil's PAT, Interministerial Ordinance 5/1999, art. 5: 15–20% of the day at breakfast and snacks, 30–40% at lunch and dinner.",
+        "Energy for the day: NASEM adult equations (Dietary Reference Intakes for Energy, 2023, Table S-3). Split per meal: ranges from Brazil's Interministerial Ordinance 5/1999 (PAT), revoked in 2021 by Ordinance MTP 672, art. 156: 15–20% at breakfast and snacks, 30–40% at lunch and dinner, scaled to add up to 100%.",
     'mealEstimate': "about {a}–{b} kcal",
     'aboutEnergy': "Energy for the day",
     'source_energy': "Energy for the day (adults, 19 and over)",
-    'source_mealSplit': "Energy range per meal",
+    'source_mealSplit':
+        "Energy range per meal (historical reference: rule revoked in 2021)",
     'styleTitle': "How you eat",
     'styleAsk': "Is there anything you do not eat?",
     'styleAll': "I eat everything",
@@ -858,7 +855,6 @@ const _labels = <String, Map<String, String>>{
     'fastAsk': "Do you fast?",
     'fastNone': "No fasting",
     'fastAskHint': "If you say Yes, you pick Ramadan, Lent or your own hours.",
-    'styleActive': "{n} on",
     'styleNote':
         "Mark what you do not eat. In the plan, a food that does not fit is flagged; if the table does not say, it shows \"no information\".",
     'style_no_pork': "No pork",
@@ -946,6 +942,13 @@ const _labels = <String, Map<String, String>>{
     'fastTo': "Until",
     'fastNote':
         "You choose the hours. During them the app does not ask for meals or water.",
+    'fastPick': "choose",
+    'fastRamadanNote':
+        "Use the times of your mosque or community. Dawn and sunset change every day and in each city; the app does not work them out.",
+    'fastLentNote':
+        "In the Catholic Church the rule is by days, not hours: fasting and no meat on Ash Wednesday and Good Friday; no meat on Fridays, with adaptations in each country (Code of Canon Law, can. 1249–1253). Follow your community's guidance.",
+    'fastCare':
+        "Diabetes, pregnancy, medicine at set times or a history of an eating disorder: talk to a health professional before fasting.",
     'originTitle': "🌍 Want a more accurate result for your origin?",
     'originHint':
         "For some origins the risk starts at BMI 23, not 25 (NICE 2025). Optional; it only changes the BMI bands.",
@@ -1004,7 +1007,6 @@ const _labels = <String, Map<String, String>>{
     'measuresAdd': "+ measure",
     'measuresLast': "last {v} ({d})",
     'measuresSince': "{d} since {date}",
-    'measuresBodyChip': "Silhouette: {b}",
     'measuresSources': "Sources",
     'measuresTapHint':
         "Tap a box to measure. The orange line shows where the tape goes.",
@@ -1037,14 +1039,12 @@ const _labels = <String, Map<String, String>>{
     'body_male': 'Male',
     'measuresBasic': 'Basic',
     'measuresFull': 'Full',
-    'measuresEmpty':
-        'Measure with a tape to see where your body changes, beyond weight.',
-    'measuresNow': 'Measure now',
     'measuresCompare': 'Compare measurements',
     'measuresSource':
         'Sites: ISAK. Waist ÷ height: NICE 2025. Waist ÷ hip: WHO 2008. Neck, chest, arm, thigh and calf have no official band: the app shows only how they change.',
     'whtr': 'Waist ÷ height',
     'whtr_healthy': 'healthy',
+    'whtr_below': "below the reference range",
     'whtr_increased': 'increased',
     'whtr_high': 'high',
     'whtrNeedHeight':
@@ -1076,13 +1076,7 @@ const _labels = <String, Map<String, String>>{
         'Standing, weight on both legs. Tape around the right thigh just below the buttock crease.',
     'siteHow_calf':
         'Standing, weight on both legs. Tape around the largest part of the right calf.',
-    'measureStep': '{n} of {t}',
-    'measureTips':
-        'Same tape, right side, in the morning and before training. Measure twice and write down the average.',
     'measureInvalid': 'Use a value between 10 and 250 cm.',
-    'measureNext': 'Next',
-    'measureSave': 'Save measurements',
-    'measureSkip': 'Skip this site',
     'compareTitle': 'Compare measurements',
     'compareWeight': 'Weight',
     'compareRead':
@@ -1113,7 +1107,6 @@ const _labels = <String, Map<String, String>>{
     'guiaGroup_meatEggs': 'Meat and eggs',
     'guiaGroup_drinks': 'Drinks',
     'foodHowLog': 'How do you want to record?',
-    'mealsTodayHint': '{n} of {t} · in the order that suits you',
     'mealRecord': 'Record',
     'mealsOther': 'Also recorded today',
     'mealsLoose': '{n} loose items',
@@ -1122,23 +1115,16 @@ const _labels = <String, Map<String, String>>{
         'Skipped one or changed the order? Fine, nothing is locked.',
     'historyButton': 'History',
     'today': 'Today',
-    'workouts': 'Workouts',
     'food': 'Food',
+    'workouts': 'Workouts',
     'evolution': 'Progress',
     'add': 'Add',
-    'addTitle': 'Record',
     'addWorkout': 'Workout',
     'addMeal': 'Meal',
-    'addVoice': 'Say what I ate',
-    'addPhoto': 'Photo of the plate',
     'addWater': 'Water',
     'close': 'Close',
     'profileSettings': 'Profile and settings',
-    'profileSettingsHint': 'Language, appearance, training and first questions',
-    'privacyTerms': 'Privacy and terms',
-    'privacyTermsHint': 'Your data, consents and documents',
     'help': 'Help',
-    'helpHint': 'How to use TrainForge',
     'signOut': 'Sign out',
     'workoutsTitle': 'Workouts',
     'workoutsIntro': 'Choose where and how you want to train.',
@@ -1159,24 +1145,17 @@ const _labels = <String, Map<String, String>>{
     'goal_recompor': 'Recompose my body',
     'goal_desempenho': 'Train better',
     'goal_saude': 'Eat better',
-    'foodGoalTitle': 'Your goal today',
     'foodGoalChange': 'Adjust',
     'foodProtein': 'Protein',
     'foodEnergy': 'Energy',
     'foodEnergyToday': 'kcal today',
     'foodNeedWeight': 'add your weight',
     'foodMeals': 'meals',
-    'foodWater': 'water',
-    'foodRecord': 'Record a meal',
     'foodTalk': 'Talk',
     'foodPhoto': 'Photo',
     'foodSearch': 'Search',
     'mealsToday': "Today's meals",
     'mealsOf': 'of',
-    'mealsEmpty': 'Each meal you record shows up here with its time and kcal.',
-    'mealsNext': 'Next one around',
-    'mealsNow': 'Time for your next meal',
-    'mealsEvery': 'every 3–4 h through the day',
     'meal_breakfast': 'Breakfast',
     'meal_morningSnack': 'Morning snack',
     'meal_lunch': 'Lunch',
@@ -1189,18 +1168,12 @@ const _labels = <String, Map<String, String>>{
     'weighRecord': 'Record weight',
     'weighDue': 'Time to weigh in',
     'bodyInWeek': 'this week',
-    'bodyInWeeks': 'in {n} weeks',
-    'bodyWeekAverage': 'This week\'s average',
     'bmiNeedHeight': 'Add your height in the first questions to see your BMI.',
     'bmiNeedWaist': 'Your BMI shows once you measure your waist.',
     'bmiNeedWaistShort': 'Measure your waist to see your BMI',
     'bmiNeedHeightShort': 'Add your height to see your BMI',
     'weighReminder': 'Weekly reminder',
     'weighReminderHint': 'Shows here after 7 days without a weigh-in',
-    'bodyWeeks': 'Weeks',
-    'bodyWeekOf': 'Week of {d}',
-    'bodyCount': '{n} weigh-ins',
-    'bodyCountOne': '1 weigh-in',
     'bodySourceNote':
         'Your weight stays on this device only. The latest weight also updates the protein target on Food.',
     'bmi_under': 'Underweight',
@@ -1208,12 +1181,14 @@ const _labels = <String, Map<String, String>>{
     'bmi_over': 'Overweight',
     'bmi_obese': 'Obesity',
     'bmiNoteShort': 'A screening, not a diagnosis.',
+    'bmiUnder19':
+        "Under 19, the BMI bands are different and depend on age. The app only knows your birth year, so yours shows in the year you turn 20.",
     'guest_today_tag': "Today",
     'guest_today_title': "Your whole day on one screen.",
     'guest_today_body':
         "Food, water and workout in one ring. You see at once what is missing.",
     'guest_today_r1': "Breakfast logged",
-    'guest_today_r2': "1.2 of 2.1 L of water",
+    'guest_today_r2': "1.2 of 2.0 L of water",
     'guest_today_r3': "25 min workout done",
     'guest_food_tag': "Food",
     'guest_food_title': "Real food, from Brazil.",
@@ -1226,10 +1201,10 @@ const _labels = <String, Map<String, String>>{
     'guest_training_tag': "Workouts",
     'guest_training_title': "Workouts by people in the field.",
     'guest_training_body':
-        "Nothing made by AI. Each session shows who made it and what it is for.",
+        "Exercises from professional sources, always cited. Each session shows where it came from and what it is for.",
     'guest_training_place': "At home · beginner",
     'guest_training_card': "Sample session",
-    'guest_training_source': "Author and source of each session in the app",
+    'guest_training_source': "The source of each session in the app",
     'guest_training_r1': "At home",
     'guest_training_r2': "Outdoors",
     'guest_training_r3': "At the gym",
@@ -1274,7 +1249,8 @@ const _labels = <String, Map<String, String>>{
         'BMI is weight divided by height squared. It is a screening: it shows when a closer look is worth it, but it does not say whether you are healthy.',
     'bmiAboutWaist':
         'Weight alone does not tell fat from muscle. With your waist it shows better where fat is, so it appears after you measure your waist.',
-    'bmiAboutNotFor': 'Not for under-18s, pregnancy or very muscular bodies.',
+    'bmiAboutNotFor':
+        "It does not apply under 19, during pregnancy or to people with a lot of muscle.",
     'bmiAboutSource':
         'WHO bands for adults, adjusted by origin when you share it. Lancet commission on clinical obesity (2025).',
     'weighQuestion': 'How much do you weigh?',
@@ -1296,7 +1272,6 @@ const _labels = <String, Map<String, String>>{
     'monthPrevious': 'Previous month',
     'monthNext': 'Next month',
     'historyTitle': 'History',
-    'historyOpen': 'History',
     'historyTab_weight': 'Weight',
     'historyTab_water': 'Water',
     'historyTab_energy': 'Energy',
@@ -1306,6 +1281,10 @@ const _labels = <String, Map<String, String>>{
     'historyOf': 'of {n}',
     'historyEmpty': 'Nothing recorded this month.',
     'historyDayEmpty': 'Nothing recorded this day.',
+    'chartDay': "Day {n}: {v}",
+    'chartPickDay': "Choose a day",
+    'calendarTrained': "worked out",
+    'calendarGoals': "of the day's goals",
     'historyWaterAverage': 'Daily average',
     'historyGoalDays': 'Days on target',
     'historyWaterLegend':
@@ -1357,9 +1336,7 @@ const _labels = <String, Map<String, String>>{
         'On the plate, − and + change half of the food\'s household measure from its source, or 10 g/ml when it has none. The meal\'s name comes from the time (breakfast until 10:00, lunch 12:00–15:00, dinner 18:00–22:00).',
     'foodGoalSwipe': 'Swipe to compare. You can change it later.',
     'foodCancel': 'Cancel',
-    'foodDayPreview': 'Your day with it',
     'foodMealsTitle': 'Meals',
-    'foodPerDay': 'a day',
     'foodWaterTitle': 'Water',
     'foodChoose': 'Choose',
     'foodGlass': '+ Glass',
@@ -1399,7 +1376,7 @@ const _labels = <String, Map<String, String>>{
         'Protein for "Eat better" (1.2 g/kg/day, US guidelines 2025–2030)',
     'source_timing': 'Number of meals and 3–4 h between them',
     'source_water':
-        'Water: 2.0 L/day women and 2.5 L/day men in total; about 20% comes from food, so 1.6 L and 2.0 L to drink (1.8 L midpoint for other genders)',
+        "Water: 2.0 L/day women and 2.5 L/day men in total; about 20% comes from food, so 1.6 L and 2.0 L to drink (1.8 L midpoint when you do not know which table to use). For moderate climate and activity",
     'sourcesFoodRules': 'The app\'s own rules (not from a source)',
     'sourcesRuleMeal': 'Food recorded within 1 hour counts as one meal.',
     'sourcesRuleName':
@@ -1409,7 +1386,7 @@ const _labels = <String, Map<String, String>>{
     'sourcesRuleDrops':
         'A glass counts as 200 ml and a bottle as 500 ml until you set your own bottle size.',
     'sourcesRuleEnergy':
-        'There is no energy (kcal) target yet: it needs age and activity level, which the app does not ask.',
+        "The day's energy only shows after you give age, height, weight and activity level. It estimates what keeps your weight; it is not a diet.",
     'evolutionStreak': 'streak',
     'evolutionDays': '{n} days',
     'evolutionDaysOne': '1 day',
@@ -1417,10 +1394,8 @@ const _labels = <String, Map<String, String>>{
     'evolutionSets': 'sets',
     'evolutionEnergy': 'kcal today',
     'evolutionWater': 'water today',
-    'firstQuestion': 'Shall we start your first workout?',
     'start': 'Start',
     'answerFirst': 'Answer 2 questions',
-    'foodEmpty': 'No meal recorded today.',
     'photoTitle': 'Profile picture',
     'photoHint': 'Uses your Google picture or choose another',
     'photoGallery': 'Choose from gallery',
@@ -1436,7 +1411,7 @@ const _labels = <String, Map<String, String>>{
     'foodGoalSourceNote':
         'Los números vienen de referencias científicas, listadas en Ajustes › Fuentes y transparencia.',
     'foodGoalCareNote':
-        'Embarazada, menor de 18 años o con alguna enfermedad: acuerda estas metas con un profesional de salud.',
+        "Embarazada, menor de 18 años, con enfermedad renal u otra, o con historial de trastorno alimentario: acuerda estas metas con un profesional de salud.",
     'noteTip': 'Consejo',
     'noteWarning': 'Atención',
     'noteSource': 'Fuente',
@@ -1497,7 +1472,7 @@ const _labels = <String, Map<String, String>>{
     'energyMore': "Más",
     'mealEstimateOne': "unas {a} kcal",
     'quickEnergyTitle': "Ajustes de la energía",
-    'split_pat': "Estándar (PAT)",
+    'split_pat': "Estándar",
     'splitHow_pat': "Almuerzo y cena mayores",
     'split_breakfast': "Desayuno fuerte",
     'splitHow_breakfast': "Más temprano, menos de noche",
@@ -1508,13 +1483,11 @@ const _labels = <String, Map<String, String>>{
     'split_custom': "A mi manera",
     'splitHow_custom': "Ajustas con − y +",
     'splitNote':
-        "Solo el estándar sigue el PAT, la regla del gobierno de Brasil para las comidas de quien trabaja (Programa de Alimentação do Trabalhador). Las formas listas y tu ajuste son tu elección, sin fuente de salud.",
+        "El estándar sigue los rangos que el PAT de Brasil (programa de alimentación del trabajador) usaba hasta 2021, en una norma ya derogada, ajustados para sumar el día. Las formas listas y tu ajuste son tu elección, sin fuente de salud.",
     'energyTitle': "Energía del día",
     'energyValue': "unas {k} kcal",
     'energyMargin': "margen de ± {e} kcal · para mantener el peso · NASEM 2023",
     'energyAsk': "¿Cuánto comer en cada comida?",
-    'energyAskHint':
-        "Con tu año de nacimiento y cuánto te mueves, la app calcula la energía del día y un rango para cada comida.",
     'energyMissing': "Falta: {x}.",
     'energyNeedTable': "tabla del cuerpo",
     'energyNeedHeight': "altura",
@@ -1522,17 +1495,28 @@ const _labels = <String, Map<String, String>>{
     'energyNeedYear': "año de nacimiento",
     'energyNeedActivity': "nivel de actividad",
     'energyUnder19':
-        "Para menores de 19 años las ecuaciones son otras; aquí solo ves lo que ya comiste.",
-    'energySheetHint':
-        "Usa la tabla del cuerpo, altura, peso, edad y actividad. El resultado es la energía para mantener el peso, no una dieta.",
+        "Para menores de 19 años las ecuaciones son otras. Como la app solo sabe el año en que naciste, la tuya aparece en el año en que cumples 20.",
+    'energyCare':
+        "Esta cuenta no sirve durante el embarazo o la lactancia, ni con alguna enfermedad. En esos casos, habla con un profesional de salud.",
+    'deviceDataTitle': "Datos de este teléfono",
+    'deviceDataBody':
+        "Peso, medidas, respuestas personales y fotos de tus platos quedan solo aquí: no van a la cuenta ni a otro teléfono. Descarga una copia antes de cambiar de teléfono o desinstalar la app.",
+    'deviceDataSave': "Descargar mis datos",
+    'deviceDataSaved':
+        "Copia guardada. Guárdala en un lugar seguro: tiene datos de salud.",
+    'deviceDataFailed': "No pude guardar la copia. Inténtalo de nuevo.",
+    'profileUnreadable': "No pude abrir tus respuestas",
+    'profileUnreadableBody':
+        "Tu peso, medidas y respuestas siguen en este teléfono, pero su almacén seguro no respondió. Inténtalo de nuevo o reinicia el teléfono.",
+    'profileStartOver': "Empezar de nuevo y borrar lo que había",
+    'profileUnsaved':
+        "No pude guardar en este teléfono. El cambio dura hasta que cierres la app; intenta guardar de nuevo.",
     'energyPickTable': "Elegir la tabla del cuerpo",
     'energyNeedBody':
         "Falta altura o peso: indícalo en Perfil → Rehacer las primeras preguntas o registra el peso con el botón +.",
     'energyYear': "Año de nacimiento",
     'energyYearHint': "Solo para la edad en la cuenta. Queda en este teléfono.",
-    'energyYearError': "Escribe el año con 4 cifras, por ejemplo 1990.",
     'energyActivity': "¿Cuánto te mueves?",
-    'energyActivityError': "Elige cuánto te mueves.",
     'activity_inactive': "Lo básico del día",
     'activityHow_inactive':
         "Solo el movimiento que la rutina pide para vivir de forma independiente.",
@@ -1547,11 +1531,12 @@ const _labels = <String, Map<String, String>>{
         "Además de la rutina, esfuerzo vigoroso en el trabajo o el ocio.",
     'energySave': "Guardar",
     'energySource':
-        "Energía del día: ecuaciones para adultos de NASEM (Dietary Reference Intakes for Energy, 2023, Tabla S-3). Rango por comida: PAT de Brasil, Portaria Interministerial nº 5/1999, art. 5: 15–20% del día en desayuno y meriendas, 30–40% en almuerzo y cena.",
+        "Energía del día: ecuaciones para adultos de NASEM (Dietary Reference Intakes for Energy, 2023, Tabla S-3). Reparto por comida: rangos de la Portaria Interministerial nº 5/1999 de Brasil (PAT), derogada en 2021 por la Portaria MTP nº 672, art. 156: 15–20% en desayuno y meriendas, 30–40% en almuerzo y cena, ajustados para sumar 100%.",
     'mealEstimate': "unas {a}–{b} kcal",
     'aboutEnergy': "Energía del día",
     'source_energy': "Energía del día (adultos, 19 años o más)",
-    'source_mealSplit': "Rango de energía por comida",
+    'source_mealSplit':
+        "Rango de energía por comida (referencia histórica: norma derogada en 2021)",
     'styleTitle': "Tu forma de comer",
     'styleAsk': "¿Hay algo que no comes?",
     'styleAll': "Como de todo",
@@ -1563,7 +1548,6 @@ const _labels = <String, Map<String, String>>{
     'fastAsk': "¿Haces ayuno?",
     'fastNone': "Sin ayuno",
     'fastAskHint': "Si marcas Sí, eliges Ramadán, Cuaresma o tu horario.",
-    'styleActive': "{n} activos",
     'styleNote':
         "Marca lo que no comes. En el plan, el alimento que no encaja aparece avisado; si la tabla no lo dice, aparece \"sin información\".",
     'style_no_pork': "Sin cerdo",
@@ -1651,6 +1635,13 @@ const _labels = <String, Map<String, String>>{
     'fastTo': "Hasta",
     'fastNote':
         "Tú eliges el horario. En ese periodo la app no pide comidas ni agua.",
+    'fastPick': "elegir",
+    'fastRamadanNote':
+        "Usa el horario de tu mezquita o comunidad. El amanecer y la puesta del sol cambian cada día y en cada ciudad; la app no los calcula.",
+    'fastLentNote':
+        "En la Iglesia católica la regla es por días, no por horas: ayuno y abstinencia de carne el Miércoles de Ceniza y el Viernes Santo; abstinencia de carne los viernes, con adaptaciones de cada país (Código de Derecho Canónico, cán. 1249–1253). Sigue la orientación de tu comunidad.",
+    'fastCare':
+        "Diabetes, embarazo, medicación con horario o historial de trastorno alimentario: habla con un profesional de salud antes de ayunar.",
     'originTitle': "🌍 ¿Quieres un resultado más preciso para tu origen?",
     'originHint':
         "En algunos orígenes el riesgo empieza con IMC 23, no 25 (NICE 2025). Es opcional y solo cambia las franjas del IMC.",
@@ -1708,7 +1699,6 @@ const _labels = <String, Map<String, String>>{
     'measuresAdd': "+ medir",
     'measuresLast': "último {v} ({d})",
     'measuresSince': "{d} desde {date}",
-    'measuresBodyChip': "Silueta: {b}",
     'measuresSources': "Fuentes",
     'measuresTapHint':
         "Toca una casilla para medir. La línea naranja muestra dónde va la cinta.",
@@ -1740,14 +1730,12 @@ const _labels = <String, Map<String, String>>{
     'body_male': 'Masculina',
     'measuresBasic': 'Básico',
     'measuresFull': 'Completo',
-    'measuresEmpty':
-        'Mide con una cinta para ver dónde cambia tu cuerpo, además del peso.',
-    'measuresNow': 'Medir ahora',
     'measuresCompare': 'Comparar medidas',
     'measuresSource':
         'Puntos: ISAK. Cintura ÷ altura: NICE 2025. Cintura ÷ cadera: OMS 2008. Cuello, pecho, brazo, muslo y pantorrilla no tienen franja oficial: la app muestra solo su evolución.',
     'whtr': 'Cintura ÷ altura',
     'whtr_healthy': 'saludable',
+    'whtr_below': "por debajo del rango de referencia",
     'whtr_increased': 'aumentado',
     'whtr_high': 'alto',
     'whtrNeedHeight':
@@ -1779,13 +1767,7 @@ const _labels = <String, Map<String, String>>{
         'De pie, peso en las dos piernas. Cinta en el muslo derecho, justo debajo del pliegue del glúteo.',
     'siteHow_calf':
         'De pie, peso en las dos piernas. Cinta en la parte más gruesa de la pantorrilla derecha.',
-    'measureStep': '{n} de {t}',
-    'measureTips':
-        'Misma cinta, lado derecho, por la mañana y antes de entrenar. Mide dos veces y anota el promedio.',
     'measureInvalid': 'Usa un valor entre 10 y 250 cm.',
-    'measureNext': 'Siguiente',
-    'measureSave': 'Guardar medidas',
-    'measureSkip': 'Saltar este punto',
     'compareTitle': 'Comparar medidas',
     'compareWeight': 'Peso',
     'compareRead':
@@ -1816,7 +1798,6 @@ const _labels = <String, Map<String, String>>{
     'guiaGroup_meatEggs': 'Carnes y huevos',
     'guiaGroup_drinks': 'Bebidas',
     'foodHowLog': '¿Cómo quieres registrar?',
-    'mealsTodayHint': '{n} de {t} · en el orden que mejor te venga',
     'mealRecord': 'Registrar',
     'mealsOther': 'También registrado hoy',
     'mealsLoose': '{n} elementos sueltos',
@@ -1825,23 +1806,16 @@ const _labels = <String, Map<String, String>>{
         '¿Saltaste una o cambiaste el orden? Bien, nada se bloquea.',
     'historyButton': 'Historial',
     'today': 'Hoy',
-    'workouts': 'Entrenos',
     'food': 'Comida',
+    'workouts': 'Entrenos',
     'evolution': 'Evolución',
     'add': 'Añadir',
-    'addTitle': 'Registrar',
     'addWorkout': 'Entreno',
     'addMeal': 'Comida',
-    'addVoice': 'Decir lo que comí',
-    'addPhoto': 'Foto del plato',
     'addWater': 'Agua',
     'close': 'Cerrar',
     'profileSettings': 'Perfil y ajustes',
-    'profileSettingsHint': 'Idioma, apariencia, entreno y preguntas iniciales',
-    'privacyTerms': 'Privacidad y términos',
-    'privacyTermsHint': 'Tus datos, consentimientos y documentos',
     'help': 'Ayuda',
-    'helpHint': 'Cómo usar TrainForge',
     'signOut': 'Cerrar sesión',
     'workoutsTitle': 'Entrenos',
     'workoutsIntro': 'Elige dónde y cómo quieres entrenar.',
@@ -1862,24 +1836,17 @@ const _labels = <String, Map<String, String>>{
     'goal_recompor': 'Recomponer el cuerpo',
     'goal_desempenho': 'Rendir más',
     'goal_saude': 'Comer mejor',
-    'foodGoalTitle': 'Tu meta de hoy',
     'foodGoalChange': 'Ajustar',
     'foodProtein': 'Proteína',
     'foodEnergy': 'Energía',
     'foodEnergyToday': 'kcal hoy',
     'foodNeedWeight': 'indica tu peso',
     'foodMeals': 'comidas',
-    'foodWater': 'agua',
-    'foodRecord': 'Registrar comida',
     'foodTalk': 'Hablar',
     'foodPhoto': 'Foto',
     'foodSearch': 'Buscar',
     'mealsToday': 'Comidas de hoy',
     'mealsOf': 'de',
-    'mealsEmpty': 'Cada comida que registres aparece aquí con hora y kcal.',
-    'mealsNext': 'Próxima hacia las',
-    'mealsNow': 'Hora de la próxima comida',
-    'mealsEvery': 'cada 3–4 h a lo largo del día',
     'meal_breakfast': 'Desayuno',
     'meal_morningSnack': 'Media mañana',
     'meal_lunch': 'Almuerzo',
@@ -1892,8 +1859,6 @@ const _labels = <String, Map<String, String>>{
     'weighRecord': 'Registrar peso',
     'weighDue': 'Hora de pesarte',
     'bodyInWeek': 'en la semana',
-    'bodyInWeeks': 'en {n} semanas',
-    'bodyWeekAverage': 'Media de esta semana',
     'bmiNeedHeight':
         'Indica tu altura en las primeras preguntas para ver el IMC.',
     'bmiNeedWaist': 'El IMC aparece cuando midas la cintura.',
@@ -1901,10 +1866,6 @@ const _labels = <String, Map<String, String>>{
     'bmiNeedHeightShort': 'Indica la altura para ver el IMC',
     'weighReminder': 'Recordatorio semanal',
     'weighReminderHint': 'Avisa aquí tras 7 días sin pesarte',
-    'bodyWeeks': 'Semanas',
-    'bodyWeekOf': 'Semana del {d}',
-    'bodyCount': '{n} registros',
-    'bodyCountOne': '1 registro',
     'bodySourceNote':
         'El peso queda solo en este dispositivo. El último peso también actualiza la meta de proteína de Alimentación.',
     'bmi_under': 'Bajo peso',
@@ -1912,12 +1873,14 @@ const _labels = <String, Map<String, String>>{
     'bmi_over': 'Sobrepeso',
     'bmi_obese': 'Obesidad',
     'bmiNoteShort': 'Un cribado, no un diagnóstico.',
+    'bmiUnder19':
+        "Para menores de 19 años, las franjas del IMC son otras y dependen de la edad. Como la app solo sabe el año en que naciste, la tuya aparece en el año en que cumples 20.",
     'guest_today_tag': "Hoy",
     'guest_today_title': "Todo tu día en una pantalla.",
     'guest_today_body':
         "Comida, agua y entrenamiento en un solo anillo. Ves al momento lo que falta.",
     'guest_today_r1': "Desayuno registrado",
-    'guest_today_r2': "1,2 de 2,1 L de agua",
+    'guest_today_r2': "1,2 de 2,0 L de agua",
     'guest_today_r3': "Entrenamiento de 25 min hecho",
     'guest_food_tag': "Alimentación",
     'guest_food_title': "Comida de verdad, de Brasil.",
@@ -1930,10 +1893,10 @@ const _labels = <String, Map<String, String>>{
     'guest_training_tag': "Entrenamiento",
     'guest_training_title': "Entrenamiento de quien sabe.",
     'guest_training_body':
-        "Nada generado por IA. Cada sesión muestra quién la creó y para qué sirve.",
+        "Ejercicios de fuentes profesionales, siempre citadas. Cada sesión muestra de dónde viene y para qué sirve.",
     'guest_training_place': "En casa · principiante",
     'guest_training_card': "Sesión de ejemplo",
-    'guest_training_source': "Autor y fuente de cada sesión en la app",
+    'guest_training_source': "La fuente de cada sesión en la app",
     'guest_training_r1': "En casa",
     'guest_training_r2': "Al aire libre",
     'guest_training_r3': "En el gimnasio",
@@ -1979,7 +1942,7 @@ const _labels = <String, Map<String, String>>{
     'bmiAboutWaist':
         'Solo con el peso no distingue grasa de músculo. Con la cintura muestra mejor dónde está la grasa; por eso aparece después de medir la cintura.',
     'bmiAboutNotFor':
-        'No vale para menores de 18, embarazo ni cuerpos muy musculosos.',
+        "No vale para menores de 19 años, embarazadas ni personas con mucha masa muscular.",
     'bmiAboutSource':
         'Rangos de la OMS para adultos, ajustados por el origen cuando lo indicas. Comisión de The Lancet sobre obesidad clínica (2025).',
     'weighQuestion': '¿Cuánto pesas?',
@@ -2001,7 +1964,6 @@ const _labels = <String, Map<String, String>>{
     'monthPrevious': 'Mes anterior',
     'monthNext': 'Mes siguiente',
     'historyTitle': 'Historial',
-    'historyOpen': 'Historial',
     'historyTab_weight': 'Peso',
     'historyTab_water': 'Agua',
     'historyTab_energy': 'Energía',
@@ -2011,6 +1973,10 @@ const _labels = <String, Map<String, String>>{
     'historyOf': 'de {n}',
     'historyEmpty': 'Nada registrado este mes.',
     'historyDayEmpty': 'Nada registrado este día.',
+    'chartDay': "Día {n}: {v}",
+    'chartPickDay': "Elige un día",
+    'calendarTrained': "entrenó",
+    'calendarGoals': "de las metas del día",
     'historyWaterAverage': 'Media por día',
     'historyGoalDays': 'Días en la meta',
     'historyWaterLegend':
@@ -2062,9 +2028,7 @@ const _labels = <String, Map<String, String>>{
         'En el plato, − y + cambian media medida casera de la fuente del alimento, o 10 g/ml si no tiene. El nombre de la comida viene de la hora (desayuno hasta las 10:00, almuerzo de 12:00 a 15:00, cena de 18:00 a 22:00).',
     'foodGoalSwipe': 'Desliza para comparar. Puedes cambiarlo después.',
     'foodCancel': 'Cancelar',
-    'foodDayPreview': 'Cómo queda tu día',
     'foodMealsTitle': 'Comidas',
-    'foodPerDay': 'al día',
     'foodWaterTitle': 'Agua',
     'foodChoose': 'Elegir',
     'foodGlass': '+ Vaso',
@@ -2107,7 +2071,7 @@ const _labels = <String, Map<String, String>>{
         'Proteína de "Comer mejor" (1,2 g/kg/día, guías de EE. UU. 2025–2030)',
     'source_timing': 'Número de comidas y 3–4 h entre ellas',
     'source_water':
-        'Agua: 2,0 L/día mujeres y 2,5 L/día hombres en total; cerca del 20% viene de la comida, así que 1,6 L y 2,0 L para beber (1,8 L intermedio para otro género)',
+        "Agua: 2,0 L/día mujeres y 2,5 L/día hombres en total; cerca del 20% viene de la comida, así que 1,6 L y 2,0 L para beber (1,8 L intermedio para quien no sabe qué tabla usar). Vale para clima y actividad moderados",
     'sourcesFoodRules': 'Reglas propias de la app (no vienen de una fuente)',
     'sourcesRuleMeal':
         'La comida registrada con hasta 1 hora de diferencia cuenta como una comida.',
@@ -2118,7 +2082,7 @@ const _labels = <String, Map<String, String>>{
     'sourcesRuleDrops':
         'El vaso cuenta como 200 ml y la botella como 500 ml hasta que indiques cuánto cabe en la tuya.',
     'sourcesRuleEnergy':
-        'Aún no hay meta de energía (kcal): necesita edad y nivel de actividad, que la app no pregunta.',
+        "La energía del día solo aparece después de que indicas edad, altura, peso y nivel de actividad. Estima lo que mantiene el peso; no es una dieta.",
     'evolutionStreak': 'racha',
     'evolutionDays': '{n} días',
     'evolutionDaysOne': '1 día',
@@ -2126,10 +2090,8 @@ const _labels = <String, Map<String, String>>{
     'evolutionSets': 'series',
     'evolutionEnergy': 'kcal del día',
     'evolutionWater': 'agua del día',
-    'firstQuestion': '¿Empezamos tu primer entreno?',
     'start': 'Empezar',
     'answerFirst': 'Responder 2 preguntas',
-    'foodEmpty': 'Ninguna comida registrada hoy.',
     'photoTitle': 'Foto de perfil',
     'photoHint': 'Usa la foto de Google o elige otra',
     'photoGallery': 'Elegir de la galería',

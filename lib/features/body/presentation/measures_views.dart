@@ -12,6 +12,7 @@ import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/main_action.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 
 String _hex(Color c) =>
     '#${(c.toARGB32() & 0xffffff).toRadixString(16).padLeft(6, '0')}';
@@ -209,7 +210,7 @@ class BodySilhouette extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12.5 * k,
                     fontWeight: FontWeight.w800,
-                    color: focused ? const Color(0xffc25a14) : context.tf.ink,
+                    color: focused ? context.tf.warningInk : context.tf.ink,
                   ),
                 ),
               TextSpan(
@@ -217,7 +218,7 @@ class BodySilhouette extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 10 * k,
                   fontWeight: focused ? FontWeight.w800 : FontWeight.w600,
-                  color: focused ? const Color(0xffc25a14) : context.tf.muted,
+                  color: focused ? context.tf.warningInk : context.tf.muted,
                 ),
               ),
             ],
@@ -367,7 +368,7 @@ class _MeasuresCardState extends State<MeasuresCard> {
       onPressed: () => showQuickSettings(
         context,
         title: l('measuresSources'),
-        rows: (_) => Text(l('measuresSource')),
+        rows: (_) => InfoNote(kind: NoteKind.source, body: l('measuresSource')),
       ),
     );
     final gear = IconButton(
@@ -479,10 +480,10 @@ class _MeasuresCardState extends State<MeasuresCard> {
                 ),
                 child: Text(
                   l('measureDue'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xffb4520f),
+                    color: context.tf.warningInk,
                   ),
                 ),
               ),
@@ -512,7 +513,7 @@ class _MeasuresCardState extends State<MeasuresCard> {
           ),
           if (latest[MeasureSite.waist] != null)
             whtr == null
-                ? Text(l('whtrNeedHeight'), style: muted)
+                ? InfoNote(kind: NoteKind.tip, body: l('whtrNeedHeight'))
                 : _WhtrBar(value: whtr),
           // Estimated body fat: only with every site its equation needs.
           if (fat != null)
@@ -539,7 +540,7 @@ class _MeasuresCardState extends State<MeasuresCard> {
                         fontWeight: FontWeight.w800,
                       ),
                     ),
-                    Text(l('fatNote'), style: muted),
+                    InfoNote(kind: NoteKind.warning, body: l('fatNote')),
                   ],
                 ),
               ),
@@ -732,21 +733,25 @@ class _MeasureEditorState extends State<MeasureEditor> {
     );
   }
 
-  Widget _tip(BuildContext context, String Function(String) l) => Text(
-    errors.isNotEmpty
-        ? l('measureInvalid')
-        : focus == null
-        ? l('measuresTapHint')
-        : '${l('site_${focus!.name}')}: ${l('siteHow_${focus!.name}')}',
-    style: TextStyle(
-      fontSize: 12.5,
-      height: 1.4,
-      fontWeight: focus == null && errors.isEmpty
-          ? FontWeight.w400
-          : FontWeight.w700,
-      color: focus == null && errors.isEmpty
-          ? context.tf.muted
-          : const Color(0xffc25a14),
+  Widget _tip(BuildContext context, String Function(String) l) => Semantics(
+    liveRegion: errors.isNotEmpty,
+    child: Text(
+      errors.isNotEmpty
+          // Says which measurements to check, not only that one is wrong.
+          ? '${errors.map((s) => l('site_${s.name}')).join(', ')}: ${l('measureInvalid')}'
+          : focus == null
+          ? l('measuresTapHint')
+          : '${l('site_${focus!.name}')}: ${l('siteHow_${focus!.name}')}',
+      style: TextStyle(
+        fontSize: 12.5,
+        height: 1.4,
+        fontWeight: focus == null && errors.isEmpty
+            ? FontWeight.w400
+            : FontWeight.w700,
+        color: focus == null && errors.isEmpty
+            ? context.tf.muted
+            : context.tf.warningInk,
+      ),
     ),
   );
 
@@ -885,7 +890,7 @@ class _InputTile extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    const orange = Color(0xffc25a14);
+    final orange = context.tf.warningInk;
     return GestureDetector(
       onTap: node.requestFocus,
       child: AnimatedContainer(
@@ -907,41 +912,49 @@ class _InputTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 11.5, color: context.tf.muted),
-            ),
-            TextField(
-              controller: controller,
-              focusNode: node,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
+            ExcludeSemantics(
+              child: Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11.5, color: context.tf.muted),
               ),
-              textInputAction: last1
-                  ? TextInputAction.done
-                  : TextInputAction.next,
-              onSubmitted: (_) => onNext(),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
-                LengthLimitingTextInputFormatter(5),
-              ],
-              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
-              decoration: InputDecoration(
-                isDense: true,
-                filled: false,
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 2),
-                hintText: shellLabel(context, 'measuresAdd'),
-                hintStyle: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: orange,
+            ),
+            Semantics(
+              label: name,
+              child: TextField(
+                controller: controller,
+                focusNode: node,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
                 ),
-                suffixText: controller.text.isEmpty ? null : 'cm',
+                textInputAction: last1
+                    ? TextInputAction.done
+                    : TextInputAction.next,
+                onSubmitted: (_) => onNext(),
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+                  LengthLimitingTextInputFormatter(5),
+                ],
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w800,
+                ),
+                decoration: InputDecoration(
+                  isDense: true,
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 2),
+                  hintText: shellLabel(context, 'measuresAdd'),
+                  hintStyle: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: orange,
+                  ),
+                  suffixText: controller.text.isEmpty ? null : 'cm',
+                ),
               ),
             ),
             if (last != null)
@@ -971,6 +984,7 @@ class _PickBody extends StatelessWidget {
     button: true,
     label: label,
     excludeSemantics: true,
+    onTap: onTap,
     child: Material(
       color: context.tf.soft,
       shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18)),
@@ -1034,8 +1048,13 @@ class _WhtrBar extends StatelessWidget {
     String l(String k) => shellLabel(context, k);
     final band = WaistHeightBand.of(value);
     final at = ((value - lo) / (hi - lo)).clamp(0.0, 1.0);
-    const cuts = [lo, .5, .6, hi];
-    const colors = [Color(0xff9fc9a8), Color(0xffffd7b5), Color(0xfff6b39a)];
+    const cuts = [lo, .4, .5, .6, hi];
+    const colors = [
+      Color(0xffcfe0f3),
+      Color(0xff9fc9a8),
+      Color(0xffffd7b5),
+      Color(0xfff6b39a),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1070,7 +1089,7 @@ class _WhtrBar extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                     child: Row(
                       children: [
-                        for (var i = 0; i < 3; i++)
+                        for (var i = 0; i < colors.length; i++)
                           Expanded(
                             flex: ((cuts[i + 1] - cuts[i]) * 100).round(),
                             child: ColoredBox(color: colors[i]),

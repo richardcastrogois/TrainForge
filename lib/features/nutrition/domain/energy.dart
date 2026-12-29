@@ -104,9 +104,17 @@ DayEnergy? dayEnergy({
   return (_ten(dayKcal * lo), _ten(dayKcal * hi));
 }
 
+/// The youngest person the wheel offers (a Google account's minimum age);
+/// under [adultAge] the app shows no energy number.
+const youngestAge = 13;
+
 /// Age from the birth year (it may be one year more before the birthday).
 int? ageFrom(int? birthYear, DateTime now) =>
     birthYear == null ? null : now.year - birthYear;
+
+/// Whether the adult rules (19 and over) apply. Only the birth year is known,
+/// so it waits for the year in which the birthday no longer matters.
+bool isAdult(int birthYear, DateTime now) => now.year - birthYear > adultAge;
 
 /// The meals of a day plan, in order: 5 meals add a morning snack.
 List<String> mealKinds(int meals) => meals >= 5
@@ -199,15 +207,20 @@ Map<String, int> nudgeShare(Map<String, int> percents, String kind, int sign) {
   return out;
 }
 
-/// kcal for one meal: the PAT range when following the PAT, else one
-/// number (rounded to 10) from the person's own split.
+/// kcal for one meal: with the standard split, the reference range scaled
+/// so the meals add up to the day (4 or 5 full ranges would pass it); else
+/// one number (rounded to 10) from the person's own split.
 (int, int) mealTarget(
   String kind,
   int dayKcal,
   Map<String, double> shares, {
   required bool pat,
 }) {
-  if (pat) return mealRange(kind, dayKcal);
+  if (pat) {
+    final (lo, hi) = mealShare(kind);
+    final scale = (shares[kind] ?? 0) / ((lo + hi) / 2);
+    return (_ten(dayKcal * lo * scale), _ten(dayKcal * hi * scale));
+  }
   final v = _ten(dayKcal * (shares[kind] ?? 0));
   return (v, v);
 }

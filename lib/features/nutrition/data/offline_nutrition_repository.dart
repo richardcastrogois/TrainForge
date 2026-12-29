@@ -24,7 +24,8 @@ class OfflineNutritionRepository extends ChangeNotifier
         MealRepository,
         NutritionPreview,
         DiaryDays,
-        DiaryChanges {
+        DiaryChanges,
+        DiaryHistory {
   final NutritionLocalStore store;
   final LocalFoodRepository catalog;
   final bool autoSync;
@@ -36,6 +37,8 @@ class OfflineNutritionRepository extends ChangeNotifier
   Future<void>? _syncTask;
   bool _syncAgain = false;
   String? syncFailure;
+
+  /// [conflictCount]: records waiting for the person, in conflict or refused.
   int pendingCount = 0, conflictCount = 0;
   OfflineNutritionRepository({
     required this.store,
@@ -94,14 +97,16 @@ class OfflineNutritionRepository extends ChangeNotifier
         pendingCount =
             Sqflite.firstIntValue(
               await db.rawQuery(
-                "SELECT COUNT(*) FROM outbox WHERE state NOT IN ('confirmed','cancelled')",
+                "SELECT (SELECT COUNT(*) FROM outbox WHERE state NOT IN ('confirmed','cancelled','kept'))"
+                "+(SELECT COUNT(*) FROM contribution_media WHERE state='refused')",
               ),
             ) ??
             0;
         conflictCount =
             Sqflite.firstIntValue(
               await db.rawQuery(
-                "SELECT COUNT(*) FROM outbox WHERE state='conflict'",
+                "SELECT (SELECT COUNT(*) FROM outbox WHERE state IN ('conflict','invalid'))"
+                "+(SELECT COUNT(*) FROM contribution_media WHERE state='refused')",
               ),
             ) ??
             0;
@@ -111,6 +116,18 @@ class OfflineNutritionRepository extends ChangeNotifier
       syncBusy = false;
       notifyListeners();
     }
+  }
+
+  @override
+  Future<bool> hasRecords() async {
+    final rows = await (await store.open()).query(
+      'resources',
+      columns: ['id'],
+      where: "entity='entry' AND deleted=0",
+      limit: 1,
+    );
+    store.check();
+    return rows.isNotEmpty;
   }
 
   final _diaryChanged = ValueNotifier(0);
@@ -815,11 +832,34 @@ class OfflineNutritionRepository extends ChangeNotifier
           'server': object(jsonDecode(saved.single['value'] as String)),
       });
     }
+    // Label photos the server refused, named after their food.
+    for (final photo in await db.rawQuery(
+      'SELECT m.id,o.body FROM contribution_media m JOIN outbox o '
+      'ON o.operation_id=m.contribution_id '
+      "WHERE m.state='refused' ORDER BY m.id",
+    )) {
+      result.add({
+        'operation_id': photo['id'],
+        'entity': 'media',
+        'state': 'invalid',
+        'body': object(object(jsonDecode(photo['body'] as String))['food']),
+      });
+    }
     return result;
   }
 
   Future<void> acceptServer(String operationId) async {
     await synchronizer.acceptServer(operationId);
+    await synchronize();
+  }
+
+  Future<void> retryRefused(String operationId) async {
+    await synchronizer.retryRefused(operationId);
+    await synchronize();
+  }
+
+  Future<void> keepOnPhone(String operationId) async {
+    await synchronizer.keepOnPhone(operationId);
     await synchronize();
   }
 

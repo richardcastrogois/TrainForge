@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:trainforge/core/config/app_config.dart';
+import 'package:trainforge/core/log/app_logger.dart';
 import '../domain/auth_user.dart';
 import '../domain/auth_profile.dart';
 import 'auth_api.dart';
@@ -9,7 +10,9 @@ import 'auth_storage.dart';
 import 'profile_photos.dart';
 import '../../nutrition/data/nutrition_local_store.dart';
 
-class AuthRepository implements SessionRepository {
+class AuthRepository implements SessionRepository, LateSessionEnd {
+  @override
+  void Function(String accountId)? onSessionEnded;
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
   final AuthApi _api;
   final AuthStorage _storage;
@@ -100,14 +103,34 @@ class AuthRepository implements SessionRepository {
     }
   }
 
-  Future<bool> isAuthenticated() async => await restoreSession() != null;
+  Future<bool> isAuthenticated() async {
+    try {
+      return await restoreSession() != null;
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 401) return false;
+      rethrow;
+    }
+  }
+
+  /// How long the opening waits for the server before using the profile kept
+  /// on the phone: shorter than the screen's own limit (AuthController).
+  static const patience = Duration(seconds: 6);
 
   @override
   Future<AuthProfile?> restoreSession() async {
     final token = await _storage.getToken();
     if (token == null || token.isEmpty) return null;
+    final answer = _api.getMe();
     try {
-      final profile = AuthProfile.fromJson(await _api.getMe());
+      final profile = AuthProfile.fromJson(
+        await answer.timeout(
+          patience,
+          onTimeout: () => throw DioException.connectionTimeout(
+            timeout: patience,
+            requestOptions: RequestOptions(path: '/api/v1/me'),
+          ),
+        ),
+      );
       if (await _accountErased(profile.id)) {
         await _storage.clearIfAccessToken(token);
         return null;
@@ -117,21 +140,49 @@ class AuthRepository implements SessionRepository {
       return profile;
     } on DioException catch (error) {
       if (error.response?.statusCode == 401) {
+        // The person had a session: the screen says it ended, instead of
+        // looking like the app forgot them.
         await _storage.clearIfAccessToken(token);
-        return null;
+        AppLogger.info('session_ended cause=unauthorized', tag: 'AUTH');
+        rethrow;
       }
       // A cached profile unlocks only account-scoped local data. All HTTP
       // operations still require live authorization and the normal interceptor.
       if (error.response == null || (error.response?.statusCode ?? 0) >= 500) {
-        final cached = await _storage.offlineProfile(token);
+        // The token may have been renewed before the failure.
+        final current = await _storage.getToken() ?? token;
+        final cached = await _storage.offlineProfile(current);
         if (cached != null &&
             !await _accountErased(cached.id) &&
             !await _accountLocked(cached.id)) {
+          if (error.response == null) _watch(answer, token, cached.id);
           return cached;
         }
       }
       rethrow;
     }
+  }
+
+  /// The answer may still arrive after [patience]. If it refuses the session,
+  /// the screen must know; unless the person has signed in again meanwhile.
+  void _watch(Future<Object?> answer, String token, String accountId) {
+    answer
+        .then<void>(
+          (_) {},
+          onError: (Object error) async {
+            if (error is! DioException || error.response?.statusCode != 401) {
+              return;
+            }
+            await _storage.clearIfAccessToken(token);
+            if (await _storage.getToken() != null) return;
+            AppLogger.info(
+              'session_ended cause=late_unauthorized',
+              tag: 'AUTH',
+            );
+            onSessionEnded?.call(accountId);
+          },
+        )
+        .ignore();
   }
 
   Future<Map<String, dynamic>> getMe() => _api.getMe();
@@ -150,6 +201,4 @@ class AuthRepository implements SessionRepository {
       await _googleSignIn.signOut();
     } catch (_) {}
   }
-
-  Future<String?> getSavedToken() => _storage.getToken();
 }

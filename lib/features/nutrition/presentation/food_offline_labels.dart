@@ -9,6 +9,15 @@ String foodOfflineLabel(BuildContext context, String key) {
 
 const _labels = <String, Map<String, String>>{
   'en': {
+    'voiceStart': 'Start speaking',
+    'refused':
+        'The server did not accept this record. It stays saved on this phone.',
+    'photoRefused':
+        'The server did not accept the label photo. The food was sent.',
+    'retrySend': 'Try again',
+    'keepOnPhone': 'Keep only on this phone',
+    'voiceNotice':
+        'Speech recognition is your phone’s (Google or Apple) and may use the internet.',
     'offlineDiary': 'Saved on this device',
     'pending': 'Pending synchronization',
     'confirmed': 'Confirmed by server',
@@ -123,6 +132,15 @@ const _labels = <String, Map<String, String>>{
     'pendingTotals': 'These totals include entries saved only on this device.',
   },
   'pt': {
+    'voiceStart': 'Começar a falar',
+    'refused':
+        'O servidor não aceitou este registro. Ele continua salvo neste celular.',
+    'photoRefused':
+        'O servidor não aceitou a foto do rótulo. O alimento foi enviado.',
+    'retrySend': 'Tentar de novo',
+    'keepOnPhone': 'Deixar só neste celular',
+    'voiceNotice':
+        'O reconhecimento de fala é do seu celular (Google ou Apple) e pode usar a internet.',
     'offlineDiary': 'Salvo neste aparelho',
     'pending': 'Pendente de sincronização',
     'confirmed': 'Confirmado pelo servidor',
@@ -240,6 +258,15 @@ const _labels = <String, Map<String, String>>{
         'Estes totais incluem registros salvos somente neste aparelho.',
   },
   'es': {
+    'voiceStart': 'Empezar a hablar',
+    'refused':
+        'El servidor no aceptó este registro. Sigue guardado en este teléfono.',
+    'photoRefused':
+        'El servidor no aceptó la foto de la etiqueta. El alimento se envió.',
+    'retrySend': 'Intentar de nuevo',
+    'keepOnPhone': 'Dejar solo en este teléfono',
+    'voiceNotice':
+        'El reconocimiento de voz es de tu teléfono (Google o Apple) y puede usar internet.',
     'offlineDiary': 'Guardado en este dispositivo',
     'pending': 'Sincronización pendiente',
     'confirmed': 'Confirmado por el servidor',

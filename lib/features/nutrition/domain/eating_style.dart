@@ -41,6 +41,10 @@ enum FoodTag {
   caffeine,
   coffeeTea,
   gelatin,
+  honey,
+
+  /// Fish without scales (catfish, shark), not kosher.
+  scaleless,
   unknownMix,
 }
 
@@ -113,6 +117,10 @@ Set<FoodTag> tagsFor(String taco) {
     'tucunaré',
   ];
   if (fish.any(starts)) add(FoodTag.fish);
+  if (starts('cação') || starts('pintado') || starts('dourada')) {
+    add(FoodTag.scaleless);
+  }
+  if (starts('mel,')) add(FoodTag.honey);
   if (starts('camarão') ||
       starts('caranguejo') ||
       starts('acarajé') ||
@@ -189,6 +197,8 @@ Set<FoodTag> tagsFor(String taco) {
     'cereais',
     'cereal matinal',
     'mingau',
+    'curau',
+    'pamonha',
     'nhoque',
     'seleta',
     'coxinha',
@@ -244,7 +254,11 @@ Fit fitFor(String style, Set<FoodTag> tags) {
     'no_coffee_tea' => plain(has(FoodTag.coffeeTea)),
     'vegetarian' => either(animal || has(FoodTag.gelatin)),
     'vegan' => either(
-      animal || has(FoodTag.egg) || has(FoodTag.dairy) || has(FoodTag.gelatin),
+      animal ||
+          has(FoodTag.egg) ||
+          has(FoodTag.dairy) ||
+          has(FoodTag.gelatin) ||
+          has(FoodTag.honey),
     ),
     'halal' =>
       has(FoodTag.pork) || has(FoodTag.alcohol) || has(FoodTag.blood)
@@ -256,7 +270,11 @@ Fit fitFor(String style, Set<FoodTag> tags) {
           ? Fit.unknown
           : Fit.ok,
     'kosher' =>
-      has(FoodTag.pork) || has(FoodTag.seafood) || has(FoodTag.blood)
+      has(FoodTag.pork) ||
+              has(FoodTag.seafood) ||
+              has(FoodTag.blood) ||
+              has(FoodTag.scaleless) ||
+              (meat && has(FoodTag.dairy))
           ? Fit.conflict
           : meat || has(FoodTag.fish) || has(FoodTag.gelatin) || mix
           ? Fit.unknown
@@ -281,8 +299,13 @@ bool avoided(Set<String> avoid, String taco) =>
   Set<String> styles,
   String taco, {
   Set<String> avoid = const {},
+  bool known = true,
 }) {
   if (avoided(avoid, taco)) return (Fit.conflict, 'avoid');
+  if (!known) {
+    final style = eatingStyles.where(styles.contains).firstOrNull;
+    return style == null ? null : (Fit.unknown, style);
+  }
   final tags = tagsFor(taco);
   (Fit, String)? worst;
   for (final style in eatingStyles) {
@@ -298,6 +321,10 @@ bool avoided(Set<String> avoid, String taco) =>
 /// (the app does not compute sunrise or sunset).
 const fastKinds = ['ramadan', 'lent', 'own'];
 
+/// Lent has days, not hours (Code of Canon Law, can. 1249–1253): the app
+/// explains them and never counts a daily window.
+bool fastHasHours(String kind) => kind != 'lent';
+
 /// "HH:mm" to minutes since midnight; null when malformed.
 int? minutesOf(String? hhmm) {
   final m = RegExp(r'^(\d{2}):(\d{2})$').firstMatch(hhmm ?? '');
@@ -309,7 +336,8 @@ int? minutesOf(String? hhmm) {
 /// Whether [now] falls inside the fasting window (it may cross midnight).
 bool fastingAt(String? kind, String? from, String? to, DateTime now) {
   final a = minutesOf(from), b = minutesOf(to);
-  if (kind == null || a == null || b == null || a == b) return false;
+  if (kind == null || !fastHasHours(kind)) return false;
+  if (a == null || b == null || a == b) return false;
   final t = now.hour * 60 + now.minute;
   return a < b ? t >= a && t < b : t >= a || t < b;
 }

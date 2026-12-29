@@ -118,7 +118,7 @@ class _BodyReferenceSheetState extends State<_BodyReferenceSheet> {
                           style: TextStyle(
                             color: unknown
                                 ? context.tf.onPrimary
-                                : TrainForgeTheme.highlight,
+                                : context.tf.warningInk,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -165,6 +165,7 @@ class _Choice extends StatelessWidget {
     selected: selected,
     label: '$value, $label',
     excludeSemantics: true,
+    onTap: onTap,
     child: Material(
       color: selected ? context.tf.surface : context.tf.soft,
       shape: RoundedSuperellipseBorder(
@@ -205,10 +206,10 @@ class _Choice extends StatelessWidget {
               ),
               Text(
                 value,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
-                  color: TrainForgeTheme.highlight,
+                  color: context.tf.warningInk,
                 ),
               ),
               Text(
