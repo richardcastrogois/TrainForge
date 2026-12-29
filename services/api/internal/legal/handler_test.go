@@ -91,3 +91,24 @@ func TestRejectsInvalidDecisionsWithoutWriting(t *testing.T) {
 		t.Fatal("invalid decision written")
 	}
 }
+
+func TestQueueOfAnotherAccountIsRefused(t *testing.T) {
+	m := &memory{saved: map[string][]Consent{}}
+	h := handler(m)
+	body := `{"items":[{"document":"health_data","version":"1.0","decision":"granted","appVersion":"0.5.1+31","locale":"pt-BR","clientRecordedAt":"2026-11-19T11:59:00Z"}]}`
+	send := func(owner string) int {
+		r := httptest.NewRequest("POST", "/api/v1/me/legal-consents", strings.NewReader(body))
+		r.Header.Set("Content-Type", "application/json")
+		r.Header.Set("Authorization", "Bearer good")
+		r.Header.Set("X-TrainForge-Account", owner)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w.Code
+	}
+	if code := send("22222222-2222-2222-2222-222222222222"); code != 409 || len(m.saved) != 0 {
+		t.Fatal("a decision of another account was recorded", code)
+	}
+	if code := send("11111111-1111-1111-1111-111111111111"); code != 200 {
+		t.Fatal(code)
+	}
+}

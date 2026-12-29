@@ -60,6 +60,11 @@ func (h *Handler) private(next func(http.ResponseWriter, *http.Request, auth.Pri
 			failure(w, r, err)
 			return
 		}
+		// Optional for older apps: the account this queue belongs to.
+		if expected := r.Header.Values("X-TrainForge-Account"); len(expected) > 1 || len(expected) == 1 && expected[0] != principal.User.ID {
+			httpapi.Failure(w, r, 409, "account_changed")
+			return
+		}
 		if !h.limits.Allow(principal.User.ID+":legal:"+r.Method, 30) {
 			w.Header().Set("Retry-After", "60")
 			httpapi.Failure(w, r, 429, "rate_limited")
@@ -75,7 +80,7 @@ func (h *Handler) private(next func(http.ResponseWriter, *http.Request, auth.Pri
 // @Security BearerAuth
 // @Produce json
 // @Success 200 {object} Current
-// @Failure 401,426,429,503 {object} httpapi.Problem
+// @Failure 401,409,426,429,503 {object} httpapi.Problem
 // @Router /api/v1/me/legal-consents [get]
 func (h *Handler) Get(w http.ResponseWriter, r *http.Request, p auth.Principal) {
 	items, err := h.Repository.Current(r.Context(), p.User.ID)
@@ -94,7 +99,7 @@ func (h *Handler) Get(w http.ResponseWriter, r *http.Request, p auth.Principal) 
 // @Produce json
 // @Param body body RecordRequest true "One to three decisions"
 // @Success 200 {object} Current
-// @Failure 400,401,413,415,426,429,503 {object} httpapi.Problem
+// @Failure 400,401,409,413,415,426,429,503 {object} httpapi.Problem
 // @Router /api/v1/me/legal-consents [post]
 func (h *Handler) Post(w http.ResponseWriter, r *http.Request, p auth.Principal) {
 	media, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))

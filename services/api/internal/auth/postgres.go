@@ -78,8 +78,8 @@ func (p Postgres) Rotate(ctx context.Context, h []byte, c Credentials) (User, er
 	var expiry time.Time
 	var consumed, revoked *time.Time
 	var u User
-	// All mutations lock the family, including logout. Concurrent replay revokes
-	// the winner's new credentials. A lost response requires a new Google login.
+	// All mutations lock the family, including logout. Reuse revokes it, except
+	// for the short retry of a lost response (see retryLost).
 	err = tx.QueryRow(ctx, `SELECT f.id::text,t.expires_at,t.consumed_at,f.revoked_at,u.id::text,coalesce(u.display_name,''),coalesce(u.email,'') FROM trainforge_v1.refresh_tokens t JOIN trainforge_v1.auth_families f ON f.id=t.family_id JOIN trainforge_v1.users u ON u.id=f.user_id WHERE t.token_hash=$1 FOR UPDATE OF f`, h).Scan(&family, &expiry, &consumed, &revoked, &u.ID, &u.Name, &u.Email)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return User{}, ErrInvalid
@@ -94,6 +94,18 @@ func (p Postgres) Rotate(ctx context.Context, h []byte, c Credentials) (User, er
 	if revoked != nil {
 		return User{}, ErrInvalid
 	}
+	if consumed != nil && expiry.After(time.Now()) {
+		retry, err := retryLost(ctx, tx, family, h)
+		if err != nil {
+			return User{}, ErrUnavailable
+		}
+		if retry {
+			if insertCredentials(ctx, tx, family, c, expiry) != nil || tx.Commit(ctx) != nil {
+				return User{}, ErrUnavailable
+			}
+			return u, nil
+		}
+	}
 	if consumed != nil {
 		if _, err = tx.Exec(ctx, `UPDATE trainforge_v1.auth_families SET revoked_at=now() WHERE id=$1`, family); err != nil {
 			return User{}, ErrUnavailable
@@ -101,12 +113,14 @@ func (p Postgres) Rotate(ctx context.Context, h []byte, c Credentials) (User, er
 		if tx.Commit(ctx) != nil {
 			return User{}, ErrUnavailable
 		}
-		return User{}, ErrInvalid
+		return User{}, ErrReused
 	}
 	if !expiry.After(time.Now()) {
 		return User{}, ErrInvalid
 	}
-	if _, err = tx.Exec(ctx, `UPDATE trainforge_v1.refresh_tokens SET consumed_at=now() WHERE token_hash=$1`, h); err != nil {
+	// Always after the family's previous one, even if the clock was set back: the
+	// order decides which token may be repeated (see retryLost).
+	if _, err = tx.Exec(ctx, `UPDATE trainforge_v1.refresh_tokens SET consumed_at=GREATEST(clock_timestamp(),(SELECT max(consumed_at) FROM trainforge_v1.refresh_tokens WHERE family_id=$2)+interval '1 millisecond') WHERE token_hash=$1`, h, family); err != nil {
 		return User{}, ErrUnavailable
 	}
 	if err = insertCredentials(ctx, tx, family, c, expiry); err != nil {
@@ -116,6 +130,32 @@ func (p Postgres) Rotate(ctx context.Context, h []byte, c Credentials) (User, er
 		return User{}, ErrUnavailable
 	}
 	return u, nil
+}
+
+// RetryWindow is how long the last rotation may be repeated. The app keeps the old
+// token until the answer arrives: a dropped connection, or the app closed at that
+// moment, would otherwise end the session of the person themself.
+const RetryWindow = time.Minute
+
+// retryLost accepts the same token again only while it is the family's latest
+// consumed one, inside the window counted from its first use. The pair issued then
+// is replaced: its access stops working, and presenting its refresh later is reuse,
+// so a copied token still ends with the family revoked. Runs under the family lock.
+func retryLost(ctx context.Context, tx pgx.Tx, family string, h []byte) (bool, error) {
+	var ok bool
+	err := tx.QueryRow(ctx, `SELECT t.consumed_at BETWEEN clock_timestamp()-make_interval(secs=>$3) AND clock_timestamp()+make_interval(secs=>$3)
+ AND NOT EXISTS(SELECT 1 FROM trainforge_v1.refresh_tokens o WHERE o.family_id=$1 AND o.token_hash<>t.token_hash AND o.consumed_at>=t.consumed_at)
+ AND EXISTS(SELECT 1 FROM trainforge_v1.refresh_tokens o WHERE o.family_id=$1 AND o.consumed_at IS NULL)
+ FROM trainforge_v1.refresh_tokens t WHERE t.token_hash=$2 AND t.family_id=$1`, family, h, RetryWindow.Seconds()).Scan(&ok)
+	if err != nil || !ok {
+		return false, err
+	}
+	// Dated just before the retried token, which stays the latest of the family.
+	if _, err = tx.Exec(ctx, `UPDATE trainforge_v1.refresh_tokens SET consumed_at=(SELECT consumed_at FROM trainforge_v1.refresh_tokens WHERE token_hash=$2)-interval '1 millisecond' WHERE family_id=$1 AND consumed_at IS NULL`, family, h); err != nil {
+		return false, err
+	}
+	_, err = tx.Exec(ctx, `DELETE FROM trainforge_v1.access_tokens WHERE family_id=$1`, family)
+	return err == nil, err
 }
 func (p Postgres) Revoke(ctx context.Context, h []byte) error {
 	_, err := p.Pool.Exec(ctx, `UPDATE trainforge_v1.auth_families SET revoked_at=coalesce(revoked_at,now()) WHERE id=(SELECT family_id FROM trainforge_v1.refresh_tokens WHERE token_hash=$1)`, h)

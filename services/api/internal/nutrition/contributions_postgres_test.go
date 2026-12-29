@@ -6,6 +6,7 @@ import (
 	"image"
 	"image/png"
 	"testing"
+	"trainforge.local/api/internal/auth"
 	"trainforge.local/api/internal/privacy"
 )
 
@@ -103,5 +104,54 @@ func TestFoodContributionPostgresConsentOwnershipMediaWithdrawalAndErasure(t *te
 		if writer.QueryRow(ctx, "SELECT count(*) FROM trainforge_v1."+table+" WHERE user_id=$1", p.User.ID).Scan(&count) != nil || count != 0 {
 			t.Fatal("contribution survived erasure", table)
 		}
+	}
+}
+
+// One account cannot fill the shared database: limits hold per account and never
+// touch what was already saved or another person's submissions.
+func TestFoodContributionPostgresQuotaPerAccount(t *testing.T) {
+	ctx, writer, runtime := mealPools(t)
+	_, p := mealLogin(t, ctx, runtime, "quota-owner")
+	_, other := mealLogin(t, ctx, runtime, "quota-other")
+	store := NutritionStore{runtime}
+	submit := func(who auth.Principal) (ContributionInput, Contribution, error) {
+		in := contributionFixture()
+		in.OperationID = newID()
+		c, e := store.CreateContribution(ctx, who, in)
+		return in, c, e
+	}
+	first, saved, e := submit(p)
+	if e != nil {
+		t.Fatal(e)
+	}
+	for i := 1; i < 19; i++ {
+		if _, _, e = submit(p); e != nil {
+			t.Fatal("below the limit", i, e)
+		}
+	}
+	results := make(chan error, 2)
+	for i := 0; i < 2; i++ {
+		go func() { _, _, e := submit(p); results <- e }()
+	}
+	a, b := <-results, <-results
+	if (a == nil) == (b == nil) || !(errors.Is(a, ErrEntryConflict) || errors.Is(b, ErrEntryConflict)) {
+		t.Fatal("two at once passed the limit", a, b)
+	}
+	if again, e := store.CreateContribution(ctx, p, first); e != nil || again.ID != saved.ID {
+		t.Fatal("repeating a saved submission must work at the limit", e)
+	}
+	if _, _, e = submit(other); e != nil {
+		t.Fatal("another account was limited", e)
+	}
+	// Photos already kept count whatever the review status.
+	if _, e = writer.Exec(ctx, `INSERT INTO trainforge_v1.food_contribution_media(id,contribution_id,user_id,sha256,media_type,content,width,height)
+SELECT gen_random_uuid(),c.id,c.user_id,sha256(c.id::text::bytea),'image/jpeg',decode(repeat('00',4194304),'hex'),1,1
+FROM (SELECT id,user_id FROM trainforge_v1.food_contributions WHERE user_id=$1 AND id<>$2 ORDER BY id LIMIT 10) c`, p.User.ID, saved.ID); e != nil {
+		t.Fatal(e)
+	}
+	var picture bytes.Buffer
+	_ = png.Encode(&picture, image.NewRGBA(image.Rect(0, 0, 2, 2)))
+	if _, e = store.AttachContributionMedia(ctx, p, saved.ID, picture.Bytes(), "image/png"); !errors.Is(e, ErrEntryConflict) {
+		t.Fatal("photo above the account storage accepted", e)
 	}
 }

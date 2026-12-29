@@ -156,7 +156,8 @@ func validateOwn(in OwnFoodInput) error {
 	seen := map[string]bool{}
 	canonicalSeen := map[string]bool{}
 	for _, n := range in.Nutrients {
-		key := strings.ToLower(n.Name)
+		// Labels declare energy in kcal and kJ: the unit is part of the identity.
+		key := strings.ToLower(n.Name) + "|" + n.Unit
 		if !textValid(n.Name, 1, 100) || seen[key] || (n.Unit != "g" && n.Unit != "mg" && n.Unit != "µg" && n.Unit != "kcal" && n.Unit != "kJ") || (n.Value != nil && !quantity(*n.Value, false)) {
 			return ErrFoodQuery
 		}

@@ -7,6 +7,9 @@ on:
   pull_request:
     paths: ['services/api/**', '.github/workflows/security-go.yml']
   workflow_dispatch:
+  # New advisories appear without any change here: look every Monday.
+  schedule:
+    - cron: '17 9 * * 1'
 
 permissions:
   contents: read

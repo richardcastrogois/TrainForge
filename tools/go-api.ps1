@@ -1,7 +1,7 @@
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$GoArgs)
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
-$taskGo = Join-Path $taskRoot '.tools/go-1.27.4/bin/go.exe'
+$taskGo = Join-Path $taskRoot '.tools/go-1.27.5/bin/go.exe'
 if (-not (Test-Path -LiteralPath $taskGo)) { $taskGo = Join-Path $taskRoot '.tools/go/bin/go.exe' }
 if (-not (Test-Path -LiteralPath $taskGo)) { $taskGo = (Get-Command go -ErrorAction Stop).Source }
 $env:PATH = (Split-Path -Parent $taskGo) + ';' + (Join-Path $taskRoot '.tools/bin') + ';' + $env:PATH

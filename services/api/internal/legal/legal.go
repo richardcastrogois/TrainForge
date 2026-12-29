@@ -73,9 +73,15 @@ func (p Postgres) Record(ctx context.Context, userID string, items []Consent) er
 		return ErrUnavailable
 	}
 	defer tx.Rollback(ctx)
+	// The app repeats a request whose answer was lost: one account at a time,
+	// and the same decision is kept once.
+	if _, err = tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended('legal_consents:'||$1,0))`, userID); err != nil {
+		return ErrUnavailable
+	}
 	for _, c := range items {
 		if _, err = tx.Exec(ctx, `INSERT INTO trainforge_v1.legal_consents(user_id,document,version,document_sha,decision,app_version,locale,client_recorded_at)
-VALUES($1,$2,$3,$4,$5,$6,$7,$8)`, userID, c.Document, c.Version, c.DocumentSHA, c.Decision, c.AppVersion, c.Locale, c.ClientRecordedAt); err != nil {
+SELECT $1::uuid,$2::text,$3::text,$4::text,$5::text,$6::text,$7::text,$8::timestamptz
+WHERE NOT EXISTS(SELECT 1 FROM trainforge_v1.legal_consents WHERE user_id=$1::uuid AND document=$2 AND version=$3 AND decision=$5 AND client_recorded_at=$8)`, userID, c.Document, c.Version, c.DocumentSHA, c.Decision, c.AppVersion, c.Locale, c.ClientRecordedAt); err != nil {
 			return ErrUnavailable
 		}
 	}
@@ -85,13 +91,20 @@ VALUES($1,$2,$3,$4,$5,$6,$7,$8)`, userID, c.Document, c.Version, c.DocumentSHA, 
 	return nil
 }
 
-// Current returns the latest decision per document for the account.
+// Current returns the latest decision per document for the account. A withdrawal
+// counts as soon as it arrives; a permission dated before it, or at the same
+// instant, and delivered later does not. A withdrawal dated ahead by a wrong phone
+// clock therefore holds until that date, at most a day (see Validate): in doubt,
+// the withdrawal stands.
 func (p Postgres) Current(ctx context.Context, userID string) ([]Consent, error) {
 	if p.Pool == nil {
 		return nil, ErrUnavailable
 	}
 	rows, err := p.Pool.Query(ctx, `SELECT DISTINCT ON (document) document,version,document_sha,decision,app_version,locale,client_recorded_at,recorded_at
-FROM trainforge_v1.legal_consents WHERE user_id=$1 ORDER BY document, recorded_at DESC, id DESC`, userID)
+FROM trainforge_v1.legal_consents c WHERE user_id=$1
+AND NOT (decision='granted' AND EXISTS(SELECT 1 FROM trainforge_v1.legal_consents r WHERE r.user_id=c.user_id AND r.document=c.document
+ AND r.decision='revoked' AND r.id<c.id AND r.client_recorded_at>=c.client_recorded_at))
+ORDER BY document, recorded_at DESC, id DESC`, userID)
 	if err != nil {
 		return nil, ErrUnavailable
 	}

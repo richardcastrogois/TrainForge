@@ -77,6 +77,14 @@ func TestNutritionValidationAndCalendar(t *testing.T) {
 	if validateOwn(own) != nil {
 		t.Fatal("explicit zero")
 	}
+	own.Nutrients = []OwnNutrient{{Name: "Energia", Unit: "kcal", Value: ptr("100")}, {Name: "Energia", Unit: "kJ", Value: ptr("418")}}
+	if validateOwn(own) != nil {
+		t.Fatal("a label may declare energy in two units")
+	}
+	own.Nutrients[1].Unit = "kcal"
+	if validateOwn(own) == nil {
+		t.Fatal("the same nutrient twice")
+	}
 }
 func TestNutritionHTTPBoundaries(t *testing.T) {
 	p := auth.Principal{User: auth.User{ID: "11111111-1111-4111-8111-111111111111"}}

@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"os"
-	"regexp"
 	"time"
 	"trainforge.local/api/internal/privacy"
 )
@@ -19,8 +18,7 @@ func run() error {
 	if err != nil {
 		return fmt.Errorf("maintenance configuration unavailable")
 	}
-	db := cfg.ConnConfig.Database
-	if cfg.ConnConfig.Host != "127.0.0.1" || cfg.ConnConfig.Port != 15432 || (db != "trainforge_v1_dev" && !regexp.MustCompile("^trainforge_v1_privacy_test_[a-f0-9]{12}$").MatchString(db)) {
+	if !privacy.MaintenanceTarget(cfg.ConnConfig, os.Getenv) {
 		return fmt.Errorf("maintenance target refused")
 	}
 	cfg.MaxConns = 2

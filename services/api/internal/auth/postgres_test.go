@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"errors"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"os"
 	"strings"
@@ -106,16 +107,27 @@ func TestPostgresIsolatedSessionLifecycle(t *testing.T) {
 			t.Fatal("rotation unavailable")
 		}
 	}
-	if wins != 1 || invalid != 1 {
-		t.Fatal("rotation was not single use")
+	// The app sends one rotation at a time; two at once count as the retry of a
+	// lost response. Exactly one pair works, and the replaced one is reuse.
+	if wins != 2 || invalid != 0 {
+		t.Fatal("retry of the same rotation refused", wins, invalid)
 	}
+	var live, replaced []Credentials
 	for c := range winner {
-		if _, e = repo.Authenticate(ctx, hash(c.Access)); e != ErrInvalid {
-			t.Fatal("replayed family stayed active")
+		if _, e = repo.Authenticate(ctx, hash(c.Access)); e == nil {
+			live = append(live, c)
+		} else {
+			replaced = append(replaced, c)
 		}
-		if _, e = repo.Rotate(ctx, hash(c.Refresh), Credentials{}); e != ErrInvalid {
-			t.Fatal("new refresh survived family revocation")
-		}
+	}
+	if len(live) != 1 || len(replaced) != 1 {
+		t.Fatal("more than one live pair after a retry")
+	}
+	if _, e = repo.Rotate(ctx, hash(replaced[0].Refresh), Credentials{}); !errors.Is(e, ErrReused) {
+		t.Fatal("replaced refresh accepted", e)
+	}
+	if _, e = repo.Authenticate(ctx, hash(live[0].Access)); e != ErrInvalid {
+		t.Fatal("replayed family stayed active")
 	}
 	if _, e = repo.Authenticate(ctx, hash(second.Access)); e != nil {
 		t.Fatal("other device revoked")
@@ -147,6 +159,110 @@ func TestPostgresIsolatedSessionLifecycle(t *testing.T) {
 	if _, e = repo.Rotate(ctx, hash(expiring.Refresh), next); e != ErrInvalid {
 		t.Fatal("expired refresh accepted")
 	}
+	login := func() Credentials {
+		c, _ := credentials()
+		if _, e := repo.Login(ctx, identity, c); e != nil {
+			t.Fatal("login", e)
+		}
+		return c
+	}
+	rotate := func(from Credentials) (Credentials, error) {
+		c, _ := credentials()
+		_, e := repo.Rotate(ctx, hash(from.Refresh), c)
+		return c, e
+	}
+	age := func(c Credentials) {
+		if _, e := pool.Exec(ctx, "UPDATE trainforge_v1.refresh_tokens SET consumed_at=consumed_at-interval '2 minutes' WHERE token_hash=$1", hash(c.Refresh)); e != nil {
+			t.Fatal("age", e)
+		}
+	}
+	t.Run("a lost response can be asked again", func(t *testing.T) {
+		first := login()
+		lost, e := rotate(first)
+		if e != nil {
+			t.Fatal(e)
+		}
+		again, e := rotate(first)
+		if e != nil {
+			t.Fatal("retry refused", e)
+		}
+		if again, e = rotate(first); e != nil {
+			t.Fatal("second lost response refused", e)
+		}
+		if _, e = repo.Authenticate(ctx, hash(lost.Access)); e != ErrInvalid {
+			t.Fatal("the lost pair stayed usable")
+		}
+		if _, e = repo.Authenticate(ctx, hash(again.Access)); e != nil {
+			t.Fatal("the new pair does not work", e)
+		}
+		var a, b time.Time
+		if pool.QueryRow(ctx, "SELECT expires_at FROM trainforge_v1.refresh_tokens WHERE token_hash=$1", hash(first.Refresh)).Scan(&a) != nil ||
+			pool.QueryRow(ctx, "SELECT expires_at FROM trainforge_v1.refresh_tokens WHERE token_hash=$1", hash(again.Refresh)).Scan(&b) != nil || !a.Equal(b) {
+			t.Fatal("a retry extended the session")
+		}
+	})
+	t.Run("reuse outside the window revokes", func(t *testing.T) {
+		first := login()
+		next, _ := rotate(first)
+		age(first)
+		if _, e := rotate(first); !errors.Is(e, ErrReused) {
+			t.Fatal("old token accepted", e)
+		}
+		if _, e := repo.Authenticate(ctx, hash(next.Access)); e != ErrInvalid {
+			t.Fatal("family survived reuse")
+		}
+	})
+	t.Run("only the latest token may be retried", func(t *testing.T) {
+		first := login()
+		second, _ := rotate(first)
+		third, e := rotate(second)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if _, e = rotate(first); !errors.Is(e, ErrReused) {
+			t.Fatal("an older token was accepted inside the window", e)
+		}
+		if _, e = repo.Authenticate(ctx, hash(third.Access)); e != ErrInvalid {
+			t.Fatal("family survived reuse of an older token")
+		}
+	})
+	t.Run("a clock set back does not change the order", func(t *testing.T) {
+		first := login()
+		second, _ := rotate(first)
+		// The first use was dated by a clock that has since gone back.
+		if _, e := pool.Exec(ctx, "UPDATE trainforge_v1.refresh_tokens SET consumed_at=clock_timestamp()+interval '30 seconds' WHERE token_hash=$1", hash(first.Refresh)); e != nil {
+			t.Fatal(e)
+		}
+		if _, e := rotate(second); e != nil {
+			t.Fatal(e)
+		}
+		if _, e := rotate(second); e != nil {
+			t.Fatal("retry of the latest token refused", e)
+		}
+		if _, e := rotate(first); !errors.Is(e, ErrReused) {
+			t.Fatal("an older token was accepted", e)
+		}
+	})
+	t.Run("a date far ahead does not keep the window open", func(t *testing.T) {
+		first := login()
+		_, _ = rotate(first)
+		if _, e := pool.Exec(ctx, "UPDATE trainforge_v1.refresh_tokens SET consumed_at=clock_timestamp()+interval '1 hour' WHERE token_hash=$1", hash(first.Refresh)); e != nil {
+			t.Fatal(e)
+		}
+		if _, e := rotate(first); !errors.Is(e, ErrReused) {
+			t.Fatal("window open for an hour", e)
+		}
+	})
+	t.Run("a session ended by the person never comes back", func(t *testing.T) {
+		first := login()
+		next, _ := rotate(first)
+		if e := repo.Revoke(ctx, hash(next.Refresh)); e != nil {
+			t.Fatal(e)
+		}
+		if _, e := rotate(first); !errors.Is(e, ErrInvalid) {
+			t.Fatal("logout undone by a retry", e)
+		}
+	})
 	// No raw token columns, and digests have the expected length.
 	var count int
 	err = pool.QueryRow(ctx, "SELECT count(*) FROM trainforge_v1.access_tokens WHERE octet_length(token_hash)<>32").Scan(&count)

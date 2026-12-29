@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"log/slog"
 	"mime"
 	"net/http"
 	"strings"
@@ -84,6 +85,10 @@ func decode(w http.ResponseWriter, r *http.Request, target any) bool {
 	return true
 }
 func authFailure(w http.ResponseWriter, r *http.Request, err error) {
+	if errors.Is(err, ErrReused) {
+		// The classic sign of a copied token. Fixed code, no token or account.
+		slog.Warn("refresh_reuse_detected")
+	}
 	if errors.Is(err, ErrInvalid) {
 		w.Header().Set("WWW-Authenticate", "Bearer")
 		httpapi.Failure(w, r, 401, "invalid_credential")

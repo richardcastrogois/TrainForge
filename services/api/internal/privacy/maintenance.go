@@ -2,8 +2,12 @@ package privacy
 
 import (
 	"context"
-	"github.com/jackc/pgx/v5/pgxpool"
+	"os"
 	"regexp"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+	"trainforge.local/api/internal/platform/postgres"
 )
 
 type MaintenanceResult struct {
@@ -14,11 +18,20 @@ type MaintenanceResult struct {
 	ClosedFamilies     int  `json:"closedFamilies"`
 }
 
+// MaintenanceTarget accepts the owned local cluster and disposable fixtures, or the
+// hosted database when the operator opts in (postgres.HostedTarget, as the importers).
+func MaintenanceTarget(cfg *pgx.ConnConfig, getenv func(string) string) bool {
+	if postgres.HostedTarget(cfg, getenv) {
+		return true
+	}
+	return cfg.Host == "127.0.0.1" && cfg.Port == 15432 && (cfg.Database == "trainforge_v1_dev" || disposable.MatchString(cfg.Database))
+}
+
+var disposable = regexp.MustCompile("^trainforge_v1_privacy_test_[a-f0-9]{12}$")
+
 func Maintain(ctx context.Context, pool *pgxpool.Pool, apply bool) (MaintenanceResult, error) {
 	result := MaintenanceResult{Applied: apply}
-	cfg := pool.Config().ConnConfig
-	db := cfg.Database
-	if cfg.Host != "127.0.0.1" || cfg.Port != 15432 || (db != "trainforge_v1_dev" && !regexp.MustCompile("^trainforge_v1_privacy_test_[a-f0-9]{12}$").MatchString(db)) {
+	if !MaintenanceTarget(pool.Config().ConnConfig, os.Getenv) {
 		return result, ErrQuery
 	}
 	tx, err := pool.Begin(ctx)

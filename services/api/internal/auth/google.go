@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -14,6 +15,9 @@ import (
 )
 
 var ErrInvalid = errors.New("invalid credential")
+
+// ErrReused is a consumed refresh token presented again: the family was revoked.
+var ErrReused = fmt.Errorf("%w: refresh reused", ErrInvalid)
 var ErrUnavailable = errors.New("authentication unavailable")
 
 type Identity struct{ Issuer, Subject, Name, Email string }
