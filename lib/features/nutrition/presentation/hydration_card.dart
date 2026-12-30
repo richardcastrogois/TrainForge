@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
+import 'package:trainforge/features/nutrition/domain/day_meals.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
+export 'package:trainforge/features/nutrition/domain/day_meals.dart'
+    show waterFoodId;
 
-/// "Água" from the bundled catalog (same food the photo and voice use).
-/// The diary keeps grams, its source basis; on screen 1 g of water ≈ 1 ml.
-const waterFoodId =
-    'food:4ecb104ae98ff16f4204ed8d0c6cfbaa86b7ec9e87a8003d99760fd8dd319bbb';
 const waterFoodVersion =
     '52d114284f9d721495a8668b72f768e0163f6989bd65ffbe9616f4089fb4e72f';
 

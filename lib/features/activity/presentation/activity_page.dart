@@ -270,10 +270,14 @@ class _ActivityPageState extends State<ActivityPage>
               ],
             ),
           ),
-        heading(context.l10n.activityRecent),
-        if (value.sessions.isEmpty)
+        // With a header (Evolução) the finished ones are listed there: here
+        // only what can still be continued.
+        if (widget.header == null) heading(context.l10n.activityRecent),
+        if (widget.header == null && value.sessions.isEmpty)
           FigmaSection(child: Text(context.l10n.activityEmptyHistory)),
-        for (final session in value.sessions)
+        for (final session in value.sessions.where(
+          (s) => widget.header == null || s.snapshot.isOpen,
+        ))
           FigmaSection(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

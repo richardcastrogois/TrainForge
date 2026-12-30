@@ -10,6 +10,7 @@
 library;
 
 import 'package:trainforge/features/activity/domain/activity_repository.dart';
+import 'package:trainforge/features/training_library/data/workout_log.dart';
 import 'package:trainforge/features/activity/domain/activity_session.dart';
 import 'package:trainforge/features/body/domain/body.dart';
 
@@ -98,11 +99,13 @@ class MonthStats {
 }
 
 /// Days of the month with a workout done (completed or partly done) and
-/// the active minutes of the sessions that were not cancelled.
+/// the active minutes of the sessions that were not cancelled. The workouts
+/// the person recorded on this phone count the same way.
 ({Set<int> days, int minutes}) workoutMonth(
   Iterable<ActivityDetail> sessions,
-  Month month,
-) {
+  Month month, [
+  Iterable<WorkoutRecord> records = const [],
+]) {
   final days = <int>{};
   var minutes = 0;
   for (final session in sessions) {
@@ -116,6 +119,11 @@ class MonthStats {
     if (s.state != ActivityState.cancelled) {
       minutes += (s.activeMilliseconds / 60000).round();
     }
+  }
+  for (final record in records) {
+    if (!month.contains(record.at)) continue;
+    days.add(record.at.day);
+    minutes += record.minutes ?? 0;
   }
   return (days: days, minutes: minutes);
 }

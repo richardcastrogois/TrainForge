@@ -5,10 +5,8 @@ import 'package:trainforge/features/body/domain/body.dart';
 import 'package:trainforge/features/body/domain/measures.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/features/body/presentation/measures_views.dart';
-import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
 import 'package:trainforge/features/nutrition/domain/food_goals.dart';
-import 'package:trainforge/features/nutrition/presentation/meal_plan_page.dart';
 import 'package:trainforge/features/nutrition/presentation/meals_today_page.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/l10n/generated/app_localizations.dart';
@@ -17,17 +15,6 @@ import 'package:trainforge/shared/widgets/figma_components.dart';
 class _Health extends LegalController {
   @override
   bool? healthGranted(String accountId) => true;
-}
-
-class _NoFoods implements FoodRepository {
-  @override
-  Future<FoodPageData> list({
-    String q = '',
-    String sourceId = '',
-    String? cursor,
-  }) async => FoodPageData.fromJson({'items': []});
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// Small, common and large phones (logical pixels) with normal, large and
@@ -129,11 +116,11 @@ void main() {
       ),
       const OnboardingProfile(),
     ),
-    'meal plan': (
-      MealPlanPage(
-        kind: 'lunch',
-        record: (_, _) async {},
-        repository: _NoFoods(),
+    'meal choice': (
+      MealChoicePage(
+        goal: FoodGoal.gainMuscle,
+        diary: null,
+        now: () => DateTime(2026, 11, 30, 12),
       ),
       const OnboardingProfile(),
     ),

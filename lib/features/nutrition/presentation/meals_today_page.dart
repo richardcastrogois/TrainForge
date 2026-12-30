@@ -1,4 +1,5 @@
 import 'package:trainforge/features/nutrition/domain/energy.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 import 'package:trainforge/shared/widgets/quick_settings.dart';
 import 'package:trainforge/features/nutrition/presentation/energy_views.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
@@ -12,10 +13,9 @@ import 'package:trainforge/features/nutrition/domain/day_meals.dart';
 import 'package:trainforge/features/nutrition/domain/food_goals.dart';
 import 'package:trainforge/features/nutrition/domain/meals.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
-import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/nutrition/presentation/eating_style_cards.dart';
-import 'package:trainforge/features/nutrition/presentation/hydration_card.dart';
-import 'package:trainforge/features/nutrition/presentation/meal_plan_page.dart';
+import 'package:trainforge/features/nutrition/presentation/meal_draft_page.dart'
+    show OpenPlate;
 import 'package:trainforge/features/nutrition/presentation/nutrition_forms.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
@@ -49,12 +49,7 @@ class MealsTodayPage extends StatefulWidget {
   final FoodGoal goal;
   final NutritionRepository? diary;
   final DateTime Function() now;
-  final Future<void> Function({
-    String? title,
-    List<FoodReference> foods,
-    Map<String, String> quantities,
-  })?
-  openPlate;
+  final OpenPlate? openPlate;
   final VoidCallback openDiary;
   const MealsTodayPage({
     super.key,
@@ -69,16 +64,199 @@ class MealsTodayPage extends StatefulWidget {
   State<MealsTodayPage> createState() => _MealsTodayPageState();
 }
 
-class _Saved {
+/// A meal already saved today.
+class SavedMeal {
   final String title;
   final DateTime at;
   final double? kcal;
-  const _Saved(this.title, this.at, this.kcal);
+  const SavedMeal(this.title, this.at, this.kcal);
+}
+
+/// Today's saved meals (oldest first) and how many foods were recorded
+/// outside a meal; null when the diary could not be read (not an empty day).
+Future<(List<SavedMeal>, int)?> readDayMeals(
+  NutritionRepository? diary,
+  DateTime now, {
+  required String locale,
+}) async {
+  if (diary is! MealRepository) return (const <SavedMeal>[], 0);
+  try {
+    final day = await (diary as MealRepository).mealDay(
+      localDay(now),
+      offsetZone(now),
+      locale: locale,
+    );
+    final byId = {for (final e in day.entries) e['id']: e};
+    double? kcal(List<String> ids) {
+      var total = 0.0;
+      for (final id in ids) {
+        final value = byId[id] == null ? null : entryKcal(byId[id]!);
+        if (value == null) return null;
+        total += value;
+      }
+      return total;
+    }
+
+    return (
+      [
+        for (final g in day.meals)
+          SavedMeal(
+            g.meal.title,
+            DateTime.parse(g.meal.occurredAt).toLocal(),
+            kcal(g.entryIds),
+          ),
+      ]..sort((a, b) => a.at.compareTo(b.at)),
+      day.ungroupedEntryIds
+          .where((id) => byId[id]?['foodId'] != waterFoodId)
+          .length,
+    );
+  } catch (_) {
+    return null;
+  }
+}
+
+/// The meals of the plan already saved, by kind (the first of each), and
+/// the others.
+(Map<String, SavedMeal>, List<SavedMeal>) splitByKind(
+  List<SavedMeal> saved,
+  List<String> kinds,
+) {
+  final done = <String, SavedMeal>{}, others = <SavedMeal>[];
+  for (final s in saved) {
+    final kind = mealKindOf(s.title);
+    if (kind != null && kinds.contains(kind) && !done.containsKey(kind)) {
+      done[kind] = s;
+    } else {
+      others.add(s);
+    }
+  }
+  return (done, others);
+}
+
+String _savedLine(BuildContext context, SavedMeal meal) {
+  final time = MaterialLocalizations.of(context).formatTimeOfDay(
+    TimeOfDay.fromDateTime(meal.at),
+    alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+  );
+  return meal.kcal == null ? time : '$time · ${meal.kcal!.round()} kcal';
+}
+
+const _mealIcons = {
+  'breakfast': Icons.free_breakfast_outlined,
+  'morningSnack': Icons.apple,
+  'lunch': Icons.restaurant,
+  'afternoonSnack': Icons.apple,
+  'dinner': Icons.dinner_dining_outlined,
+  'supper': Icons.nightlight_outlined,
+};
+
+/// "O que você vai registrar?": the meal comes first, so that every way of
+/// recording ends on the same plate. The one of this time is marked; any can
+/// be picked, also twice.
+class MealChoicePage extends StatefulWidget {
+  final FoodGoal goal;
+  final NutritionRepository? diary;
+  final DateTime Function() now;
+  const MealChoicePage({
+    super.key,
+    required this.goal,
+    required this.diary,
+    required this.now,
+  });
+
+  /// The kind picked, or `(null)` for another meal; null when closed.
+  static Future<({String? kind})?> pick(
+    BuildContext context, {
+    required FoodGoal goal,
+    required NutritionRepository? diary,
+    required DateTime Function() now,
+  }) => pushWithProfile<({String? kind})>(
+    context,
+    MealChoicePage(goal: goal, diary: diary, now: now),
+  );
+
+  @override
+  State<MealChoicePage> createState() => _MealChoicePageState();
+}
+
+class _MealChoicePageState extends State<MealChoicePage> {
+  Map<String, SavedMeal> done = const {};
+  late final kinds = mealKinds(widget.goal.meals);
+  bool _read = false, unread = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_read) return;
+    _read = true;
+    readDayMeals(
+      widget.diary,
+      widget.now(),
+      locale: foodContentLocale(context),
+    ).then((value) {
+      if (!mounted) return;
+      setState(() {
+        unread = value == null;
+        done = splitByKind(value?.$1 ?? const [], kinds).$1;
+      });
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => shellLabel(context, k);
+    final current = mealSlotAt(widget.now());
+    return FigmaRouteFrame(
+      floating: true,
+      body: ListView(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          FigmaRouteFrame.floatingTop,
+          20,
+          28 + MediaQuery.paddingOf(context).bottom,
+        ),
+        children: [
+          Text(
+            l('chooseMealTitle'),
+            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 14),
+          if (unread) ...[
+            InfoNote(kind: NoteKind.warning, body: l('mealsUnread')),
+            const SizedBox(height: 10),
+          ],
+          for (final kind in kinds) ...[
+            _MealRow(
+              icon: _mealIcons[kind]!,
+              name: l('meal_$kind'),
+              status: done[kind] != null
+                  ? '${_savedLine(context, done[kind]!)} · ${l('mealAddMore')}'
+                  : kind == current
+                  ? l('mealNow')
+                  : '',
+              done: done[kind] != null,
+              marked: kind == current,
+              onTap: () => Navigator.pop(context, (kind: kind)),
+            ),
+            const SizedBox(height: 10),
+          ],
+          _MealRow(
+            icon: Icons.restaurant_menu,
+            name: l('mealOtherTitle'),
+            status: l('mealOtherHint'),
+            done: false,
+            onTap: () => Navigator.pop(context, (kind: null)),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _MealsTodayPageState extends State<MealsTodayPage> {
-  List<_Saved>? saved;
+  List<SavedMeal>? saved;
   int loose = 0;
+  bool unread = false;
 
   @override
   void didChangeDependencies() {
@@ -87,88 +265,33 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
   }
 
   Future<void> load() async {
-    final diary = widget.diary;
-    if (diary is! MealRepository) {
-      setState(() => saved = const []);
-      return;
-    }
-    final now = widget.now();
-    try {
-      final day = await (diary as MealRepository).mealDay(
-        localDay(now),
-        offsetZone(now),
-        locale: foodContentLocale(context),
-      );
-      final byId = {for (final e in day.entries) e['id']: e};
-      double? kcal(List<String> ids) {
-        var total = 0.0;
-        for (final id in ids) {
-          final value = byId[id] == null ? null : entryKcal(byId[id]!);
-          if (value == null) return null;
-          total += value;
-        }
-        return total;
-      }
-
-      final looseFood = day.ungroupedEntryIds
-          .where((id) => byId[id]?['foodId'] != waterFoodId)
-          .length;
-      if (!mounted) return;
-      setState(() {
-        saved = [
-          for (final g in day.meals)
-            _Saved(
-              g.meal.title,
-              DateTime.parse(g.meal.occurredAt).toLocal(),
-              kcal(g.entryIds),
-            ),
-        ]..sort((a, b) => a.at.compareTo(b.at));
-        loose = looseFood;
-      });
-    } catch (_) {
-      if (mounted) setState(() => saved = const []);
-    }
+    final day = await readDayMeals(
+      widget.diary,
+      widget.now(),
+      locale: foodContentLocale(context),
+    );
+    if (!mounted) return;
+    setState(() {
+      unread = day == null;
+      saved = day?.$1 ?? const [];
+      loose = day?.$2 ?? 0;
+    });
   }
 
-  /// The meal's plan (an example from the Guia); "Registrar o que comi"
-  /// opens the plate named after the meal with the plan's foods.
+  /// The plate named after the meal, already with an example from the Guia.
   Future<void> record(String kind) async {
     final open = widget.openPlate;
     if (open == null) {
       widget.openDiary();
       return;
     }
-    final title = shellLabel(context, 'meal_$kind');
-    await Navigator.push<void>(
-      context,
-      MaterialPageRoute(
-        builder: (planContext) => withProfileScopes(
-          context,
-          MealPlanPage(
-            kind: kind,
-            diary: widget.diary,
-            now: widget.now,
-            record: (foods, quantities) async {
-              Navigator.pop(planContext);
-              await open(title: title, foods: foods, quantities: quantities);
-              // The plan closed before the plate: read the day again now.
-              if (mounted) await load();
-            },
-          ),
-        ),
-      ),
+    await open(
+      title: shellLabel(context, 'meal_$kind'),
+      kind: kind,
+      suggest: true,
     );
     if (mounted) await load();
   }
-
-  static const _icons = {
-    'breakfast': Icons.free_breakfast_outlined,
-    'morningSnack': Icons.apple,
-    'lunch': Icons.restaurant,
-    'afternoonSnack': Icons.apple,
-    'dinner': Icons.dinner_dining_outlined,
-    'supper': Icons.nightlight_outlined,
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -176,22 +299,7 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
     final kinds = mealKinds(widget.goal.meals);
     final profile = OnboardingScope.maybeOf(context)?.profile;
     final energy = energyOf(profile, widget.now());
-    final list = saved ?? const <_Saved>[];
-    final done = <String, _Saved>{};
-    final others = <_Saved>[];
-    for (final s in list) {
-      final kind = mealKindOf(s.title);
-      if (kind != null && kinds.contains(kind) && !done.containsKey(kind)) {
-        done[kind] = s;
-      } else {
-        others.add(s);
-      }
-    }
-    String time(DateTime at) =>
-        MaterialLocalizations.of(context).formatTimeOfDay(
-          TimeOfDay.fromDateTime(at),
-          alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-        );
+    final (done, others) = splitByKind(saved ?? const [], kinds);
     return FigmaRouteFrame(
       floating: true,
       body: ListView(
@@ -255,18 +363,27 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
           if (saved == null)
             SkeletonList(label: context.l10n.loadingNutrition, rows: 4)
           else ...[
+            if (unread) ...[
+              InfoNote(kind: NoteKind.warning, body: l('mealsUnread')),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: load,
+                icon: const Icon(Icons.refresh),
+                label: Text(l('planRetry')),
+              ),
+              const SizedBox(height: 8),
+            ],
             for (final kind in kinds) ...[
               SkeletonFadeIn(
                 child: _MealRow(
-                  icon: _icons[kind]!,
+                  icon: _mealIcons[kind]!,
                   name: l('meal_$kind'),
                   status: done[kind] == null
                       ? [
                           l('mealRecord'),
                           ?mealEstimate(context, kind, energy, profile, kinds),
                         ].join(' · ')
-                      : '${time(done[kind]!.at)}'
-                            '${done[kind]!.kcal == null ? '' : ' · ${done[kind]!.kcal!.round()} kcal'}',
+                      : _savedLine(context, done[kind]!),
                   done: done[kind] != null,
                   onTap: done[kind] == null
                       ? () => record(kind)
@@ -289,9 +406,7 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
                 _MealRow(
                   icon: Icons.restaurant_menu,
                   name: s.title.isEmpty ? context.l10n.mealUnnamed : s.title,
-                  status:
-                      '${time(s.at)}'
-                      '${s.kcal == null ? '' : ' · ${s.kcal!.round()} kcal'}',
+                  status: _savedLine(context, s),
                   done: true,
                   onTap: widget.openDiary,
                 ),
@@ -343,19 +458,20 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
 class _MealRow extends StatelessWidget {
   final IconData icon;
   final String name, status;
-  final bool done;
+  final bool done, marked;
   final VoidCallback onTap;
   const _MealRow({
     required this.icon,
     required this.name,
     required this.status,
     required this.done,
+    this.marked = false,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) => Material(
-    color: context.tf.surface,
+    color: marked ? context.tf.accent : context.tf.surface,
     shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18)),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
@@ -391,14 +507,15 @@ class _MealRow extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  Text(
-                    status,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: done ? FontWeight.w400 : FontWeight.w700,
-                      color: done ? context.tf.muted : context.tf.primary,
+                  if (status.isNotEmpty)
+                    Text(
+                      status,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: done ? FontWeight.w400 : FontWeight.w700,
+                        color: done ? context.tf.muted : context.tf.primary,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),

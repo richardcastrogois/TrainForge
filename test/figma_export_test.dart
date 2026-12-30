@@ -27,12 +27,19 @@ import 'package:trainforge/features/nutrition/domain/food_goals.dart';
 import 'package:trainforge/features/nutrition/domain/guia_meals.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:trainforge/features/nutrition/presentation/energy_views.dart';
-import 'package:trainforge/features/nutrition/presentation/meal_plan_page.dart';
+import 'package:trainforge/features/nutrition/presentation/meal_draft_page.dart';
+import 'package:trainforge/features/nutrition/presentation/swap_food_page.dart';
 import 'package:trainforge/features/nutrition/presentation/meals_today_page.dart';
 import 'package:trainforge/features/onboarding/about_you_page.dart';
 import 'package:trainforge/features/onboarding/onboarding_page.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
+import 'package:trainforge/features/privacy/presentation/delete_account_page.dart';
+import 'package:trainforge/features/privacy/presentation/privacy_controller.dart';
+import 'package:trainforge/features/privacy/presentation/privacy_page.dart';
+import 'package:trainforge/features/training_library/data/training_library.dart';
+import 'package:trainforge/features/training_library/data/workout_log.dart';
 import 'package:trainforge/features/training_library/presentation/training_library_page.dart';
+import 'package:trainforge/features/training_library/presentation/training_session_page.dart';
 import 'package:trainforge/l10n/generated/app_localizations.dart';
 import 'package:trainforge/shared/widgets/account_page.dart';
 import 'package:trainforge/shared/widgets/figma_bottom_nav.dart';
@@ -40,6 +47,7 @@ import 'package:trainforge/shared/widgets/product_shell.dart';
 
 import 'auth_controller_test.dart' show SessionFixture;
 import 'catalog_test.dart' show FixtureCatalog;
+import 'privacy_test.dart' show FixturePrivacy;
 import 'support/svg_scene.dart';
 
 /// Writes the current screens as layered SVG for the Figma file, with made-up
@@ -168,24 +176,50 @@ void main() {
       diary.dispose();
     });
 
+    final workouts = WorkoutLog(diary.store);
+    addTearDown(workouts.dispose);
+    await t.runAsync(() async {
+      for (final (n, day, name, minutes) in [
+        (1, 1, 'Treino em casa', 20),
+        (2, 3, 'Caminhada no parque', 30),
+        (3, 5, 'Treino em casa', 18),
+      ]) {
+        await workouts.finish(
+          WorkoutRecord(
+            id: 'w$n',
+            sessionId: 's',
+            name: name,
+            at: at(day, 18),
+            minutes: minutes,
+            effort: WorkoutEffort.good,
+            done: const {},
+            exercises: 6,
+          ),
+        );
+      }
+    });
     final key = GlobalKey();
     Future<void> show(Widget page) async {
       await t.pumpWidget(const SizedBox());
       await t.pumpWidget(
         RepaintBoundary(
           key: key,
-          child: LegalScope(
-            controller: legal,
-            child: OnboardingScope(
-              controller: onboarding,
-              accountId: id,
-              child: MaterialApp(
-                debugShowCheckedModeBanner: false,
-                locale: const Locale('pt', 'BR'),
-                supportedLocales: AppLocalizations.supportedLocales,
-                localizationsDelegates: AppLocalizations.localizationsDelegates,
-                theme: TrainForgeTheme.light,
-                home: page,
+          child: WorkoutScope(
+            log: workouts,
+            child: LegalScope(
+              controller: legal,
+              child: OnboardingScope(
+                controller: onboarding,
+                accountId: id,
+                child: MaterialApp(
+                  debugShowCheckedModeBanner: false,
+                  locale: const Locale('pt', 'BR'),
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
+                  theme: TrainForgeTheme.light,
+                  home: page,
+                ),
               ),
             ),
           ),
@@ -281,14 +315,22 @@ void main() {
     );
     await capture('20 Refeições de hoje');
     await show(
-      MealPlanPage(
+      MealChoicePage(goal: FoodGoal.eatBetter, diary: diary, now: DateTime.now),
+    );
+    await capture('19 O que você vai registrar');
+    await show(
+      MealDraftPage(
+        repository: diary,
+        nutrition: diary,
+        accountId: id,
+        currentAccountId: () => id,
+        sessionChanges: auth,
+        initialTitle: 'Almoço',
         kind: 'lunch',
-        record: (_, _) async {},
-        repository: diary.catalog,
-        diary: diary,
+        suggest: true,
       ),
     );
-    await capture('21 Plano do almoço');
+    await capture('21 O prato');
     await show(
       SwapFoodPage(
         group: GuiaGroup.beans,
@@ -305,8 +347,39 @@ void main() {
     await capture('31 Histórico do peso');
     await show(const TrainingLibraryPage());
     await capture('40 Biblioteca de treinos');
+    final library = (await t.runAsync(
+      () => TrainingLibrary.load(
+        () => rootBundle.loadString(TrainingLibrary.asset),
+      ),
+    ))!;
+    await show(
+      TrainingSessionPage(session: library.forCell('casa-iniciante').first),
+    );
+    await capture('41 Treino');
     await show(AccountPage(controller: auth));
     await capture('50 Conta');
+    final privacy = PrivacyController(
+      FixturePrivacy(),
+      currentAccountId: () => id,
+    );
+    addTearDown(privacy.dispose);
+    await show(
+      PrivacyPage(
+        authenticated: true,
+        controller: privacy,
+        currentAccountId: () => id,
+      ),
+    );
+    await capture('53 Meus dados');
+    await show(
+      DeleteAccountPage(
+        controller: privacy,
+        accountId: id,
+        currentAccountId: () => id,
+        reauthenticate: () async {},
+      ),
+    );
+    await capture('54 Apagar minha conta');
     await show(LegalSettingsPage(controller: legal, accountId: id));
     await capture('51 Termos e consentimento');
     await show(const AboutYouPage());

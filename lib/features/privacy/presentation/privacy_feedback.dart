@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
+import 'package:trainforge/shared/widgets/shell_labels.dart';
 
 /// Translate only sanitized controller messages; keep the effective API policy verbatim.
 String localizedPrivacyFeedback(
@@ -24,5 +25,9 @@ String localizedPrivacyFeedback(
     context.l10n.privacyActionFailed,
   'Muitas solicitações. Aguarde um minuto e tente novamente.' =>
     context.l10n.rateLimited,
+  'A conta mudou. Nada foi apagado.' => shellLabel(
+    context,
+    'privacyAccountChanged',
+  ),
   _ => context.l10n.privacyActionFailed,
 };

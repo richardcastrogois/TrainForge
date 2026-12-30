@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:trainforge/shared/widgets/scoped_route.dart';
 
 import '../data/training_library.dart';
+import 'training_session_page.dart';
 
 String trainingLabel(BuildContext context, String key) {
   final language = Localizations.localeOf(context).languageCode;
@@ -10,6 +11,31 @@ String trainingLabel(BuildContext context, String key) {
 
 const _labels = <String, Map<String, String>>{
   'en': {
+    'did': 'I did this workout',
+    'didSome': 'I did it: {n} of {t}',
+    'mark': 'Mark as done: {e}',
+    'marked': 'done',
+    'about': 'Where this workout comes from',
+    'how': 'How it went?',
+    'when': 'When',
+    'now': 'Now',
+    'earlier': 'Earlier today',
+    'otherDay': 'Another day',
+    'howLong': 'How long',
+    'noMinutes': 'not sure',
+    'less': '5 minutes less',
+    'more': '5 minutes more',
+    'effort': 'Effort (optional)',
+    'light': 'Light',
+    'good': 'Good',
+    'hard': 'Hard',
+    'save': 'Save',
+    'saved': 'Workout saved. It is in Progress.',
+    'saveFailed': 'Could not save on this phone. Try again.',
+    'onlyPhone':
+        'It stays only on this phone. Changing phones, it does not come along.',
+    'undo': 'Undo',
+    'signIn': 'Sign in to keep your workouts.',
     'title': 'Ready workouts',
     'subtitle': 'Sessions from professional sources, by place and level',
     'place': 'Where will you train?',
@@ -31,6 +57,31 @@ const _labels = <String, Map<String, String>>{
     'content': 'Session content in Portuguese, as recorded from the source.',
   },
   'pt': {
+    'did': 'Fiz este treino',
+    'didSome': 'Fiz: {n} de {t}',
+    'mark': 'Marcar como feito: {e}',
+    'marked': 'feito',
+    'about': 'De onde vem este treino',
+    'how': 'Como foi o treino?',
+    'when': 'Quando',
+    'now': 'Agora',
+    'earlier': 'Hoje, mais cedo',
+    'otherDay': 'Outro dia',
+    'howLong': 'Quanto tempo',
+    'noMinutes': 'não sei',
+    'less': '5 minutos a menos',
+    'more': '5 minutos a mais',
+    'effort': 'Esforço (opcional)',
+    'light': 'Leve',
+    'good': 'Bom',
+    'hard': 'Pesado',
+    'save': 'Guardar',
+    'saved': 'Treino guardado. Ele está na Evolução.',
+    'saveFailed': 'Não foi possível guardar neste celular. Tente de novo.',
+    'onlyPhone':
+        'Fica só neste celular. Se trocar de aparelho, ele não vai junto.',
+    'undo': 'Desfazer',
+    'signIn': 'Entre na sua conta para guardar os treinos.',
     'title': 'Treinos prontos',
     'subtitle': 'Sessões de fontes profissionais, por lugar e nível',
     'place': 'Onde você vai treinar?',
@@ -52,6 +103,31 @@ const _labels = <String, Map<String, String>>{
     'content': 'Conteúdo da sessão conforme registrado da fonte.',
   },
   'es': {
+    'did': 'Hice este entrenamiento',
+    'didSome': 'Hice: {n} de {t}',
+    'mark': 'Marcar como hecho: {e}',
+    'marked': 'hecho',
+    'about': 'De dónde viene este entrenamiento',
+    'how': '¿Cómo te fue?',
+    'when': 'Cuándo',
+    'now': 'Ahora',
+    'earlier': 'Hoy, más temprano',
+    'otherDay': 'Otro día',
+    'howLong': 'Cuánto tiempo',
+    'noMinutes': 'no sé',
+    'less': '5 minutos menos',
+    'more': '5 minutos más',
+    'effort': 'Esfuerzo (opcional)',
+    'light': 'Suave',
+    'good': 'Bien',
+    'hard': 'Pesado',
+    'save': 'Guardar',
+    'saved': 'Entrenamiento guardado. Está en Evolución.',
+    'saveFailed': 'No se pudo guardar en este teléfono. Inténtalo de nuevo.',
+    'onlyPhone':
+        'Queda solo en este teléfono. Si cambias de aparato, no va contigo.',
+    'undo': 'Deshacer',
+    'signIn': 'Entra en tu cuenta para guardar los entrenamientos.',
     'title': 'Entrenamientos listos',
     'subtitle': 'Sesiones de fuentes profesionales, por lugar y nivel',
     'place': '¿Dónde vas a entrenar?',
@@ -220,11 +296,9 @@ class _TrainingLibraryViewState extends State<TrainingLibraryView> {
                   ].join(' · '),
                 ),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.push<void>(
+                onTap: () => pushWithProfile<void>(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => TrainingSessionPage(session: s),
-                  ),
+                  TrainingSessionPage(session: s),
                 ),
               ),
             ),
@@ -238,114 +312,5 @@ class _TrainingLibraryViewState extends State<TrainingLibraryView> {
     final parts = c.name.split(' — ');
     final level = parts.length > 1 ? parts.sublist(1).join(' — ') : c.name;
     return level.isEmpty ? c.name : level[0].toUpperCase() + level.substring(1);
-  }
-}
-
-class TrainingSessionPage extends StatelessWidget {
-  final TrainingSession session;
-  const TrainingSessionPage({super.key, required this.session});
-
-  @override
-  Widget build(BuildContext context) {
-    final s = session;
-    final theme = Theme.of(context).textTheme;
-    Widget section(String key, String? text) => text == null || text.isEmpty
-        ? const SizedBox.shrink()
-        : Padding(
-            padding: const EdgeInsets.only(top: 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(trainingLabel(context, key), style: theme.titleSmall),
-                const SizedBox(height: 4),
-                Text(text),
-              ],
-            ),
-          );
-    return Scaffold(
-      appBar: AppBar(title: Text(s.name)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
-        children: [
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              if (s.minutes != null)
-                Chip(
-                  avatar: const Icon(Icons.timer_outlined, size: 18),
-                  label: Text(
-                    '${s.minutes} ${trainingLabel(context, 'minutes')}',
-                  ),
-                ),
-              if (s.noLoad) Chip(label: Text(trainingLabel(context, 'noLoad'))),
-            ],
-          ),
-          Card(
-            margin: const EdgeInsets.only(top: 12),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(Icons.health_and_safety_outlined),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(trainingLabel(context, 'safety'))),
-                ],
-              ),
-            ),
-          ),
-          section('audience', s.audience),
-          section('equipment', s.requiresEquipment ?? s.equipment),
-          section('benefit', s.benefit),
-          Padding(
-            padding: const EdgeInsets.only(top: 14),
-            child: Text(
-              trainingLabel(context, 'exercises'),
-              style: theme.titleSmall,
-            ),
-          ),
-          for (final (i, e) in s.exercises.indexed)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(radius: 14, child: Text('${i + 1}')),
-              title: Text(e.name),
-              subtitle: Text(
-                [
-                  if (e.dose != null) e.dose!,
-                  if (e.benefit != null) e.benefit!,
-                  if (e.source != null) e.source!,
-                ].join('\n'),
-              ),
-              isThreeLine: e.dose != null && e.source != null,
-            ),
-          section('dose', s.dose),
-          section('advice', s.sourceAdvice),
-          section(
-            'source',
-            [
-              s.source.name,
-              if (s.source.responsible != null) s.source.responsible!,
-              if (s.source.locator != null) s.source.locator!,
-              if (s.source.license != null) s.source.license!,
-            ].join('\n'),
-          ),
-          if (s.source.url != null)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                onPressed: () => launchUrl(
-                  Uri.parse(s.source.url!),
-                  mode: LaunchMode.externalApplication,
-                ),
-                icon: const Icon(Icons.open_in_new),
-                label: Text(trainingLabel(context, 'openSource')),
-              ),
-            ),
-          const SizedBox(height: 8),
-          Text(trainingLabel(context, 'content'), style: theme.bodySmall),
-        ],
-      ),
-    );
   }
 }

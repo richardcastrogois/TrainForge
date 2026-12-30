@@ -6,6 +6,7 @@ import 'package:trainforge/features/auth/data/auth_storage.dart';
 import 'package:trainforge/features/privacy/data/privacy_repository.dart';
 import 'package:trainforge/features/privacy/domain/privacy.dart';
 import 'package:trainforge/features/privacy/presentation/privacy_controller.dart';
+import 'package:trainforge/features/privacy/presentation/delete_account_page.dart';
 import 'package:trainforge/features/privacy/presentation/privacy_page.dart';
 
 PrivacyPolicy fixturePolicy() => PrivacyPolicy.fromJson({
@@ -422,53 +423,61 @@ void main() {
       c.dispose();
     },
   );
-  testWidgets(
-    'deletion remains disabled until acknowledgement and exact phrase',
-    (tester) async {
-      final r = FixturePrivacy();
-      final c = PrivacyController(r);
-      await tester.pumpWidget(
-        MaterialApp(home: PrivacyPage(authenticated: true, controller: c)),
-      );
-      await tester.pumpAndSettle();
-      final request = find.widgetWithText(
-        OutlinedButton,
-        'Solicitar confirmação de exclusão',
-      );
-      await tester.scrollUntilVisible(
-        request,
-        250,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-      expect(tester.widget<OutlinedButton>(request).onPressed, isNull);
-      await tester.ensureVisible(find.byType(Checkbox));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byType(Checkbox));
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(request);
-      await tester.pumpAndSettle();
-      await tester.tap(request);
-      await tester.pumpAndSettle();
-      final erase = find.widgetWithText(
-        FilledButton,
-        'Excluir minha conta e seus dados',
-      );
-      await tester.scrollUntilVisible(
-        erase,
-        250,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-      expect(tester.widget<FilledButton>(erase).onPressed, isNull);
-      await tester.enterText(find.byType(TextField), 'EXCLUIR MINHA CONTA');
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(erase);
-      await tester.pumpAndSettle();
-      expect(tester.widget<FilledButton>(erase).onPressed, isNotNull);
-      expect(r.erases, 0);
-      await tester.pumpWidget(const SizedBox());
-      c.dispose();
-    },
-  );
+  testWidgets('deleting asks Google and a last question', (t) async {
+    var account = 'fixture-a', signIns = 0;
+    final r = FixturePrivacy();
+    final c = PrivacyController(r, currentAccountId: () => account);
+    addTearDown(c.dispose);
+    t.view.physicalSize = const Size(420, 2400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: DeleteAccountPage(
+          controller: c,
+          accountId: null,
+          currentAccountId: () => account,
+          reauthenticate: () async => signIns++,
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    final erase = find.byKey(const Key('delete-everything'));
+    expect(t.widget<FilledButton>(erase).onPressed, isNull);
+    await t.tap(find.byIcon(Icons.login));
+    await t.pumpAndSettle();
+    expect(signIns, 1);
+    await t.tap(erase);
+    await t.pumpAndSettle();
+    expect(r.intents, 0, reason: 'nothing before the last answer');
+    await t.tap(find.byType(TextButton).last); // Cancelar
+    await t.pumpAndSettle();
+    expect(r.erases, 0);
+    await t.tap(erase);
+    await t.pumpAndSettle();
+    await t.tap(find.byType(FilledButton).last);
+    await t.pumpAndSettle();
+    expect((r.intents, r.erases), (1, 1));
+    expect(c.erased?.accountId, 'fixture-a');
+  });
+  test('nothing is erased or shown with another account signed in', () async {
+    var account = 'fixture-a';
+    final r = FixturePrivacy();
+    final c = PrivacyController(r, currentAccountId: () => account);
+    addTearDown(c.dispose);
+    // Google came back with another account.
+    await c.confirmAccount(() async => account = 'fixture-b');
+    expect(c.confirmed, isFalse);
+    expect(c.error, contains('A conta mudou'));
+    await c.deleteAccount();
+    expect((r.intents, r.erases), (0, 0));
+    // The account changes while an answer is on its way.
+    account = 'fixture-a';
+    r.pending = Completer();
+    final export = c.loadExport();
+    account = 'fixture-b';
+    r.pending!.complete(fixtureExport());
+    await export;
+    expect(c.exportPage, isNull);
+  });
 }

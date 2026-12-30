@@ -159,12 +159,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connected => 'Account connected';
 
   @override
-  String get accountData => 'Account and personal data';
-
-  @override
-  String get identityHint => 'Google identity, export and deletion';
-
-  @override
   String get equipmentDays => 'Equipment, days and activities';
 
   @override
@@ -178,9 +172,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicesHint => 'When the app uses the camera and the microphone';
-
-  @override
-  String get privacyHint => 'Export, deletion and current policy';
 
   @override
   String get helpEvaluation => 'Help and evaluation terms';
@@ -1194,9 +1185,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finish => 'Finish';
 
   @override
-  String get dataControls => 'Your data and controls';
-
-  @override
   String get retryPolicy => 'Retry loading policy';
 
   @override
@@ -1212,9 +1200,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signInPrivacy =>
       'Sign in with Google to view your account data and request deletion.';
-
-  @override
-  String get viewCopyData => 'View and copy my data';
 
   @override
   String get exportPageNotice =>
@@ -1246,28 +1231,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteMyAccount => 'Delete my TrainForge account';
 
   @override
-  String get deleteAccountNotice =>
-      'This action removes your current data and revokes all sessions. Read the backup limits above. It requires a Google sign-in within the last 15 minutes.';
-
-  @override
   String get confirmGoogleAgain => 'Confirm account again with Google';
-
-  @override
-  String get readDeletionLimits =>
-      'I have read the limits of deletion, historical copies and the Google account.';
-
-  @override
-  String get requestDeletionIntent => 'Request deletion confirmation';
-
-  @override
-  String get temporaryDeletionNotice =>
-      'A temporary confirmation was created for this session. Type the exact phrase below; it expires within 5 minutes.';
-
-  @override
-  String get deleteAccountData => 'Delete my account and its data';
-
-  @override
-  String get cancelDeletion => 'Cancel deletion';
 
   @override
   String get policyOriginalNotice =>
@@ -1686,20 +1650,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mealTitle => 'Meal name (optional)';
-
-  @override
-  String get prepareMealItem => 'Prepare a meal item';
-
-  @override
-  String get addMealItem => 'Add food to the meal';
-
-  @override
-  String get mealDraftNotice =>
-      'Foods stay in this draft until you review and confirm the whole meal. Nothing has been recorded yet.';
-
-  @override
-  String get mealReviewConfirmation =>
-      'I reviewed the foods, amounts and times for this meal.';
 
   @override
   String get confirmMeal => 'Confirm meal';

@@ -50,21 +50,15 @@ class EntryFormPage extends StatefulWidget {
   final FoodReference food;
   final NutritionRepository repository;
   final Json? entry;
-  final bool prepareForMeal;
   final DateTime? initialWhen;
 
-  /// The amount to start with for a new entry (the last one recorded for
-  /// this food), in the food's basis unit; the person can change it.
-  final String? initialQuantity;
   const EntryFormPage({
     super.key,
     required this.food,
     required this.repository,
     this.entry,
-    this.prepareForMeal = false,
     this.initialWhen,
-    this.initialQuantity,
-  }) : assert(!prepareForMeal || entry == null);
+  });
   @override
   State<EntryFormPage> createState() => _EntryFormPageState();
 }
@@ -123,7 +117,7 @@ class _EntryFormPageState extends State<EntryFormPage> {
         ? widget.initialWhen ?? DateTime.now()
         : DateTime.parse(e['occurredAt'] as String).toLocal();
     unit = e?['unit'] as String? ?? widget.food.basisUnit ?? 'g';
-    quantity.text = e?['quantity'] as String? ?? widget.initialQuantity ?? '';
+    quantity.text = e?['quantity'] as String? ?? '';
     preparation.text = e == null
         ? ''
         : object(e['calculation'])['preparation'] as String;
@@ -194,10 +188,6 @@ class _EntryFormPageState extends State<EntryFormPage> {
       };
     }
     FocusManager.instance.primaryFocus?.unfocus();
-    if (widget.prepareForMeal) {
-      guard.currentState!.complete(copyMealJson(pending!));
-      return;
-    }
     setState(() {
       busy = true;
       error = null;
@@ -241,9 +231,7 @@ class _EntryFormPageState extends State<EntryFormPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 FigmaPageHeading(
-                  title: widget.prepareForMeal
-                      ? context.l10n.prepareMealItem
-                      : widget.entry == null
+                  title: widget.entry == null
                       ? context.l10n.portionYours
                       : context.l10n.correctIntake,
                   subtitle: widget.food.localizedName(context),
@@ -490,29 +478,24 @@ class _EntryFormPageState extends State<EntryFormPage> {
                     ],
                   ),
                 ),
-                // On a plate, the time is the plate's.
-                if (!widget.prepareForMeal) ...[
-                  SizedBox(height: 12),
-                  OutlinedButton(
-                    onPressed: locked ? null : pickDate,
-                    child: Text(
-                      '${context.displayDate(when)} · ${context.displayTime(when)} · ${offsetZone(when)}',
-                    ),
+                SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: locked ? null : pickDate,
+                  child: Text(
+                    '${context.displayDate(when)} · ${context.displayTime(when)} · ${offsetZone(when)}',
                   ),
-                  Text(
-                    context.l10n.deviceDateConfirmed,
-                    style: TextStyle(
-                      fontSize: 12,
-                      height: 1.35,
-                      color: context.tf.muted,
-                    ),
+                ),
+                Text(
+                  context.l10n.deviceDateConfirmed,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.35,
+                    color: context.tf.muted,
                   ),
-                ],
+                ),
                 SizedBox(height: 12),
                 Text(
-                  widget.prepareForMeal
-                      ? context.l10n.mealDraftNotice
-                      : context.l10n.intakeConfirmationNotice,
+                  context.l10n.intakeConfirmationNotice,
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.35,
@@ -534,8 +517,6 @@ class _EntryFormPageState extends State<EntryFormPage> {
                         ? context.l10n.confirming
                         : pending != null
                         ? context.l10n.retryConfirmation
-                        : widget.prepareForMeal
-                        ? context.l10n.addMealItem
                         : widget.entry == null
                         ? context.l10n.confirmIntake
                         : context.l10n.confirmCorrection,

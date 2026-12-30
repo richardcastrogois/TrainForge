@@ -1,5 +1,10 @@
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 
+/// "Água" from the bundled catalog (same food the photo and voice use).
+/// The diary keeps grams, its source basis; on screen 1 g of water ≈ 1 ml.
+const waterFoodId =
+    'food:4ecb104ae98ff16f4204ed8d0c6cfbaa86b7ec9e87a8003d99760fd8dd319bbb';
+
 /// Food (not water) recorded within an hour of the previous entry belongs
 /// to the same meal.
 const mealGap = Duration(minutes: 60);

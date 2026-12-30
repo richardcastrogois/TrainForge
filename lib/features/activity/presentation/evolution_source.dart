@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show DateFormat;
+import 'package:trainforge/core/theme/trainforge_theme.dart';
+import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/features/history/presentation/history_page.dart';
+import 'package:trainforge/features/training_library/data/workout_log.dart';
+import 'package:trainforge/features/training_library/presentation/training_library_page.dart'
+    show trainingLabel;
+import 'package:trainforge/shared/widgets/shell_labels.dart';
 import 'package:trainforge/features/activity/domain/activity_repository.dart';
 import 'package:trainforge/features/activity/domain/activity_session.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
@@ -109,23 +116,17 @@ EvolutionData buildEvolution({
   required DateTime now,
   Map<int, DiaryDay>? diary,
   int? kcal,
+  Iterable<WorkoutRecord> workouts = const [],
 }) {
-  bool sameMonth(DateTime d) => d.year == now.year && d.month == now.month;
-  final trained = <int>{};
-  var minutes = 0, sets = 0;
+  var sets = 0;
   for (final session in sessions) {
-    final s = session.snapshot;
-    final start = s.startedAt.toLocal();
-    if (!sameMonth(start) || start.day > now.day) continue;
-    if (s.state == ActivityState.completed ||
-        s.state == ActivityState.partial) {
-      trained.add(start.day);
-    }
-    if (s.state != ActivityState.cancelled) {
-      minutes += (s.activeMilliseconds / 60000).round();
+    final s = session.snapshot, start = s.startedAt.toLocal();
+    if (Month.of(now).contains(start) && s.state != ActivityState.cancelled) {
       sets += s.sets.length;
     }
   }
+  final month = workoutMonth(sessions, Month.of(now), workouts);
+  final trained = month.days, minutes = month.minutes;
   final scores = <int, double>{};
   for (var n = 1; n <= now.day; n++) {
     final day = diary?[n];
@@ -217,21 +218,143 @@ class _EvolutionBoardState extends State<EvolutionBoard> {
   }
 
   @override
-  Widget build(BuildContext context) => EvolutionPreview(
-    now: widget.now,
-    body: widget.body,
-    onHistory: (tab) => openHistory(
+  Widget build(BuildContext context) {
+    final workouts =
+        WorkoutScope.maybeOf(context)?.records ?? const <WorkoutRecord>[];
+    void history(HistoryTab tab) => openHistory(
       context,
       tab: tab,
       nutrition: widget.nutrition,
       sessions: widget.sessions,
       openDay: widget.openDay,
-    ),
-    data: buildEvolution(
-      sessions: widget.sessions,
-      now: widget.now(),
-      diary: diary,
-      kcal: kcal,
-    ),
+    );
+    final preview = EvolutionPreview(
+      now: widget.now,
+      body: widget.body,
+      onHistory: history,
+      data: buildEvolution(
+        sessions: widget.sessions,
+        now: widget.now(),
+        diary: diary,
+        kcal: kcal,
+        workouts: workouts,
+      ),
+    );
+    final recent = recentWorkouts(widget.sessions, workouts);
+    if (recent.isEmpty) return preview;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [
+        preview,
+        _Recent(recent, onAll: () => history(HistoryTab.workouts)),
+      ],
+    );
+  }
+}
+
+/// One workout done, whatever its origin.
+typedef DoneWorkout = ({
+  DateTime at,
+  String name,
+  int? minutes,
+  WorkoutEffort? effort,
+  WorkoutRecord? record,
+});
+
+/// Workouts done, newest first: the ones recorded on this phone and the
+/// finished sessions of the account.
+List<DoneWorkout> doneWorkouts(
+  Iterable<ActivityDetail> sessions,
+  Iterable<WorkoutRecord> records,
+) => [
+  for (final r in records)
+    (at: r.at, name: r.name, minutes: r.minutes, effort: r.effort, record: r),
+  for (final s in sessions)
+    if (s.snapshot.state == ActivityState.completed ||
+        s.snapshot.state == ActivityState.partial)
+      (
+        at: s.snapshot.startedAt.toLocal(),
+        name: s.title,
+        minutes: (s.snapshot.activeMilliseconds / 60000).round(),
+        effort: null,
+        record: null,
+      ),
+]..sort((a, b) => b.at.compareTo(a.at));
+
+/// The three most recent (the rest is in the history).
+List<DoneWorkout> recentWorkouts(
+  Iterable<ActivityDetail> sessions,
+  Iterable<WorkoutRecord> records,
+) => doneWorkouts(sessions, records).take(3).toList();
+
+class _Recent extends StatelessWidget {
+  final List<DoneWorkout> items;
+  final VoidCallback onAll;
+  const _Recent(this.items, {required this.onAll});
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 8,
+    children: [
+      Text(
+        shellLabel(context, 'workoutsRecent'),
+        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+      ),
+      for (final item in items) DoneWorkoutRow(item),
+      OutlinedButton.icon(
+        onPressed: onAll,
+        icon: const Icon(Icons.calendar_month_outlined),
+        label: Text(shellLabel(context, 'workoutsAll')),
+      ),
+    ],
   );
+}
+
+/// Name, day, minutes and effort of a workout done.
+class DoneWorkoutRow extends StatelessWidget {
+  final DoneWorkout item;
+  final VoidCallback? onDelete;
+  const DoneWorkoutRow(this.item, {super.key, this.onDelete});
+
+  @override
+  Widget build(BuildContext context) {
+    final day = DateFormat.MMMEd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(item.at);
+    final record = item.record;
+    return Material(
+      color: context.tf.surface,
+      shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18)),
+      child: ListTile(
+        contentPadding: const EdgeInsets.fromLTRB(14, 2, 6, 2),
+        leading: CircleAvatar(
+          backgroundColor: context.tf.soft,
+          child: Icon(Icons.fitness_center, color: context.tf.primary),
+        ),
+        title: Text(
+          item.name,
+          style: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+        subtitle: Text(
+          [
+            day,
+            if (item.minutes != null) '${item.minutes} min',
+            if (record != null && record.done.isNotEmpty)
+              '${record.done.length}/${record.exercises}',
+            if (item.effort != null)
+              trainingLabel(context, item.effort!.name).toLowerCase(),
+          ].join(' · '),
+        ),
+        trailing: onDelete == null
+            ? null
+            : IconButton(
+                tooltip: shellLabel(context, 'historyDelete'),
+                onPressed: onDelete,
+                icon: const Icon(Icons.delete_outline),
+              ),
+      ),
+    );
+  }
 }

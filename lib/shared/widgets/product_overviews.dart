@@ -15,9 +15,10 @@ import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'shell_labels.dart';
 import 'package:trainforge/features/activity/domain/activity_repository.dart';
 import 'package:trainforge/features/activity/presentation/activity_page.dart';
-import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/features/history/presentation/history_page.dart';
+import 'package:trainforge/features/nutrition/presentation/meal_draft_page.dart'
+    show OpenPlate;
 
 class DailyOverview extends StatelessWidget {
   final DailySummaryController controller;
@@ -27,15 +28,10 @@ class DailyOverview extends StatelessWidget {
   final VoidCallback openNutrition, openCatalog, openActivity;
 
   /// Voice and photo entry, only when this build can do them.
-  final VoidCallback? openVoice, openPhoto;
+  final bool captures;
 
-  /// "Monte o prato", when the diary can record meals.
-  final Future<void> Function({
-    String? title,
-    List<FoodReference> foods,
-    Map<String, String> quantities,
-  })?
-  openPlate;
+  /// The plate, when the diary can record meals.
+  final OpenPlate? openPlate;
 
   /// The offline diary (water and today's meals), when available.
   final NutritionRepository? diary;
@@ -51,8 +47,7 @@ class DailyOverview extends StatelessWidget {
     required this.openNutrition,
     required this.openCatalog,
     required this.openActivity,
-    this.openVoice,
-    this.openPhoto,
+    this.captures = false,
     this.openPlate,
     this.diary,
     this.mealShortcut,
@@ -114,8 +109,7 @@ class DailyOverview extends StatelessWidget {
               controller: controller,
               diary: diary,
               openNutrition: openNutrition,
-              openVoice: openVoice,
-              openPhoto: openPhoto,
+              captures: captures,
               openPlate: openPlate,
               mealShortcut: mealShortcut,
             ),

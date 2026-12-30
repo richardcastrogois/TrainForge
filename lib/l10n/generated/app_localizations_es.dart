@@ -161,12 +161,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get connected => 'Cuenta conectada';
 
   @override
-  String get accountData => 'Cuenta y datos personales';
-
-  @override
-  String get identityHint => 'Identidad de Google, exportación y eliminación';
-
-  @override
   String get equipmentDays => 'Equipo, días y actividades';
 
   @override
@@ -180,9 +174,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get devicesHint => 'Cuándo la app usa la cámara y el micrófono';
-
-  @override
-  String get privacyHint => 'Exportación, eliminación y política vigente';
 
   @override
   String get helpEvaluation => 'Ayuda y condiciones de evaluación';
@@ -1202,9 +1193,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get finish => 'Finalizar';
 
   @override
-  String get dataControls => 'Tus datos y controles';
-
-  @override
   String get retryPolicy => 'Reintentar cargar política';
 
   @override
@@ -1220,9 +1208,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get signInPrivacy =>
       'Entra con Google para consultar los datos de tu cuenta y solicitar su eliminación.';
-
-  @override
-  String get viewCopyData => 'Consultar y copiar mis datos';
 
   @override
   String get exportPageNotice =>
@@ -1254,28 +1239,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deleteMyAccount => 'Eliminar mi cuenta TrainForge';
 
   @override
-  String get deleteAccountNotice =>
-      'Esta acción elimina tus datos actuales y revoca todas las sesiones. Lee los límites de las copias de seguridad. Requiere haber entrado con Google en los últimos 15 minutos.';
-
-  @override
   String get confirmGoogleAgain => 'Confirmar cuenta de nuevo con Google';
-
-  @override
-  String get readDeletionLimits =>
-      'He leído los límites de la eliminación, las copias históricas y la cuenta Google.';
-
-  @override
-  String get requestDeletionIntent => 'Solicitar confirmación de eliminación';
-
-  @override
-  String get temporaryDeletionNotice =>
-      'Se ha creado una confirmación temporal para esta sesión. Escribe la frase exacta de abajo; caduca en un máximo de 5 minutos.';
-
-  @override
-  String get deleteAccountData => 'Eliminar mi cuenta y sus datos';
-
-  @override
-  String get cancelDeletion => 'Cancelar eliminación';
 
   @override
   String get policyOriginalNotice =>
@@ -1701,20 +1665,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mealTitle => 'Nombre de la comida (opcional)';
-
-  @override
-  String get prepareMealItem => 'Preparar un alimento';
-
-  @override
-  String get addMealItem => 'Añadir alimento a la comida';
-
-  @override
-  String get mealDraftNotice =>
-      'Los alimentos quedan en este borrador hasta revisar y confirmar toda la comida. Aún no se ha registrado nada.';
-
-  @override
-  String get mealReviewConfirmation =>
-      'He revisado los alimentos, cantidades y horarios de esta comida.';
 
   @override
   String get confirmMeal => 'Confirmar comida';

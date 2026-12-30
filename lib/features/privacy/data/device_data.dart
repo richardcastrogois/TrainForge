@@ -64,6 +64,48 @@ Future<void> resumeErasures() async {
   }
 }
 
+/// How much this phone keeps for the account, to say what an erasure takes.
+/// A null count could not be read, which is not zero.
+typedef DeviceCounts = ({
+  int? foodRecords,
+  int? workouts,
+  int? weighIns,
+  int? measures,
+  int? photos,
+});
+
+Future<DeviceCounts> countDeviceData(String accountId) async {
+  Future<T?> tried<T>(Future<T> Function() read) async {
+    try {
+      return await read();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  final diary = await tried(() => NutritionLocalStore.exportDiary(accountId));
+  final photos = await tried(() async {
+    await OwnFoodPhotos.load();
+    final foods = await NutritionLocalStore.personalFoodIds(accountId);
+    return foods.where((id) => OwnFoodPhotos.fileFor(id) != null).length;
+  });
+  var read = false;
+  final profile = await tried(() async {
+    final value = await OnboardingController.defaultStore().read(accountId);
+    read = true;
+    return value;
+  });
+  int? rows(String entity) =>
+      diary == null ? null : (diary[entity] as List?)?.length ?? 0;
+  return (
+    foodRecords: rows('entry'),
+    workouts: rows('workout'),
+    weighIns: read ? profile?.weighIns.length ?? 0 : null,
+    measures: read ? profile?.measures.length ?? 0 : null,
+    photos: photos,
+  );
+}
+
 /// Everything this phone keeps for the account, in one ZIP: `dados.json`
 /// (diary, answers, weight, measurements and consents) and the photos. Works
 /// offline and includes what never leaves the phone.

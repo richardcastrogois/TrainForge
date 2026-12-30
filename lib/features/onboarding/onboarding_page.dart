@@ -362,7 +362,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   static final _big = FilledButton.styleFrom(
     minimumSize: const Size.fromHeight(60),
-    textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+    textStyle: const TextStyle(
+      fontFamily: 'Inter',
+      fontSize: 18,
+      fontWeight: FontWeight.w700,
+    ),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
   );
 

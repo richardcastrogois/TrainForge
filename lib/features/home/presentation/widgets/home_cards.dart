@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/features/onboarding/onboarding_page.dart';
@@ -162,15 +163,13 @@ class _TrainingHeroCardState extends State<TrainingHeroCard> {
 
   void open(String? place) {
     final profile = widget.profile;
-    Navigator.push<void>(
+    pushWithProfile<void>(
       context,
-      MaterialPageRoute(
-        builder: (_) => TrainingLibraryPage(
-          initialPlace: place,
-          initialCell: place == null || profile == null
-              ? null
-              : profile.cellFor(place),
-        ),
+      TrainingLibraryPage(
+        initialPlace: place,
+        initialCell: place == null || profile == null
+            ? null
+            : profile.cellFor(place),
       ),
     );
   }

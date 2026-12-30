@@ -84,11 +84,15 @@ class MealDiaryController extends ChangeNotifier {
   }
 }
 
+/// A food on the plate. Without an amount yet (a suggestion nobody measured)
+/// it is not [ready]: the app asks before saving and never assumes one.
 class MealDraftItem {
   final FoodReference food;
-  final Json _input;
-  MealDraftItem(this.food, Json input) : _input = copyMealJson(input);
-  Json get input => copyMealJson(_input);
+  final Json? _input;
+  MealDraftItem(this.food, Json? input)
+    : _input = input == null ? null : copyMealJson(input);
+  bool get ready => _input != null;
+  Json get input => copyMealJson(_input!);
 }
 
 /// Memory-only draft. Unknown responses freeze the intention; this is not offline storage.
@@ -126,9 +130,12 @@ class MealDraftController extends ChangeNotifier {
       !_disposed && !_invalidated && currentAccountId() == accountId;
   bool get uncertain => _pending != null;
   bool get locked => busy || uncertain || confirmed != null;
+
+  /// The plate still has only what the app put there: leaving loses nothing.
+  bool _suggested = false;
   bool get dirty =>
       _title != _initialTitle ||
-      _items.isNotEmpty ||
+      _items.isNotEmpty && !_suggested ||
       !_when.isAtSameMomentAs(_initialWhen);
   String get title => _title;
   DateTime get when => _when;
@@ -173,7 +180,7 @@ class MealDraftController extends ChangeNotifier {
     if (!active || locked) return;
     _when = value;
     for (final (i, item) in _items.indexed) {
-      _items[i] = _onPlate(item.food, item.input);
+      if (item.ready) _items[i] = _onPlate(item.food, item.input);
     }
     reviewed = false;
     error = null;
@@ -186,12 +193,32 @@ class MealDraftController extends ChangeNotifier {
     _changed();
   }
 
+  /// Puts a whole meal on the plate (a suggestion or one eaten before) in
+  /// place of what is there. Amounts are checked like a typed one.
+  void fill(List<MealDraftItem> items, {bool suggested = true}) {
+    if (!active || locked) return;
+    if (items.length > 32 ||
+        items.any((i) => i.ready && !_validItem(i.food, i.input))) {
+      throw const FormatException('Invalid prepared meal');
+    }
+    _items
+      ..clear()
+      ..addAll([
+        for (final i in items) i.ready ? _onPlate(i.food, i.input) : i,
+      ]);
+    _suggested = suggested;
+    reviewed = false;
+    error = null;
+    _changed();
+  }
+
   void add(FoodReference food, Json input) {
     if (!active || locked) return;
     if (_items.length >= 32 || !_validItem(food, input)) {
       throw const FormatException('Invalid prepared meal item');
     }
     _items.add(_onPlate(food, input));
+    _suggested = false;
     reviewed = false;
     error = null;
     _changed();
@@ -199,12 +226,15 @@ class MealDraftController extends ChangeNotifier {
 
   /// Puts another food or quantity in place of item [index] ("Trocar" and
   /// the plate's - and +), checked like a new item.
-  void replace(int index, FoodReference food, Json input) {
+  void replace(int index, FoodReference food, Json? input) {
     if (!active || locked || index < 0 || index >= _items.length) return;
-    if (!_validItem(food, input)) {
+    if (input != null && !_validItem(food, input)) {
       throw const FormatException('Invalid prepared meal item');
     }
-    _items[index] = _onPlate(food, input);
+    _items[index] = input == null
+        ? MealDraftItem(food, null)
+        : _onPlate(food, input);
+    _suggested = false;
     reviewed = false;
     error = null;
     _changed();
@@ -229,6 +259,7 @@ class MealDraftController extends ChangeNotifier {
   void remove(int index) {
     if (!active || locked) return;
     _items.removeAt(index);
+    _suggested = false;
     reviewed = false;
     error = null;
     _changed();
@@ -247,6 +278,7 @@ class MealDraftController extends ChangeNotifier {
     if (_pending == null) {
       if (!reviewed ||
           _items.isEmpty ||
+          _items.any((item) => !item.ready) ||
           _items.length > 32 ||
           _title.trim() != _title ||
           _title.runes.length > 80 ||

@@ -2,9 +2,6 @@ import 'package:trainforge/features/onboarding/about_you_page.dart';
 import 'package:trainforge/shared/widgets/scoped_route.dart';
 import 'profile_photo_sheet.dart';
 import 'shell_labels.dart';
-import 'package:trainforge/features/legal/legal_controller.dart';
-import 'package:trainforge/features/legal/presentation/legal_labels.dart';
-import 'package:trainforge/features/legal/presentation/legal_pages.dart';
 import 'package:trainforge/core/l10n/feedback_localization.dart';
 import 'package:trainforge/core/l10n/language_page.dart';
 import 'package:trainforge/core/l10n/localized_context.dart';
@@ -32,23 +29,21 @@ class AccountPage extends StatelessWidget {
     this.configure,
     this.redoFirstQuestions,
   });
-  void privacy(BuildContext context) => Navigator.push<void>(
+  void privacy(BuildContext context) => pushWithProfile<void>(
     context,
-    MaterialPageRoute(
-      builder: (_) => PrivacyPage(
-        authenticated: true,
-        reauthenticate: () async {
-          await controller.login();
-          if (controller.message != null) {
-            throw StateError('Confirmação indisponível');
-          }
-        },
-        currentAccountId: () => controller.profile?.id,
-        onDeleted: (erasedId) async {
-          controller.accountErased(erasedId);
-          await controller.restore();
-        },
-      ),
+    PrivacyPage(
+      authenticated: true,
+      reauthenticate: () async {
+        await controller.login();
+        if (controller.message != null) {
+          throw StateError('Confirmação indisponível');
+        }
+      },
+      currentAccountId: () => controller.profile?.id,
+      onDeleted: (erasedId) async {
+        controller.accountErased(erasedId);
+        await controller.restore();
+      },
     ),
   );
   @override
@@ -148,11 +143,12 @@ class AccountPage extends StatelessWidget {
                           onTap: () => chooseProfilePhoto(context, controller),
                         ),
                         SizedBox(height: 12),
+                        // One place to take, allow and erase.
                         FigmaActionCard(
-                          title: context.l10n.accountData,
-                          subtitle: context.l10n.identityHint,
-                          asset: 'user',
-                          // Its promise: identity, export and deletion.
+                          title: shellLabel(context, 'myDataTitle'),
+                          subtitle: shellLabel(context, 'myDataHint'),
+                          asset: 'heart',
+                          color: context.tf.soft,
                           onTap: () => privacy(context),
                         ),
                         SizedBox(height: 12),
@@ -223,31 +219,6 @@ class AccountPage extends StatelessWidget {
                             EvaluationTopic.devices,
                           ),
                         ),
-                        SizedBox(height: 12),
-                        FigmaActionCard(
-                          title: context.l10n.privacy,
-                          subtitle: context.l10n.privacyHint,
-                          asset: 'heart',
-                          color: context.tf.soft,
-                          onTap: () => privacy(context),
-                        ),
-                        if (LegalScope.maybeOf(context) != null) ...[
-                          const SizedBox(height: 12),
-                          FigmaActionCard(
-                            title: legalLabel(context, 'legalSettings'),
-                            subtitle: legalLabel(context, 'legalSettingsHint'),
-                            asset: 'plan',
-                            onTap: () => Navigator.push<void>(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => LegalSettingsPage(
-                                  controller: LegalScope.maybeOf(context)!,
-                                  accountId: controller.profile?.id,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
                         SizedBox(height: 12),
                         FigmaActionCard(
                           title: context.l10n.sourcesSettings,

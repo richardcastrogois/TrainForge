@@ -7,7 +7,6 @@ import 'package:trainforge/features/nutrition/presentation/meal_metadata_control
 import 'package:trainforge/features/nutrition/presentation/meal_metadata_page.dart';
 import 'package:trainforge/features/nutrition/presentation/own_food_picker_page.dart';
 import 'package:trainforge/features/nutrition/presentation/meal_draft_page.dart';
-import 'package:trainforge/features/nutrition/presentation/nutrition_forms.dart';
 import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/l10n/generated/app_localizations.dart';
 import 'meals_client_test.dart';
@@ -317,19 +316,17 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    await reach(t, find.text(s.addMealItem));
-    await t.tap(find.text(s.addMealItem));
+    await reach(t, find.text('Buscar'));
+    await t.tap(find.text('Buscar'));
     await t.pumpAndSettle();
     await t.tap(find.text(s.mealOwnFoods));
     await t.pumpAndSettle();
     await reach(t, find.text('Private fixture'));
     await t.tap(find.text('Private fixture'));
     await t.pumpAndSettle();
-    expect(
-      t.widget<EntryFormPage>(find.byType(EntryFormPage)).food.id,
-      'own:fixture',
-    );
-    expect(find.byKey(const Key('entry-quantity')), findsOneWidget);
+    // Its amount is asked over the plate.
+    expect(find.byKey(const Key('amount-field')), findsOneWidget);
+    expect(find.textContaining('Private fixture'), findsWidgets);
     expect(r.entryWrites, 0);
     expect(r.foodWrites, 0);
     expect(t.takeException(), isNull);

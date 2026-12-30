@@ -2,6 +2,7 @@ import 'package:trainforge/core/log/dev_slow_load.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
@@ -10,10 +11,13 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../../core/http/app_dio.dart';
 import '../../food_reference/data/local_food_repository.dart';
+import '../../food_reference/domain/food_reference.dart';
+import '../domain/day_meals.dart';
 import '../domain/exact_nutrition.dart';
 import '../domain/meals.dart';
 import '../domain/nutrition.dart';
 import '../domain/portion_quantity.dart';
+import '../domain/usual_meals.dart';
 import 'nutrition_local_store.dart';
 import 'nutrition_sync.dart';
 
@@ -25,7 +29,8 @@ class OfflineNutritionRepository extends ChangeNotifier
         NutritionPreview,
         DiaryDays,
         DiaryChanges,
-        DiaryHistory {
+        DiaryHistory,
+        MealHistory {
   final NutritionLocalStore store;
   final LocalFoodRepository catalog;
   final bool autoSync;
@@ -128,6 +133,41 @@ class OfflineNutritionRepository extends ChangeNotifier
     );
     store.check();
     return rows.isNotEmpty;
+  }
+
+  /// At most this many of the newest records are read to find usual meals:
+  /// 60 days of a full diary, without decoding years of it.
+  static const _recentEntries = 600, _recentMeals = 200;
+
+  @override
+  Future<List<PastMeal>> mealsSince(DateTime since) async {
+    final db = await store.open();
+    Future<List<String>> newest(String entity, int limit) async => [
+      for (final row in await db.query(
+        'resources',
+        columns: ['value'],
+        where: 'entity=? AND deleted=0',
+        whereArgs: [entity],
+        orderBy: 'rowid DESC',
+        limit: limit,
+      ))
+        row['value'] as String,
+    ];
+    final entries = await newest('entry', _recentEntries);
+    final meals = await newest('meal', _recentMeals);
+    store.check();
+    // Each record carries every nutrient of its source: a long diary is
+    // decoded away from the interface.
+    return entries.length < 60
+        ? _pastMeals(entries, meals, since)
+        : Isolate.run(() => _pastMeals(entries, meals, since));
+  }
+
+  @override
+  Future<FoodReference?> knownFood(String id, String version) async {
+    if (!id.startsWith('own:')) return catalog.photoFood(id, version);
+    final food = await store.resource('food', id);
+    return food == null || food['deletedAt'] != null ? null : asFood(food);
   }
 
   final _diaryChanged = ValueNotifier(0);
@@ -1006,4 +1046,38 @@ class OfflineNutritionRepository extends ChangeNotifier
     });
     notifyListeners();
   }
+}
+
+List<PastMeal> _pastMeals(
+  List<String> entryRows,
+  List<String> mealRows,
+  DateTime since,
+) {
+  // Entries as they are now: an amount corrected later counts.
+  final entries = <String, Json>{};
+  for (final row in entryRows) {
+    final e = object(jsonDecode(row));
+    if (DateTime.parse(e['occurredAt'] as String).isAfter(since)) {
+      entries[e['id'] as String] = e;
+    }
+  }
+  final result = <PastMeal>[];
+  for (final row in mealRows) {
+    final value = object(jsonDecode(row)), meal = object(value['meal']);
+    final items = [
+      for (final e in objects(value['entries'])) ?entries.remove(e['id']),
+    ];
+    if (items.isEmpty) continue;
+    result.add(
+      PastMeal(
+        meal['title'] as String,
+        DateTime.parse(meal['occurredAt'] as String).toLocal(),
+        items,
+      ),
+    );
+  }
+  for (final loose in groupMeals(entries.values, waterId: waterFoodId)) {
+    result.add(PastMeal('', loose.start.toLocal(), loose.entries));
+  }
+  return result..sort((a, b) => b.at.compareTo(a.at));
 }

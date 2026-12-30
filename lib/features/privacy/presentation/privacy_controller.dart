@@ -2,6 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import '../domain/privacy.dart';
 
+class _AccountChanged implements Exception {
+  const _AccountChanged();
+}
+
 class PrivacyController extends ChangeNotifier {
   final PrivacyRepository repository;
   final Future<void> Function(String)? afterDeletion;
@@ -10,7 +14,19 @@ class PrivacyController extends ChangeNotifier {
     this.repository, {
     this.afterDeletion,
     this.currentAccountId,
-  });
+  }) : _account = currentAccountId?.call();
+
+  /// The account this was opened for. Everything here is about it: an answer
+  /// that arrives after another one signs in is dropped, and nothing is
+  /// erased with a session that is not its own.
+  final String? _account;
+  void _sameAccount() {
+    if (_account == null || currentAccountId!() == _account) return;
+    deletionIntent = null;
+    exportPage = null;
+    throw const _AccountChanged();
+  }
+
   PrivacyPolicy? policy;
   PrivateExportPage? exportPage;
   DeletionIntent? deletionIntent;
@@ -30,6 +46,7 @@ class PrivacyController extends ChangeNotifier {
     exportPage = null;
     await _run(() async {
       final value = await repository.export(this.section, cursor: cursor);
+      _sameAccount();
       if (!_disposed) {
         final current = currentAccountId?.call();
         if (currentAccountId != null && current != value.accountId) {
@@ -43,18 +60,28 @@ class PrivacyController extends ChangeNotifier {
   Future<void> confirmAccount(Future<void> Function() action) => _run(() async {
     deletionIntent = null;
     exportPage = null;
+    confirmed = false;
     await action();
+    _sameAccount(); // Another Google account may have been picked.
+    confirmed = true;
   });
+
+  /// Google confirmed the person just now, for this same account.
+  bool confirmed = false;
   Future<void> requestDeletion() => _run(() async {
     deletionIntent = null;
+    _sameAccount();
     final value = await repository.intent();
+    _sameAccount();
     if (!_disposed) deletionIntent = value;
   });
-  void cancelDeletion() {
-    if (busy) return;
-    deletionIntent = null;
-    error = null;
-    notifyListeners();
+
+  /// Asks the server's single-use authorization and uses it right away.
+  Future<void> deleteAccount() async {
+    await requestDeletion();
+    if (deletionIntent != null && !_disposed) {
+      await erase('EXCLUIR MINHA CONTA');
+    }
   }
 
   Future<void> erase(String confirmation) => _run(() async {
@@ -63,6 +90,7 @@ class PrivacyController extends ChangeNotifier {
       error = 'Digite EXCLUIR MINHA CONTA para confirmar.';
       return;
     }
+    _sameAccount();
     final result = await repository.erase(intent, confirmation);
     if (!_disposed) {
       erased = result;
@@ -122,6 +150,10 @@ class PrivacyController extends ChangeNotifier {
             code == 'recent_login_required') {
           deletionIntent = null;
         }
+      }
+    } on _AccountChanged catch (_) {
+      if (!_disposed && generation == _generation) {
+        error = 'A conta mudou. Nada foi apagado.';
       }
     } catch (_) {
       if (!_disposed && generation == _generation) {

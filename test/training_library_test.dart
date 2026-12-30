@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trainforge/features/training_library/data/training_library.dart';
 import 'package:trainforge/features/training_library/presentation/training_library_page.dart';
+import 'package:trainforge/features/training_library/presentation/training_session_page.dart';
 
 void main() {
   final text = File(TrainingLibrary.asset).readAsStringSync();
@@ -58,7 +59,8 @@ void main() {
       expect(find.byType(TrainingSessionPage), findsOneWidget);
       expect(find.textContaining('Stop if you feel pain'), findsOneWidget);
       expect(find.text(first.exercises.first.name), findsOneWidget);
-      await t.scrollUntilVisible(find.text('Source'), 200);
+      await t.tap(find.text('Where this workout comes from'));
+      await t.pumpAndSettle();
       expect(find.textContaining(first.source.name), findsWidgets);
     },
   );

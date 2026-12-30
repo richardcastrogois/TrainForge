@@ -1,7 +1,6 @@
 import 'package:trainforge/features/nutrition/presentation/hydration_card.dart';
 import 'package:trainforge/core/log/perf_trace.dart';
 import 'package:trainforge/shared/widgets/scoped_route.dart';
-import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/shared/widgets/ui_scale.dart';
 import 'package:trainforge/features/auth/data/auth_repository.dart';
 import 'package:trainforge/features/auth/data/profile_photos.dart';
@@ -34,6 +33,7 @@ import 'product_overviews.dart';
 import 'shell_labels.dart';
 import 'workouts_overview.dart';
 import 'package:trainforge/features/nutrition/data/offline_nutrition_repository.dart';
+import 'package:trainforge/features/training_library/data/workout_log.dart';
 import 'package:trainforge/features/activity/domain/activity_repository.dart';
 
 class ProductShell extends StatefulWidget {
@@ -98,6 +98,9 @@ class _ProductShellState extends State<ProductShell>
   }
 
   late final DailySummaryController daily;
+
+  /// Workouts recorded on this phone, for the library and Evolução.
+  WorkoutLog? workouts;
   late final AnimationController tabMotion = AnimationController(
     vsync: this,
     duration: AppMotion.duration,
@@ -126,6 +129,10 @@ class _ProductShellState extends State<ProductShell>
       accountId: accountId,
       currentAccountId: () => widget.controller.profile?.id,
     );
+    final diary = nutrition;
+    if (diary is OfflineNutritionRepository) {
+      workouts = WorkoutLog(diary.store)..load().ignore();
+    }
     WidgetsBinding.instance.addObserver(this);
     perfMark('shell:init');
     if (widget.pageBuilder == null) perfSpan('daily.load', daily.load);
@@ -180,18 +187,18 @@ class _ProductShellState extends State<ProductShell>
     tabMotion.dispose();
     _underHeader.dispose();
     daily.dispose();
+    workouts?.dispose();
     mealShortcut.dispose();
     super.dispose();
   }
 
-  Future<void> openNutrition({DateTime? day, NutritionStart? start}) async {
+  Future<void> openNutrition({DateTime? day}) async {
     await Navigator.push<void>(
       context,
       MaterialPageRoute(
         builder: (_) => NutritionPage(
           accountId: accountId,
           initialDate: day,
-          start: start,
           currentAccountId: () => widget.controller.profile?.id,
           sessionChanges: widget.controller,
           repository: nutrition,
@@ -203,28 +210,28 @@ class _ProductShellState extends State<ProductShell>
     }
   }
 
-  /// "Monte o prato": records one meal with several foods; [title] names
-  /// it when the person picked the meal in "Refeições de hoje".
+  /// The plate: records one meal with several foods (see [OpenPlate]).
   Future<void> openPlate({
     String? title,
-    List<FoodReference> foods = const [],
-    Map<String, String> quantities = const {},
+    String? kind,
+    PlateStart? start,
+    bool suggest = false,
   }) async {
     final meals = nutrition;
     if (meals is! MealRepository) return;
-    await Navigator.push<void>(
+    // With the answers' scope: swaps follow how the person eats.
+    await pushWithProfile<void>(
       context,
-      MaterialPageRoute(
-        builder: (_) => MealDraftPage(
-          repository: meals as MealRepository,
-          nutrition: nutrition,
-          accountId: accountId,
-          currentAccountId: () => widget.controller.profile?.id,
-          sessionChanges: widget.controller,
-          initialTitle: title,
-          initialFoods: foods,
-          initialQuantities: quantities,
-        ),
+      MealDraftPage(
+        repository: meals as MealRepository,
+        nutrition: nutrition,
+        accountId: accountId,
+        currentAccountId: () => widget.controller.profile?.id,
+        sessionChanges: widget.controller,
+        initialTitle: title,
+        kind: kind,
+        start: start,
+        suggest: suggest,
       ),
     );
     if (mounted && widget.controller.profile?.id == accountId) {
@@ -272,7 +279,7 @@ class _ProductShellState extends State<ProductShell>
   /// Whether the bar shows the "+" actions instead of the pages.
   bool adding = false;
 
-  /// The "+" menu's "Refeição" opens "Refeições de hoje" on the food tab.
+  /// The "+" menu's "Refeição" asks which meal and opens its plate.
   final mealShortcut = ValueNotifier<int>(0);
 
   void closeAdd() {
@@ -281,8 +288,8 @@ class _ProductShellState extends State<ProductShell>
 
   /// "+": a fan of round glass buttons opens above it (tap again, outside or back to
   /// close). The same choices for everyone; each one opens its page, which
-  /// asks for whatever is still missing. Voice and photo live on the food
-  /// page, next to "Registrar refeição".
+  /// asks for whatever is still missing. Voice, photo and code are on the
+  /// plate itself.
   void openAdd() => setState(() => adding = !adding);
 
   List<NavAction> addActions(BuildContext context) {
@@ -464,12 +471,7 @@ class _ProductShellState extends State<ProductShell>
         controller: daily,
         name: widget.controller.profile!.name,
         food: true,
-        openVoice: nutrition is OfflineNutritionRepository
-            ? () => openNutrition(start: NutritionStart.voice)
-            : null,
-        openPhoto: nutrition is OfflineNutritionRepository
-            ? () => openNutrition(start: NutritionStart.photo)
-            : null,
+        captures: nutrition is OfflineNutritionRepository,
         diary: nutrition is OfflineNutritionRepository ? nutrition : null,
         openPlate: nutrition is MealRepository ? openPlate : null,
         mealShortcut: mealShortcut,
@@ -496,7 +498,7 @@ class _ProductShellState extends State<ProductShell>
     if (profile == null || profile.id != accountId) {
       return const SizedBox.shrink();
     }
-    return PopScope(
+    final shell = PopScope(
       canPop: selected == TrainForgeDestination.today && !adding,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
@@ -647,6 +649,8 @@ class _ProductShellState extends State<ProductShell>
         ),
       ),
     );
+    final log = workouts;
+    return log == null ? shell : WorkoutScope(log: log, child: shell);
   }
 }
 

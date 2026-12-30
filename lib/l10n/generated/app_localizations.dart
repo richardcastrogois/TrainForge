@@ -384,18 +384,6 @@ abstract class AppLocalizations {
   /// **'Account connected'**
   String get connected;
 
-  /// No description provided for @accountData.
-  ///
-  /// In en, this message translates to:
-  /// **'Account and personal data'**
-  String get accountData;
-
-  /// No description provided for @identityHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Google identity, export and deletion'**
-  String get identityHint;
-
   /// No description provided for @equipmentDays.
   ///
   /// In en, this message translates to:
@@ -425,12 +413,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When the app uses the camera and the microphone'**
   String get devicesHint;
-
-  /// No description provided for @privacyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Export, deletion and current policy'**
-  String get privacyHint;
 
   /// No description provided for @helpEvaluation.
   ///
@@ -2184,12 +2166,6 @@ abstract class AppLocalizations {
   /// **'Finish'**
   String get finish;
 
-  /// No description provided for @dataControls.
-  ///
-  /// In en, this message translates to:
-  /// **'Your data and controls'**
-  String get dataControls;
-
   /// No description provided for @retryPolicy.
   ///
   /// In en, this message translates to:
@@ -2219,12 +2195,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in with Google to view your account data and request deletion.'**
   String get signInPrivacy;
-
-  /// No description provided for @viewCopyData.
-  ///
-  /// In en, this message translates to:
-  /// **'View and copy my data'**
-  String get viewCopyData;
 
   /// No description provided for @exportPageNotice.
   ///
@@ -2280,47 +2250,11 @@ abstract class AppLocalizations {
   /// **'Delete my TrainForge account'**
   String get deleteMyAccount;
 
-  /// No description provided for @deleteAccountNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'This action removes your current data and revokes all sessions. Read the backup limits above. It requires a Google sign-in within the last 15 minutes.'**
-  String get deleteAccountNotice;
-
   /// No description provided for @confirmGoogleAgain.
   ///
   /// In en, this message translates to:
   /// **'Confirm account again with Google'**
   String get confirmGoogleAgain;
-
-  /// No description provided for @readDeletionLimits.
-  ///
-  /// In en, this message translates to:
-  /// **'I have read the limits of deletion, historical copies and the Google account.'**
-  String get readDeletionLimits;
-
-  /// No description provided for @requestDeletionIntent.
-  ///
-  /// In en, this message translates to:
-  /// **'Request deletion confirmation'**
-  String get requestDeletionIntent;
-
-  /// No description provided for @temporaryDeletionNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'A temporary confirmation was created for this session. Type the exact phrase below; it expires within 5 minutes.'**
-  String get temporaryDeletionNotice;
-
-  /// No description provided for @deleteAccountData.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete my account and its data'**
-  String get deleteAccountData;
-
-  /// No description provided for @cancelDeletion.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel deletion'**
-  String get cancelDeletion;
 
   /// No description provided for @policyOriginalNotice.
   ///
@@ -3071,30 +3005,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meal name (optional)'**
   String get mealTitle;
-
-  /// No description provided for @prepareMealItem.
-  ///
-  /// In en, this message translates to:
-  /// **'Prepare a meal item'**
-  String get prepareMealItem;
-
-  /// No description provided for @addMealItem.
-  ///
-  /// In en, this message translates to:
-  /// **'Add food to the meal'**
-  String get addMealItem;
-
-  /// No description provided for @mealDraftNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'Foods stay in this draft until you review and confirm the whole meal. Nothing has been recorded yet.'**
-  String get mealDraftNotice;
-
-  /// No description provided for @mealReviewConfirmation.
-  ///
-  /// In en, this message translates to:
-  /// **'I reviewed the foods, amounts and times for this meal.'**
-  String get mealReviewConfirmation;
 
   /// No description provided for @confirmMeal.
   ///

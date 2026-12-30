@@ -12,7 +12,6 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:trainforge/core/motion/app_motion.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
-import 'package:trainforge/features/food_reference/domain/food_reference.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/features/history/presentation/history_page.dart';
 import 'package:trainforge/features/nutrition/domain/day_meals.dart';
@@ -25,6 +24,7 @@ import 'package:trainforge/features/nutrition/presentation/meals_today_page.dart
 import 'package:trainforge/features/onboarding/body_reference_sheet.dart';
 import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/info_note.dart';
+import 'package:trainforge/features/nutrition/presentation/meal_draft_page.dart';
 import 'package:trainforge/shared/widgets/main_action.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
 
@@ -40,17 +40,14 @@ class FoodBoard extends StatefulWidget {
   /// The offline diary: water and the meals of the day are read from it.
   final NutritionRepository? diary;
   final VoidCallback openNutrition;
-  final VoidCallback? openVoice, openPhoto;
 
-  /// The plate, with the meal's name when one is picked.
-  final Future<void> Function({
-    String? title,
-    List<FoodReference> foods,
-    Map<String, String> quantities,
-  })?
-  openPlate;
+  /// Whether this build can record by voice and photo.
+  final bool captures;
 
-  /// Bumped by the "+" menu's "Refeição": opens "Refeições de hoje".
+  /// The plate of a meal; null when the diary cannot keep meals.
+  final OpenPlate? openPlate;
+
+  /// Bumped by the "+" menu's "Refeição": asks which meal, then the plate.
   final ValueListenable<int>? mealShortcut;
   const FoodBoard({
     super.key,
@@ -58,9 +55,8 @@ class FoodBoard extends StatefulWidget {
     required this.diary,
     required this.openNutrition,
     this.mealShortcut,
-    this.openVoice,
+    this.captures = false,
     this.openPlate,
-    this.openPhoto,
   });
 
   @override
@@ -99,13 +95,13 @@ class _FoodBoardState extends State<FoodBoard>
   FoodGoal? _goal;
 
   /// "+ Refeição" before there is a goal: the goal is asked first and the
-  /// meals open once, right after it.
+  /// meal, once, right after it.
   bool _mealWaiting = false;
 
   void _mealShortcut() {
     final goal = _goal;
     if (!mounted) return;
-    goal == null ? _mealWaiting = true : _openMealsToday(goal);
+    goal == null ? _mealWaiting = true : _register(goal);
   }
 
   /// The diary changed somewhere else (the history): the day reads again.
@@ -189,7 +185,7 @@ class _FoodBoardState extends State<FoodBoard>
                 await scope.saveFoodGoal(picked.id);
                 if (!mounted) return;
                 setState(() => choosing = false);
-                if (openMeals) await _openMealsToday(picked);
+                if (openMeals) await _register(picked);
               },
       );
     }
@@ -232,9 +228,13 @@ class _FoodBoardState extends State<FoodBoard>
       kcal: kcal,
       openMeals: () => _openMealsToday(goal),
       onAdjust: () => setState(() => choosing = true),
-      openSearch: widget.openNutrition,
-      openVoice: widget.openVoice,
-      openPhoto: widget.openPhoto,
+      openSearch: () => _register(goal, PlateStart.search),
+      openVoice: widget.captures
+          ? () => _register(goal, PlateStart.voice)
+          : null,
+      openPhoto: widget.captures
+          ? () => _register(goal, PlateStart.photo)
+          : null,
     );
     Widget water(int? total, ValueChanged<int>? add) => _WaterCard(
       loop: loop,
@@ -279,7 +279,26 @@ class _FoodBoardState extends State<FoodBoard>
     );
   }
 
-  /// "Refeições de hoje": the person picks which meal to record.
+  /// One way to record, whatever the button: which meal, then its plate.
+  Future<void> _register(FoodGoal goal, [PlateStart? start]) async {
+    final open = widget.openPlate;
+    if (open == null) return widget.openNutrition();
+    final meal = await MealChoicePage.pick(
+      context,
+      goal: goal,
+      diary: widget.diary,
+      now: widget.controller.now,
+    );
+    if (meal == null || !mounted) return;
+    final kind = meal.kind;
+    await open(
+      title: kind == null ? null : shellLabel(context, 'meal_$kind'),
+      kind: kind,
+      start: start,
+    );
+  }
+
+  /// "Refeições de hoje": the meals of the goal, what is done and settings.
   Future<void> _openMealsToday(FoodGoal goal) async {
     await pushWithProfile<void>(
       context,
@@ -535,6 +554,7 @@ class _DayCard extends StatelessWidget {
                   minimumSize: const Size(44, 40),
                   padding: const EdgeInsets.only(left: 8),
                   textStyle: const TextStyle(
+                    fontFamily: 'Inter',
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),

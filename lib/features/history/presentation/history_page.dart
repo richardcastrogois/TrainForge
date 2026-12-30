@@ -9,7 +9,6 @@ import 'package:trainforge/features/body/presentation/measures_views.dart';
 import 'package:trainforge/features/history/data/food_month.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/features/history/presentation/month_widgets.dart';
-import 'package:trainforge/features/legal/legal_controller.dart';
 import 'package:trainforge/features/nutrition/domain/food_goals.dart';
 import 'package:trainforge/features/nutrition/domain/nutrition.dart';
 import 'package:trainforge/features/nutrition/presentation/hydration_card.dart'
@@ -18,6 +17,9 @@ import 'package:trainforge/features/onboarding/onboarding_profile.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
 import 'package:trainforge/shared/widgets/shell_labels.dart';
 import 'package:trainforge/shared/widgets/info_note.dart';
+import 'package:trainforge/shared/widgets/scoped_route.dart';
+import 'package:trainforge/features/activity/presentation/evolution_source.dart';
+import 'package:trainforge/features/training_library/data/workout_log.dart';
 
 /// Opens the history with the same answers in scope (routes sit above the
 /// signed-in tree).
@@ -27,32 +29,15 @@ Future<void> openHistory(
   NutritionRepository? nutrition,
   List<ActivityDetail> sessions = const [],
   void Function(DateTime day)? openDay,
-}) {
-  final scope = OnboardingScope.maybeOf(context);
-  final legal = LegalScope.maybeOf(context);
-  return Navigator.push<void>(
-    context,
-    MaterialPageRoute(
-      builder: (_) {
-        Widget page = HistoryPage(
-          initial: tab,
-          nutrition: nutrition,
-          sessions: sessions,
-          openDay: openDay,
-        );
-        if (scope != null) {
-          page = OnboardingScope(
-            controller: scope.notifier!,
-            accountId: scope.accountId,
-            child: page,
-          );
-        }
-        if (legal != null) page = LegalScope(controller: legal, child: page);
-        return page;
-      },
-    ),
-  );
-}
+}) => pushWithProfile<void>(
+  context,
+  HistoryPage(
+    initial: tab,
+    nutrition: nutrition,
+    sessions: sessions,
+    openDay: openDay,
+  ),
+);
 
 /// "Histórico": one tab per kind of record, a month at a time, each month
 /// against the one before. Only what was recorded; nothing is estimated.
@@ -358,10 +343,7 @@ class _HistoryPageState extends State<HistoryPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  '${_dayName(day!)} · ${_num(total)} ml',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
+                _dayArrows('${_num(total)} ml'),
                 if (dayItems == null)
                   SkeletonList(label: context.l10n.loadingRecords, rows: 2)
                 else if (water.isEmpty)
@@ -382,6 +364,45 @@ class _HistoryPageState extends State<HistoryPage> {
               ],
             ),
           ),
+      ],
+    );
+  }
+
+  /// "‹ Sat, 12 · 1.400 ml ›": a day at a time, for who cannot hit a bar
+  /// 9 px wide. Stops at the month's ends and never goes past today.
+  Widget _dayArrows(String value) {
+    final n = day!;
+    Widget arrow(IconData icon, String tip, int to) => IconButton.filledTonal(
+      tooltip: shellLabel(context, tip),
+      constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+      onPressed: to < 1 || to > month.daysUntil(widget.now())
+          ? null
+          : () => selectDay(to),
+      icon: Icon(icon),
+    );
+    return Row(
+      children: [
+        arrow(Icons.chevron_left, 'chartPrevious', n - 1),
+        Expanded(
+          child: Semantics(
+            liveRegion: true,
+            child: Column(
+              children: [
+                Text(
+                  _dayName(n),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  value,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: context.tf.muted),
+                ),
+              ],
+            ),
+          ),
+        ),
+        arrow(Icons.chevron_right, 'chartNext', n + 1),
       ],
     );
   }
@@ -547,26 +568,15 @@ class _HistoryPageState extends State<HistoryPage> {
         ),
         if (day != null)
           MonthPanel(
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _dayName(day!),
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      Text(
-                        selected == null || !selected.ate
-                            ? l('historyDayEmpty')
-                            : selected.kcal == null
-                            ? l('historyKcalUnknown')
-                            : '${_num(selected.kcal!)} kcal',
-                        style: TextStyle(color: context.tf.muted),
-                      ),
-                    ],
-                  ),
+                _dayArrows(
+                  selected == null || !selected.ate
+                      ? l('historyDayEmpty')
+                      : selected.kcal == null
+                      ? l('historyKcalUnknown')
+                      : '${_num(selected.kcal!)} kcal',
                 ),
                 if (widget.openDay != null)
                   TextButton(
@@ -584,11 +594,19 @@ class _HistoryPageState extends State<HistoryPage> {
 
   Widget _workouts(BuildContext context) {
     String l(String k) => shellLabel(context, k);
-    final now = workoutMonth(widget.sessions, month);
-    final then = workoutMonth(widget.sessions, month.previous);
-    final anyBefore = widget.sessions.any(
-      (s) => month.previous.contains(s.snapshot.startedAt.toLocal()),
-    );
+    final log = WorkoutScope.maybeOf(context);
+    final records = log?.records ?? const <WorkoutRecord>[];
+    final now = workoutMonth(widget.sessions, month, records);
+    final then = workoutMonth(widget.sessions, month.previous, records);
+    final anyBefore =
+        widget.sessions.any(
+          (s) => month.previous.contains(s.snapshot.startedAt.toLocal()),
+        ) ||
+        records.any((r) => month.previous.contains(r.at));
+    final done = [
+      for (final w in doneWorkouts(widget.sessions, records))
+        if (month.contains(w.at)) w,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
@@ -619,8 +637,40 @@ class _HistoryPageState extends State<HistoryPage> {
             today: month == current ? widget.now().day : null,
           ),
         ),
+        for (final item in done)
+          DoneWorkoutRow(
+            item,
+            onDelete: item.record == null || log == null
+                ? null
+                : () => _deleteWorkout(log, item.record!),
+          ),
       ],
     );
+  }
+
+  Future<void> _deleteWorkout(WorkoutLog log, WorkoutRecord record) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    try {
+      await log.delete(record);
+    } catch (_) {
+      if (mounted) _notice(shellLabel(context, 'historySaveFailed'));
+      return;
+    }
+    if (!mounted) return;
+    messenger
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(shellLabel(context, 'workoutDeleted')),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 6),
+          persist: MediaQuery.accessibleNavigationOf(context),
+          action: SnackBarAction(
+            label: shellLabel(context, 'historyUndo'),
+            onPressed: () => log.restore(record).ignore(),
+          ),
+        ),
+      );
   }
 }
 

@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:trainforge/features/privacy/presentation/privacy_controller.dart';
+import 'package:trainforge/features/privacy/presentation/delete_account_page.dart';
 import 'package:trainforge/features/privacy/presentation/privacy_page.dart';
 import 'package:trainforge/shared/widgets/evaluation_guide_page.dart';
 import 'privacy_test.dart' show FixturePrivacy, fixturePolicy;
@@ -195,7 +196,7 @@ void main() {
       expect(t.takeException(), isNull);
     });
     testWidgets(
-      'privacy phrase and effective policy stay original for $locale',
+      'my data and account deletion fit, policy verbatim, for $locale',
       (t) async {
         small(t);
         final repo = FixturePrivacy();
@@ -208,43 +209,19 @@ void main() {
           ),
         );
         await t.pumpAndSettle();
-        await reach(t, find.text(strings.policyOriginalNotice));
-        expect(find.text(strings.policyOriginalNotice), findsOneWidget);
+        // Folded until asked: "Como guardamos e apagamos".
+        final details = find.byKey(const Key('policy-details'));
+        await reach(t, details);
+        await t.tap(details);
+        await t.pumpAndSettle();
         await reach(t, find.text(fixturePolicy().accountDeletion));
         expect(find.text(fixturePolicy().accountDeletion), findsOneWidget);
-        await reach(t, find.text(strings.readDeletionLimits));
-        await t.tap(find.text(strings.readDeletionLimits));
+        await reach(t, find.text(strings.deleteMyAccount));
+        await t.tap(find.text(strings.deleteMyAccount));
         await t.pumpAndSettle();
-        await reach(t, find.text(strings.requestDeletionIntent));
-        await t.tap(find.text(strings.requestDeletionIntent));
-        await t.pumpAndSettle();
-        await reach(t, find.byType(TextField));
-        await t.enterText(find.byType(TextField), 'DELETE MY ACCOUNT');
-        await reach(t, find.text(strings.deleteAccountData));
-        expect(
-          t
-              .widget<FilledButton>(
-                find.widgetWithText(FilledButton, strings.deleteAccountData),
-              )
-              .onPressed,
-          isNull,
-        );
-        await reach(t, find.byType(TextField), delta: -200);
-        await t.enterText(find.byType(TextField), 'EXCLUIR MINHA CONTA');
-        await reach(t, find.text(strings.deleteAccountData));
-        expect(
-          t
-              .widget<FilledButton>(
-                find.widgetWithText(FilledButton, strings.deleteAccountData),
-              )
-              .onPressed,
-          isNotNull,
-        );
-        await reach(t, find.text(strings.cancelDeletion));
-        await t.tap(find.text(strings.cancelDeletion));
-        await t.pumpAndSettle();
-        expect(controller.deletionIntent, isNull);
-        expect(repo.intents, 1);
+        expect(find.byType(DeleteAccountPage), findsOneWidget);
+        expect(t.takeException(), isNull);
+        expect(repo.intents, 0);
         expect(repo.erases, 0);
         expect(t.takeException(), isNull);
       },
