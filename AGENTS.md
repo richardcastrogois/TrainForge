@@ -10,7 +10,7 @@ Ler `docs/README.md`, `docs/execucao/v1/handoff.md`, `docs/execucao/v1/escopo.md
 
 O estado atual, as pendências (P1, P2…) e o próximo passo ficam no [handoff](docs/execucao/v1/handoff.md); todo pedido do autor para depois entra na tabela na mesma hora. Ele abre com três listas: onde estamos, o que falta fazer e o que falta validar no celular.
 
-App 0.5.29+59 publicado; API na Vercel (cada push em `main` publica sozinho) e banco no Neon, com migrações aplicadas à mão (17 de 19 em 29/12/2026; ver P73). Desenho novo de tela só depois de esboço aprovado pelo autor. Antes de commitar, procurar o que pesa ou trava no celular.
+App 0.5.29+59 publicado; API na Vercel (cada push em `main` publica sozinho) e banco no Neon, com migrações aplicadas à mão (19 em 30/12/2026). Desenho novo de tela só depois de esboço aprovado pelo autor. Antes de commitar, procurar o que pesa ou trava no celular.
 
 SDK mínimo Go **1.27.5**, conferido em 29/12/2026 com `govulncheck` (roda toda semana no CI). Helpers preferem `.tools/go-1.27.5/`; os anteriores foram preservados. JSON de testes Go usa stdout separado de stderr; não ignorar linhas inválidas para esconder falhas de evidência.
 
@@ -18,7 +18,7 @@ Flutter Android/iOS; API Go 0.11.0, 53 operações; catálogo 0.2.0; núcleo com
 
 Execução017/023 tem motor, eventos/idempotência SQL, quatro rotas privadas e uma superfície na aba Atividade. Continua doing, com015/016 bloqueadas por conteúdo:73 metadados/439 ativos excluídos/zero programa-instrução-dose-mídia liberados para prática. Não inventar rotina, adequação clínica, tradução editorial ou histórico para fechar critérios. Intenção incerta no Flutter é somente em memória; não anunciar offline durável.
 
-Última validação completa (29/12/2026): 620 testes Flutter, análise sem avisos, testes Go, suítes SQL em PostgreSQL 17 descartável e 226 testes Python. APK e celular não foram refeitos nessa rodada.
+Última validação completa (30/12/2026): 633 testes Flutter, análise sem avisos e 226 testes Python. Testes Go e suítes SQL: 29/12/2026, sem mudança em Go/SQL depois disso. APK e celular não foram refeitos nessa rodada.
 
 ## Preservação e operação
 

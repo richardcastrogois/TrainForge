@@ -1,18 +1,18 @@
 # Handoff vigente — TrainForge
 
-Atualizado em **29/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, branch `main`.
+Atualizado em **30/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, branch `main`.
 
 ## Onde estamos
 
 | Parte | Situação |
 |---|---|
-| App publicado | **0.5.29+59** (11/12), sem as correções de 29/12 |
-| App no código | Correções de 29/12 prontas e testadas. **Falta gerar e publicar a 0.5.30** (só com pedido do autor) |
-| API | Vercel, publica sozinha a cada push em `main`. Vai junto com este registro |
-| Banco | Neon, com **17 migrações**. Faltam a 18 e a 19 (P73) |
-| Figma | [Arquivo](https://www.figma.com/design/bX6YjBBLIJgoo2MtiFLntl) atualizado: 19 telas atuais, 18 de esboço e as antigas em página de arquivo |
+| App publicado | **0.5.29+59** (11/12), sem as correções de 29/12 nem as telas de 30/12 |
+| App no código | Correções de 29/12 e telas escolhidas em 30/12 prontas e testadas. **Falta gerar e publicar a 0.5.30** (só com pedido do autor) |
+| API | Vercel, publica sozinha a cada push em `main`. No ar com as correções de 29/12 |
+| Banco | Neon, **19 migrações** (18 e 19 aplicadas em 30/12, com cópia antes: ramo `copia-antes-m18-m19-20261230`) |
+| Figma | [Arquivo](https://www.figma.com/design/bX6YjBBLIJgoo2MtiFLntl) com as telas de 30/12 e os esboços marcados com a escolha; as anteriores ficam na página de arquivo |
 
-**Próximo passo:** o autor escolhe os esboços, autoriza a P73 e pede a 0.5.30 para validar no celular.
+**Próximo passo:** o autor pede a 0.5.30 e valida no celular.
 
 ## O que falta fazer
 
@@ -20,8 +20,7 @@ Atualizado em **29/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 
 | Assunto | O que decidir | P |
 |---|---|---|
-| Esboços | Escolher uma opção por tema em [Esboços do TrainForge](https://claude.ai/artifact/LxzFgjNZNuxGW2aV8SMDJD) | P3, P6, P23, P41, P58, P62 |
-| Banco de produção | Autorizar as migrações 18 e 19 | P73 |
+| Cópia do banco | Apagar o ramo `copia-antes-m18-m19-20261230` do Neon depois de validar | P73 |
 | Nova versão | Pedir a 0.5.30 para testar | — |
 | Publicação | Nome do pacote, idade mínima, conta da Play, licença das 31 fotos | P20, P66 |
 | Privacidade | Advogado, prazos e ok da Política 1.1; aprovar o roteiro de incidente | P67, P74 |
@@ -34,7 +33,8 @@ Atualizado em **29/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 
 | O quê | P |
 |---|---|
-| Implementar as telas escolhidas | P3, P6, P23, P41, P58, P62 |
+| GIF ou vídeo em cada exercício: o lugar já existe (tocar no nome abre o detalhe) | P5, P75 |
+| Treinos feitos também na conta (hoje só no celular) | P76 |
 | Lembretes locais e widget de atalhos | P8, P9 |
 | Atualizar o armazenamento seguro e conferir no celular | P70 |
 | Servidor exigir o consentimento, quando os APKs antigos saírem de uso | P71 |
@@ -51,7 +51,14 @@ Nada desta lista foi visto pelo autor no aparelho. As linhas "29/12" só aparece
 | Login que se perdia | Entrar, usar por 20 minutos, fechar e reabrir; repetir com a internet ruim | P63, 29/12 |
 | Login real com Google | Sair e entrar de novo | P25 |
 | Sincronização | Registrar, apagar e ver que não surge conflito; registrar sem internet e reconectar | 29/12 |
-| Refeição | Montar um prato, mudar o horário e conferir no dia certo | 29/12 |
+| Registrar refeição | Alimentação → Buscar, Falar ou Foto: escolher a refeição e montar o prato; "+" → Refeição faz o mesmo | P3, P41, 30/12 |
+| Gramas | Tocar na quantidade, digitar outra e ver as kcal mudarem; − e + | P62, 30/12 |
+| Repetir | Na segunda vez, "Comece por algo pronto" traz o que você costuma comer | P62, 30/12 |
+| Trocar | Trocar um alimento mantém a quantidade; Confirmar | P62, 30/12 |
+| Treino | Marcar exercícios, "Fiz este treino", conferir na Evolução e no Histórico; apagar e desfazer | P6, 30/12 |
+| Meus dados | Perfil → Meus dados: ligar e desligar dados de saúde; Apagar minha conta (com conta de teste) | P58, 30/12 |
+| Setas no gráfico | Histórico → Água e Energia: ‹ e › mudam o dia | P23, 30/12 |
+| Horário da refeição | Mudar o horário do prato e conferir no dia certo | 29/12 |
 | Baixar meus dados | Privacidade → Baixar meus dados; abrir o arquivo | 29/12 |
 | Excluir conta | Com uma conta de teste: nada pode sobrar ao entrar de novo | 29/12 |
 | Consentimento | Retirar a autorização de saúde; refeição e treino ficam só no celular | 29/12 |
@@ -65,6 +72,22 @@ Nada desta lista foi visto pelo autor no aparelho. As linhas "29/12" só aparece
 | Texto do IMC, esqueleto e carregamento lento | Corpo; abrir as telas com internet ruim | P24, P36, P64 |
 | Abertura animada | Fechar e abrir com a conta conectada | P60 |
 | Energia do dia, jejum e plano na tela | Alimentação → Refeições de hoje | C9, C11 |
+
+## Rodada de 30/12
+
+Escolhas do autor nos esboços: refeição A; plano A com o "repetir" da C e gramas editáveis; treino A com a lista de feito; privacidade A; sim para os dois ajustes.
+
+| Área | O que mudou |
+|---|---|
+| Refeição | Um caminho só: escolher a refeição e montar o prato. Buscar, Falar, Foto e Código caem nele. "Monte o prato" e o plano viraram a mesma tela (`meal_draft_page.dart`) |
+| Quantidade | Tocar nas gramas abre a folha com kcal na hora, medidas da fonte e "Pesei na balança". Sem quantidade conhecida, fica "quanto?" e fora da soma |
+| Repetir | Até 3 refeições do mesmo tipo dos últimos 60 dias, das mais repetidas para as mais recentes, com as quantidades da última vez |
+| Treino | Lista com "feito", "Fiz este treino" (quando, quanto tempo, esforço). Fica cifrado só no celular, entra na cópia e na exclusão. Conta na Evolução e no Histórico |
+| Meus dados | Uma página: baixar, dados de saúde, termos, cópia da conta e apagar. Apagar mostra o que some, oferece a cópia e confirma com Google |
+| Evolução | Três treinos recentes e "Ver todos"; setas no gráfico de água e energia |
+| Banco | Migrações 18 e 19 em produção; contagens iguais antes e depois |
+
+Validação: análise sem avisos; **633 testes do app**, um deles do caminho inteiro com o banco local (escolher, pesar, salvar, repetir); 226 testes Python; empacotamento dos recursos. Com 5.000 registros no diário, abrir o prato bloqueou a tela por no máximo 5 ms no computador. **Não feito**: APK novo e teste no celular; Go e SQL não mudaram e não foram repetidos. O Codex aprovou com ajustes: seis corrigidos, o nome da contagem acertado e um recusado (a limpeza já usa a conta que o servidor confirmou), sem nova leitura dele.
 
 ## Rodada de 29/12
 
@@ -83,7 +106,7 @@ Pedido do autor: fazer de uma vez os 14 itens que não dependiam dele, com anál
 
 Validação: análise sem avisos; **620 testes do app**; testes Go; todas as suítes SQL em PostgreSQL 17 descartável; 226 testes Python. **Não feito**: APK novo e teste no celular. O último parecer do Codex pedia ajustes; foram feitos e testados, sem nova leitura dele.
 
-## Todas as pendências (P1 a P74)
+## Todas as pendências (P1 a P76)
 
 Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar, muda o estado. Ordem não é prioridade.
 
@@ -91,10 +114,10 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 |---|---|---|
 | P1 | Alimentos sugeridos conforme cultura, religião e origem (a inclusão muda o que aparece da base) | **Pronto (04/12). Aguardando lapidação e validação do autor no celular (0.5.28).** Pesquisa: [pesquisa-inclusao-cultural-alimentacao.md](../../conteudo/pesquisa-inclusao-cultural-alimentacao.md); esboços aprovados em [Inclusão: exemplos visuais](https://claude.ai/artifact/BGidafFPPtffUrugjy4X8s). No app: novas práticas (sem carne bovina, sangue, álcool, cafeína, café ou chá) e "Alimentos que eu evito" (qualquer item, sem motivo) em `eating_style.dart`/`eating_style_cards.dart`; etiquetas por palavra-chave nos 597 itens da TACO, pratos mistos ficam "sem informação" para vegetariano/vegano; "Comidas de casa" por região do Brasil (`regional_foods.dart`, só pt-BR) primeiro nas trocas, com selo "De casa"; "Cadastrar meu prato" com foto que fica só no celular (`own_food_photos.dart`). Fora do pt-BR (inclusive pt-PT), "Comidas da sua região" (`FoodPackCard`, em Sobre você e nos ajustes de Refeições): a pessoa escolhe o pacote (Europa, EUA, América Latina, Ásia e Oceania, África e Oriente Médio), salvo em `foodPack`; o texto diz que o pacote está em preparo e que aparecerá em Alimentação → Catálogo offline, e indica cadastrar o prato com foto. Lista regional com 71 itens, todos conferidos contra os 597 da TACO embutida, publicada para revisão em [pesquisa-inclusao-cultural-alimentacao.md](../../conteudo/pesquisa-inclusao-cultural-alimentacao.md#lista-de-comidas-de-casa-para-revisão-0412). Testes: `test/inclusion_food_test.dart`, `test/food_pack_card_test.dart`. Falta só: lapidação do autor (incluindo a lista regional) e validação no celular. O download real depende de publicar os pacotes (fora deste item) |
 | P2 | Atalhos do botão "+" ainda não levam a nada | **Fechado** em C5 |
-| P3 | Unificar o registro de refeição: hoje há três caminhos ("Como quer registrar?", anel → Refeições de hoje → plano, atalho do "+"); o plano por etapas não tem voz nem foto | **3 opções prontas (29/12), aguardando escolha**: [Esboços do TrainForge](https://claude.ai/artifact/LxzFgjNZNuxGW2aV8SMDJD), tema 1. Recomendada: "um prato só". |
+| P3 | Unificar o registro de refeição: hoje há três caminhos ("Como quer registrar?", anel → Refeições de hoje → plano, atalho do "+"); o plano por etapas não tem voz nem foto | **Escolhida e feita (30/12)**, falta validar no celular (0.5.30): tela "O que você vai registrar?" e um prato só. |
 | P4 | Treinos de fato (programas) | Bloqueado por conteúdo revisado (V1-015/016) |
 | P5 | Vídeos e GIFs dos exercícios: pesquisar, comprar/licenciar e implementar | Compra só com autorização |
-| P6 | UX da tela de treino | **3 opções prontas (29/12), aguardando escolha**: [Esboços do TrainForge](https://claude.ai/artifact/LxzFgjNZNuxGW2aV8SMDJD), tema 3. Recomendada: "Fiz este treino" e, depois, a lista com "feito". |
+| P6 | UX da tela de treino | **Escolhida e feita (30/12)**, falta validar no celular (0.5.30): "Fiz este treino" e lista com feito. GIF: P75. |
 | P7 | Tour guiado do app na primeira abertura | **Implementado (02/12), opção holofote**: `lib/shared/widgets/spotlight_tour.dart`; 6 passos (dia, +, Alimentação, Treino, Evolução, perfil), uma vez por conta, "Ver o tour do app" no menu da foto. Textos a ajustar com o autor no celular. **Aguardando validação do autor no celular.** |
 | P8 | Notificações reais do sistema (push), alegres, animadas e leves, inclusive durante o treino | **Pesquisado (29/12)**: lembrete local, sem servidor; push não agora. [operacao-custos-e-avisos.md](../../planejamento/operacao-custos-e-avisos.md). Falta o autor aprovar. |
 | P9 | Widgets do app na tela inicial do Android | **Pesquisado (29/12)**: widget só de atalhos, sem números. [operacao-custos-e-avisos.md](../../planejamento/operacao-custos-e-avisos.md). Falta o autor aprovar. |
@@ -111,7 +134,7 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | P20 | Regras da Play Store: pesquisar e implementar | **Pesquisado (29/12)**: [publicacao-play-store.md](../../planejamento/publicacao-play-store.md). O primeiro passo é do autor: nome do pacote. |
 | P21 | Claude e Codex revisando juntos: vulnerabilidades, UX, clean code, segurança e revisão geral | **Feito (29/12)**: dez análises independentes e três etapas com o Codex (plano, código e correções). O último parecer ainda pedia ajustes; foram feitos e testados, sem nova leitura dele. |
 | P22 | Faixa da panturrilha: os cortes vêm de consensos de sarcopenia (AWGS 2019, EWGSOP2), definidos e validados em pessoas idosas; exigiria perguntar a idade | Decisão do autor |
-| P23 | Evolução com treinos registrados: a lista de sessões pode fazer a tela rolar | **Verificado (29/12)**: a tela empilha até 32 cartões (limite da API). Proposta: 3 últimos e "Ver todos"; também setas no gráfico mensal. [Esboços do TrainForge](https://claude.ai/artifact/LxzFgjNZNuxGW2aV8SMDJD), tema 5. |
+| P23 | Evolução com treinos registrados: a lista de sessões pode fazer a tela rolar | **Escolhida e feita (30/12)**, falta validar no celular (0.5.30): 3 treinos recentes, "Ver todos" e setas no gráfico. |
 | P24 | Texto do IMC mais curto, com "Saiba mais" | **Feito (02/12)**: uma linha ("Uma triagem, não um diagnóstico.") + "Saiba mais" abre folha com 💡/⚠️/📚; o aviso sem cintura ficou em uma linha. pt/en/es. **Aguardando validação do autor no celular.** |
 | P25 | Login Google real a confirmar no celular; pacotes regionais (itens 3 e 4 abaixo) | De 19/11 |
 | P26 | iOS e lojas (EP11) | Backlog |
@@ -128,7 +151,7 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | P38 | Ajuste rápido em popup | **Feito (0.5.24)**: ⚙️ ao lado do título abre folha de baixo (até 75% da tela, rola em celular pequeno, abre por cima da barra) em Refeições de hoje, Energia do dia, Corpo e Medidas |
 | P39 | Energia do dia com o visual vivo do app | **Feito (0.5.24, opção B)**: tela com anel colorido das refeições, cartões por refeição e perguntas uma por vez (ano na roleta, atividade em cartões, divisão do dia). Divisões prontas e "Do meu jeito" (− / + de 5%) só na ⚙️; só o padrão segue o PAT, as outras são escolha da pessoa |
 | P40 | Fotos dos alimentos: busca no Commons em 2 rodadas (TACO e fotos específicas), andamento em `.local/fotos-alimentos/andamento.md`; o celular ainda não tem fotos (0.5.23 não as inclui) | **Fechado (05/12)**: as fotos estão no app desde a 0.5.24–0.5.26, cada uma revisada ao entrar (P34, P44, P54, P61). O que resta está em P61 |
-| P41 | Revisar a tela que abre ao tocar em "Registrar" alimento: registro por fala, por foto e a busca | **No mesmo esboço da P3** (29/12): [Esboços do TrainForge](https://claude.ai/artifact/LxzFgjNZNuxGW2aV8SMDJD), tema 1. |
+| P41 | Revisar a tela que abre ao tocar em "Registrar" alimento: registro por fala, por foto e a busca | **Escolhida e feita (30/12)**, falta validar no celular (0.5.30): junto com a P3; falar, foto, busca e código no próprio prato. |
 | P42 | Alimentação: cartão do dia com anel colorido | **Feito (0.5.24, opção 1)**: anel com uma fatia por refeição (cor quando registrada), fundo padrão, sem os ícones; a energia mostra a meta do dia quando existe |
 | P43 | Varredura de desempenho no celular da 0.5.24 (anel, fotos, ⚙️) | **Feita no aparelho (05/12)** com a 0.5.28: abertura, abas e rolagem (P30, P31, P47, P65). Nenhum bloqueio da linha da interface (`TF_BLOCK`) |
 | P44 | Fotos: 5ª busca no Commons para os 86 alimentos (119 itens da TACO) ainda sem foto: peixes e frutas regionais, pratos típicos, leite, chocolate, couve, couve-flor, amendoim, castanha-do-pará, noz, soja, paçoca | **Feito (0.5.25)**: 22 fotos novas; com P54, 537 de 597 itens da TACO têm foto (90%) |
@@ -145,11 +168,11 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | P55 | Registrar refeição: o botão de registrar ficou desabilitado e "Trocar" alimento não carrega nada. Investigar e corrigir (possível bug grave) | **Corrigido (0.5.26), causa achada no aparelho**: a busca do catálogo juntava os termos com " AND "; no SQLite do celular (sintaxe padrão do FTS) o AND vira uma palavra a procurar, então todo nome com 2+ palavras não achava nada (plano "Não encontrado", Registrar desabilitado, Trocar vazio). Agora os termos são separados por espaço. Conferido no Galaxy A34: plano carrega com fotos e kcal, botão habilitado. Também: kcal do plano arredondado |
 | P56 | Atalho "+" → Água: abrir o registro rápido de água (como o do peso), sem ir para a tela Alimentação. "Refeição" já está certo | **Feito (0.5.25)**: o atalho abre o registro rápido de água (folha de baixo), sem sair da tela |
 | P57 | "Conheça o app sem criar conta" | **Implementado (02/12), opção histórias**: `guest_page.dart` com 5 histórias animadas (avançam sozinhas, segurar pausa, toque volta/avança, "Pular"); a última abre treinos, alimentos e o Google. Parado com movimento reduzido. **Aguardando validação do autor no celular.** |
-| P58 | Privacidade e Conta: deixar mais intuitivo e organizado | **3 opções prontas (29/12), aguardando escolha**: [Esboços do TrainForge](https://claude.ai/artifact/LxzFgjNZNuxGW2aV8SMDJD), tema 4. Recomendada: central "Meus dados". "Baixar meus dados" do celular já está no código. |
+| P58 | Privacidade e Conta: deixar mais intuitivo e organizado | **Escolhida e feita (30/12)**, falta validar no celular (0.5.30): central "Meus dados". |
 | P59 | Vídeos dos exercícios que faltarem no pacote, de graça e no mesmo visual | **Pesquisa feita (02/12)**: [pesquisa-videos-exercicios-gratuitos.md](../../conteudo/pesquisa-videos-exercicios-gratuitos.md). Não há MCP gratuito que gere no mesmo visual; a licença MoveKit proíbe IA sobre os assets. Caminho: Blender + mcp-for-blender (MIT) + MakeHuman (CC0) + Mixamo/FreeMoCap, com ficha de estilo medida no pacote. Aguarda compra do pacote e autorizações |
 | P60 | Abertura A+D com saída 1 | **Implementado, falta ver no aparelho** (`app_opening.dart`): 2 s de abertura com o TF pulsando e os ícones, o verde clareia e o TF voa até o logo do topo, esqueleto até a tela de baixo estar desenhada, e cada bloco some em sequência revelando o componente. Letra Outfit ainda não baixada (cai na Inter até lá). Celular estava sem login em 03/12, então a abertura não foi vista |
 | P61 | Fotos: rodadas até cobrir todos os itens da TACO | 9 rodadas feitas (02/12): 595 de 597 itens com foto (291 arquivos), contando equivalentes (sarapatel, dobradinha, virado, maria mole, cuxá, arroz carreteiro, barreado). Sem foto: fermento biológico (sem foto livre do tablete) e o item "L" (erro da base). Isotônico mostra garrafa Gatorade (CC BY 4.0): trocar se a marca incomodar. Detalhes em `.local/fotos-alimentos/andamento.md`. **Falta só a decisão do autor sobre a foto do Gatorade** (05/12) |
-| P62 | Plano de refeição e troca **iguais ao app de referência** (C10): porção em g e kcal por alimento, total estimado da refeição, "Trocar" com contorno, tela "Escolha um alimento" com busca, lista com foto e "+", e Confirmar | **3 opções prontas (29/12), aguardando escolha**: [Esboços do TrainForge](https://claude.ai/artifact/LxzFgjNZNuxGW2aV8SMDJD), tema 2. Recomendada: "o plano já é o prato". Antes: Lembrete do autor (03/12): ainda não está igual; as fotos já entraram (P34), falta o layout |
+| P62 | Plano de refeição e troca **iguais ao app de referência** (C10): porção em g e kcal por alimento, total estimado da refeição, "Trocar" com contorno, tela "Escolha um alimento" com busca, lista com foto e "+", e Confirmar | **Escolhida e feita (30/12)**, falta validar no celular (0.5.30): foto, porção, kcal, total, Trocar com contorno, gramas editáveis e "Comece por algo pronto". Referência: C10. |
 | P64 | Modo de teste com carregamento lento para conferir skeleton e transição | **Feito (02/12)**: build com `--dart-define=TF_SLOW_LOAD_MS=5000` atrasa leituras da API (GET) e das bases locais; conteúdo que substitui o skeleton entra com fade suave (`SkeletonFadeIn`). Desligado em build normal. **Aguardando validação do autor no celular.** |
 | P63 | Sessão não sobreviveu ao reinício do app (03/12): depois de fechar e reabrir (force-stop), o app voltou para a entrada sem login. Investigar com o autor logado: entrar, reabrir e ler o registro | **Corrigida a causa mais provável (29/12), não provada**: [auditoria-seguranca-conformidade.md](../../planejamento/auditoria-seguranca-conformidade.md). O app agora avisa quando a sessão termina e registra o motivo. Perguntas ao autor: apareceu mensagem? quanto tempo depois do login? qual build? |
 | P65 | A tela principal era criada duas vezes ao abrir: ~4 s depois, no fim da abertura (P60), as abas, o estado e os dados do dia recomeçavam | **Corrigido (05/12)**: a abertura devolvia a tela fora do `Stack` ao terminar, e o Flutter a recriava; agora ela fica no mesmo lugar e só a camada da abertura sai (`app_opening.dart`). Teste `test/app_opening_test.dart` (falha sem a correção). Conferido no A34: `shell:init` uma vez só |
@@ -161,8 +184,10 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | P70 | Atualizar `flutter_secure_storage` 10.0.0 para 10.3.4 | Separado: exige instalar por cima no celular e conferir sessão e diário |
 | P71 | Servidor exigir o consentimento de saúde | Depois que os APKs antigos saírem de uso |
 | P72 | IMC: esconder a faixa quando a pessoa não informou a idade? | Impasse com o Codex. Ele: sem idade não há como saber se vale. Claude: os Termos pedem 18+, a tela avisa, e esconder tira a informação de quem já usa. Autor decide |
-| P73 | **Aplicar as migrações 18 e 19 no Neon** | **Conferido em 29/12 (só leitura): nenhuma das duas está em produção.** Sem a 18, o banco não aceita a opção "como combinar a semana" do treino (no app desde 21/11). Sem a 19, não há teto de contribuições por conta. A API nova funciona sem elas. Falta o ok do autor: mexe no banco real, e o Neon guarda só 6 h de histórico |
+| P73 | **Aplicar as migrações 18 e 19 no Neon** | **Feito (30/12)**: 18 e 19 aplicadas e conferidas em produção (versão 19, mesmas contagens, API pronta). Cópia de antes no ramo `copia-antes-m18-m19-20261230` do Neon: apagar depois de validar. |
 | P74 | Aprovar o [roteiro de incidente](../../aprendizado/roteiro-incidente.md) | Autor |
+| P75 | GIF ou vídeo mostrando como fazer cada exercício (pedido de 30/12) | O detalhe do exercício já abre ao tocar no nome; falta o conteúdo com licença (P5, P59) |
+| P76 | Guardar os treinos feitos também na conta | Hoje ficam só no celular, com aviso; exige rota e tabela novas no servidor |
 
 A lista dos 45 itens da P37 (S1 a S45), com situação e evidência, fica na [auditoria](../../planejamento/auditoria-seguranca-conformidade.md).
 
@@ -184,7 +209,7 @@ Pendências tratadas **uma por vez**; ao fechar cada uma: commit/push quando hou
 ## Arquitetura de distribuição (19/11)
 
 - **API**: `https://trainforge-api.vercel.app` (Vercel Hobby, projeto `trainforge-api`, região gru1, root `services/api`, deploy a cada push em `main`). Entrada `services/api/api/index.go` → pacote público `serverless` → `internal/app` (mesma montagem de rotas do servidor `cmd/api`). `vercel.json` reescreve tudo para `/api/index`. Proxy confiável `127.0.0.1/32`; o edge da Vercel substitui `X-Forwarded-*`.
-- **Banco**: Neon gratuito, organização `org-rapid-leaf-05707803` (não é a org Neon×Vercel do autor; os 4 bancos dele não foram tocados), projeto `trainforge` (`fragrant-recipe-20177567`), região sa-east-1, database `trainforge_v1_prod`, **17 migrações aplicadas** (conferido em 29/12; faltam a 18 e a 19, ver P73). Papéis: `trainforge_owner` (dono/migrações), `trainforge_runtime` (grants de `tools/db_permissions.py`) e `trainforge_api` (login da API, membro de `trainforge_runtime`). Conexões só em `.local/neon.env` e na variável sensível `TF_DATABASE_URL` da Vercel.
+- **Banco**: Neon gratuito, organização `org-rapid-leaf-05707803` (não é a org Neon×Vercel do autor; os 4 bancos dele não foram tocados), projeto `trainforge` (`fragrant-recipe-20177567`), região sa-east-1, database `trainforge_v1_prod`, **19 migrações aplicadas** (a 18 e a 19 em 30/12). Papéis: `trainforge_owner` (dono/migrações), `trainforge_runtime` (grants de `tools/db_permissions.py`) e `trainforge_api` (login da API, membro de `trainforge_runtime`). Conexões só em `.local/neon.env` e na variável sensível `TF_DATABASE_URL` da Vercel.
 - **Conteúdo no Neon**: 73 itens de exercícios (`import-content`) e pacote alimentar **Brasil** ativo (57.326 alimentos, artefato `04a6bf39…ee9a`). `import-food` legado falhou ("food review evidence changed", evidências compactadas); não necessário com o catálogo novo. Importadores só aceitam o Neon com `TF_HOSTED_TARGET=neon`, host `*.neon.tech`, TLS e database `trainforge_v1_prod`.
 - **Catálogo alimentar**: `tools/food_catalog_slim.py --pack br|br-pt` recorta o catálogo completo assinado (`.local/food-catalog/full-assets` + `distribution/catalog.sqlite`) em pacotes regionais assinados com a mesma chave: genéricos (TACO, Ciqual, CoFID, USDA Foundation/SR Legacy/FNDDS) + produtos Open Food Facts do(s) país(es).
 

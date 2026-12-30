@@ -4,7 +4,7 @@ Conferida em 29/12/2026 sobre a versão 0.5.29+59 e as correções da mesma data
 
 ## Situação dos 45 itens
 
-"Corrigido" quer dizer: no código, com teste. A API é publicada a cada push; o app muda só na versão seguinte à 0.5.29, e a cota de contribuições só com a migração 19 no banco.
+"Corrigido" quer dizer: no código, com teste. A API é publicada a cada push; o app muda só na versão seguinte à 0.5.29. A cota de contribuições vale desde 30/12 (migração 19).
 
 | Item | Situação | Evidência ou o que falta |
 |---|---|---|
