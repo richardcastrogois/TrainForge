@@ -21894,134 +21894,6 @@
       "_origin": "ast"
     },
     {
-      "id": "features_legal_legal_documents",
-      "label": "legal_documents.dart",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaldocument",
-      "label": "LegalDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaltexts",
-      "label": "LegalTexts",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legalappversion",
-      "label": "legalAppVersion",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legalpublicbase",
-      "label": "legalPublicBase",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_id",
-      "label": "id",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_version",
-      "label": "version",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_asset",
-      "label": "asset",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_titlekey",
-      "label": "titleKey",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_changeskey",
-      "label": "changesKey",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_termsdocument",
-      "label": "termsDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_privacydocument",
-      "label": "privacyDocument",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_legaldocuments",
-      "label": "legalDocuments",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_healthconsentversion",
-      "label": "healthConsentVersion",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_sha",
-      "label": "_sha",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
-      "id": "features_legal_legal_documents_text",
-      "label": "text",
-      "file_type": "code",
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "_origin": "ast"
-    },
-    {
       "id": "features_legal_presentation_legal_labels",
       "label": "legal_labels.dart",
       "file_type": "code",
@@ -55978,6 +55850,134 @@
       "label": "shellLabelsEverywhere",
       "file_type": "code",
       "source_file": "shared/widgets/shell_labels.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents",
+      "label": "legal_documents.dart",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaldocument",
+      "label": "LegalDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaltexts",
+      "label": "LegalTexts",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legalappversion",
+      "label": "legalAppVersion",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legalpublicbase",
+      "label": "legalPublicBase",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_id",
+      "label": "id",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_asset",
+      "label": "asset",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_titlekey",
+      "label": "titleKey",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_changeskey",
+      "label": "changesKey",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_termsdocument",
+      "label": "termsDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_privacydocument",
+      "label": "privacyDocument",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_legaldocuments",
+      "label": "legalDocuments",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_healthconsentversion",
+      "label": "healthConsentVersion",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_sha",
+      "label": "_sha",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "features_legal_legal_documents_text",
+      "label": "text",
+      "file_type": "code",
+      "source_file": "features/legal/legal_documents.dart",
       "source_location": null,
       "_origin": "ast"
     }
@@ -105965,183 +105965,6 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_asset"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_changeskey"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_healthconsentversion"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_id"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legalappversion"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaldocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaldocuments"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legalpublicbase"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_legaltexts"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_privacydocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_sha"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_termsdocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_text"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_titlekey"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/legal_documents.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "features_legal_legal_documents",
-      "target": "features_legal_legal_documents_version"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "features/legal/presentation/legal_pages.dart",
-      "source_location": null,
-      "weight": 1.0,
-      "context": "variable_type",
-      "_origin": "ast",
-      "source": "features_legal_presentation_legal_pages",
-      "target": "features_legal_legal_documents_legaldocument"
-    },
-    {
-      "relation": "defines",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "features/legal/presentation/legal_labels.dart",
       "source_location": null,
       "weight": 1.0,
@@ -106170,6 +105993,18 @@
       "_origin": "ast",
       "source": "features_legal_presentation_legal_labels",
       "target": "features_legal_presentation_legal_labels_legallabel"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/presentation/legal_pages.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "context": "variable_type",
+      "_origin": "ast",
+      "source": "features_legal_presentation_legal_pages",
+      "target": "features_legal_legal_documents_legaldocument"
     },
     {
       "relation": "defines",
@@ -153125,6 +152960,171 @@
       "_origin": "ast",
       "source": "shared_widgets_shell_labels",
       "target": "shared_widgets_shell_labels_shelllabelseverywhere"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_asset"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_changeskey"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_healthconsentversion"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_id"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legalappversion"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaldocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaldocuments"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legalpublicbase"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_legaltexts"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_privacydocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_sha"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_termsdocument"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_text"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_titlekey"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "features/legal/legal_documents.dart",
+      "source_location": null,
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "features_legal_legal_documents",
+      "target": "features_legal_legal_documents_version"
     }
   ],
   "hyperedges": [],

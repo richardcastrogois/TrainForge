@@ -360,26 +360,26 @@
     "semantic_hash": "86f580c2e7459f20bd5462171429437e"
   },
   "l10n/generated/app_localizations.dart": {
-    "mtime": 1798601719.0266683,
-    "seen": 1798602406.5667188,
+    "mtime": 1798661543.6215458,
+    "seen": 1798661896.362943,
     "ast_hash": "4a2196ebff20e42c7a903e3d60b20157",
     "semantic_hash": ""
   },
   "l10n/generated/app_localizations_en.dart": {
-    "mtime": 1798601718.9824734,
-    "seen": 1798602406.5667188,
+    "mtime": 1798661543.5765722,
+    "seen": 1798661896.362943,
     "ast_hash": "155ce662c35ea7615b7f16b396f2acec",
     "semantic_hash": ""
   },
   "l10n/generated/app_localizations_es.dart": {
-    "mtime": 1798601718.9913614,
-    "seen": 1798602406.5667188,
+    "mtime": 1798661543.5851834,
+    "seen": 1798661896.362943,
     "ast_hash": "bb4bcc6233778bef50ca1fb9e61d8eb0",
     "semantic_hash": ""
   },
   "l10n/generated/app_localizations_pt.dart": {
-    "mtime": 1798601719.0161831,
-    "seen": 1798602406.5667188,
+    "mtime": 1798661543.6124582,
+    "seen": 1798661896.362943,
     "ast_hash": "99f0aa71027ebabb9a474e95d3dd6056",
     "semantic_hash": ""
   },
@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "features/legal/legal_documents.dart": {
-    "mtime": 1798563804.5688872,
-    "seen": 1798576720.5619085,
-    "ast_hash": "7330a34baaa94ba2e877581b29e9784b",
+    "mtime": 1798661427.9934452,
+    "seen": 1798661896.362943,
+    "ast_hash": "fb849040be2bc8dcead01b169e7e05d8",
     "semantic_hash": ""
   },
   "features/legal/presentation/legal_labels.dart": {

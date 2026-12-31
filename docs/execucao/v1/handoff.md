@@ -6,13 +6,13 @@ Atualizado em **30/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 
 | Parte | Situação |
 |---|---|
-| App publicado | **0.5.29+59** (11/12), sem as correções de 29/12 nem as telas de 30/12 |
-| App no código | Correções de 29/12 e telas escolhidas em 30/12 prontas e testadas. **Falta gerar e publicar a 0.5.30** (só com pedido do autor) |
+| App publicado | **0.5.30+60** (30/12), com as correções de 29/12 e as telas de 30/12 |
+| App no código | Correções de 29/12 e telas escolhidas em 30/12 todas na 0.5.30. **Falta validar no celular** |
 | API | Vercel, publica sozinha a cada push em `main`. No ar com as correções de 29/12 |
 | Banco | Neon, **19 migrações** (18 e 19 aplicadas em 30/12, com cópia antes: ramo `copia-antes-m18-m19-20261230`) |
 | Figma | [Arquivo](https://www.figma.com/design/bX6YjBBLIJgoo2MtiFLntl) com as telas de 30/12 e os esboços marcados com a escolha; as anteriores ficam na página de arquivo |
 
-**Próximo passo:** o autor pede a 0.5.30 e valida no celular.
+**Próximo passo:** o autor instala a 0.5.30 pelo link fixo, por cima da 0.5.29, e valida no celular.
 
 ## O que falta fazer
 
@@ -21,7 +21,7 @@ Atualizado em **30/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 | Assunto | O que decidir | P |
 |---|---|---|
 | Cópia do banco | Apagar o ramo `copia-antes-m18-m19-20261230` do Neon depois de validar | P73 |
-| Nova versão | Pedir a 0.5.30 para testar | — |
+| Nova versão | Instalar a 0.5.30 pelo link e validar a lista abaixo | — |
 | Publicação | Nome do pacote, idade mínima, conta da Play, licença das 31 fotos | P20, P66 |
 | Privacidade | Advogado, prazos e ok da Política 1.1; aprovar o roteiro de incidente | P67, P74 |
 | Operação | Onde guardar o backup; firewall da Vercel e monitor externo | P68, P69 |
@@ -272,7 +272,7 @@ APK **0.5.2+32** publicado no [GitHub Release v0.5.2](https://github.com/richard
 
 ### Versões publicadas
 
-Última versão publicada: 0.5.29+59 (11/12): [v0.5.29](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.29), SHA-256 `c1b194325045ff1d…`, 157.200.713 bytes, download público conferido (HTTP 200, mesmo SHA-256); leva P30, P32 e P65, para o teste do autor e de um amigo. Antes: 0.5.28+58 (04/12): [v0.5.28](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.28), SHA-256 `2a1a9307f18ee59c…`, 157.167.945 bytes, download público conferido (HTTP 200), ainda não instalada; P1 e P27 prontos para lapidação do autor (commit `2f634a8`). A 0.5.27+57 foi gerada e não publicada. Antes: 0.5.26+56 (02/12): [v0.5.26](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.26), SHA-256 `6499dc2f74b4981c…`, 156.198.910 bytes, download público conferido e instalada no Galaxy A34; corrige P55 (busca do catálogo) e a tela branca (P47). Antes: 0.5.25+55 (`7094037aa80a8943…`): correções do teste do autor (P44–P56). Antes: 0.5.24+54 (`4dbbfe29a4fb4367…`): fotos dos alimentos, ⚙️ de ajustes rápidos, Energia do dia com anel e divisão, anel no cartão da Alimentação. Antes: 0.5.23+53 (`a5099ff22f739fc4…`): energia do dia (NASEM 2023) e faixa por refeição (PAT), C11. Antes: 0.5.22+52 (`ab13064301c0c0c5…`), jejum e jeito de comer com Não/Sim (C9). Antes: 0.5.21+51 (`56f5664c38b2c8ba…`): régua, Refazer, troca de abas, "+" Refeição e IMC com cintura (rodada C). Anterior: v0.5.20 (`4acf6325d53f580b…`). Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
+Última versão publicada: 0.5.30+60 (30/12): [v0.5.30](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.30), SHA-256 `e2ce8577b916aa31…`, 161.045.487 bytes, mesmo certificado e pacote da 0.5.29, atualização por cima aceita na comparação dos dois APKs; ainda não vista no celular. Leva as correções de 29/12 e as telas de 30/12. Antes: 0.5.29+59 (11/12): [v0.5.29](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.29), SHA-256 `c1b194325045ff1d…`, 157.200.713 bytes, download público conferido (HTTP 200, mesmo SHA-256); leva P30, P32 e P65, para o teste do autor e de um amigo. Antes: 0.5.28+58 (04/12): [v0.5.28](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.28), SHA-256 `2a1a9307f18ee59c…`, 157.167.945 bytes, download público conferido (HTTP 200), ainda não instalada; P1 e P27 prontos para lapidação do autor (commit `2f634a8`). A 0.5.27+57 foi gerada e não publicada. Antes: 0.5.26+56 (02/12): [v0.5.26](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.26), SHA-256 `6499dc2f74b4981c…`, 156.198.910 bytes, download público conferido e instalada no Galaxy A34; corrige P55 (busca do catálogo) e a tela branca (P47). Antes: 0.5.25+55 (`7094037aa80a8943…`): correções do teste do autor (P44–P56). Antes: 0.5.24+54 (`4dbbfe29a4fb4367…`): fotos dos alimentos, ⚙️ de ajustes rápidos, Energia do dia com anel e divisão, anel no cartão da Alimentação. Antes: 0.5.23+53 (`a5099ff22f739fc4…`): energia do dia (NASEM 2023) e faixa por refeição (PAT), C11. Antes: 0.5.22+52 (`ab13064301c0c0c5…`), jejum e jeito de comer com Não/Sim (C9). Antes: 0.5.21+51 (`56f5664c38b2c8ba…`): régua, Refazer, troca de abas, "+" Refeição e IMC com cintura (rodada C). Anterior: v0.5.20 (`4acf6325d53f580b…`). Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
 
 ### Rodada de 01/12
 
