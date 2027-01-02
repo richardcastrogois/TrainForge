@@ -24,6 +24,10 @@ class _Server implements HttpClientAdapter {
   final changes = <Json>[];
   bool refusePhotos = false;
 
+  /// Answers as the API does without the health permission: 403, except for
+  /// deletes and reads.
+  bool withoutPermission = false;
+
   /// The app computes the entry; the double echoes what the app stored.
   Future<Json?> Function(String localId)? local;
 
@@ -48,6 +52,15 @@ class _Server implements HttpClientAdapter {
     final kind = operation['kind'] as String;
     final id = operation['localId'] as String;
     final wire = object(operation['body']);
+    if (withoutPermission && !kind.endsWith('.delete')) {
+      return ResponseBody.fromString(
+        jsonEncode({'code': 'health_consent_required'}),
+        403,
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType],
+        },
+      );
+    }
     received.add('$kind ${wire['name'] ?? id}');
     if (refused.contains(wire['name'])) {
       return _result(operation, 'invalid', code: 'invalid_nutrition_request');
@@ -121,6 +134,9 @@ void main() {
   late NutritionLocalStore store;
   late OfflineNutritionRepository repository;
   late _Server server;
+  late bool allowed;
+  late int asked;
+  late bool Function() reconciled;
 
   setUp(() async {
     db = await databaseFactoryFfi.openDatabase(
@@ -137,9 +153,17 @@ void main() {
       databaseOpener: () async => db,
     );
     server = _Server()..local = (id) => store.resource('entry', id);
+    allowed = true;
+    asked = 0;
+    reconciled = () => false;
     repository = OfflineNutritionRepository(
       store: store,
       autoSync: false,
+      syncAllowed: () => allowed,
+      healthRefused: () async {
+        asked++;
+        return reconciled();
+      },
       catalog: LocalFoodRepository(
         () async => throw StateError('Public catalog not used in this fixture'),
       ),
@@ -236,6 +260,54 @@ void main() {
     expect(await db.query('conflicts'), isEmpty);
     expect(repository.conflictCount, 0);
     expect((await repository.entries('2026-11-17', '-03:00')).items, isEmpty);
+  });
+
+  test(
+    'a refusal for lack of permission keeps everything on the phone',
+    () async {
+      server.withoutPermission = true;
+      await eat(await food('Arroz', 1), 2);
+
+      await repository.synchronize();
+
+      expect(repository.syncFailure, 'consent');
+      expect(asked, 1);
+      expect(repository.pendingCount, 2);
+      expect(repository.conflictCount, 0, reason: 'nothing to review');
+      expect(
+        (await repository.entries('2026-11-17', '-03:00')).items.length,
+        1,
+      );
+
+      // The decision had not arrived: it is sent and the same records go.
+      reconciled = () {
+        server.withoutPermission = false;
+        return true;
+      };
+      await repository.synchronize();
+      expect(repository.syncFailure, isNull);
+      expect(await state(1), 'confirmed');
+      expect(await state(2), 'confirmed');
+      expect(asked, 2);
+    },
+  );
+
+  test('without permission only deletes leave the phone', () async {
+    final entry = await eat(await food('Arroz', 1), 2);
+    await repository.synchronize();
+    server.received.clear();
+    allowed = false;
+    server.withoutPermission = true;
+    await delete(entry, 3);
+    await food('Feijão', 4);
+
+    await repository.synchronize();
+
+    expect(server.received, ['entry.delete ${key(2)}']);
+    expect(await state(3), 'confirmed');
+    expect(await state(4), 'pending');
+    expect(repository.syncFailure, 'consent');
+    expect(asked, 0);
   });
 
   test('a refused food holds only the records that use it', () async {

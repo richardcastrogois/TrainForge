@@ -113,7 +113,7 @@ class FastingCard extends StatelessWidget {
     if (answer == false && !expanded) {
       return _Answered(
         text: '🌙 ${l('fastNone')}',
-        color: _fastBlue,
+        color: context.tfTint(_fastBlue),
         onChange: () => scope.answerFasts(null),
       );
     }
@@ -146,7 +146,7 @@ class FastingCard extends StatelessWidget {
     }
 
     return _Card(
-      color: _fastBlue,
+      color: context.tfTint(_fastBlue),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
@@ -387,17 +387,17 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
     decoration: BoxDecoration(
-      color: const Color(0xffe8eef6),
+      color: context.tfTint(_fastBlue),
       borderRadius: BorderRadius.circular(99),
     ),
     child: Text(
       text,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 11.5,
         fontWeight: FontWeight.w800,
-        color: Color(0xff1c4f83),
+        color: context.tf.waterInk,
       ),
     ),
   );
@@ -616,10 +616,7 @@ class OwnDishCard extends StatelessWidget {
                   color: context.tf.accent,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(
-                  Icons.photo_camera_outlined,
-                  color: TrainForgeTheme.primary,
-                ),
+                child: Icon(Icons.photo_camera_outlined, color: context.tf.ink),
               ),
               Expanded(
                 child: Column(

@@ -440,7 +440,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         min: 100,
         max: 220,
         unit: 'cm',
-        color: TrainForgeTheme.primary.withValues(alpha: .06),
+        color: context.tf.primary.withValues(alpha: .06),
         less: l('less'),
         more: l('more'),
         example: !heightMine,
@@ -460,7 +460,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         min: 30,
         max: 200,
         unit: 'kg',
-        color: TrainForgeTheme.primary.withValues(alpha: .06),
+        color: context.tf.primary.withValues(alpha: .06),
         less: l('less'),
         more: l('more'),
         example: !weightMine,
@@ -749,7 +749,9 @@ class _LevelMeter extends StatelessWidget {
                 _levelIcons[selected] ?? Icons.emoji_people,
                 key: ValueKey(selected),
                 size: 56,
-                color: TrainForgeTheme.primary,
+                color: level == 0
+                    ? context.tf.primary
+                    : TrainForgeTheme.primary,
               ),
             ),
           ),
@@ -843,15 +845,15 @@ class _LevelOption extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: selected
                                 ? TrainForgeTheme.accent
-                                : TrainForgeTheme.primary.withValues(
-                                    alpha: .08,
-                                  ),
+                                : context.tf.primary.withValues(alpha: .08),
                             borderRadius: BorderRadius.circular(18),
                           ),
                           child: Icon(
                             icon,
                             size: 30,
-                            color: TrainForgeTheme.primary,
+                            color: selected
+                                ? TrainForgeTheme.primary
+                                : context.tf.primary,
                           ),
                         ),
                         const SizedBox(width: 14),
@@ -1029,7 +1031,7 @@ class _RulerState extends State<_Ruler> {
     decoration: BoxDecoration(
       color: widget.color,
       borderRadius: BorderRadius.circular(28),
-      border: Border.all(color: TrainForgeTheme.primary.withValues(alpha: .12)),
+      border: Border.all(color: context.tf.primary.withValues(alpha: .12)),
     ),
     child: Column(
       mainAxisSize: MainAxisSize.min,
@@ -1178,7 +1180,7 @@ class _RulerState extends State<_Ruler> {
                       child: Container(
                         width: 3,
                         height: 44,
-                        color: TrainForgeTheme.primary,
+                        color: context.tf.primary,
                       ),
                     ),
                   ],

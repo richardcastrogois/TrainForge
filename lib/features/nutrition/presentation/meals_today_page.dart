@@ -326,7 +326,7 @@ class _MealsTodayPageState extends State<MealsTodayPage> {
                   const FoodPackCard(),
                   QuickSettingRow(
                     emoji: '⚡',
-                    tint: TrainForgeTheme.accent,
+                    tint: context.tf.accent,
                     title: l('energyTitle'),
                     value: profile?.birthYear == null
                         ? l('aboutNone')

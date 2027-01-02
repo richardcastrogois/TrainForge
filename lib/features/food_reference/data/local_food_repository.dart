@@ -2,6 +2,7 @@ import 'package:trainforge/core/log/dev_slow_load.dart';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show mergeSort;
 import 'package:sqflite/sqflite.dart';
 
 import '../domain/food_reference.dart';
@@ -20,14 +21,57 @@ Object? decodeCatalogJson(String? value) {
 
 /// Read-only source catalog. SQL is paginated; full catalogs never become Dart lists.
 class LocalFoodRepository
-    implements FoodRepository, LocalizedFoodRepository, BarcodeFoodRepository {
+    implements
+        FoodRepository,
+        LocalizedFoodRepository,
+        BarcodeFoodRepository,
+        LabelledFoodRepository {
   final CatalogDatabase open;
   final CatalogInstaller? installer;
+
+  /// Kitchens the person added; each one answers after the main catalog.
+  final Future<List<FoodCollectionDatabase>> Function()? collections;
+
+  /// Label -> barcodes of the main catalog (assets/food_catalog/labels.json).
+  final Future<String> Function()? labels;
 
   /// Server catalog used for search and details when the device catalog
   /// cannot be installed or opened, so the screen never stays empty.
   final FoodRepository? fallback;
-  LocalFoodRepository(this.open, {this.installer, this.fallback});
+  LocalFoodRepository(
+    this.open, {
+    this.installer,
+    this.fallback,
+    Future<List<FoodCollectionDatabase>> Function()? collections,
+    Future<String> Function()? labels,
+  }) : collections = collections ?? installer?.collections,
+       labels =
+           labels ??
+           (installer == null
+               ? null
+               : () => installer.readAsset(
+                   '${CatalogInstaller.assetPrefix}labels.json',
+                 ));
+
+  Future<List<Database>> _added() async => [
+    for (final c
+        in await collections?.call() ?? const <FoodCollectionDatabase>[])
+      c.database,
+  ];
+
+  /// What [read] finds in the main catalog and then in each collection. A
+  /// collection that fails (being removed, damaged) is skipped.
+  Future<List<T>> _everywhere<T>(
+    Future<List<T>> Function(Database db, bool main) read,
+  ) async {
+    final result = await read(await open(), true);
+    for (final db in await _added()) {
+      try {
+        result.addAll(await read(db, false));
+      } catch (_) {}
+    }
+    return result;
+  }
 
   Future<T> _orFallback<T>(
     Future<T> Function() local,
@@ -74,7 +118,36 @@ class LocalFoodRepository
 
   Future<Map<String, dynamic>> foodJson(String id, String version) async {
     await devSlowLoad();
-    final db = await open();
+    final result = await _foodIn(await open(), id, version);
+    if (result != null) return result;
+    for (final db in await _added()) {
+      try {
+        final added = await _foodIn(db, id, version);
+        if (added != null) return added;
+      } catch (_) {}
+    }
+    throw const FormatException('Food version unavailable');
+  }
+
+  /// The food when only a collection has it: the server does not know it, so
+  /// recording it needs a copy of its own (see OfflineNutritionRepository).
+  Future<Map<String, dynamic>?> collectionFood(
+    String id,
+    String version,
+  ) async {
+    if ((await _added()).isEmpty) return null;
+    final main = await (await open()).rawQuery(
+      'SELECT 1 FROM foods WHERE food_id=? AND version_id=? LIMIT 1',
+      [id, version],
+    );
+    return main.isEmpty ? foodJson(id, version) : null;
+  }
+
+  Future<Map<String, dynamic>?> _foodIn(
+    Database db,
+    String id,
+    String version,
+  ) async {
     final rows = await db.rawQuery(
       'SELECT f.*, s.name AS source_name, s.publisher, s.url, '
       's.license_label, s.license_url, s.attribution, s.conditions_json '
@@ -82,9 +155,7 @@ class LocalFoodRepository
       'WHERE f.food_id=? AND f.version_id=?',
       [id, version],
     );
-    if (rows.length != 1) {
-      throw const FormatException('Food version unavailable');
-    }
+    if (rows.length != 1) return null;
     final result = _food(rows.single);
     final originals = result['nutrients'] as List;
     final canonical = result['canonicalNutrients'] as List;
@@ -182,8 +253,9 @@ class LocalFoodRepository
     String q,
     String source,
     String? cursor,
-    String? locale,
-  ) async {
+    String? locale, {
+    String label = '',
+  }) async {
     await devSlowLoad();
     if (locale != null && !foodNameLocales.contains(locale)) {
       throw const FormatException('Invalid content locale');
@@ -201,6 +273,10 @@ class LocalFoodRepository
     // AND as a word to find, so every name with two or more words found
     // nothing (the meal plan showed "Não encontrado no catálogo").
     final search = tokens.isEmpty ? '' : tokens.map((t) => '"$t"*').join(' ');
+    if (label.isNotEmpty ||
+        (search.isNotEmpty && (await _added()).isNotEmpty)) {
+      return _merged(query, search, source, label, offset, locale);
+    }
     final effectiveSource = source.isEmpty && search.isEmpty
         ? 'AL-TACO'
         : source;
@@ -225,6 +301,134 @@ class LocalFoodRepository
       if (locale != null) 'nameCatalog': {'locale': locale, 'version': '0'},
     });
   }
+
+  static const _order =
+      "CASE WHEN f.search_name=? THEN 0 WHEN f.name_locale IN ('pt','pt-BR','pt-PT') THEN 1 ELSE 2 END";
+
+  /// One page over the main catalog and the collections. Each database gives
+  /// its first names in the same order, so the merged order is the order of a
+  /// single catalog; a food present twice counts once, the main catalog first.
+  Future<FoodPageData> _merged(
+    String query,
+    String search,
+    String source,
+    String label,
+    int offset,
+    String? locale,
+  ) async {
+    final wanted = offset + 21;
+    final marked = label.isEmpty ? '' : await _markedCodes(label);
+    final keys = await _everywhere((db, main) async {
+      final rows = await db.rawQuery(
+        'SELECT f.food_id,f.version_id,f.search_name,$_order AS position FROM foods f '
+        '${search.isEmpty ? '' : 'JOIN foods_fts ON foods_fts.food_id=f.food_id AND foods_fts.version_id=f.version_id '}'
+        'WHERE 1=1 ${source.isEmpty ? '' : 'AND f.source_id=? '}${search.isEmpty ? '' : 'AND foods_fts MATCH ? '}'
+        '${label.isEmpty
+            ? ''
+            : main
+            ? "AND f.source_id='AL-OFF' AND f.source_food_id IN ($marked) "
+            : 'AND f.row_key IN (SELECT food_row_key FROM food_labels WHERE label=?) '}'
+        'ORDER BY position,f.search_name,f.food_id LIMIT ?',
+        [
+          query,
+          if (source.isNotEmpty) source,
+          if (search.isNotEmpty) search,
+          if (label.isNotEmpty && !main) label,
+          wanted,
+        ],
+      );
+      return [for (final r in rows) (db, r)];
+    });
+    final names = {
+      for (final k in keys) k: utf8.encode(k.$2['search_name'] as String),
+    };
+    int compare((Database, Map<String, Object?>) a, b) {
+      final position = (a.$2['position'] as int).compareTo(
+        b.$2['position'] as int,
+      );
+      if (position != 0) return position;
+      final name = _compareBytes(names[a]!, names[b]!);
+      return name != 0
+          ? name
+          : (a.$2['food_id'] as String).compareTo(b.$2['food_id'] as String);
+    }
+
+    // SQLite orders text by its bytes; the same rule here keeps pages stable.
+    mergeSort(keys, compare: compare);
+    final seen = <Object?>{};
+    final unique = [
+      for (final k in keys)
+        if (seen.add(k.$2['food_id'])) k,
+    ];
+    final page = unique.skip(offset).take(21).toList();
+    final items = <Map<String, dynamic>>[];
+    final main = await open();
+    for (final (found, row) in page.take(20)) {
+      // The main catalog's own version wins, even under another name.
+      var db = found;
+      Object? version = row['version_id'];
+      if (!identical(db, main)) {
+        final own = await main.rawQuery(
+          'SELECT version_id FROM foods WHERE food_id=? LIMIT 1',
+          [row['food_id']],
+        );
+        if (own.isNotEmpty) {
+          db = main;
+          version = own.single['version_id'];
+        }
+      }
+      final food = await db.rawQuery(
+        'SELECT f.*, s.name AS source_name, s.publisher, s.url, s.license_label, '
+        's.license_url, s.attribution, s.conditions_json FROM foods f '
+        'JOIN sources s ON s.source_id=f.source_id WHERE f.food_id=? AND f.version_id=?',
+        [row['food_id'], version],
+      );
+      items.add(_food(food.single));
+    }
+    return FoodPageData.fromJson({
+      'items': items,
+      'nextCursor': page.length > 20 ? '${offset + 20}' : null,
+      if (locale != null) 'nameCatalog': {'locale': locale, 'version': '0'},
+    });
+  }
+
+  static int _compareBytes(List<int> a, List<int> b) {
+    for (var i = 0; i < a.length && i < b.length; i++) {
+      if (a[i] != b[i]) return a[i] - b[i];
+    }
+    return a.length - b.length;
+  }
+
+  Map<String, dynamic>? _labels;
+
+  /// SQL list with the barcodes of the main catalog that declare [label]. The
+  /// list belongs to one catalog version: with another one installed, its
+  /// products count as having no information.
+  Future<String> _markedCodes(String label) async {
+    if (!foodLabels.contains(label)) {
+      throw const FormatException('Unknown food label');
+    }
+    final known = _labels ??=
+        jsonDecode(await labels!()) as Map<String, dynamic>;
+    if (installer != null &&
+        (await installer!.manifest())['version'] != known['catalogVersion']) {
+      return '';
+    }
+    return [
+      for (final code in (known['labels'] as Map)[label] as List? ?? const [])
+        if (RegExp(r'^[0-9]+$').hasMatch(code as String)) "'$code'",
+    ].join(',');
+  }
+
+  /// No server fallback: the server cannot filter by label, and dropping the
+  /// choice silently would show foods without it.
+  @override
+  Future<FoodPageData> labelledList({
+    required String label,
+    String q = '',
+    String? cursor,
+    String? locale,
+  }) => _list(q, '', cursor, locale, label: label);
 
   @override
   Future<FoodPageData> list({
@@ -348,12 +552,18 @@ class LocalFoodRepository
   @override
   Future<List<FoodReference>> barcode(String code) async {
     final normalized = normalizedBarcode(code);
-    final rows = await (await open()).rawQuery(
-      'SELECT food_id,version_id FROM barcodes WHERE normalized_code=? LIMIT 30',
-      [normalized],
+    final rows = await _everywhere(
+      (db, _) async => [
+        ...await db.rawQuery(
+          'SELECT food_id,version_id FROM barcodes WHERE normalized_code=? LIMIT 30',
+          [normalized],
+        ),
+      ],
     );
     final result = <FoodReference>[];
+    final seen = <Object?>{};
     for (final r in rows) {
+      if (!seen.add(r['food_id'])) continue;
       result.add(
         FoodReference.fromJson(
           await foodJson(r['food_id'] as String, r['version_id'] as String),

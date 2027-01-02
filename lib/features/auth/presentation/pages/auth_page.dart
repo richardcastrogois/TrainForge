@@ -645,98 +645,99 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
     );
   }
 
-  Widget _sheet(BuildContext context, AuthController controller, bool busy) =>
-      Theme(
-        data: TrainForgeTheme.light,
-        child: Builder(
-          builder: (context) => Container(
-            decoration: const BoxDecoration(
-              color: TrainForgeTheme.background,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-              boxShadow: [
-                BoxShadow(
-                  color: Color(0x40000000),
-                  blurRadius: 30,
-                  offset: Offset(0, -12),
-                ),
-              ],
+  Widget _sheet(
+    BuildContext context,
+    AuthController controller,
+    bool busy,
+  ) => Theme(
+    data: Theme.of(context),
+    child: Builder(
+      builder: (context) => Container(
+        decoration: BoxDecoration(
+          color: context.tf.background,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x40000000),
+              blurRadius: 30,
+              offset: Offset(0, -12),
             ),
-            padding: EdgeInsets.fromLTRB(
-              24,
-              22,
-              24,
-              12 + MediaQuery.paddingOf(context).bottom,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (controller.feedback != null) ...[
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      controller.feedback!.localized(context),
-                      style: const TextStyle(
-                        fontSize: 13,
-                        height: 1.35,
-                        color: TrainForgeTheme.ink,
-                      ),
-                    ),
-                  ),
-                  if (controller.failedAction != null)
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton(
-                        onPressed: busy ? null : controller.retry,
-                        child: Text(context.l10n.retry),
-                      ),
-                    ),
-                  const SizedBox(height: 8),
-                ],
-                if (busy) AppProgress(label: context.l10n.waitingGoogle),
-                GoogleSignInButton(
-                  label: busy
-                      ? context.l10n.connecting
-                      : context.l10n.signInGoogle,
-                  onPressed: busy ? null : controller.login,
-                ),
-                const SizedBox(height: 10),
-                Center(
-                  child: TextButton(
-                    style: TextButton.styleFrom(
-                      foregroundColor: TrainForgeTheme.primary,
-                      textStyle: const TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        decoration: TextDecoration.underline,
-                      ),
-                    ),
-                    onPressed: busy
-                        ? null
-                        : () => _showFirstAccess(context, controller),
-                    child: Text(context.l10n.firstAccessLink),
-                  ),
-                ),
-                TextButton(
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                    foregroundColor: TrainForgeTheme.primary,
-                  ),
-                  onPressed: busy
-                      ? null
-                      : () => Navigator.push<void>(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => GuestPage(controller: controller),
-                          ),
-                        ),
-                  child: Text(context.l10n.exploreWithoutAccount),
-                ),
-              ],
-            ),
-          ),
+          ],
         ),
-      );
+        padding: EdgeInsets.fromLTRB(
+          24,
+          22,
+          24,
+          12 + MediaQuery.paddingOf(context).bottom,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (controller.feedback != null) ...[
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  controller.feedback!.localized(context),
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.35,
+                    color: context.tf.ink,
+                  ),
+                ),
+              ),
+              if (controller.failedAction != null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: busy ? null : controller.retry,
+                    child: Text(context.l10n.retry),
+                  ),
+                ),
+              const SizedBox(height: 8),
+            ],
+            if (busy) AppProgress(label: context.l10n.waitingGoogle),
+            GoogleSignInButton(
+              label: busy ? context.l10n.connecting : context.l10n.signInGoogle,
+              onPressed: busy ? null : controller.login,
+            ),
+            const SizedBox(height: 10),
+            Center(
+              child: TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: context.tf.primary,
+                  textStyle: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+                onPressed: busy
+                    ? null
+                    : () => _showFirstAccess(context, controller),
+                child: Text(context.l10n.firstAccessLink),
+              ),
+            ),
+            TextButton(
+              style: TextButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+                foregroundColor: context.tf.primary,
+              ),
+              onPressed: busy
+                  ? null
+                  : () => Navigator.push<void>(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => GuestPage(controller: controller),
+                      ),
+                    ),
+              child: Text(context.l10n.exploreWithoutAccount),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 
   /// "First time?" explainer: how the account is created, what is stored,
   /// and the option to look around without an account.
@@ -750,9 +751,8 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      backgroundColor: TrainForgeTheme.background,
       builder: (sheet) => Theme(
-        data: TrainForgeTheme.light,
+        data: Theme.of(context),
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
@@ -763,10 +763,10 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                   header: true,
                   child: Text(
                     context.l10n.firstAccessTitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
-                      color: TrainForgeTheme.ink,
+                      color: context.tf.ink,
                     ),
                   ),
                 ),
@@ -798,19 +798,19 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                           children: [
                             Text(
                               title,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
-                                color: TrainForgeTheme.ink,
+                                color: context.tf.ink,
                               ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               body,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
                                 height: 1.4,
-                                color: TrainForgeTheme.muted,
+                                color: context.tf.muted,
                               ),
                             ),
                           ],
@@ -830,7 +830,7 @@ class _AuthPageState extends State<AuthPage> with TickerProviderStateMixin {
                 TextButton(
                   style: TextButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),
-                    foregroundColor: TrainForgeTheme.primary,
+                    foregroundColor: context.tf.primary,
                   ),
                   onPressed: () {
                     Navigator.pop(sheet);

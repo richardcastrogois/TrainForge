@@ -477,9 +477,6 @@ double _wave(AnimationController loop, [double shift = 0]) {
   return Curves.easeInOutSine.transform(v < .5 ? v * 2 : (1 - v) * 2);
 }
 
-const _waterBlue = Color(0xff2f7fcf);
-const _waterSoft = Color(0xffdcebf9);
-
 /// Goal, meals ring with protein and energy beside it, and "Como quer
 /// registrar?" with the ways to record a meal.
 class _DayCard extends StatelessWidget {
@@ -1004,19 +1001,18 @@ class _WaterButton extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    const ink = Color(0xff1c4f83);
-    // The label is dark blue: the button stays light in the dark theme too.
+    final ink = context.tf.waterInk;
     final volume = ml >= 1000 && ml % 1000 == 0 ? '${ml ~/ 1000} L' : '$ml ml';
     return Material(
       color: Color.alphaBlend(
-        _waterSoft.withValues(alpha: .55),
+        context.tf.waterSoft.withValues(alpha: .55),
         Theme.of(context).brightness == Brightness.dark
-            ? _waterSoft
+            ? context.tf.waterSoft
             : context.tf.surface,
       ),
       shape: RoundedSuperellipseBorder(
         borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: _waterBlue.withValues(alpha: .25)),
+        side: BorderSide(color: context.tf.water.withValues(alpha: .25)),
       ),
       clipBehavior: Clip.antiAlias,
       // The label is centred on the whole button, like "+ Copo"; the edit
@@ -1046,17 +1042,14 @@ class _WaterButton extends StatelessWidget {
                       fit: BoxFit.scaleDown,
                       child: Text(
                         label,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w800,
                           color: ink,
                         ),
                       ),
                     ),
-                    Text(
-                      volume,
-                      style: const TextStyle(fontSize: 11, color: ink),
-                    ),
+                    Text(volume, style: TextStyle(fontSize: 11, color: ink)),
                   ],
                 ),
               ),
@@ -1075,7 +1068,7 @@ class _WaterButton extends StatelessWidget {
                 onTap: onEdit,
                 child: InkWell(
                   onTap: onEdit,
-                  child: const Center(
+                  child: Center(
                     child: Icon(Icons.edit_outlined, size: 17, color: ink),
                   ),
                 ),
@@ -1105,6 +1098,9 @@ class _Bottle extends StatelessWidget {
             level: level,
             phase: loop.isAnimating ? loop.value : 0,
             surface: context.tf.surface,
+            line: Color.lerp(context.tf.water, context.tf.waterFill, .6)!,
+            soft: context.tf.waterSoft,
+            fill: context.tf.waterFill,
           ),
         ),
       ),
@@ -1114,16 +1110,18 @@ class _Bottle extends StatelessWidget {
 
 class _BottlePainter extends CustomPainter {
   final double level, phase;
-  final Color surface;
+  final Color surface, line, soft, fill;
   const _BottlePainter({
     required this.level,
     required this.phase,
     required this.surface,
+    required this.line,
+    required this.soft,
+    required this.fill,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
-    const line = Color(0xff9cc3ea);
     final w = size.width, h = size.height;
     final capW = w * .36, capH = h * .11;
     canvas.drawRRect(
@@ -1160,11 +1158,7 @@ class _BottlePainter extends CustomPainter {
         path
           ..lineTo(body.right, body.bottom)
           ..close();
-        canvas.drawPath(
-          path,
-          Paint()
-            ..color = Color.lerp(_waterSoft, const Color(0xffb9d7f3), alpha)!,
-        );
+        canvas.drawPath(path, Paint()..color = Color.lerp(soft, fill, alpha)!);
       }
     }
     canvas.restore();
@@ -1179,7 +1173,10 @@ class _BottlePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BottlePainter old) =>
-      old.level != level || old.phase != phase || old.surface != surface;
+      old.level != level ||
+      old.phase != phase ||
+      old.surface != surface ||
+      old.fill != fill;
 }
 
 /// "Qual é o seu objetivo?": a carousel of cards that explain each goal
@@ -1552,7 +1549,9 @@ class _GoalCard extends StatelessWidget {
                                         width: 46,
                                         height: 46,
                                         decoration: ShapeDecoration(
-                                          color: _goalTints[goal],
+                                          color: context.tfTint(
+                                            _goalTints[goal]!,
+                                          ),
                                           shape: RoundedSuperellipseBorder(
                                             borderRadius: BorderRadius.circular(
                                               15,
@@ -1562,7 +1561,7 @@ class _GoalCard extends StatelessWidget {
                                         child: Icon(
                                           _goalIcons[goal],
                                           size: 25,
-                                          color: TrainForgeTheme.primary,
+                                          color: context.tf.primary,
                                         ),
                                       ),
                                     ),
@@ -1646,9 +1645,9 @@ class _GoalCard extends StatelessWidget {
                                 ),
                                 fact(
                                   l('foodWaterTitle'),
-                                  bar(waterShare, const [
-                                    Color(0xff9cc3ea),
-                                    _waterBlue,
+                                  bar(waterShare, [
+                                    context.tf.water.withValues(alpha: .5),
+                                    context.tf.water,
                                   ]),
                                   '$liters L',
                                 ),

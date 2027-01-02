@@ -16,7 +16,11 @@ import 'package:trainforge/features/body/domain/body.dart';
 import 'package:trainforge/features/body/domain/measures.dart';
 import 'package:trainforge/features/body/presentation/body_views.dart';
 import 'package:trainforge/features/catalog/presentation/catalog_controller.dart';
+import 'package:trainforge/features/food_reference/data/catalog_installer.dart';
 import 'package:trainforge/features/food_reference/data/local_food_repository.dart';
+import 'package:trainforge/features/food_reference/presentation/catalog_tools_page.dart';
+import 'package:trainforge/features/food_reference/presentation/food_controller.dart';
+import 'package:trainforge/features/food_reference/presentation/food_page.dart';
 import 'package:trainforge/features/history/domain/month_history.dart';
 import 'package:trainforge/features/history/presentation/history_page.dart';
 import 'package:trainforge/features/legal/legal_controller.dart';
@@ -341,6 +345,18 @@ void main() {
     await capture('22 Trocar alimento');
     await show(const EnergyPage());
     await capture('23 Energia do dia');
+    final search = FoodController(
+      LocalFoodRepository(
+        () async => foods,
+        labels: () => rootBundle.loadString('assets/food_catalog/labels.json'),
+      ),
+    );
+    addTearDown(search.dispose);
+    await show(FoodPage(controller: search, selectForConsumption: true));
+    await t.tap(find.text('Vegano'));
+    await capture('24 Buscar alimento');
+    await show(CatalogToolsPage(installer: _Kitchens()));
+    await capture('25 Cozinhas do mundo');
     await show(const BodyPage());
     await capture('30 Corpo');
     await show(HistoryPage(initial: HistoryTab.weight, nutrition: diary));
@@ -388,6 +404,18 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await t.runAsync(foods.close);
   });
+}
+
+class _Db extends Fake implements Database {}
+
+/// Brazil and one kitchen installed; nothing is downloaded.
+class _Kitchens extends CatalogInstaller {
+  @override
+  Future<Map<String, dynamic>> manifest() async => {};
+  @override
+  Future<List<FoodCollectionDatabase>> collections() async => [
+    FoodCollectionDatabase('italian', _Db()),
+  ];
 }
 
 /// Health data allowed; nothing is saved or sent.

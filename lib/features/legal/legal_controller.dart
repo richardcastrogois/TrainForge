@@ -13,6 +13,10 @@ abstract final class HealthConsentRegistry {
   static final Map<String, bool> _granted = {};
   static bool granted(String accountId) => _granted[accountId] == true;
   static void set(String accountId, bool value) => _granted[accountId] = value;
+
+  /// Asked when the server refuses health data (see
+  /// [LegalController.reconcileHealth]).
+  static Future<bool> Function(String accountId)? reconcile;
 }
 
 /// Consent state per signed-in account: Terms/Privacy acceptance and the
@@ -91,6 +95,7 @@ class LegalController extends ChangeNotifier {
   /// (reinstall or another phone) and sends anything still queued.
   Future<void> loadAccount(String accountId) async {
     _active = accountId;
+    HealthConsentRegistry.reconcile = reconcileHealth;
     if (accountLoaded(accountId) || !_loading.add(accountId)) return;
     try {
       await _ensureSha();
@@ -297,6 +302,42 @@ class LegalController extends ChangeNotifier {
     await _write('health.$accountId', value);
     await _enqueue(accountId, [_healthItem(value)]);
     unawaited(flush(accountId));
+  }
+
+  /// The server refused health data although this phone allows it. True when
+  /// sending again makes sense: the decision had not arrived yet. A withdrawal
+  /// made on another phone is adopted here, never undone: only the person can
+  /// allow it again.
+  Future<bool> reconcileHealth(String accountId) async {
+    if ((await _queue(accountId)).any((i) => i['document'] == 'health_data')) {
+      return flush(accountId);
+    }
+    final remote = await _remote(accountId);
+    final mine = _health[accountId];
+    if (remote == null || _active != accountId) return false;
+    final theirs = remote['health_data'];
+    if (theirs == null) {
+      if (mine?['decision'] != 'granted') return false;
+      await _enqueue(accountId, [
+        {
+          ..._healthItem(mine!),
+          'appVersion': mine['appVersion'] ?? legalAppVersion,
+          'locale': mine['locale'] ?? locale(),
+        },
+      ]);
+      return flush(accountId);
+    }
+    if (theirs['decision'] == 'granted') return true;
+    final adopted = {
+      'decision': theirs['decision'],
+      'version': theirs['version'],
+      'at': theirs['clientRecordedAt'],
+    };
+    _health[accountId] = adopted;
+    HealthConsentRegistry.set(accountId, false);
+    notifyListeners();
+    await _write('health.$accountId', adopted);
+    return false;
   }
 
   /// The decisions waiting to be sent: what an earlier run could not send

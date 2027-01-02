@@ -4,6 +4,7 @@ import 'package:trainforge/core/l10n/localized_context.dart';
 import 'package:trainforge/shared/widgets/app_loading.dart';
 import 'package:trainforge/core/theme/trainforge_theme.dart';
 import 'package:trainforge/shared/widgets/figma_components.dart';
+import 'package:trainforge/shared/widgets/info_note.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:trainforge/composition/app_dependency_scope.dart';
@@ -136,8 +137,8 @@ class _FoodPageState extends State<FoodPage> with WidgetsBindingObserver {
                         Align(
                           alignment: AlignmentDirectional.centerEnd,
                           child: TextButton.icon(
-                            icon: const Icon(Icons.storage),
-                            label: Text(foodOfflineLabel(context, 'catalog')),
+                            icon: const Icon(Icons.public),
+                            label: Text(foodOfflineLabel(context, 'kitchens')),
                             onPressed: () async {
                               await Navigator.push<void>(
                                 context,
@@ -206,6 +207,32 @@ class _FoodPageState extends State<FoodPage> with WidgetsBindingObserver {
                             ],
                           ),
                         ),
+                      if (controller.hasLabels && !widget.evidenceMode) ...[
+                        const SizedBox(height: 14),
+                        Text(
+                          foodOfflineLabel(context, 'labels'),
+                          style: const TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            for (final label in foodLabels)
+                              FilterChip(
+                                label: Text(
+                                  foodOfflineLabel(context, 'label_$label'),
+                                ),
+                                selected: controller.label == label,
+                                onSelected: (on) =>
+                                    controller.load(label: on ? label : ''),
+                              ),
+                          ],
+                        ),
+                        if (controller.label.isNotEmpty)
+                          InfoNote(
+                            kind: NoteKind.warning,
+                            body: foodOfflineLabel(context, 'labelNotice'),
+                          ),
+                      ],
                       if (controller.catalogChanged)
                         Semantics(
                           liveRegion: true,
@@ -339,7 +366,11 @@ class _FoodPageState extends State<FoodPage> with WidgetsBindingObserver {
                                   Text(
                                     widget.evidenceMode
                                         ? '${food.source.name} · ${food.localizedLanguage(context)}\n${food.localizedBasis(context)}\n${food.source.license} · ${food.sourceVersion}'
-                                        : food.localizedBasis(context),
+                                        // Shelf products share names: the
+                                        // brand tells them apart.
+                                        : (food.brand ?? '').trim().isEmpty
+                                        ? food.localizedBasis(context)
+                                        : '${food.brand!.trim()} · ${food.localizedBasis(context)}',
                                     style: TextStyle(
                                       fontSize: 12,
                                       height: 1.35,
@@ -398,7 +429,7 @@ class _FoodPageState extends State<FoodPage> with WidgetsBindingObserver {
             TextButton(
               onPressed: () {
                 search.clear();
-                controller.load(q: '', sourceId: '');
+                controller.load(q: '', sourceId: '', label: '');
               },
               child: Text(context.l10n.clearSearch),
             ),

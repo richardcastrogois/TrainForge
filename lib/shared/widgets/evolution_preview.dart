@@ -263,7 +263,7 @@ class _EvolutionPreviewState extends State<EvolutionPreview>
                       icon: Icons.water_drop_outlined,
                       value: data.waterMl == null ? null : '${data.waterMl} ml',
                       label: l('evolutionWater'),
-                      iconColor: const Color(0xff2f7fcf),
+                      iconColor: context.tf.water,
                     ),
                   ),
                 ),

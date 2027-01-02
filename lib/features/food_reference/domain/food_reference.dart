@@ -171,6 +171,20 @@ class FoodPortion {
   }
 }
 
+/// Labels the packaging declares, as recorded in the public product base.
+const foodLabels = ['halal', 'kosher', 'vegan', 'glutenFree'];
+
+abstract interface class LabelledFoodRepository {
+  /// Only foods whose packaging declares [label]; one without the label may
+  /// still have it, nobody knows.
+  Future<FoodPageData> labelledList({
+    required String label,
+    String q = '',
+    String? cursor,
+    String? locale,
+  });
+}
+
 abstract interface class BarcodeFoodRepository {
   Future<List<FoodReference>> barcode(String code);
 }

@@ -371,7 +371,7 @@ Future<void> showEnergySettings(BuildContext context) {
           ),
           QuickSettingRow(
             emoji: _activityEmojis[p?.activity] ?? '🚶',
-            tint: TrainForgeTheme.accent,
+            tint: context.tf.accent,
             title: l('energyActivity'),
             value: p?.activity == null
                 ? l('aboutNone')
@@ -560,7 +560,7 @@ class _EnergyQuestionsPageState extends State<EnergyQuestionsPage> {
                   height: 48,
                   margin: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
-                    color: TrainForgeTheme.accent,
+                    color: context.tf.accent,
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
@@ -583,7 +583,7 @@ class _EnergyQuestionsPageState extends State<EnergyQuestionsPage> {
                             ? FontWeight.w900
                             : FontWeight.w600,
                         color: first - i == year
-                            ? TrainForgeTheme.ink
+                            ? context.tf.ink
                             : context.tf.muted,
                       ),
                     ),

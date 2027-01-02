@@ -5,275 +5,484 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as paths;
 import 'package:path_provider/path_provider.dart';
+import 'package:trainforge/core/theme/trainforge_theme.dart';
+import 'package:trainforge/shared/widgets/figma_components.dart';
 
 import '../../../core/config/app_config.dart';
-import '../../../core/l10n/localized_context.dart';
 import '../../nutrition/presentation/food_offline_labels.dart';
 import '../data/catalog_installer.dart';
 
-/// Signed catalog packs published as GitHub Release assets. A pack is a
-/// complete catalog that replaces the active one; the trust key stays in the APK.
-/// Additive regional packs are planned in docs/planejamento/melhoria-pacotes-regionais.md.
-class CatalogPack {
-  final String id;
-  final String titleKey;
+/// A kitchen: signed foods that add to the Brazil catalog of the app, published
+/// as GitHub Release assets (tools/food_collections.py).
+class FoodCollection {
+  final String id, photo;
   final int megabytes;
-  final bool bundled;
-  const CatalogPack(
-    this.id,
-    this.titleKey,
-    this.megabytes, {
-    this.bundled = false,
-  });
-  String get file => 'trainforge-catalog-$id.zip';
+  const FoodCollection(this.id, this.photo, this.megabytes);
+  String get file => 'trainforge-collection-$id.zip';
 }
 
-// Only packs whose foods the server also knows can be offered: a recorded food
-// must exist in the API catalog to synchronize. The server holds Brazil only.
-const catalogPacks = [CatalogPack('br', 'packBrazil', 41, bundled: true)];
+const foodCollections = [
+  FoodCollection('arabian', 'quibe', 6),
+  FoodCollection('japanese', 'yakisoba', 6),
+  FoodCollection('italian', 'lasanha', 5),
+  FoodCollection('portuguese', 'bacalhau', 6),
+  FoodCollection('american', 'hamburguer', 7),
+];
 
 class CatalogToolsPage extends StatefulWidget {
   final CatalogInstaller installer;
   final Dio? downloader;
-  const CatalogToolsPage({super.key, required this.installer, this.downloader});
+
+  /// Tests keep the downloaded file in a folder of theirs.
+  final Future<Directory> Function() temporary;
+  const CatalogToolsPage({
+    super.key,
+    required this.installer,
+    this.downloader,
+    this.temporary = getTemporaryDirectory,
+  });
   @override
   State<CatalogToolsPage> createState() => _CatalogToolsPageState();
 }
 
 class _CatalogToolsPageState extends State<CatalogToolsPage> {
-  bool busy = false;
+  static const _brazil = 'brazil';
+  bool brazilReady = false;
+  Set<String> installed = {};
   String? message;
-  String? activePack;
-  String? installedPack;
 
-  /// Download progress 0..1 for [activePack]; null while verifying/installing.
+  /// What is being prepared, downloaded or removed: [_brazil], a collection or
+  /// 'import'. One at a time.
+  String? active;
+
+  /// Download progress 0..1; null while checking and installing.
   double? progress;
   CancelToken? cancel;
 
   @override
   void initState() {
     super.initState();
-    _readInstalled();
+    _read();
   }
 
-  Future<void> _readInstalled() async {
+  @override
+  void dispose() {
+    cancel?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _read() async {
+    final added = {for (final c in await widget.installer.collections()) c.id};
+    if (mounted) setState(() => installed = added);
     try {
-      final manifest = await widget.installer.manifest();
-      final pack = manifest['pack'];
-      if (mounted) {
-        setState(
-          () => installedPack = pack is Map ? pack['id'] as String? : null,
-        );
-      }
+      await widget.installer.manifest();
+      if (mounted) setState(() => brazilReady = true);
     } catch (_) {
-      // Unknown installation keeps every pack downloadable.
+      // Its card offers to prepare it again.
     }
   }
 
-  Future<bool> _confirm(CatalogPack pack) async {
-    final accepted = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(foodOfflineLabel(context, 'downloadConfirmTitle')),
-        content: Text(
-          foodOfflineLabel(
-            context,
-            'downloadConfirmBody',
-          ).replaceAll('{mb}', '${pack.megabytes}'),
+  /// Runs [work] as the only one, and says how it ended.
+  Future<void> _run(String id, Future<String?> Function() work) async {
+    if (active != null) return;
+    setState(() {
+      active = id;
+      message = null;
+      progress = null;
+    });
+    String? result;
+    try {
+      result = await work();
+    } on DioException catch (error) {
+      result = CancelToken.isCancel(error)
+          ? 'downloadCanceled'
+          : 'downloadFailure';
+    } catch (_) {
+      result = 'importFailure';
+    }
+    await _read();
+    if (!mounted) return;
+    setState(() {
+      active = null;
+      progress = null;
+      message = result == null ? null : foodOfflineLabel(context, result);
+    });
+  }
+
+  Future<String?> _download(FoodCollection collection) async {
+    final file = File(
+      paths.join((await widget.temporary()).path, collection.file),
+    );
+    final token = cancel = CancelToken();
+    try {
+      if (mounted) setState(() => progress = 0);
+      // Public static file; the signed manifest inside is verified on install.
+      await (widget.downloader ?? Dio()).download(
+        Uri.parse(
+          AppConfig.catalogPacksUrl,
+        ).resolve(collection.file).toString(),
+        file.path,
+        cancelToken: token,
+        options: Options(receiveTimeout: const Duration(minutes: 20)),
+        onReceiveProgress: (received, total) {
+          if (!mounted || total <= 0) return;
+          // Whole percents: a redraw for each block received would be wasted.
+          final next = (received / total * 100).floor() / 100;
+          if (next != progress) setState(() => progress = next);
+        },
+      );
+      if (mounted) setState(() => progress = null);
+      await widget.installer.installCollection(file.path, collection.id);
+      return 'kitchenReady';
+    } finally {
+      cancel = null;
+      if (await file.exists()) await file.delete();
+    }
+  }
+
+  Future<String?> _import() async {
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['zip', 'tfcat'],
+    );
+    final path = result.isEmpty ? null : result.single.path;
+    if (path == null) return null;
+    await widget.installer.importArchive(path);
+    return 'imported';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    String l(String k) => foodOfflineLabel(context, k);
+    final cards = [
+      _Kitchen(
+        photo: 'feijao_tropeiro_mineiro',
+        title: l('kitchen_brazilian'),
+        hint: l('kitchenHint_brazilian'),
+        action: brazilReady
+            ? _Done(label: l('ready'))
+            : active == _brazil
+            ? _Progress(value: null, label: l('verifying'))
+            : _Get(
+                icon: Icons.refresh,
+                label: l('prepare'),
+                semantics: l('prepareBundled'),
+                onTap: active != null
+                    ? null
+                    : () => _run(_brazil, () async {
+                        await widget.installer.manifest();
+                        return null;
+                      }),
+              ),
+      ),
+      for (final c in foodCollections)
+        _Kitchen(
+          photo: c.photo,
+          title: l('kitchen_${c.id}'),
+          hint: l('kitchenHint_${c.id}'),
+          action: active == c.id
+              ? _Progress(
+                  value: progress,
+                  label: progress == null ? l('verifying') : l('cancel'),
+                  onTap: cancel == null || progress == null
+                      ? null
+                      : () => cancel?.cancel(),
+                )
+              : installed.contains(c.id)
+              ? _Done(
+                  label: l('ready'),
+                  remove: l('removeKitchen'),
+                  onRemove: active != null
+                      ? null
+                      : () => _run(c.id, () async {
+                          await widget.installer.removeCollection(c.id);
+                          return 'kitchenRemoved';
+                        }),
+                )
+              : _Get(
+                  icon: Icons.download,
+                  label: l('getMb').replaceAll('{mb}', '${c.megabytes}'),
+                  semantics:
+                      '${l('kitchen_${c.id}')}: ${l('getMb').replaceAll('{mb}', '${c.megabytes}')}',
+                  onTap: active != null
+                      ? null
+                      : () => _run(c.id, () => _download(c)),
+                ),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(foodOfflineLabel(context, 'cancel')),
+    ];
+    return FigmaRouteFrame(
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+        children: [
+          FigmaPageHeading(title: l('kitchens'), subtitle: l('kitchensHint')),
+          if (message != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Semantics(liveRegion: true, child: Text(message!)),
+            ),
+          // Two columns; one when the text is large or the screen is narrow.
+          LayoutBuilder(
+            builder: (context, box) {
+              final single =
+                  box.maxWidth < 300 ||
+                  MediaQuery.textScalerOf(context).scale(10) > 14;
+              return Column(
+                spacing: 12,
+                children: [
+                  for (var i = 0; i < cards.length; i += single ? 1 : 2)
+                    if (single)
+                      cards[i]
+                    else
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: 12,
+                          children: [
+                            Expanded(child: cards[i]),
+                            Expanded(
+                              child: i + 1 < cards.length
+                                  ? cards[i + 1]
+                                  : const SizedBox.shrink(),
+                            ),
+                          ],
+                        ),
+                      ),
+                ],
+              );
+            },
           ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(foodOfflineLabel(context, 'download')),
+          const SizedBox(height: 16),
+          Text(
+            l('kitchensNotice'),
+            style: TextStyle(
+              fontSize: 12.5,
+              height: 1.4,
+              color: context.tf.muted,
+            ),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: active != null ? null : () => _run('import', _import),
+              icon: const Icon(Icons.folder_open),
+              label: Text(l('import')),
+            ),
           ),
         ],
       ),
     );
-    return accepted == true;
   }
+}
 
-  Future<void> install({CatalogPack? pack}) async {
-    if (busy) return;
-    if (pack != null && !pack.bundled && !await _confirm(pack)) return;
-    setState(() {
-      busy = true;
-      message = null;
-      activePack = pack?.id;
-      progress = pack == null || pack.bundled ? null : 0;
-    });
-    File? temporary;
-    try {
-      if (pack?.bundled == true) {
-        // Brazil is already in the APK. Retry its signed local installation;
-        // regional download releases are not published yet.
-        await widget.installer.manifest();
-        if (mounted) {
-          setState(() => message = foodOfflineLabel(context, 'imported'));
-        }
-        await _readInstalled();
-        return;
-      }
-      String? path;
-      if (pack != null) {
-        final directory = await getTemporaryDirectory();
-        temporary = File(paths.join(directory.path, pack.file));
-        cancel = CancelToken();
-        // Public static file; the signed manifest inside is verified on import.
-        await (widget.downloader ?? Dio()).download(
-          Uri.parse(AppConfig.catalogPacksUrl).resolve(pack.file).toString(),
-          temporary.path,
-          cancelToken: cancel,
-          options: Options(receiveTimeout: const Duration(minutes: 20)),
-          onReceiveProgress: (received, total) {
-            if (mounted && total > 0) {
-              setState(() => progress = received / total);
-            }
-          },
-        );
-        path = temporary.path;
-      } else {
-        final result = await FilePicker.pickFiles(
-          type: FileType.custom,
-          allowedExtensions: ['zip', 'tfcat'],
-        );
-        path = result.isEmpty ? null : result.single.path;
-      }
-      if (path == null) return;
-      if (mounted) setState(() => progress = null);
-      await widget.installer.importArchive(path);
-      if (mounted) {
-        setState(() => message = foodOfflineLabel(context, 'imported'));
-      }
-      await _readInstalled();
-    } on DioException catch (error) {
-      if (mounted) {
-        setState(
-          () => message = foodOfflineLabel(
-            context,
-            CancelToken.isCancel(error) ? 'downloadCanceled' : 'importFailure',
-          ),
-        );
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() => message = foodOfflineLabel(context, 'importFailure'));
-      }
-    } finally {
-      cancel = null;
-      if (temporary != null && await temporary.exists()) {
-        await temporary.delete();
-      }
-      if (mounted) {
-        setState(() {
-          busy = false;
-          activePack = null;
-          progress = null;
-        });
-      }
-    }
-  }
+class _Kitchen extends StatelessWidget {
+  final String photo, title, hint;
+  final Widget action;
+  const _Kitchen({
+    required this.photo,
+    required this.title,
+    required this.hint,
+    required this.action,
+  });
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(8),
+    decoration: ShapeDecoration(
+      color: context.tf.surface,
+      shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22)),
+    ),
+    // The actions of a row line up at the bottom.
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: AspectRatio(
+                aspectRatio: 1.55,
+                child: Image.asset(
+                  'assets/food_photos/$photo.jpg',
+                  fit: BoxFit.cover,
+                  cacheWidth: 400,
+                  excludeFromSemantics: true,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(6, 10, 6, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 2,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    hint,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      height: 1.3,
+                      color: context.tf.muted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        action,
+      ],
+    ),
+  );
+}
 
-  Widget _packAction(BuildContext context, CatalogPack pack) {
-    if (activePack == pack.id) {
-      final value = progress;
-      final percent = value == null ? null : (value * 100).round();
-      return Semantics(
-        liveRegion: true,
-        label: percent == null
-            ? foodOfflineLabel(context, 'verifying')
-            : '$percent%',
-        child: SizedBox(
-          width: 48,
-          height: 48,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              CircularProgressIndicator(value: value),
-              if (percent != null)
-                Text('$percent', style: Theme.of(context).textTheme.labelSmall)
-              else
-                const SizedBox.shrink(),
-              if (value != null)
+const _actionHeight = 48.0;
+final _actionShape = RoundedSuperellipseBorder(
+  borderRadius: BorderRadius.circular(16),
+);
+
+class _Get extends StatelessWidget {
+  final IconData icon;
+  final String label, semantics;
+  final VoidCallback? onTap;
+  const _Get({
+    required this.icon,
+    required this.label,
+    required this.semantics,
+    required this.onTap,
+  });
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    enabled: onTap != null,
+    label: semantics,
+    excludeSemantics: true,
+    onTap: onTap,
+    child: FilledButton.icon(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(0, _actionHeight),
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        shape: _actionShape,
+      ),
+      onPressed: onTap,
+      icon: Icon(icon, size: 20),
+      label: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
+    ),
+  );
+}
+
+/// The button fills while the download runs; a tap cancels it.
+class _Progress extends StatelessWidget {
+  final double? value;
+  final String label;
+  final VoidCallback? onTap;
+  const _Progress({required this.value, required this.label, this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    final percent = value == null ? null : '${(value! * 100).round()}%';
+    return Semantics(
+      button: onTap != null,
+      liveRegion: value == null,
+      label: percent == null ? label : '$percent, $label',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Material(
+        color: context.tf.soft,
+        shape: _actionShape,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox(
+            height: _actionHeight,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
                 Positioned.fill(
-                  child: IconButton(
-                    tooltip: foodOfflineLabel(context, 'cancel'),
-                    onPressed: () => cancel?.cancel(),
-                    icon: const SizedBox.shrink(),
+                  child: LinearProgressIndicator(
+                    value: value,
+                    color: context.tf.accent,
+                    backgroundColor: context.tf.soft,
                   ),
                 ),
-            ],
+                if (percent == null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        foodOfflineLabel(context, 'checking'),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: context.tf.ink,
+                        ),
+                      ),
+                    ),
+                  )
+                else
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 6,
+                    children: [
+                      Text(
+                        percent,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: context.tf.ink,
+                        ),
+                      ),
+                      Icon(Icons.close, size: 18, color: context.tf.ink),
+                    ],
+                  ),
+              ],
+            ),
           ),
         ),
-      );
-    }
-    if (installedPack == pack.id) {
-      return Chip(
-        avatar: const Icon(Icons.check_circle, size: 18),
-        label: Text(foodOfflineLabel(context, 'installed')),
-      );
-    }
-    return IconButton(
-      tooltip: foodOfflineLabel(
-        context,
-        pack.bundled ? 'prepareBundled' : 'download',
       ),
-      onPressed: busy ? null : () => install(pack: pack),
-      icon: Icon(pack.bundled ? Icons.refresh : Icons.download),
     );
   }
+}
 
+class _Done extends StatelessWidget {
+  final String label;
+  final String? remove;
+  final VoidCallback? onRemove;
+  const _Done({required this.label, this.remove, this.onRemove});
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(foodOfflineLabel(context, 'catalog'))),
-    body: ListView(
-      padding: const EdgeInsets.all(24),
+  Widget build(BuildContext context) => Container(
+    constraints: const BoxConstraints(minHeight: _actionHeight),
+    decoration: ShapeDecoration(color: context.tf.soft, shape: _actionShape),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(foodOfflineLabel(context, 'catalogNotice')),
-        const SizedBox(height: 12),
-        Text(foodOfflineLabel(context, 'catalogSpace')),
-        const SizedBox(height: 16),
-        Text(
-          foodOfflineLabel(context, 'packs'),
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        for (final pack in catalogPacks)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(foodOfflineLabel(context, pack.titleKey)),
-            subtitle: Text(
-              activePack == pack.id
-                  ? foodOfflineLabel(
-                      context,
-                      progress == null ? 'verifying' : 'downloading',
-                    )
-                  : '${pack.megabytes} MB',
+        const SizedBox(width: 8),
+        Icon(Icons.check, size: 20, color: context.tf.primary),
+        const SizedBox(width: 6),
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: context.tf.primary,
+              ),
             ),
-            trailing: _packAction(context, pack),
           ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: busy ? null : () => install(),
-          icon: const Icon(Icons.folder_open),
-          label: Text(foodOfflineLabel(context, 'import')),
         ),
-        if (busy && activePack == null)
-          const Padding(
-            padding: EdgeInsets.all(16),
-            child: LinearProgressIndicator(),
-          ),
-        if (message != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 12),
-            child: Semantics(liveRegion: true, child: Text(message!)),
-          ),
-        TextButton(
-          onPressed: busy ? null : () => Navigator.pop(context),
-          child: Text(context.l10n.back),
-        ),
+        if (remove != null)
+          IconButton(
+            tooltip: remove,
+            onPressed: onRemove,
+            icon: Icon(Icons.delete_outline, size: 20, color: context.tf.muted),
+          )
+        else
+          const SizedBox(width: 8),
       ],
     ),
   );

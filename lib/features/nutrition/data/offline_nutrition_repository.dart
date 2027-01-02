@@ -37,6 +37,9 @@ class OfflineNutritionRepository extends ChangeNotifier
 
   /// Health-data consent (LGPD art. 11). Without it records stay on the device.
   final bool Function()? syncAllowed;
+
+  /// The server refused for lack of that permission: true to try once more.
+  final Future<bool> Function()? healthRefused;
   late final NutritionSync synchronizer;
   bool syncBusy = false;
   Future<void>? _syncTask;
@@ -51,6 +54,7 @@ class OfflineNutritionRepository extends ChangeNotifier
     Dio? dio,
     this.autoSync = true,
     this.syncAllowed,
+    this.healthRefused,
   }) {
     synchronizer = NutritionSync(store: store, dio: dio ?? AppDio.instance);
   }
@@ -72,6 +76,11 @@ class OfflineNutritionRepository extends ChangeNotifier
     } while (_syncAgain && syncFailure == null);
   }
 
+  static bool _healthRefused(DioException e) =>
+      e.response?.statusCode == 403 &&
+      e.response?.data is Map &&
+      (e.response!.data as Map)['code'] == 'health_consent_required';
+
   Future<void> _synchronizeOnce() async {
     syncBusy = true;
     syncFailure = null;
@@ -80,12 +89,22 @@ class OfflineNutritionRepository extends ChangeNotifier
       store.check();
       if (syncAllowed != null && !syncAllowed!()) {
         syncFailure = 'consent';
+        await synchronizer.run(deletesOnly: true);
       } else {
-        await synchronizer.run();
+        try {
+          await synchronizer.run();
+        } on DioException catch (e) {
+          if (!_healthRefused(e) || await healthRefused?.call() != true) {
+            rethrow;
+          }
+          await synchronizer.run();
+        }
       }
     } on DioException catch (e) {
       syncFailure = e.response?.statusCode == 401
           ? 'authentication'
+          : _healthRefused(e) || syncFailure == 'consent'
+          ? 'consent'
           : 'network';
       if (e.response?.statusCode == 401) {
         try {
@@ -265,6 +284,103 @@ class OfflineNutritionRepository extends ChangeNotifier
     store.check();
     _saved();
     return {...value, 'syncState': 'pending'};
+  }
+
+  /// The server knows only the main catalog. A food from a collection is
+  /// recorded through a personal copy with the same composition, one per food
+  /// version: recording it again reuses the copy.
+  Future<Json> _recordable(Json item) async {
+    final id = item['foodId'] as String, version = item['foodVersion'];
+    if (id.startsWith('own:')) return item;
+    final food = await catalog.collectionFood(id, version as String);
+    if (food == null) return item;
+    final own = await createFood(
+      ownCopy(food),
+      _copyKey('${store.accountId}|$id|$version'),
+    );
+    final portion = item['portion'];
+    final kept =
+        portion is Map &&
+        objects(own['portions']).any((p) => p['id'] == portion['id']);
+    return {
+      for (final e in item.entries)
+        if (e.key != 'portion' || kept) e.key: e.value,
+      'foodId': own['id'],
+      'foodVersion': own['versionId'],
+    };
+  }
+
+  static String _copyKey(String identity) {
+    final h = sha256.convert(utf8.encode(identity)).toString();
+    return '${h.substring(0, 8)}-${h.substring(8, 12)}-4${h.substring(13, 16)}-'
+        '8${h.substring(17, 20)}-${h.substring(20, 32)}';
+  }
+
+  /// A catalog food as a personal declaration. Only what the declaration can
+  /// say exactly is copied; a value with a limit or another basis becomes
+  /// unknown instead of a wrong number.
+  static Json ownCopy(Json food) {
+    String clean(Object? text, int max) {
+      final value = '${text ?? ''}'
+          .replaceAll(RegExp(r'[\u0000-\u001f\u007f-\u009f\s]+'), ' ')
+          .trim();
+      return String.fromCharCodes(value.runes.take(max)).trim();
+    }
+
+    const names = {
+      'energy_kcal': 'energy',
+      'protein_g': 'protein',
+      'carbohydrate_g': 'carbohydrate',
+      'fat_g': 'fat',
+      'fiber_g': 'fiber',
+      'sodium_mg': 'sodium',
+    };
+    final basis = object(food['basis']);
+    final nutrients = <Json>[];
+    for (final n in objects(food['canonicalNutrients'])) {
+      final id = n['nutrientId'] as String;
+      if (n['primaryForTotals'] != true || !id.contains('_')) continue;
+      final exact =
+          n['state'] == 'numeric' &&
+          n['basisQuantity'] == basis['quantity'] &&
+          n['basisUnit'] == basis['unit'] &&
+          n['value'] is String &&
+          validDecimal(n['value'] as String);
+      nutrients.add({
+        'name':
+            names[id] ??
+            id.substring(0, id.lastIndexOf('_')).replaceAll('_', ' '),
+        'unit': n['unit'],
+        'value': exact ? n['value'] : null,
+      });
+    }
+    // The six of the daily totals come first if a label declares too many.
+    nutrients.sort(
+      (a, b) => (names.containsValue(a['name']) ? 0 : 1).compareTo(
+        names.containsValue(b['name']) ? 0 : 1,
+      ),
+    );
+    final name = clean(food['nameOriginal'], 180);
+    return {
+      'name': name.isEmpty ? clean(food['sourceFoodId'], 180) : name,
+      // Where the composition comes from; the base's license asks for it.
+      'preparation': clean(object(food['source'])['name'], 180),
+      'basis': basis,
+      'nutrients': nutrients.take(32).toList(),
+      if (clean(food['brand'], 360) case final brand when brand.isNotEmpty)
+        'brand': brand,
+      'barcodes': [
+        for (final code in (food['barcodes'] as List? ?? const []).take(16))
+          if (LocalFoodRepository.validBarcode(code as String)) code,
+      ],
+      'portions': [
+        for (final p in objects(food['portions'] ?? const []).take(64))
+          if (clean(p['label'], 360) == p['label'] &&
+              clean(p['condition'], 360) == (p['condition'] ?? '') &&
+              validDecimal(p['quantity'] as String, positive: true))
+            p,
+      ],
+    };
   }
 
   static Json ownFood(Json body, String id) {
@@ -458,6 +574,7 @@ class OfflineNutritionRepository extends ChangeNotifier
       final old = await store.resource('entry', localId);
       if (old != null) return old;
     }
+    body = await _recordable(body);
     final value = await _entry(body, localId, previous: previous);
     await store.transaction((tx) async {
       store.check();
@@ -718,8 +835,9 @@ class OfflineNutritionRepository extends ChangeNotifier
       throw const FormatException('Invalid meal size');
     }
     final entries = <Json>[];
-    for (final item in items) {
-      entries.add(await _entry(item, mutationKey()));
+    for (var i = 0; i < items.length; i++) {
+      items[i] = await _recordable(items[i]);
+      entries.add(await _entry(items[i], mutationKey()));
     }
     final value = {
       'meal': {

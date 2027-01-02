@@ -177,15 +177,15 @@ class _HydrationCardState extends State<HydrationCard> {
         children: [
           Row(
             children: [
-              const Icon(Icons.water_drop, color: TrainForgeTheme.ink),
+              Icon(Icons.water_drop, color: context.tf.ink),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   l('title'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
-                    color: TrainForgeTheme.ink,
+                    color: context.tf.ink,
                   ),
                 ),
               ),
@@ -193,10 +193,10 @@ class _HydrationCardState extends State<HydrationCard> {
                 liveRegion: true,
                 child: Text(
                   total == null ? '—' : '$total ml',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
-                    color: TrainForgeTheme.ink,
+                    color: context.tf.ink,
                   ),
                 ),
               ),
@@ -216,7 +216,7 @@ class _HydrationCardState extends State<HydrationCard> {
   }
 
   Widget _button(String title, String volume, int ml) => Material(
-    color: Colors.white,
+    color: context.tf.surface,
     borderRadius: BorderRadius.circular(18),
     child: InkWell(
       borderRadius: BorderRadius.circular(18),
@@ -231,18 +231,15 @@ class _HydrationCardState extends State<HydrationCard> {
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: TrainForgeTheme.ink,
+                  color: context.tf.ink,
                 ),
               ),
               Text(
                 volume,
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: TrainForgeTheme.ink,
-                ),
+                style: TextStyle(fontSize: 14, color: context.tf.ink),
               ),
             ],
           ),

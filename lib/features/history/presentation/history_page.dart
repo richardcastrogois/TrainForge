@@ -325,8 +325,8 @@ class _HistoryPageState extends State<HistoryPage> {
                   values: values,
                   days: month.days,
                   goal: goal,
-                  color: const Color(0xff9cc3ea),
-                  hit: const Color(0xff2f7fcf),
+                  color: context.tf.water.withValues(alpha: .5),
+                  hit: context.tf.water,
                   selected: day,
                   onDay: selectDay,
                 ),
@@ -698,10 +698,10 @@ class _WaterRow extends StatelessWidget {
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 16),
         decoration: BoxDecoration(
-          color: const Color(0xfff6d9d0),
+          color: context.tf.dangerSoft,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: const Icon(Icons.delete_outline, color: Color(0xff9a3b1d)),
+        child: Icon(Icons.delete_outline, color: context.tf.dangerInk),
       ),
       onDismissed: (_) => onDelete(),
       child: Padding(
@@ -715,11 +715,7 @@ class _WaterRow extends StatelessWidget {
                 color: context.tf.blue,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.water_drop,
-                size: 18,
-                color: Color(0xff2f7fcf),
-              ),
+              child: Icon(Icons.water_drop, size: 18, color: context.tf.water),
             ),
             const SizedBox(width: 10),
             Expanded(

@@ -7,12 +7,19 @@ class FoodController extends ChangeNotifier {
   FoodController(this.repository);
   List<FoodReference> items = [];
   FoodFacets? facets;
-  String q = '', sourceId = '';
+  String q = '', sourceId = '', label = '';
   String? cursor, error, moreError, locale, namesVersion;
   bool catalogChanged = false;
   bool get localizedNames => repository is LocalizedFoodRepository;
-  Future<FoodPageData> _page({String? cursor}) =>
-      localizedNames && locale != null
+  bool get hasLabels => repository is LabelledFoodRepository;
+  Future<FoodPageData> _page({String? cursor}) => label.isNotEmpty
+      ? (repository as LabelledFoodRepository).labelledList(
+          label: label,
+          q: q,
+          cursor: cursor,
+          locale: locale,
+        )
+      : localizedNames && locale != null
       ? (repository as LocalizedFoodRepository).localizedList(
           locale: locale!,
           q: q,
@@ -33,10 +40,23 @@ class FoodController extends ChangeNotifier {
 
   bool busy = false, loadingMore = false, _disposed = false;
   int _generation = 0;
-  Future<void> load({String? q, String? sourceId, String? locale}) async {
+  Future<void> load({
+    String? q,
+    String? sourceId,
+    String? locale,
+    String? label,
+  }) async {
     if (_disposed) return;
     if (q != null) this.q = q;
-    if (sourceId != null) this.sourceId = sourceId;
+    // A label belongs to shelf products, a source to one catalog: one at a time.
+    if (sourceId != null) {
+      this.sourceId = sourceId;
+      if (sourceId.isNotEmpty) this.label = '';
+    }
+    if (label != null && hasLabels) {
+      this.label = label;
+      if (label.isNotEmpty) this.sourceId = '';
+    }
     if (locale != null) this.locale = locale;
     final generation = ++_generation;
     busy = true;

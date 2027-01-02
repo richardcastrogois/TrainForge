@@ -11,6 +11,13 @@ import 'package:path/path.dart' as paths;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
 
+/// Foods of one kitchen, kept beside the main catalog and never in its place.
+class FoodCollectionDatabase {
+  final String id;
+  final Database database;
+  const FoodCollectionDatabase(this.id, this.database);
+}
+
 /// Public catalog files contain no account data. Only trusted signed snapshots
 /// are opened; updates never overwrite a file currently used by a connection.
 class CatalogInstaller {
@@ -41,7 +48,16 @@ class CatalogInstaller {
     ).create(recursive: true);
   }
 
-  Future<Map<String, dynamic>> verifyEnvelope(String envelope) async {
+  static const _catalog = 'trainforge.food-catalog/1';
+
+  /// A contract of its own: an app that only knows the catalog refuses a
+  /// collection instead of replacing the catalog with it.
+  static const _collection = 'trainforge.food-collection/1';
+
+  Future<Map<String, dynamic>> verifyEnvelope(
+    String envelope, {
+    String contract = _catalog,
+  }) async {
     final trust =
         jsonDecode(await readAsset('${assetPrefix}trust.json')) as Map;
     final signed = jsonDecode(envelope) as Map;
@@ -66,7 +82,7 @@ class CatalogInstaller {
     final manifest = Map<String, dynamic>.from(
       jsonDecode(utf8.decode(payload)) as Map,
     );
-    if (manifest['contract'] != 'trainforge.food-catalog/1' ||
+    if (manifest['contract'] != contract ||
         manifest['schemaVersion'] != 1 ||
         !const {
           'catalog.sqlite',
@@ -241,8 +257,19 @@ class CatalogInstaller {
 
   /// A ZIP contains only manifest.json and catalog.sqlite. The trust file is
   /// always bundled in the APK, never accepted from the imported archive.
-  Future<void> importArchive(String path) async {
-    final dir = await _directory();
+  /// [use] receives the signed envelope and the verified database, still under
+  /// a temporary name: nothing installed changes before it.
+  Future<void> _unpack(
+    String path,
+    Directory dir,
+    String contract,
+    Future<void> Function(
+      String envelope,
+      Map<String, dynamic> manifest,
+      File verified,
+    )
+    use,
+  ) async {
     final input = InputFileStream(path);
     File? temporary;
     File? compressed;
@@ -263,7 +290,7 @@ class CatalogInstaller {
         throw const FormatException('Invalid catalog archive');
       }
       final envelope = utf8.decode(manifests.single.content);
-      final manifest = await verifyEnvelope(envelope);
+      final manifest = await verifyEnvelope(envelope, contract: contract);
       final databases = archive.files
           .where((f) => f.name == manifest['file'] && f.isFile)
           .toList();
@@ -318,14 +345,43 @@ class CatalogInstaller {
         }
       }
       await _verifyFile(temporary, manifest);
-      final destination = File(
-        paths.join(dir.path, '${_databaseHash(manifest)}.sqlite'),
-      );
-      if (await destination.exists()) {
+      await use(envelope, manifest, temporary);
+    } finally {
+      input.close();
+      if (temporary != null && await temporary.exists()) {
         await temporary.delete();
-      } else {
-        await temporary.rename(destination.path);
       }
+      if (compressed != null && await compressed.exists()) {
+        await compressed.delete();
+      }
+    }
+  }
+
+  Future<File> _settle(
+    Directory dir,
+    Map<String, dynamic> manifest,
+    File verified,
+  ) async {
+    final destination = File(
+      paths.join(dir.path, '${_databaseHash(manifest)}.sqlite'),
+    );
+    // The same file may be there damaged: installing again must repair it.
+    if (await destination.exists() &&
+        await destination.length() == _databaseBytes(manifest) &&
+        await _sha256OffMain(destination.path) == _databaseHash(manifest)) {
+      await verified.delete();
+    } else {
+      if (await destination.exists()) await destination.delete();
+      await verified.rename(destination.path);
+    }
+    return destination;
+  }
+
+  /// Replaces the main catalog with another complete one.
+  Future<void> importArchive(String path) async {
+    final dir = await _directory();
+    await _unpack(path, dir, _catalog, (envelope, manifest, verified) async {
+      final destination = await _settle(dir, manifest, verified);
       await _activate(dir, envelope);
       final marker = File(paths.join(dir.path, 'bundled.sha256'));
       if (!await marker.exists()) {
@@ -340,14 +396,118 @@ class CatalogInstaller {
       _opening = null;
       if (previous != null) await previous.close();
       await removeOtherCatalogs(dir, destination.path);
-    } finally {
-      input.close();
-      if (temporary != null && await temporary.exists()) {
-        await temporary.delete();
+    });
+  }
+
+  // ---- Collections: kitchens added to the main catalog ----
+
+  Future<List<FoodCollectionDatabase>>? _collections;
+
+  Future<Directory> _collectionsDirectory() async => Directory(
+    paths.join((await _directory()).path, 'collections'),
+  ).create(recursive: true);
+
+  /// The installed collections, opened once. One that cannot be read is left
+  /// out: it never stops the search in the main catalog.
+  Future<List<FoodCollectionDatabase>> collections() =>
+      _collections ??= _openCollections();
+
+  Future<List<FoodCollectionDatabase>> _openCollections() async {
+    final result = <FoodCollectionDatabase>[];
+    try {
+      final dir = await _collectionsDirectory();
+      final files = [
+        await for (final f in dir.list())
+          if (f is File && f.path.endsWith('.json')) f,
+      ]..sort((a, b) => a.path.compareTo(b.path));
+      for (final file in files) {
+        try {
+          final manifest = await verifyEnvelope(
+            await file.readAsString(),
+            contract: _collection,
+          );
+          final id = paths.basenameWithoutExtension(file.path);
+          final database = File(
+            paths.join(dir.path, '${_databaseHash(manifest)}.sqlite'),
+          );
+          if (manifest['collection'] != id ||
+              await database.length() != _databaseBytes(manifest)) {
+            continue;
+          }
+          result.add(
+            FoodCollectionDatabase(
+              id,
+              await openDatabase(
+                database.path,
+                readOnly: true,
+                singleInstance: false,
+              ),
+            ),
+          );
+        } catch (_) {}
       }
-      if (compressed != null && await compressed.exists()) {
-        await compressed.delete();
+    } catch (_) {}
+    return result;
+  }
+
+  Future<void> _closeCollections() async {
+    final open = _collections;
+    _collections = null;
+    if (open == null) return;
+    for (final c in await open) {
+      await c.database.close();
+    }
+  }
+
+  /// Verified completely before it counts as installed; a cancelled or broken
+  /// download leaves what was there.
+  Future<void> installCollection(String path, String id) async {
+    final dir = await _collectionsDirectory();
+    await _unpack(path, dir, _collection, (envelope, manifest, verified) async {
+      if (manifest['collection'] != id) {
+        throw const FormatException('Another collection was downloaded');
       }
+      await _settle(dir, manifest, verified);
+      final temporary = File(paths.join(dir.path, '$id.json.tmp'));
+      await temporary.writeAsString(envelope, flush: true);
+      await temporary.rename(paths.join(dir.path, '$id.json'));
+      await _closeCollections();
+      await _removeUnusedCollections(dir);
+    });
+  }
+
+  /// Frees the space. Recorded meals keep their own copy of each food.
+  Future<void> removeCollection(String id) async {
+    final dir = await _collectionsDirectory();
+    final active = File(paths.join(dir.path, '$id.json'));
+    if (await active.exists()) await active.delete();
+    await _closeCollections();
+    await _removeUnusedCollections(dir);
+  }
+
+  Future<void> _removeUnusedCollections(Directory dir) async {
+    final files = [
+      await for (final f in dir.list())
+        if (f is File) f,
+    ];
+    final active = [
+      for (final f in files)
+        if (f.path.endsWith('.json')) await f.readAsString(),
+    ];
+    final used = <String>{};
+    for (final envelope in active) {
+      try {
+        used.add(
+          _databaseHash(await verifyEnvelope(envelope, contract: _collection)),
+        );
+      } catch (_) {}
+    }
+    for (final f in files) {
+      final name = paths.basenameWithoutExtension(f.path);
+      if (!f.path.endsWith('.sqlite') || used.contains(name)) continue;
+      try {
+        await f.delete();
+      } catch (_) {}
     }
   }
 }

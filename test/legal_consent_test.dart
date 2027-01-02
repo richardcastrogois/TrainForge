@@ -304,6 +304,62 @@ void consentQueueTests() {
         locale: () => 'pt-BR',
         now: () => DateTime.utc(2026, 11, 19, 15),
       );
+  group('the server refused health data', () {
+    Map<String, dynamic> decision(String value) => {
+      'document': 'health_data',
+      'version': '1.0',
+      'decision': value,
+      'clientRecordedAt': '2026-11-20T10:00:00Z',
+    };
+    Future<(LegalController, MemoryLegalConsentStore, _Server)> granted({
+      bool queued = false,
+    }) async {
+      final store = MemoryLegalConsentStore({
+        'health.a': {
+          ...decision('granted'),
+          'at': '2026-11-19T10:00:00Z',
+          'appVersion': '0.5.30+60',
+          'locale': 'pt-BR',
+        },
+      });
+      final server = _Server(fail: queued);
+      final controller = _controller(store, server);
+      await controller.loadAccount('a');
+      if (queued) {
+        await controller.decideHealth('a', granted: true);
+        await controller.flush('a');
+      }
+      server
+        ..fail = false
+        ..posts.clear();
+      return (controller, store, server);
+    }
+
+    test('a decision still waiting is sent, then tried again', () async {
+      final (controller, _, server) = await granted(queued: true);
+      expect(await controller.reconcileHealth('a'), isTrue);
+      expect(server.posts.length, 1);
+    });
+
+    test('a decision the server never got is sent with its own date', () async {
+      final (controller, _, server) = await granted();
+      expect(await controller.reconcileHealth('a'), isTrue);
+      final item = (server.posts.single['items'] as List).single as Map;
+      expect(item['decision'], 'granted');
+      expect(item['clientRecordedAt'], '2026-11-19T10:00:00Z');
+    });
+
+    test('a withdrawal from another phone is adopted, never undone', () async {
+      final (controller, store, server) = await granted();
+      server.remote = [decision('revoked')];
+      expect(await controller.reconcileHealth('a'), isFalse);
+      expect(server.posts, isEmpty);
+      expect(controller.healthGranted('a'), isFalse);
+      expect(HealthConsentRegistry.granted('a'), isFalse);
+      expect((await store.read('health.a'))!['decision'], 'revoked');
+    });
+  });
+
   test('a queue is never sent with another account signed in', () async {
     final server = _SlowServer();
     final store = MemoryLegalConsentStore({

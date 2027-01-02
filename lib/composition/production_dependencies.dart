@@ -42,6 +42,9 @@ AppDependencies productionDependencies() {
             OfflineNutritionRepository(
               catalog: catalog,
               syncAllowed: () => HealthConsentRegistry.granted(accountId),
+              healthRefused: () async =>
+                  await HealthConsentRegistry.reconcile?.call(accountId) ==
+                  true,
               store: NutritionLocalStore(
                 accountId: accountId,
                 currentAccountId: currentAccountId,

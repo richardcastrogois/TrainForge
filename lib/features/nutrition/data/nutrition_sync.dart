@@ -149,7 +149,9 @@ class NutritionSync {
     });
   }
 
-  Future<void> run() async {
+  /// [deletesOnly]: without the health permission the person can still have
+  /// records deleted from the account; nothing else is sent or read.
+  Future<void> run({bool deletesOnly = false}) async {
     store.check();
     final db = await store.open();
     await _settleDeletes(db);
@@ -172,6 +174,11 @@ class NutritionSync {
           .firstOrNull;
       if (row == null) break;
       final entity = row['entity'] as String;
+      if (deletesOnly &&
+          !const {'entry.delete', 'meal.delete'}.contains(row['kind'])) {
+        held.add((entity, row['local_id']));
+        continue;
+      }
       if (entity == 'contribution') {
         sent++;
         if (!await _contribution(db, row)) {
@@ -385,6 +392,7 @@ class NutritionSync {
       });
       if (status != 'confirmed') held.add((entity, row['local_id']));
     }
+    if (deletesOnly) return;
     await _pull(db);
     await _media(db);
     await _contributionStatuses(db);
