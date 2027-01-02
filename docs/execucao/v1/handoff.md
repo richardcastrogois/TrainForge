@@ -1,6 +1,6 @@
 # Handoff vigente — TrainForge
 
-Atualizado em **30/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, branch `main`.
+Atualizado em **02/01/2027 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, branch `main`.
 
 ## Onde estamos
 
@@ -12,7 +12,7 @@ Atualizado em **30/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 | Banco | Neon, **19 migrações** (18 e 19 aplicadas em 30/12, com cópia antes: ramo `copia-antes-m18-m19-20261230`) |
 | Figma | [Arquivo](https://www.figma.com/design/bX6YjBBLIJgoo2MtiFLntl) com as telas de 30/12 e os esboços marcados com a escolha; as anteriores ficam na página de arquivo |
 
-**Próximo passo:** o autor instala a 0.5.30 pelo link fixo, por cima da 0.5.29, e valida no celular.
+**Próximo passo:** o autor instala a 0.5.30 pelo link fixo, por cima da 0.5.29, e valida os itens V1 a V25 (P77).
 
 ## O que falta fazer
 
@@ -21,7 +21,7 @@ Atualizado em **30/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 | Assunto | O que decidir | P |
 |---|---|---|
 | Cópia do banco | Apagar o ramo `copia-antes-m18-m19-20261230` do Neon depois de validar | P73 |
-| Nova versão | Instalar a 0.5.30 pelo link e validar a lista abaixo | — |
+| Validação no celular | Instalar a 0.5.30 pelo link e conferir V1 a V25, abaixo | P77 |
 | Publicação | Nome do pacote, idade mínima, conta da Play, licença das 31 fotos | P20, P66 |
 | Privacidade | Advogado, prazos e ok da Política 1.1; aprovar o roteiro de incidente | P67, P74 |
 | Operação | Onde guardar o backup; firewall da Vercel e monitor externo | P68, P69 |
@@ -44,34 +44,35 @@ Atualizado em **30/12/2026 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 
 ## O que falta validar no celular
 
-Nada desta lista foi visto pelo autor no aparelho. As linhas "29/12" só aparecem **a partir da 0.5.30**.
+**Pendência P77, aberta em 02/01/2027.** Está tudo feito e publicado na 0.5.30, mas o autor ainda não validou nada desta lista no aparelho. Quando ele confirmar um item, trocar "Pendente" por "Validado" com a data; se houver problema, abrir uma pendência nova com o que ele viu.
 
-| O quê | Como conferir | Origem |
-|---|---|---|
-| Login que se perdia | Entrar, usar por 20 minutos, fechar e reabrir; repetir com a internet ruim | P63, 29/12 |
-| Login real com Google | Sair e entrar de novo | P25 |
-| Sincronização | Registrar, apagar e ver que não surge conflito; registrar sem internet e reconectar | 29/12 |
-| Registrar refeição | Alimentação → Buscar, Falar ou Foto: escolher a refeição e montar o prato; "+" → Refeição faz o mesmo | P3, P41, 30/12 |
-| Gramas | Tocar na quantidade, digitar outra e ver as kcal mudarem; − e + | P62, 30/12 |
-| Repetir | Na segunda vez, "Comece por algo pronto" traz o que você costuma comer | P62, 30/12 |
-| Trocar | Trocar um alimento mantém a quantidade; Confirmar | P62, 30/12 |
-| Treino | Marcar exercícios, "Fiz este treino", conferir na Evolução e no Histórico; apagar e desfazer | P6, 30/12 |
-| Meus dados | Perfil → Meus dados: ligar e desligar dados de saúde; Apagar minha conta (com conta de teste) | P58, 30/12 |
-| Setas no gráfico | Histórico → Água e Energia: ‹ e › mudam o dia | P23, 30/12 |
-| Horário da refeição | Mudar o horário do prato e conferir no dia certo | 29/12 |
-| Baixar meus dados | Privacidade → Baixar meus dados; abrir o arquivo | 29/12 |
-| Excluir conta | Com uma conta de teste: nada pode sobrar ao entrar de novo | 29/12 |
-| Consentimento | Retirar a autorização de saúde; refeição e treino ficam só no celular | 29/12 |
-| Jejum e idade | Ramadã sem horário pronto; Quaresma sem jejum de horas; 19 anos incompletos sem conta de energia | 29/12 |
-| Tela Hoje | Kcal sem casas decimais | 29/12 |
-| Leitor de tela | TalkBack: registrar água, refeição e peso | 29/12 |
-| Atualização por cima | Instalar sobre a 0.5.29 sem perder diário, peso e login; ver o espaço que o app ocupa | 29/12 |
-| Cultura, religião e origem | Alimentação → jeito de comer e trocas | P1 |
-| Exemplos de corpo | Sobre você → Quem aparece nos exemplos | P27 |
-| Tour e "Conheça o app" | Menu da foto → Ver o tour; entrada → Conheça o app sem criar conta | P7, P57 |
-| Texto do IMC, esqueleto e carregamento lento | Corpo; abrir as telas com internet ruim | P24, P36, P64 |
-| Abertura animada | Fechar e abrir com a conta conectada | P60 |
-| Energia do dia, jejum e plano na tela | Alimentação → Refeições de hoje | C9, C11 |
+| # | O quê | Como conferir | Origem | Situação |
+|---|---|---|---|---|
+| V1 | Atualização por cima | Instalar sobre a 0.5.29 sem perder diário, peso e login; ver o espaço que o app ocupa | 29/12 | Pendente |
+| V2 | Login que se perdia | Entrar, usar por 20 minutos, fechar e reabrir; repetir com a internet ruim | P63, 29/12 | Pendente |
+| V3 | Login real com Google | Sair e entrar de novo | P25 | Pendente |
+| V4 | Sincronização | Registrar, apagar e ver que não surge conflito; registrar sem internet e reconectar | 29/12 | Pendente |
+| V5 | Registrar refeição | Alimentação → Buscar, Falar ou Foto: escolher a refeição e montar o prato; "+" → Refeição faz o mesmo | P3, P41, 30/12 | Pendente |
+| V6 | Gramas | Tocar na quantidade, digitar outra e ver as kcal mudarem; − e + | P62, 30/12 | Pendente |
+| V7 | Repetir | Na segunda vez, "Comece por algo pronto" traz o que você costuma comer | P62, 30/12 | Pendente |
+| V8 | Trocar | Trocar um alimento mantém a quantidade; Confirmar | P62, 30/12 | Pendente |
+| V9 | Treino | Marcar exercícios, "Fiz este treino", conferir na Evolução e no Histórico; apagar e desfazer | P6, 30/12 | Pendente |
+| V10 | Meus dados | Perfil → Meus dados: ligar e desligar dados de saúde; Apagar minha conta (com conta de teste) | P58, 30/12 | Pendente |
+| V11 | Setas no gráfico | Histórico → Água e Energia: ‹ e › mudam o dia | P23, 30/12 | Pendente |
+| V12 | Horário da refeição | Mudar o horário do prato e conferir no dia certo | 29/12 | Pendente |
+| V13 | Baixar meus dados | Perfil → Meus dados → Baixar meus dados; abrir o arquivo | 29/12 | Pendente |
+| V14 | Excluir conta | Com uma conta de teste: nada pode sobrar ao entrar de novo | 29/12 | Pendente |
+| V15 | Consentimento | Retirar a autorização de saúde; refeição e treino ficam só no celular | 29/12 | Pendente |
+| V16 | Jejum e idade | Ramadã sem horário pronto; Quaresma sem jejum de horas; 19 anos incompletos sem conta de energia | 29/12 | Pendente |
+| V17 | Tela Hoje | Kcal sem casas decimais | 29/12 | Pendente |
+| V18 | Leitor de tela | TalkBack: registrar água, refeição e peso | 29/12 | Pendente |
+| V19 | Cultura, religião e origem | Alimentação → jeito de comer e trocas | P1 | Pendente |
+| V20 | Exemplos de corpo | Sobre você → Quem aparece nos exemplos | P27 | Pendente |
+| V21 | Tour e "Conheça o app" | Menu da foto → Ver o tour; entrada → Conheça o app sem criar conta | P7, P57 | Pendente |
+| V22 | Texto do IMC, esqueleto e carregamento lento | Corpo; abrir as telas com internet ruim | P24, P36, P64 | Pendente |
+| V23 | Abertura animada | Fechar e abrir com a conta conectada | P60 | Pendente |
+| V24 | Energia do dia, jejum e plano na tela | Alimentação → Refeições de hoje | C9, C11 | Pendente |
+| V25 | Textos explicativos | Ler as dicas, avisos e fontes nas telas de jejum, água e energia: frases claras e sem corte | P28, P29 | Pendente |
 
 ## Rodada de 30/12
 
@@ -87,7 +88,7 @@ Escolhas do autor nos esboços: refeição A; plano A com o "repetir" da C e gra
 | Evolução | Três treinos recentes e "Ver todos"; setas no gráfico de água e energia |
 | Banco | Migrações 18 e 19 em produção; contagens iguais antes e depois |
 
-Validação: análise sem avisos; **633 testes do app**, um deles do caminho inteiro com o banco local (escolher, pesar, salvar, repetir); 226 testes Python; empacotamento dos recursos. Com 5.000 registros no diário, abrir o prato bloqueou a tela por no máximo 5 ms no computador. **Não feito**: APK novo e teste no celular; Go e SQL não mudaram e não foram repetidos. O Codex aprovou com ajustes: seis corrigidos, o nome da contagem acertado e um recusado (a limpeza já usa a conta que o servidor confirmou), sem nova leitura dele.
+Validação: análise sem avisos; **633 testes do app**, um deles do caminho inteiro com o banco local (escolher, pesar, salvar, repetir); 226 testes Python; empacotamento dos recursos. Com 5.000 registros no diário, abrir o prato bloqueou a tela por no máximo 5 ms no computador. APK 0.5.30 gerado e publicado depois. **Não feito**: teste no celular; Go e SQL não mudaram e não foram repetidos. O Codex aprovou com ajustes: seis corrigidos, o nome da contagem acertado e um recusado (a limpeza já usa a conta que o servidor confirmou), sem nova leitura dele.
 
 ## Rodada de 29/12
 
@@ -106,7 +107,7 @@ Pedido do autor: fazer de uma vez os 14 itens que não dependiam dele, com anál
 
 Validação: análise sem avisos; **620 testes do app**; testes Go; todas as suítes SQL em PostgreSQL 17 descartável; 226 testes Python. **Não feito**: APK novo e teste no celular. O último parecer do Codex pedia ajustes; foram feitos e testados, sem nova leitura dele.
 
-## Todas as pendências (P1 a P76)
+## Todas as pendências (P1 a P77)
 
 Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar, muda o estado. Ordem não é prioridade.
 
@@ -188,6 +189,7 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | P74 | Aprovar o [roteiro de incidente](../../aprendizado/roteiro-incidente.md) | Autor |
 | P75 | GIF ou vídeo mostrando como fazer cada exercício (pedido de 30/12) | O detalhe do exercício já abre ao tocar no nome; falta o conteúdo com licença (P5, P59) |
 | P76 | Guardar os treinos feitos também na conta | Hoje ficam só no celular, com aviso; exige rota e tabela novas no servidor |
+| P77 | **Validar no celular o que já foi feito** (pedido de 02/01/2027) | **Pendente, com o autor.** Itens V1 a V25 em [O que falta validar no celular](#o-que-falta-validar-no-celular), na 0.5.30. Cobre P1, P3, P6, P7, P23 a P25, P27 a P29, P36, P41, P57, P58, P60, P62 a P64. |
 
 A lista dos 45 itens da P37 (S1 a S45), com situação e evidência, fica na [auditoria](../../planejamento/auditoria-seguranca-conformidade.md).
 
