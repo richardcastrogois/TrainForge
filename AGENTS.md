@@ -10,7 +10,7 @@ Ler `docs/README.md`, `docs/execucao/v1/handoff.md`, `docs/execucao/v1/escopo.md
 
 O estado atual, as pendências (P1, P2…) e o próximo passo ficam no [handoff](docs/execucao/v1/handoff.md); todo pedido do autor para depois entra na tabela na mesma hora. Ele abre com três listas: onde estamos, o que falta fazer e o que falta validar no celular.
 
-App 0.5.30+60 publicado em 30/12/2026; API na Vercel (cada push em `main` publica sozinho) e banco no Neon, com migrações aplicadas à mão (19 em 30/12/2026). Desenho novo de tela só depois de esboço aprovado pelo autor. Antes de commitar, procurar o que pesa ou trava no celular.
+App 0.5.31+61 publicado em 02/01/2027; API na Vercel (cada push em `main` publica sozinho) e banco no Neon, com migrações aplicadas à mão (19 em 30/12/2026). Desenho novo de tela só depois de esboço aprovado pelo autor. Antes de commitar, procurar o que pesa ou trava no celular.
 
 SDK mínimo Go **1.27.5**, conferido em 29/12/2026 com `govulncheck` (roda toda semana no CI). Helpers preferem `.tools/go-1.27.5/`; os anteriores foram preservados. JSON de testes Go usa stdout separado de stderr; não ignorar linhas inválidas para esconder falhas de evidência.
 
@@ -18,7 +18,7 @@ Flutter Android/iOS; API Go 0.11.0, 53 operações; catálogo 0.2.0; núcleo com
 
 Execução017/023 tem motor, eventos/idempotência SQL, quatro rotas privadas e uma superfície na aba Atividade. Continua doing, com015/016 bloqueadas por conteúdo:73 metadados/439 ativos excluídos/zero programa-instrução-dose-mídia liberados para prática. Não inventar rotina, adequação clínica, tradução editorial ou histórico para fechar critérios. Intenção incerta no Flutter é somente em memória; não anunciar offline durável.
 
-Última validação completa (30/12/2026): 633 testes Flutter, análise sem avisos e 226 testes Python. Testes Go e suítes SQL: 29/12/2026, sem mudança em Go/SQL depois disso. APK 0.5.30+60 gerado e verificado em 30/12/2026; não instalado nem visto no celular.
+Última validação completa (02/01/2027): 652 testes Flutter, análise sem avisos, 228 testes Python, testes Go e suítes SQL. APK 0.5.31+61 gerado e verificado em 02/01/2027; não visto no celular.
 
 ## Preservação e operação
 

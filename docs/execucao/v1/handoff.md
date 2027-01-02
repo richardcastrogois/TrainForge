@@ -6,13 +6,13 @@ Atualizado em **02/01/2027 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 
 | Parte | Situação |
 |---|---|
-| App publicado | **0.5.30+60** (30/12), com as correções de 29/12 e as telas de 30/12 |
-| App no código | Correções de 29/12 e telas escolhidas em 30/12 todas na 0.5.30. **Falta validar no celular** |
-| API | Vercel, publica sozinha a cada push em `main`. No ar com as correções de 29/12 |
+| App publicado | **0.5.31+61** (02/01/2027): tudo da 0.5.30 e mais modo escuro Preto e menta, Cozinhas do mundo com selos, armazenamento seguro 10.3.4 e a pausa por consentimento. **Pendente da validação do autor** |
+| App no código | Igual à 0.5.31 |
+| API | Vercel, publica sozinha a cada push em `main`. No ar com as correções de 29/12. Desde 02/01/2027 o servidor exige o consentimento de saúde para gravar refeição e treino |
 | Banco | Neon, **19 migrações** (18 e 19 aplicadas em 30/12, com cópia antes: ramo `copia-antes-m18-m19-20261230`) |
 | Figma | [Arquivo](https://www.figma.com/design/bX6YjBBLIJgoo2MtiFLntl) com as telas de 30/12 e os esboços marcados com a escolha; as anteriores ficam na página de arquivo |
 
-**Próximo passo:** o autor instala a 0.5.30 pelo link fixo, por cima da 0.5.29, e valida os itens V1 a V25 (P77).
+**Próximo passo:** o autor instala a 0.5.31 pelo link fixo, por cima da versão que tiver, e valida V1 a V31 (P77). O assunto seguinte é só o vídeo dos exercícios (P5).
 
 ## O que falta fazer
 
@@ -21,13 +21,15 @@ Atualizado em **02/01/2027 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 | Assunto | O que decidir | P |
 |---|---|---|
 | Cópia do banco | Apagar o ramo `copia-antes-m18-m19-20261230` do Neon depois de validar | P73 |
-| Validação no celular | Instalar a 0.5.30 pelo link e conferir V1 a V25, abaixo | P77 |
+| Validação no celular | Instalar a 0.5.31 pelo link e conferir V1 a V31, abaixo | P77 |
 | Publicação | Nome do pacote, idade mínima, conta da Play, licença das 31 fotos | P20, P66 |
 | Privacidade | Advogado, prazos e ok da Política 1.1; aprovar o roteiro de incidente | P67, P74 |
 | Operação | Onde guardar o backup; firewall da Vercel e monitor externo | P68, P69 |
 | Regras do app | IMC sem idade informada; faixa da panturrilha | P72, P22 |
 | Imagens | Foto do Gatorade; apagar ou manter as 410 telas antigas do Figma | P61, P11 |
 | Lembretes e widget | Aprovar a recomendação | P8, P9 |
+| Vídeo dos exercícios | Criar a conta gratuita do Higgsfield e fazer o teste; depois escolher entre ele e o 3D próprio | P5, P75 |
+| Pacotes por região para quem usa em inglês ou espanhol | O cartão "Pacote de alimentos" ainda promete Europa, EUA etc. "em breve". Tirar ou trocar pelas cozinhas? | P78 |
 
 **Trabalho a fazer depois das decisões**
 
@@ -36,15 +38,13 @@ Atualizado em **02/01/2027 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 | GIF ou vídeo em cada exercício: o lugar já existe (tocar no nome abre o detalhe) | P5, P75 |
 | Treinos feitos também na conta (hoje só no celular) | P76 |
 | Lembretes locais e widget de atalhos | P8, P9 |
-| Atualizar o armazenamento seguro e conferir no celular | P70 |
-| Servidor exigir o consentimento, quando os APKs antigos saírem de uso | P71 |
 | Página de exclusão, política pública, AAB e troca do pacote | P20, P66 |
 | Treinos com programa e vídeos (dependem de conteúdo e compra) | P4, P5, P59 |
-| Modo escuro, pacotes regionais e iOS | P10, P25, P26 |
+| iOS | P26 |
 
 ## O que falta validar no celular
 
-**Pendência P77, aberta em 02/01/2027.** Está tudo feito e publicado na 0.5.30, mas o autor ainda não validou nada desta lista no aparelho. Quando ele confirmar um item, trocar "Pendente" por "Validado" com a data; se houver problema, abrir uma pendência nova com o que ele viu.
+**Pendência P77, aberta em 02/01/2027.** Está tudo feito e publicado: V1 a V25 desde a 0.5.30, V26 a V31 desde a 0.5.31. O autor ainda não validou nada desta lista no aparelho. Quando ele confirmar um item, trocar "Pendente" por "Validado" com a data; se houver problema, abrir uma pendência nova com o que ele viu.
 
 | # | O quê | Como conferir | Origem | Situação |
 |---|---|---|---|---|
@@ -73,6 +73,29 @@ Atualizado em **02/01/2027 (BRT)**. Checkout `C:/dev/TrainForge/trainforge`, bra
 | V23 | Abertura animada | Fechar e abrir com a conta conectada | P60 | Pendente |
 | V24 | Energia do dia, jejum e plano na tela | Alimentação → Refeições de hoje | C9, C11 | Pendente |
 | V25 | Textos explicativos | Ler as dicas, avisos e fontes nas telas de jejum, água e energia: frases claras e sem corte | P28, P29 | Pendente |
+| V26 | Modo escuro Preto e menta | Foto → Aparência → Escuro; passar por Hoje, Treino, Alimentação, Evolução, Corpo, Sobre você e pela entrada: nada ilegível nem claro demais | P10, 02/01 | Pendente |
+| V27 | Cozinhas do mundo | Buscar alimento → Cozinhas do mundo: baixar, cancelar no meio, baixar de novo, tirar | P25, 02/01 | Pendente |
+| V28 | Alimento de uma cozinha no prato | Buscar "hummus", registrar, ver as kcal, sincronizar; tirar a cozinha e ver que a refeição continua | P25, 02/01 | Pendente |
+| V29 | Selo na embalagem | Buscar alimento → Vegano, Sem glúten, Halal, Kosher; ler o aviso | P25, 02/01 | Pendente |
+| V30 | Armazenamento seguro | Instalar por cima e **não** desinstalar: continuar conectado, com diário, peso, foto e aceites; fechar e abrir duas vezes | P70, 02/01 | Pendente |
+| V31 | Consentimento no servidor | Meus dados → desligar dados de saúde; registrar e apagar uma refeição: o app diz que a sincronização está pausada, e só a exclusão vai para a conta. Ligar de novo: o resto sincroniza | P71, 02/01 | Pendente |
+
+## Rodada de 02/01/2027
+
+Escolhas do autor: modo escuro C (Preto e menta), pacotes C (por cozinha, com selos como filtro), ok para P70 e P71. Publicado em 02/01/2027 na 0.5.31, **pendente da validação do autor** (V26 a V31).
+
+| Área | O que mudou |
+|---|---|
+| Modo escuro | Paleta nova em `trainforge_colors.dart`, cores próprias para água e exclusão, cartões claros viram tons fundos da mesma cor. Entrada e perguntas também seguem o tema. O claro não mudou |
+| Cozinhas do mundo | Cinco coleções de 10 mil produtos (Árabe, Japonesa, Italiana, Portuguesa, Americana), 5 a 7 MB para baixar e cerca de 14 MB no celular. Somam-se ao Brasil na busca e no código de barras; não o substituem. `tools/food_collections.py` gera e assina |
+| Alimento de cozinha | O servidor só conhece o Brasil: ao registrar, o app cria uma cópia pessoal com a mesma composição, uma por alimento. Tirar a cozinha não muda as refeições |
+| Selos | Halal, kosher, vegano e sem glúten na busca, com aviso para ler a embalagem. No Brasil há poucos: 37 halal, 64 kosher, 699 veganos, 1.712 sem glúten |
+| Armazenamento seguro | `flutter_secure_storage` 10.0.0 → 10.3.4. Código nativo lido: nada muda de formato nas opções que o app usa |
+| Consentimento | O servidor recusa refeição, treino e configuração sem autorização de saúde (403), dentro da mesma transação da gravação. Ler, exportar e apagar continuam livres. O app guarda tudo no celular e diz que pausou. Hoje há 7 contas: 6 autorizaram e 1 não respondeu. Versões antigas mostram falha de sincronização e guardam os registros |
+
+Validação: **652 testes do app**, análise sem avisos, testes Go, todas as suítes SQL em PostgreSQL 17 descartável e testes Python. Contraste das duas paletas medido por teste. Com as cinco cozinhas, a busca levou até 0,2 s no computador. O Codex criticou o plano (8 pontos, todos aceitos) e o código (4 pontos médios, todos corrigidos, sem nova leitura dele). **Não feito**: teste no celular, inclusive a busca com o índice do Android nas cozinhas.
+
+Limites: os nomes das cozinhas estão no idioma da embalagem ("hummus" acha, "grão-de-bico" nem sempre). Os pacotes estão no GitHub Release [catalog-packs-v1](https://github.com/richardcastrogois/TrainForge/releases/tag/catalog-packs-v1); as cópias de origem, em `.local/food-catalog/collections`.
 
 ## Rodada de 30/12
 
@@ -107,7 +130,7 @@ Pedido do autor: fazer de uma vez os 14 itens que não dependiam dele, com anál
 
 Validação: análise sem avisos; **620 testes do app**; testes Go; todas as suítes SQL em PostgreSQL 17 descartável; 226 testes Python. **Não feito**: APK novo e teste no celular. O último parecer do Codex pedia ajustes; foram feitos e testados, sem nova leitura dele.
 
-## Todas as pendências (P1 a P77)
+## Todas as pendências (P1 a P78)
 
 Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar, muda o estado. Ordem não é prioridade.
 
@@ -116,13 +139,13 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | P1 | Alimentos sugeridos conforme cultura, religião e origem (a inclusão muda o que aparece da base) | **Pronto (04/12). Aguardando lapidação e validação do autor no celular (0.5.28).** Pesquisa: [pesquisa-inclusao-cultural-alimentacao.md](../../conteudo/pesquisa-inclusao-cultural-alimentacao.md); esboços aprovados em [Inclusão: exemplos visuais](https://claude.ai/artifact/BGidafFPPtffUrugjy4X8s). No app: novas práticas (sem carne bovina, sangue, álcool, cafeína, café ou chá) e "Alimentos que eu evito" (qualquer item, sem motivo) em `eating_style.dart`/`eating_style_cards.dart`; etiquetas por palavra-chave nos 597 itens da TACO, pratos mistos ficam "sem informação" para vegetariano/vegano; "Comidas de casa" por região do Brasil (`regional_foods.dart`, só pt-BR) primeiro nas trocas, com selo "De casa"; "Cadastrar meu prato" com foto que fica só no celular (`own_food_photos.dart`). Fora do pt-BR (inclusive pt-PT), "Comidas da sua região" (`FoodPackCard`, em Sobre você e nos ajustes de Refeições): a pessoa escolhe o pacote (Europa, EUA, América Latina, Ásia e Oceania, África e Oriente Médio), salvo em `foodPack`; o texto diz que o pacote está em preparo e que aparecerá em Alimentação → Catálogo offline, e indica cadastrar o prato com foto. Lista regional com 71 itens, todos conferidos contra os 597 da TACO embutida, publicada para revisão em [pesquisa-inclusao-cultural-alimentacao.md](../../conteudo/pesquisa-inclusao-cultural-alimentacao.md#lista-de-comidas-de-casa-para-revisão-0412). Testes: `test/inclusion_food_test.dart`, `test/food_pack_card_test.dart`. Falta só: lapidação do autor (incluindo a lista regional) e validação no celular. O download real depende de publicar os pacotes (fora deste item) |
 | P2 | Atalhos do botão "+" ainda não levam a nada | **Fechado** em C5 |
 | P3 | Unificar o registro de refeição: hoje há três caminhos ("Como quer registrar?", anel → Refeições de hoje → plano, atalho do "+"); o plano por etapas não tem voz nem foto | **Escolhida e feita (30/12)**, falta validar no celular (0.5.30): tela "O que você vai registrar?" e um prato só. |
-| P4 | Treinos de fato (programas) | Bloqueado por conteúdo revisado (V1-015/016) |
-| P5 | Vídeos e GIFs dos exercícios: pesquisar, comprar/licenciar e implementar | Compra só com autorização |
+| P4 | Treinos de fato (programas) | Bloqueado por conteúdo revisado (V1-015/016). O vídeo (P5, P59, P75) não libera o programa: falta um profissional definir a sequência e a dose |
+| P5 | Vídeos dos exercícios | **Próximo assunto.** Autor quer testar o Higgsfield no plano grátis. Conferido em 02/01 na página oficial: o grátis não tem crédito mensal; fontes de terceiros falam em 10 créditos únicos (1 ou 2 clipes curtos, com marca-d'água). O controle de movimento só existe nos planos pagos. Imagens e texto do teste em `.local/teste-higgsfield`. Alternativa pronta: [piloto 3D próprio](https://claude.ai/artifact/2S7xArh3dmypjwfSVv6uBV) |
 | P6 | UX da tela de treino | **Escolhida e feita (30/12)**, falta validar no celular (0.5.30): "Fiz este treino" e lista com feito. GIF: P75. |
 | P7 | Tour guiado do app na primeira abertura | **Implementado (02/12), opção holofote**: `lib/shared/widgets/spotlight_tour.dart`; 6 passos (dia, +, Alimentação, Treino, Evolução, perfil), uma vez por conta, "Ver o tour do app" no menu da foto. Textos a ajustar com o autor no celular. **Aguardando validação do autor no celular.** |
 | P8 | Notificações reais do sistema (push), alegres, animadas e leves, inclusive durante o treino | **Pesquisado (29/12)**: lembrete local, sem servidor; push não agora. [operacao-custos-e-avisos.md](../../planejamento/operacao-custos-e-avisos.md). Falta o autor aprovar. |
 | P9 | Widgets do app na tela inicial do Android | **Pesquisado (29/12)**: widget só de atalhos, sem números. [operacao-custos-e-avisos.md](../../planejamento/operacao-custos-e-avisos.md). Falta o autor aprovar. |
-| P10 | Modo escuro em todas as telas (depois de todas prontas) | Esboços seguem só no claro |
+| P10 | Modo escuro em todas as telas | **Feita e publicada na 0.5.31 (Preto e menta). Pendente da validação do autor** (V26) |
 | P11 | Atualizar o Figma com base no app atual | **Feito (29/12)**: 19 telas atuais em camadas editáveis, esboços e cores do tema. As 410 telas antigas foram para a página de arquivo, com os mesmos links; apagá-las depende do ok do autor. Refazer: [docs/design](../../design/README.md). |
 | P12 | Documentação, diagramas e graphify revisados como um todo | **Feito (29/12)** junto com esta rodada. |
 | P13 | Instalar a skill "Untangle Codebase" (Maze) e procurar funções duplicadas e arquivos sem uso | **Feito (29/12)**: saíram classes, funções, 39 textos, 70 chaves de tradução e 11 ícones sem uso. A skill da Maze não foi instalada: a busca foi feita com as ferramentas do projeto. |
@@ -137,7 +160,7 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | P22 | Faixa da panturrilha: os cortes vêm de consensos de sarcopenia (AWGS 2019, EWGSOP2), definidos e validados em pessoas idosas; exigiria perguntar a idade | Decisão do autor |
 | P23 | Evolução com treinos registrados: a lista de sessões pode fazer a tela rolar | **Escolhida e feita (30/12)**, falta validar no celular (0.5.30): 3 treinos recentes, "Ver todos" e setas no gráfico. |
 | P24 | Texto do IMC mais curto, com "Saiba mais" | **Feito (02/12)**: uma linha ("Uma triagem, não um diagnóstico.") + "Saiba mais" abre folha com 💡/⚠️/📚; o aviso sem cintura ficou em uma linha. pt/en/es. **Aguardando validação do autor no celular.** |
-| P25 | Login Google real a confirmar no celular; pacotes regionais (itens 3 e 4 abaixo) | De 19/11 |
+| P25 | Login Google real a confirmar no celular; pacotes de alimentos | Login: V3. **Pacotes por cozinha, com selos como filtro, feitos e publicados na 0.5.31. Pendente da validação do autor** (V27 a V29). Os pacotes regionais do [plano antigo](../../planejamento/melhoria-pacotes-regionais.md) foram trocados por estes |
 | P26 | iOS e lojas (EP11) | Backlog |
 | P27 | Exemplos de corpo escolhidos pela pessoa | **Pronto (04/12). Aguardando lapidação e validação do autor no celular (0.5.28).** Esboço aprovado: [Inclusão: exemplos visuais](https://claude.ai/artifact/BGidafFPPtffUrugjy4X8s), tela 3. No app: 25 camadas SVG do Open Peeps (Pablo Stanley, CC0) em `assets/body_figure/`; `body_figure.dart` monta corpo (peito reto/com seios), cabelo (5), idade (3) e tom (10, escala Monk), todos independentes, pele tingida pelo tom, balanço suave que para com movimento reduzido e peças pré-carregadas. Seletor "Quem aparece nos exemplos" em Sobre você; as telas de medida desenham a pessoa escolhida com as linhas de fita (sem escolha, o corpo segue a tabela de referência). A escolha da tabela de referência continua com a silhueta simples. Perna protética (abaixo do joelho) como opção independente "Pernas": desenho próprio de cada corpo (`pose-prost.svg`, `pose2-prost.svg` e peles), a canela é recortada por `clipPath` (funciona sobre qualquer fundo) e, no corpo com seios, a linha da panturrilha passa para a outra perna. Teste: `test/body_figure_test.dart`. Falta só: lapidação do autor e validação no celular, inclusive a posição das linhas de fita em cada corpo |
 | P29 | Aplicar o padrão de notas (💡 Dica, ⚠️ Atenção, 📚 Fonte) nos outros textos explicativos do app | **Feito (29/12)**: mais 11 textos no padrão de notas. |
@@ -182,14 +205,15 @@ Toda pendência pedida pelo autor entra aqui na hora em que é pedida; ao fechar
 | P67 | Política 1.1 | [Rascunho](../../planejamento/politica-1.1-rascunho.md) pronto. Falta advogado, prazos e o ok para ativar |
 | P68 | Backup semanal do banco de produção | Roteiro em [operacao-custos-e-avisos.md](../../planejamento/operacao-custos-e-avisos.md). Autor escolhe onde guardar |
 | P69 | Regra de limite no firewall da Vercel e monitor externo | Autor (contas dele); gratuito |
-| P70 | Atualizar `flutter_secure_storage` 10.0.0 para 10.3.4 | Separado: exige instalar por cima no celular e conferir sessão e diário |
-| P71 | Servidor exigir o consentimento de saúde | Depois que os APKs antigos saírem de uso |
+| P70 | Atualizar `flutter_secure_storage` 10.0.0 para 10.3.4 | **Feito e publicado na 0.5.31. Pendente da validação do autor**, por cima no celular (V30). A versão 11 fica para depois |
+| P71 | Servidor exigir o consentimento de saúde | **Feito e no ar desde 02/01/2027. Pendente da validação do autor** (V31) |
 | P72 | IMC: esconder a faixa quando a pessoa não informou a idade? | Impasse com o Codex. Ele: sem idade não há como saber se vale. Claude: os Termos pedem 18+, a tela avisa, e esconder tira a informação de quem já usa. Autor decide |
 | P73 | **Aplicar as migrações 18 e 19 no Neon** | **Feito (30/12)**: 18 e 19 aplicadas e conferidas em produção (versão 19, mesmas contagens, API pronta). Cópia de antes no ramo `copia-antes-m18-m19-20261230` do Neon: apagar depois de validar. |
 | P74 | Aprovar o [roteiro de incidente](../../aprendizado/roteiro-incidente.md) | Autor |
-| P75 | GIF ou vídeo mostrando como fazer cada exercício (pedido de 30/12) | O detalhe do exercício já abre ao tocar no nome; falta o conteúdo com licença (P5, P59) |
+| P75 | GIF ou vídeo mostrando como fazer cada exercício (pedido de 30/12) | O detalhe do exercício já abre ao tocar no nome. Os exercícios do app têm nome, dose e fonte, mas **não têm o passo a passo**: tirar da fonte antes de animar. Cada movimento precisa da conferência de um profissional (P5, P59) |
 | P76 | Guardar os treinos feitos também na conta | Hoje ficam só no celular, com aviso; exige rota e tabela novas no servidor |
-| P77 | **Validar no celular o que já foi feito** (pedido de 02/01/2027) | **Pendente, com o autor.** Itens V1 a V25 em [O que falta validar no celular](#o-que-falta-validar-no-celular), na 0.5.30. Cobre P1, P3, P6, P7, P23 a P25, P27 a P29, P36, P41, P57, P58, P60, P62 a P64. |
+| P77 | **Validar no celular o que já foi feito** (pedido de 02/01/2027) | **Pendente, com o autor.** Itens V1 a V31 em [O que falta validar no celular](#o-que-falta-validar-no-celular), na 0.5.31. Cobre P1, P3, P6, P7, P10, P23 a P25, P27 a P29, P36, P41, P57, P58, P60, P62 a P64, P70 e P71 |
+| P78 | Cartão "Pacote de alimentos" para quem usa o app em inglês ou espanhol ainda promete pacotes por região | Autor decide: tirar ou trocar pelas cozinhas. Não aparece em português |
 
 A lista dos 45 itens da P37 (S1 a S45), com situação e evidência, fica na [auditoria](../../planejamento/auditoria-seguranca-conformidade.md).
 
@@ -274,7 +298,7 @@ APK **0.5.2+32** publicado no [GitHub Release v0.5.2](https://github.com/richard
 
 ### Versões publicadas
 
-Última versão publicada: 0.5.30+60 (30/12): [v0.5.30](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.30), SHA-256 `e2ce8577b916aa31…`, 161.045.487 bytes, mesmo certificado e pacote da 0.5.29, atualização por cima aceita na comparação dos dois APKs; ainda não vista no celular. Leva as correções de 29/12 e as telas de 30/12. Antes: 0.5.29+59 (11/12): [v0.5.29](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.29), SHA-256 `c1b194325045ff1d…`, 157.200.713 bytes, download público conferido (HTTP 200, mesmo SHA-256); leva P30, P32 e P65, para o teste do autor e de um amigo. Antes: 0.5.28+58 (04/12): [v0.5.28](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.28), SHA-256 `2a1a9307f18ee59c…`, 157.167.945 bytes, download público conferido (HTTP 200), ainda não instalada; P1 e P27 prontos para lapidação do autor (commit `2f634a8`). A 0.5.27+57 foi gerada e não publicada. Antes: 0.5.26+56 (02/12): [v0.5.26](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.26), SHA-256 `6499dc2f74b4981c…`, 156.198.910 bytes, download público conferido e instalada no Galaxy A34; corrige P55 (busca do catálogo) e a tela branca (P47). Antes: 0.5.25+55 (`7094037aa80a8943…`): correções do teste do autor (P44–P56). Antes: 0.5.24+54 (`4dbbfe29a4fb4367…`): fotos dos alimentos, ⚙️ de ajustes rápidos, Energia do dia com anel e divisão, anel no cartão da Alimentação. Antes: 0.5.23+53 (`a5099ff22f739fc4…`): energia do dia (NASEM 2023) e faixa por refeição (PAT), C11. Antes: 0.5.22+52 (`ab13064301c0c0c5…`), jejum e jeito de comer com Não/Sim (C9). Antes: 0.5.21+51 (`56f5664c38b2c8ba…`): régua, Refazer, troca de abas, "+" Refeição e IMC com cintura (rodada C). Anterior: v0.5.20 (`4acf6325d53f580b…`). Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
+Última versão publicada: 0.5.31+61 (02/01/2027): [v0.5.31](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.31), SHA-256 `34f7b65694a88972…`, 161.417.022 bytes, mesmo certificado e pacote, atualização por cima aceita na comparação com a 0.5.30; ainda não vista no celular. Antes: 0.5.30+60 (30/12): [v0.5.30](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.30), SHA-256 `e2ce8577b916aa31…`, 161.045.487 bytes, mesmo certificado e pacote da 0.5.29, atualização por cima aceita na comparação dos dois APKs; ainda não vista no celular. Leva as correções de 29/12 e as telas de 30/12. Antes: 0.5.29+59 (11/12): [v0.5.29](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.29), SHA-256 `c1b194325045ff1d…`, 157.200.713 bytes, download público conferido (HTTP 200, mesmo SHA-256); leva P30, P32 e P65, para o teste do autor e de um amigo. Antes: 0.5.28+58 (04/12): [v0.5.28](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.28), SHA-256 `2a1a9307f18ee59c…`, 157.167.945 bytes, download público conferido (HTTP 200), ainda não instalada; P1 e P27 prontos para lapidação do autor (commit `2f634a8`). A 0.5.27+57 foi gerada e não publicada. Antes: 0.5.26+56 (02/12): [v0.5.26](https://github.com/richardcastrogois/TrainForge/releases/tag/v0.5.26), SHA-256 `6499dc2f74b4981c…`, 156.198.910 bytes, download público conferido e instalada no Galaxy A34; corrige P55 (busca do catálogo) e a tela branca (P47). Antes: 0.5.25+55 (`7094037aa80a8943…`): correções do teste do autor (P44–P56). Antes: 0.5.24+54 (`4dbbfe29a4fb4367…`): fotos dos alimentos, ⚙️ de ajustes rápidos, Energia do dia com anel e divisão, anel no cartão da Alimentação. Antes: 0.5.23+53 (`a5099ff22f739fc4…`): energia do dia (NASEM 2023) e faixa por refeição (PAT), C11. Antes: 0.5.22+52 (`ab13064301c0c0c5…`), jejum e jeito de comer com Não/Sim (C9). Antes: 0.5.21+51 (`56f5664c38b2c8ba…`): régua, Refazer, troca de abas, "+" Refeição e IMC com cintura (rodada C). Anterior: v0.5.20 (`4acf6325d53f580b…`). Em `main` (push 4112408): proteína pela DGA 2025–2030, Alimentação em uma tela com "Refeições de hoje" e plano do Guia com "Trocar", medidas do corpo com silhueta e aba Medidas no Histórico, escala das abas pela tela (sem rolagem) e laranja só no "+". As seções de 19/11 abaixo ficam como registro.
 
 ### Rodada de 01/12
 

@@ -1,5 +1,7 @@
 # Melhoria: pacotes regionais de alimentos que se somam
 
+> **Trocado em 02/01/2027.** O autor escolheu coleções por cozinha, com selos como filtro. O que existe hoje está em `tools/food_collections.py` e no [handoff](../execucao/v1/handoff.md). O texto abaixo fica como registro.
+
 Registrada em **19/11/2026** a pedido do autor, para execução logo em seguida à feira. Estado atual e decisões de hoje estão no [handoff](../execucao/v1/handoff.md).
 
 ## Decisão do autor

@@ -22,7 +22,7 @@ Conferida em 29/12/2026 sobre a versão 0.5.29+59 e as correções da mesma data
 | S12 Bases legais | Em parte | O rascunho 1.1 liga cada dado à sua base; falta advogado |
 | S13 Minimização | Em parte | Corpo e perfil ficam no aparelho e são opcionais |
 | S14 Finalidades | Em parte | Resolvido no rascunho 1.1 |
-| S15 Consentimento | Corrigido em parte | Treino passou a respeitar o consentimento no app; decisões não se perdem, não vão com outra conta e a revogação vale ao chegar. O servidor ainda não exige, para não quebrar APKs antigos |
+| S15 Consentimento | Corrigido | Treino passou a respeitar o consentimento no app; decisões não se perdem, não vão com outra conta e a revogação vale ao chegar. Desde 02/01/2027 o servidor também exige, na mesma transação da gravação |
 | S16 Cookies | Não se aplica | Sem versão web e sem rastreadores |
 | S17 Direitos | Corrigido | "Baixar meus dados" gera um arquivo com o que está no aparelho, inclusive peso, medidas e fotos |
 | S18 Exclusão | Corrigido | A exclusão apaga também perfil, medidas, aceites e fotos do aparelho, e é retomada se o app fechar no meio |
@@ -46,7 +46,7 @@ Conferida em 29/12/2026 sobre a versão 0.5.29+59 e as correções da mesma data
 | S40 Conformidade | Em parte | Base boa; falta revisão jurídica |
 | S41 Filtro por conta (RLS) | Em parte | O filtro existe em todas as consultas lidas; a segunda barreira no banco não é urgente, só a API acessa |
 | S42 Segredo no app | Atende | Nenhum encontrado em `lib`, `android` e `ios`; o APK não foi aberto |
-| S43 Permissão só no app | Em parte | Todas as rotas privadas exigem sessão; o consentimento de saúde ainda não (S15) |
+| S43 Permissão só no app | Corrigido | Todas as rotas privadas exigem sessão; gravar dado de saúde exige o consentimento no servidor (S15) |
 | S44 Rota sem limite | Em parte | Nenhuma fica sem; vale por instância (S8) |
 | S45 Webhook sem assinatura | Não se aplica | Não há webhook |
 

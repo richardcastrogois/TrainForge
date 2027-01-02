@@ -3,10 +3,10 @@
   "dartFiles": 186,
   "changedFiles": 1,
   "deletedFiles": 0,
-  "nodes": 6983,
-  "edges": 8751,
+  "nodes": 7040,
+  "edges": 8820,
   "llmTokens": 0,
   "networkCalls": 0,
-  "verifiedAtUtc": "2026-12-30T20:18:14.315309+00:00",
-  "backup": ".local/graphify-backup-20261230T201814315309Z"
+  "verifiedAtUtc": "2027-01-02T14:36:17.050305+00:00",
+  "backup": ".local/graphify-backup-20270102T143617050305Z"
 }
