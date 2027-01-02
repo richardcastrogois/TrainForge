@@ -171,6 +171,8 @@ func TestCatalogRolloutSQL(t *testing.T) {
 				t.Fatal("synthetic account")
 			}
 		}
+		// Saving a training configuration needs the health permission.
+		sql(`INSERT INTO trainforge_v1.legal_consents(user_id,document,version,decision,app_version,locale,client_recorded_at) SELECT id,'health_data','1.0','granted','0.5.31+61','pt-BR','2001-01-01T00:00:00Z' FROM trainforge_v1.users`)
 		stop := start()
 		defer stop()
 		p := actor()
