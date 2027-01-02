@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 	"trainforge.local/api/internal/auth"
+	"trainforge.local/api/internal/legal"
 	"trainforge.local/api/internal/platform/httpapi"
 	"unicode/utf8"
 )
@@ -35,6 +36,8 @@ func failure(w http.ResponseWriter, r *http.Request, e error) {
 	case errors.Is(e, auth.ErrInvalid):
 		status, code = 401, "invalid_credential"
 		w.Header().Set("WWW-Authenticate", "Bearer")
+	case errors.Is(e, legal.ErrHealthConsent):
+		status, code = 403, "health_consent_required"
 	case errors.Is(e, ErrInvalid):
 		status, code = 400, "invalid_activity_command"
 	case errors.Is(e, ErrMissing):
@@ -284,7 +287,7 @@ func (h *Handler) Detail(w http.ResponseWriter, r *http.Request, p auth.Principa
 // @Param body body StartRequest true "Owned occurrence only; no prescription or owner supplied by client"
 // @Success 201 {object} MutationResult
 // @Success 200 {object} MutationResult
-// @Failure 400,401,404,409,413,415,429,503 {object} httpapi.Problem
+// @Failure 400,401,403,404,409,413,415,429,503 {object} httpapi.Problem
 // @Router /api/v1/me/activity-sessions [post]
 func (h *Handler) Start(w http.ResponseWriter, r *http.Request, p auth.Principal) {
 	var c StartRequest
@@ -314,7 +317,7 @@ func (h *Handler) Start(w http.ResponseWriter, r *http.Request, p auth.Principal
 // @Param Idempotency-Key header string true "Command UUID stable across retries"
 // @Param body body CommandInput true "Expected revision and explicit action; no client timestamp"
 // @Success 200 {object} MutationResult
-// @Failure 400,401,404,409,413,415,429,503 {object} httpapi.Problem
+// @Failure 400,401,403,404,409,413,415,429,503 {object} httpapi.Problem
 // @Router /api/v1/me/activity-sessions/{id}/commands [post]
 func (h *Handler) Command(w http.ResponseWriter, r *http.Request, p auth.Principal) {
 	id := r.PathValue("id")

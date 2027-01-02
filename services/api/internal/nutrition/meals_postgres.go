@@ -224,6 +224,9 @@ func (s MealStore) CreateMeal(ctx context.Context, p auth.Principal, c NewMealCo
 		return ConfirmedMeal{}, e
 	}
 	defer tx.Rollback(ctx)
+	if e = requireHealth(ctx, tx, p); e != nil {
+		return ConfirmedMeal{}, e
+	}
 	result, e := s.createMealTx(ctx, tx, p, c, key)
 	if e != nil {
 		return ConfirmedMeal{}, e
@@ -291,6 +294,11 @@ func (s MealStore) ChangeMeal(ctx context.Context, p auth.Principal, id, key str
 		return ConfirmedMeal{}, e
 	}
 	defer tx.Rollback(ctx)
+	if edit != nil {
+		if e = requireHealth(ctx, tx, p); e != nil {
+			return ConfirmedMeal{}, e
+		}
+	}
 	result, e := s.changeMealTx(ctx, tx, p, id, key, edit, remove)
 	if e != nil {
 		return ConfirmedMeal{}, e

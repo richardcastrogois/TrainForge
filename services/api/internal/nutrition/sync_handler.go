@@ -28,6 +28,7 @@ func (h *SyncHandler) Register(m *http.ServeMux) {
 // @Success 200 {object} SyncPushResult
 // @Failure 400 {object} map[string]string
 // @Failure 401 {object} map[string]string
+// @Failure 403 {object} map[string]string
 // @Failure 503 {object} map[string]string
 // @Router /api/v1/me/nutrition/sync [post]
 func (h *SyncHandler) Push(w http.ResponseWriter, r *http.Request, p auth.Principal) {

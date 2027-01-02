@@ -9,14 +9,17 @@ import (
 	"strings"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 var (
 	ErrInvalid     = errors.New("invalid consent")
 	ErrUnavailable = errors.New("consent storage unavailable")
-	versionPattern = regexp.MustCompile(`^[0-9]{1,3}[.][0-9]{1,3}$`)
-	shaPattern     = regexp.MustCompile(`^[a-f0-9]{64}$`)
+	// ErrHealthConsent refuses to store health data the person did not allow.
+	ErrHealthConsent = errors.New("health data permission required")
+	versionPattern   = regexp.MustCompile(`^[0-9]{1,3}[.][0-9]{1,3}$`)
+	shaPattern       = regexp.MustCompile(`^[a-f0-9]{64}$`)
 )
 
 // Consent is one decision as sent by the app and as returned to it.
@@ -91,6 +94,32 @@ WHERE NOT EXISTS(SELECT 1 FROM trainforge_v1.legal_consents WHERE user_id=$1::uu
 	return nil
 }
 
+// inForce keeps the decisions of one account that still count (see Current).
+const inForce = `FROM trainforge_v1.legal_consents c WHERE user_id=$1
+AND NOT (decision='granted' AND EXISTS(SELECT 1 FROM trainforge_v1.legal_consents r WHERE r.user_id=c.user_id AND r.document=c.document
+ AND r.decision='revoked' AND r.id<c.id AND r.client_recorded_at>=c.client_recorded_at))`
+
+// RequireHealth is called inside the transaction that stores a meal, a workout
+// or a training configuration. The account row stays locked until that
+// transaction ends, and recording a decision needs the same row (foreign key):
+// nothing is stored after a withdrawal was confirmed. Reading, exporting and
+// deleting never ask for it.
+func RequireHealth(ctx context.Context, tx pgx.Tx, userID string) error {
+	var id string
+	if tx.QueryRow(ctx, `SELECT id::text FROM trainforge_v1.users WHERE id=$1 FOR UPDATE`, userID).Scan(&id) != nil {
+		return ErrUnavailable
+	}
+	var decision string
+	err := tx.QueryRow(ctx, `SELECT decision `+inForce+` AND document='health_data' ORDER BY recorded_at DESC, id DESC LIMIT 1`, userID).Scan(&decision)
+	if errors.Is(err, pgx.ErrNoRows) || err == nil && decision != "granted" {
+		return ErrHealthConsent
+	}
+	if err != nil {
+		return ErrUnavailable
+	}
+	return nil
+}
+
 // Current returns the latest decision per document for the account. A withdrawal
 // counts as soon as it arrives; a permission dated before it, or at the same
 // instant, and delivered later does not. A withdrawal dated ahead by a wrong phone
@@ -101,9 +130,7 @@ func (p Postgres) Current(ctx context.Context, userID string) ([]Consent, error)
 		return nil, ErrUnavailable
 	}
 	rows, err := p.Pool.Query(ctx, `SELECT DISTINCT ON (document) document,version,document_sha,decision,app_version,locale,client_recorded_at,recorded_at
-FROM trainforge_v1.legal_consents c WHERE user_id=$1
-AND NOT (decision='granted' AND EXISTS(SELECT 1 FROM trainforge_v1.legal_consents r WHERE r.user_id=c.user_id AND r.document=c.document
- AND r.decision='revoked' AND r.id<c.id AND r.client_recorded_at>=c.client_recorded_at))
+`+inForce+`
 ORDER BY document, recorded_at DESC, id DESC`, userID)
 	if err != nil {
 		return nil, ErrUnavailable

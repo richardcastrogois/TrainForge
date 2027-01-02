@@ -60,7 +60,7 @@ func mealWriteBody(w http.ResponseWriter, r *http.Request, target any) (string, 
 // @Param Idempotency-Key header string true "UUID stable across retries; 24-hour retention"
 // @Param body body NewMealCommand true "reviewed=true; quantities/versions/times per item; max64KiB; microsecond timestamp precision"
 // @Success 201 {object} ConfirmedMeal
-// @Failure 400,401,404,409,413,415,429,503 {object} httpapi.Problem
+// @Failure 400,401,403,404,409,413,415,429,503 {object} httpapi.Problem
 // @Router /api/v1/me/meals [post]
 func (h *EntryHandler) CreateMeal(w http.ResponseWriter, r *http.Request, p auth.Principal) {
 	var c NewMealCommand
@@ -160,7 +160,7 @@ func (h *EntryHandler) Meal(w http.ResponseWriter, r *http.Request, p auth.Princ
 // @Param Idempotency-Key header string true "Stable retry UUID"
 // @Param body body EditMealCommand true "Expected grouping revision and reviewed=true"
 // @Success 200 {object} ConfirmedMeal
-// @Failure 400,401,404,409,413,415,429,503 {object} httpapi.Problem
+// @Failure 400,401,403,404,409,413,415,429,503 {object} httpapi.Problem
 // @Router /api/v1/me/meals/{id} [patch]
 func (h *EntryHandler) EditMeal(w http.ResponseWriter, r *http.Request, p auth.Principal) {
 	var c EditMealCommand

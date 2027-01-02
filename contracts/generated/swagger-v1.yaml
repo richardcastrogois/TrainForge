@@ -2429,6 +2429,10 @@ paths:
           description: Unauthorized
           schema:
             $ref: '#/definitions/httpapi.Problem'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/httpapi.Problem'
         "404":
           description: Not Found
           schema:
@@ -2532,6 +2536,10 @@ paths:
             $ref: '#/definitions/httpapi.Problem'
         "401":
           description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpapi.Problem'
+        "403":
+          description: Forbidden
           schema:
             $ref: '#/definitions/httpapi.Problem'
         "404":
@@ -2929,6 +2937,10 @@ paths:
           description: Unauthorized
           schema:
             $ref: '#/definitions/httpapi.Problem'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/httpapi.Problem'
         "404":
           description: Not Found
           schema:
@@ -3106,6 +3118,10 @@ paths:
           description: Unauthorized
           schema:
             $ref: '#/definitions/httpapi.Problem'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/httpapi.Problem'
         "404":
           description: Not Found
           schema:
@@ -3247,6 +3263,10 @@ paths:
             $ref: '#/definitions/httpapi.Problem'
         "401":
           description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpapi.Problem'
+        "403":
+          description: Forbidden
           schema:
             $ref: '#/definitions/httpapi.Problem'
         "409":
@@ -3443,6 +3463,10 @@ paths:
           description: Unauthorized
           schema:
             $ref: '#/definitions/httpapi.Problem'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/httpapi.Problem'
         "404":
           description: Not Found
           schema:
@@ -3619,6 +3643,10 @@ paths:
           description: Unauthorized
           schema:
             $ref: '#/definitions/httpapi.Problem'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/httpapi.Problem'
         "404":
           description: Not Found
           schema:
@@ -3759,6 +3787,12 @@ paths:
             additionalProperties:
               type: string
             type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties:
+              type: string
+            type: object
         "503":
           description: Service Unavailable
           schema:
@@ -3833,6 +3867,10 @@ paths:
             $ref: '#/definitions/httpapi.Problem'
         "401":
           description: Unauthorized
+          schema:
+            $ref: '#/definitions/httpapi.Problem'
+        "403":
+          description: Forbidden
           schema:
             $ref: '#/definitions/httpapi.Problem'
         "409":

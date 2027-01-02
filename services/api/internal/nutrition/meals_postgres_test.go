@@ -17,6 +17,7 @@ import (
 	"testing"
 	"time"
 	"trainforge.local/api/internal/auth"
+	"trainforge.local/api/internal/legal"
 	"trainforge.local/api/internal/privacy"
 )
 
@@ -48,6 +49,15 @@ func mealPools(t *testing.T) (context.Context, *pgxpool.Pool, *pgxpool.Pool) {
 	t.Cleanup(r.Close)
 	return ctx, w, r
 }
+// allowHealth records the permission every stored meal or workout needs.
+func allowHealth(t *testing.T, ctx context.Context, pool *pgxpool.Pool, user string) {
+	t.Helper()
+	if e := (legal.Postgres{Pool: pool}).Record(ctx, user, []legal.Consent{{Document: "health_data", Version: "1.0", Decision: "granted",
+		AppVersion: "0.5.30+60", Locale: "pt-BR", ClientRecordedAt: time.Now().UTC().Add(-time.Minute)}}); e != nil {
+		t.Fatal("health permission fixture", e)
+	}
+}
+
 func mealLogin(t *testing.T, ctx context.Context, pool *pgxpool.Pool, sub string) (auth.Service, auth.Principal) {
 	t.Helper()
 	s := auth.Service{Verifier: nutritionFixtureVerifier{sub}, Repository: auth.Postgres{Pool: pool}}
@@ -59,6 +69,7 @@ func mealLogin(t *testing.T, ctx context.Context, pool *pgxpool.Pool, sub string
 	if e != nil {
 		t.Fatal(e)
 	}
+	allowHealth(t, ctx, pool, p.User.ID)
 	return s, p
 }
 func mealFood(t *testing.T, ctx context.Context, store NutritionStore, p auth.Principal) FoodDetail {
@@ -306,6 +317,7 @@ func TestMealPostgresHTTPContractAndBoundaries(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
+	allowHealth(t, ctx, r, p.User.ID)
 	base := NutritionStore{Pool: r}
 	food := mealFood(t, ctx, base, p)
 	h := &EntryHandler{Store: base, Names: FoodPostgres{Pool: r}, Authorize: authentication.Authorize}

@@ -22,6 +22,7 @@ SUITES = (
             'TestNutritionSyncPostgresDurabilityBaselineMappingsAndTombstones',
             'TestFoodContributionPostgresConsentOwnershipMediaWithdrawalAndErasure',
             'TestFoodContributionPostgresQuotaPerAccount',
+            'TestHealthConsentPostgresGuardsWritesAndKeepsDeletes',
             'TestFoodCatalogPostgresStagingActivationAndCanonicalSnapshot')),
         ('./internal/legal', ('TestLegalPostgresRepeatedAndLateDecisions',)),
         ('./internal/privacy', ('TestPrivacyPostgresOwnerExportConfirmedDeletionAndRollback',

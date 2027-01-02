@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 	"trainforge.local/api/internal/auth"
+	"trainforge.local/api/internal/legal"
 )
 
 type NutritionStore struct{ Pool *pgxpool.Pool }
@@ -126,6 +127,15 @@ func readEntry(ctx context.Context, tx pgx.Tx, user, id string) (Entry, error) {
 	return result, nil
 }
 
+// requireHealth reports a storage failure as any other of this package.
+func requireHealth(ctx context.Context, tx pgx.Tx, p auth.Principal) error {
+	e := legal.RequireHealth(ctx, tx, p.User.ID)
+	if e != nil && !errors.Is(e, legal.ErrHealthConsent) {
+		return ErrFoodUnavailable
+	}
+	return e
+}
+
 // All writes lock the account, revalidate live credentials and store the response
 // in the same transaction. A lost response can be retried with the same key.
 func (s NutritionStore) Mutate(ctx context.Context, p auth.Principal, op, id, key string, body []byte) (json.RawMessage, int, error) {
@@ -134,6 +144,11 @@ func (s NutritionStore) Mutate(ctx context.Context, p auth.Principal, op, id, ke
 		return nil, 0, e
 	}
 	defer tx.Rollback(ctx)
+	if !strings.HasPrefix(op, "delete-entry:") {
+		if e = requireHealth(ctx, tx, p); e != nil {
+			return nil, 0, e
+		}
+	}
 	raw, status, e := s.mutateTx(ctx, tx, p, op, id, key, body)
 	if e != nil {
 		return nil, 0, e

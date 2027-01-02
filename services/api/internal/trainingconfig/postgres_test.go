@@ -14,6 +14,7 @@ import (
 	"testing"
 	"time"
 	"trainforge.local/api/internal/auth"
+	"trainforge.local/api/internal/legal"
 	"trainforge.local/api/internal/privacy"
 )
 
@@ -58,6 +59,10 @@ func TestConfigurationPostgresLifecycle(t *testing.T) {
 		if e != nil {
 			t.Fatal("principal fixture")
 		}
+		if e = (legal.Postgres{Pool: runtime}).Record(ctx, p.User.ID, []legal.Consent{{Document: "health_data", Version: "1.0", Decision: "granted",
+			AppVersion: "0.5.30+60", Locale: "pt-BR", ClientRecordedAt: time.Now().UTC().Add(-time.Minute)}}); e != nil {
+			t.Fatal("health permission fixture")
+		}
 		return s, session, p
 	}
 	authentication, session, a := login("config-a")
@@ -86,6 +91,22 @@ func TestConfigurationPostgresLifecycle(t *testing.T) {
 	command := declared()
 	command.Configuration.Resources = Resources{Status: "declared", Items: []ResourceRef{{"config-source", 7}}}
 	command.Configuration.WeeklyMix = pointer("balance_mobility")
+	// Without permission the configuration is refused, and nothing is stored.
+	decide := func(decision string, at time.Time) {
+		if e := (legal.Postgres{Pool: runtime}).Record(ctx, a.User.ID, []legal.Consent{{Document: "health_data", Version: "1.0", Decision: decision,
+			AppVersion: "0.5.30+60", Locale: "pt-BR", ClientRecordedAt: at}}); e != nil {
+			t.Fatal(e)
+		}
+	}
+	decidedAt := time.Now().UTC()
+	decide("revoked", decidedAt)
+	if _, e := service.Save(ctx, a, command, fixtureKey); !errors.Is(e, legal.ErrHealthConsent) {
+		t.Fatal("configuration stored without permission", e)
+	}
+	if current, e := service.Repository.Load(ctx, a); e != nil || current != nil {
+		t.Fatal("refused configuration visible", e)
+	}
+	decide("granted", decidedAt.Add(time.Second))
 	saved, e := service.Save(ctx, a, command, fixtureKey)
 	if e != nil || saved.Revision != 1 {
 		t.Fatal("save configuration", e)

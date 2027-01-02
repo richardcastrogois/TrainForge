@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 	"trainforge.local/api/internal/auth"
+	"trainforge.local/api/internal/legal"
 	"trainforge.local/api/internal/catalogauthority"
 	"unicode"
 	"unicode/utf8"
@@ -106,6 +107,14 @@ func (s ActivityStore) begin(ctx context.Context, p auth.Principal, write bool) 
 		return nil, ErrUnavailable
 	}
 	return tx, nil
+}
+
+func requireHealth(ctx context.Context, tx pgx.Tx, p auth.Principal) error {
+	e := legal.RequireHealth(ctx, tx, p.User.ID)
+	if e != nil && !errors.Is(e, legal.ErrHealthConsent) {
+		return ErrUnavailable
+	}
+	return e
 }
 
 // Publication and withdrawal take the exclusive projection lock. A remote
@@ -439,6 +448,9 @@ func (s ActivityStore) Start(ctx context.Context, p auth.Principal, in StartRequ
 		return MutationResult{}, e
 	}
 	defer tx.Rollback(ctx)
+	if e = requireHealth(ctx, tx, p); e != nil {
+		return MutationResult{}, e
+	}
 	raw := startCanonical(in)
 	if id, rev, found, e := prior(ctx, tx, p, key, raw); e != nil {
 		return MutationResult{}, e
@@ -504,6 +516,9 @@ func (s ActivityStore) Command(ctx context.Context, p auth.Principal, id string,
 		return MutationResult{}, e
 	}
 	defer tx.Rollback(ctx)
+	if e = requireHealth(ctx, tx, p); e != nil {
+		return MutationResult{}, e
+	}
 	raw := commandCanonical(id, in)
 	if saved, rev, found, e := prior(ctx, tx, p, key, raw); e != nil {
 		return MutationResult{}, e

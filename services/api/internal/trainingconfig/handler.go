@@ -15,6 +15,7 @@ import (
 	"strconv"
 	"strings"
 	"trainforge.local/api/internal/auth"
+	"trainforge.local/api/internal/legal"
 	"trainforge.local/api/internal/platform/httpapi"
 	"unicode"
 	"unicode/utf8"
@@ -48,6 +49,8 @@ func failure(w http.ResponseWriter, r *http.Request, e error) {
 	case errors.Is(e, auth.ErrInvalid):
 		status, code = 401, "invalid_credential"
 		w.Header().Set("WWW-Authenticate", "Bearer")
+	case errors.Is(e, legal.ErrHealthConsent):
+		status, code = 403, "health_consent_required"
 	case errors.Is(e, ErrConflict):
 		status, code = 409, "training_configuration_conflict"
 	case errors.As(e, &fields):
@@ -183,7 +186,7 @@ func (h *Handler) Load(w http.ResponseWriter, r *http.Request, p auth.Principal)
 // @Param Idempotency-Key header string true "UUID stable across retries;24-hour retention"
 // @Param body body SaveCommand true "Complete declaration,reviewed=true and expected revision; no owner field"
 // @Success 200 {object} Current
-// @Failure 400,401,409,413,415,429,503 {object} httpapi.Problem
+// @Failure 400,401,403,409,413,415,429,503 {object} httpapi.Problem
 // @Router /api/v1/me/training-configuration [put]
 func (h *Handler) Save(w http.ResponseWriter, r *http.Request, p auth.Principal) {
 	if !noQuery(w, r) {

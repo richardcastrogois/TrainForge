@@ -75,6 +75,7 @@ func testNutritionPostgresLifecycle(t *testing.T, synthetic bool) {
 		if e != nil {
 			t.Fatal(e)
 		}
+		allowHealth(t, ctx, pool, p.User.ID)
 		return s, session, p
 	}
 	a, sa, pa := login("nutrition-a")

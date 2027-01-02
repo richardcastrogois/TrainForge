@@ -8,6 +8,8 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"trainforge.local/api/internal/auth"
+	"trainforge.local/api/internal/catalogauthority"
+	"trainforge.local/api/internal/legal"
 )
 
 type Postgres struct {
@@ -79,22 +81,26 @@ func (p Postgres) Save(ctx context.Context, actor auth.Principal, command SaveCo
 		return Snapshot{}, ErrUnavailable
 	}
 	var saved []byte
-	var query interface {
-		QueryRow(context.Context, string, ...any) pgx.Row
-	} = p.Pool
-	var guarded pgx.Tx
-	if p.CatalogGuard != nil && len(command.Configuration.Resources.Items) > 0 {
-		guarded, err = p.Pool.Begin(ctx)
-		if err != nil {
-			return Snapshot{}, ErrUnavailable
-		}
-		defer guarded.Rollback(ctx)
-		if p.CatalogGuard(ctx, guarded) != nil {
-			return Snapshot{}, ErrUnavailable
-		}
-		query = guarded
+	tx, err := p.Pool.Begin(ctx)
+	if err != nil {
+		return Snapshot{}, ErrUnavailable
 	}
-	err = query.QueryRow(ctx, `SELECT trainforge_v1.save_training_configuration($1,$2,$3,$4::jsonb,$5::uuid)`, actor.User.ID, actor.FamilyID, actor.AccessHash, raw, key).Scan(&saved)
+	defer tx.Rollback(ctx)
+	// Projection before account, like the activity commands and the database
+	// function below: the opposite order could deadlock with a publication.
+	if _, err = tx.Exec(ctx, `SELECT pg_advisory_xact_lock_shared($1)`, catalogauthority.ProjectionLock); err != nil {
+		return Snapshot{}, ErrUnavailable
+	}
+	if p.CatalogGuard != nil && len(command.Configuration.Resources.Items) > 0 && p.CatalogGuard(ctx, tx) != nil {
+		return Snapshot{}, ErrUnavailable
+	}
+	if err = legal.RequireHealth(ctx, tx, actor.User.ID); err != nil {
+		if errors.Is(err, legal.ErrHealthConsent) {
+			return Snapshot{}, err
+		}
+		return Snapshot{}, ErrUnavailable
+	}
+	err = tx.QueryRow(ctx, `SELECT trainforge_v1.save_training_configuration($1,$2,$3,$4::jsonb,$5::uuid)`, actor.User.ID, actor.FamilyID, actor.AccessHash, raw, key).Scan(&saved)
 	if err != nil {
 		var pg *pgconn.PgError
 		if errors.As(err, &pg) {
@@ -117,7 +123,7 @@ func (p Postgres) Save(ctx context.Context, actor auth.Principal, command SaveCo
 	if json.Unmarshal(saved, &result) != nil || !snapshotValid(result) {
 		return Snapshot{}, ErrUnavailable
 	}
-	if guarded != nil && guarded.Commit(ctx) != nil {
+	if tx.Commit(ctx) != nil {
 		return Snapshot{}, ErrUnavailable
 	}
 	return result, nil

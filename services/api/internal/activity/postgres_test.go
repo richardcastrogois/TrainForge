@@ -19,6 +19,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"trainforge.local/api/internal/auth"
+	"trainforge.local/api/internal/legal"
 	"trainforge.local/api/internal/privacy"
 )
 
@@ -89,6 +90,15 @@ func activityPools(t *testing.T) (context.Context, *pgxpool.Pool, *pgxpool.Pool)
 	return ctx, writer, runtime
 }
 
+// allowHealth records the permission every stored meal or workout needs.
+func allowHealth(t *testing.T, ctx context.Context, pool *pgxpool.Pool, user string) {
+	t.Helper()
+	if e := (legal.Postgres{Pool: pool}).Record(ctx, user, []legal.Consent{{Document: "health_data", Version: "1.0", Decision: "granted",
+		AppVersion: "0.5.30+60", Locale: "pt-BR", ClientRecordedAt: time.Now().UTC().Add(-time.Minute)}}); e != nil {
+		t.Fatal("health permission fixture", e)
+	}
+}
+
 func newActivitySQLFixture(t *testing.T) *activitySQLFixture {
 	t.Helper()
 	ctx, writer, runtime := activityPools(t)
@@ -104,6 +114,7 @@ func newActivitySQLFixture(t *testing.T) *activitySQLFixture {
 		if err != nil {
 			t.Fatal("activity fixture principal")
 		}
+		allowHealth(t, ctx, runtime, actor.User.ID)
 		return s, session, actor
 	}
 	f.authentication, f.aSession, f.a = login("activity-fixture-a-" + activitySQLID(t))
@@ -209,6 +220,18 @@ func activitySQLCount(t *testing.T, f *activitySQLFixture, table, owner string) 
 
 func TestActivityPostgresLifecycle(t *testing.T) {
 	f := newActivitySQLFixture(t)
+	// Without permission no workout starts, and it starts once allowed again.
+	for i, decision := range []string{"revoked", "granted"} {
+		if e := (legal.Postgres{Pool: f.runtime}).Record(f.ctx, f.b.User.ID, []legal.Consent{{Document: "health_data", Version: "1.0", Decision: decision,
+			AppVersion: "0.5.30+60", Locale: "pt-BR", ClientRecordedAt: time.Now().UTC().Add(time.Duration(i) * time.Second)}}); e != nil {
+			t.Fatal("permission fixture", e)
+		}
+		if decision == "revoked" {
+			if _, e := f.store().Start(f.ctx, f.b, StartRequest{OccurrenceID: f.occurrenceB}, activitySQLID(t)); !errors.Is(e, legal.ErrHealthConsent) {
+				t.Fatal("workout stored without permission", e)
+			}
+		}
+	}
 	store := f.store()
 	feed, err := store.Feed(f.ctx, f.a)
 	if err != nil || len(feed.Upcoming) != 1 || len(feed.Sessions) != 0 || !feed.Complete ||

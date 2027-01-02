@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 	"trainforge.local/api/internal/auth"
+	"trainforge.local/api/internal/legal"
 	"trainforge.local/api/internal/platform/httpapi"
 	"unicode/utf8"
 )
@@ -47,6 +48,8 @@ func entryFailure(w http.ResponseWriter, r *http.Request, e error) {
 	case errors.Is(e, auth.ErrInvalid):
 		status, code = 401, "invalid_credential"
 		w.Header().Set("WWW-Authenticate", "Bearer")
+	case errors.Is(e, legal.ErrHealthConsent):
+		status, code = 403, "health_consent_required"
 	case errors.Is(e, ErrFoodQuery):
 		status, code = 400, "invalid_nutrition_request"
 	case errors.Is(e, ErrFoodMissing):
@@ -219,7 +222,7 @@ func (h *EntryHandler) mutate(w http.ResponseWriter, r *http.Request, p auth.Pri
 // @Param Idempotency-Key header string true "UUID, stable across retries; 24-hour retention"
 // @Param body body OwnFoodInput true "Private declaration, nullable basis and nutrient values"
 // @Success 201 {object} FoodDetail
-// @Failure 400,401,409,413,415,429,503 {object} httpapi.Problem
+// @Failure 400,401,403,409,413,415,429,503 {object} httpapi.Problem
 // @Router /api/v1/me/foods [post]
 func (h *EntryHandler) CreateFood(w http.ResponseWriter, r *http.Request, p auth.Principal) {
 	h.mutate(w, r, p, "own-food", &OwnFoodInput{})
@@ -234,7 +237,7 @@ func (h *EntryHandler) CreateFood(w http.ResponseWriter, r *http.Request, p auth
 // @Param Idempotency-Key header string true "UUID stable across retries"
 // @Param body body EntryInput true "Exact food version, quantity, unit, preparation, time, zone and measured/estimated evidence; revision zero"
 // @Success 201 {object} Entry
-// @Failure 400,401,404,409,413,415,429,503 {object} httpapi.Problem
+// @Failure 400,401,403,404,409,413,415,429,503 {object} httpapi.Problem
 // @Router /api/v1/me/food-entries [post]
 func (h *EntryHandler) CreateEntry(w http.ResponseWriter, r *http.Request, p auth.Principal) {
 	h.mutate(w, r, p, "create-entry", &EntryInput{})
@@ -250,7 +253,7 @@ func (h *EntryHandler) CreateEntry(w http.ResponseWriter, r *http.Request, p aut
 // @Param Idempotency-Key header string true "UUID stable across retries"
 // @Param body body EntryInput true "Complete replacement; same food version and current revision; maximum 100 corrections"
 // @Success 200 {object} Entry
-// @Failure 400,401,404,409,413,415,429,503 {object} httpapi.Problem
+// @Failure 400,401,403,404,409,413,415,429,503 {object} httpapi.Problem
 // @Router /api/v1/me/food-entries/{id} [patch]
 func (h *EntryHandler) EditEntry(w http.ResponseWriter, r *http.Request, p auth.Principal) {
 	h.mutate(w, r, p, "edit-entry", &EntryInput{})

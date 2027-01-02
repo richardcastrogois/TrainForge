@@ -134,6 +134,12 @@ func (s NutritionStore) syncOperation(ctx context.Context, p auth.Principal, op 
 	if !errors.Is(e, pgx.ErrNoRows) {
 		return r, ErrFoodUnavailable
 	}
+	// Deleting needs no permission; everything else stores health data.
+	if op.Kind != "entry.delete" && op.Kind != "meal.delete" {
+		if e = requireHealth(ctx, tx, p); e != nil {
+			return r, e
+		}
+	}
 	for _, dependency := range op.DependsOn {
 		var exists bool
 		if tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM trainforge_v1.nutrition_operation_receipts WHERE user_id=$1 AND operation_id=$2)`, p.User.ID, dependency).Scan(&exists) != nil {

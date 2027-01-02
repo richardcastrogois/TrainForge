@@ -65,6 +65,7 @@ func assertEntryFoodNames(t *testing.T, writer, runtime *pgxpool.Pool, target Fo
 	if e != nil {
 		t.Fatal("private name fixture principal")
 	}
+	allowHealth(t, ctx, runtime, p.User.ID)
 	otherService := auth.Service{Verifier: nutritionFixtureVerifier{"names-private-b"}, Repository: auth.Postgres{Pool: runtime}}
 	other, e := otherService.Login(ctx, "isolated fixture, not Google")
 	if e != nil {
