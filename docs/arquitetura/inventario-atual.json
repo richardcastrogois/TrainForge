@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "inputRevision": "9712d062d3b48946101bca35f3854881f9168f3e3222ccdfeb623a438446da76",
+  "inputRevision": "1feef7a9478c0ecfe6d179134862c0bb218b85e96f932e457ec174f9ad564bec",
   "inputs": {
     "contracts/generated/catalog-m1.swagger.json": "7f59b699f1c4c032e0652c31f44fac9a8d3a77115639a24408725427e97b0339",
     "contracts/generated/swagger-v1.json": "de819e96f8989a860d6c6ca7b8e02dbff6623af2423a1a60683939ee8f084bf2",
@@ -328,7 +328,7 @@
     "tools/avaliar_android.py": "357b98fadbe412d8a9015625593899377d6102d15d352c9c41430dc31d8a741c",
     "tools/catalog_local.py": "d2d0c9a24e43ab298d897d191bafff39748e6b7b0f8843f63946aa5d8c9c30fe",
     "tools/catalog_m1_ci.py": "62f5d8a44daf12e1e3d29aa5059bd6a1bbb23bddbc146cee58e179eb73cf1ad6",
-    "tools/catalog_rollout_ci.py": "1d04e5ae729204ff0346f4abc286561c087148b0165c0910f5b3c6f3833d305e",
+    "tools/catalog_rollout_ci.py": "a72827ca6f6ecdfca0b2d50a41da2b1db55a5a7469f4d0965bb64750665684c6",
     "tools/conteudo_editorial.py": "2e6bc4dbd6b8b80c686018aa4083a7cde97fcef91844b584b4aa73596bbfd4ca",
     "tools/db_local.py": "72dbef85f5618c5f75c2dcc6af4547448f11a0a56a98f219dde3d66d4548add7",
     "tools/db_permissions.py": "0c7521969d3a9420a9c15bcf7afbdc0f4671c25fd3853e2691c45899a8d24419",
